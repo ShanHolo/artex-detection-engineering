@@ -1,0 +1,34 @@
+# ARTEX Detection Engineering
+
+**An eight-part defensive research series by ShanHolo**
+
+After reading Renzon Cruz’s [Inside Mizan Chain: The Fintech I Built for ARTEX to Attack (Part 1)](https://agenticir.si/research/artex-vs-mizan-chain), I wondered how much of the simulated intrusion I could reconstruct from the logs alone. What would I have spotted? What would I have missed?
+
+I started this **personal, not-for-profit project** to learn from others and collaborate with the cybersecurity community. I’ll share each detection in **KQL for Microsoft Sentinel**, **ES|QL for Elastic** and **Sigma** so you can test it and adapt it to your environment.
+
+Thank you, Renzon ([@r3nzsec](https://x.com/r3nzsec)), for building Mizan Chain and sharing the dataset that made this series possible.
+
+If you try a rule, I’d love to hear what it caught, what it missed or how you improved it. You’re welcome to open an issue or submit a pull request.
+
+## Chapters
+
+Chapter 01 starts with the customer portal that Cruz describes in [How it grew](https://agenticir.si/research/artex-vs-mizan-chain#how-it-grew).
+
+| Chapter | Research area | Status |
+|---|---|---|
+| 01 | [Web Application Detection](01-web-application-detection/README.md) | Local replay completed, native tests pending |
+| 02 | Cloud Detection Engineering | Planned |
+| 03 | Active Directory Detection | Planned |
+| 04 | Cross-Domain Correlation | Planned |
+| 05 | Endpoint Detection | Planned |
+| 06 | Kubernetes Detection | Planned |
+| 07 | Network Detection | Planned |
+| 08 | Malware & Forensic Research | Planned |
+
+Each chapter distinguishes event time, ingestion time and alert time. I’ll also assess whether the available files or memory artifacts support a YARA rule.
+
+## Dataset and attribution
+
+[Simulation replay](https://www.agenticir.si/embeds/artex-mizan-replay.html) · [Dataset v1.0.0](https://huggingface.co/datasets/r3nzsec/air-ds-2026-001-artex-mizan-chain)
+
+Dataset by Renzon Cruz, Agentic Incident Response (2026), AIR-DS-2026-001, ARTEX vs Mizan Chain. Derived evidence summaries are shared with attribution under [CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/). Only aggregate observations are included here. The original logs stay with the data owner.
