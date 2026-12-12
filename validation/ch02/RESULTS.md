@@ -1,4 +1,4 @@
-# Chapter 02 · Cloud detection test results
+# Chapter 02 · Azure & Microsoft Entra ID detection test results
 
 [Chapter](../../02-cloud-detection-engineering/README.md) · [Test instructions](README.md) · [GitHub Actions job](https://github.com/ShanHolo/artex-detection-engineering/actions/runs/48977880618/job/150643467515) · [Observed results](observed.json)
 

@@ -1,9 +1,11 @@
-# Why did Elastic see success before the start?
+# Azure & Microsoft Entra ID Detection Engineering
 
-**ARTEX Detection Engineering · Chapter 02/08 · Cloud Detection Engineering**  
+**ARTEX Detection Engineering · Chapter 02/08**  
 ShanHolo · Mizan Chain simulation · 6–7 December 2026 · UTC
 
 ## 1. Overview
+
+**Why did Elastic see success before the start?**
 
 The first Azure Run Command record I saw in Elastic said `Success`. The matching `Start` arrived **84 seconds later**. I wanted to know how often a detection that waited for the start record would have to look back for the result.
 

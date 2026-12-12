@@ -2,6 +2,11 @@
 
 **An eight-part defensive research series by ShanHolo**
 
+<picture>
+  <source media="(max-width: 640px)" srcset="assets/artex-method-mobile.png">
+  <img src="assets/artex-method.png" width="100%" alt="Correlate Mizan Chain logs from IIS, Azure and Entra. Compare event and ingestion times and test detection rules in KQL, ES|QL and Sigma.">
+</picture>
+
 After reading Renzon Cruz’s [Inside Mizan Chain: The Fintech I Built for ARTEX to Attack (Part 1)](https://agenticir.si/research/artex-vs-mizan-chain), I wondered how much of the simulated intrusion I could reconstruct from the logs alone. What would I have spotted? What would I have missed?
 
 I started this **personal, not-for-profit project** to learn from others and collaborate with the cybersecurity community. I’ll share each detection in **KQL for Microsoft Sentinel**, **ES|QL for Elastic** and **Sigma** so you can test it and adapt it to your environment.
@@ -17,7 +22,7 @@ Chapter 01 starts with the customer portal that Cruz describes in [How it grew](
 | Chapter | Research area | Status |
 |---|---|---|
 | 01 | [Web Application Detection](01-web-application-detection/README.md) | [Lab results and Sigma adaptations](validation/ch01/RESULTS.md) |
-| 02 | [Cloud Detection Engineering](02-cloud-detection-engineering/README.md) | [Lab results and Sigma adaptations](validation/ch02/RESULTS.md) |
+| 02 | [Azure & Microsoft Entra ID Detection Engineering](02-cloud-detection-engineering/README.md) | [Lab results and Sigma adaptations](validation/ch02/RESULTS.md) |
 | 03 | Active Directory Detection | Planned |
 | 04 | Cross-Domain Correlation | Planned |
 | 05 | Endpoint Detection | Planned |
@@ -26,6 +31,15 @@ Chapter 01 starts with the customer portal that Cruz describes in [How it grew](
 | 08 | Malware & Forensic Research | Planned |
 
 Each chapter distinguishes event time, ingestion time and alert time. I’ll also assess whether the available files or memory artifacts support a YARA rule.
+
+## Featured finding
+
+<picture>
+  <source media="(max-width: 640px)" srcset="assets/artex-delays-mobile.png">
+  <img src="assets/artex-delays.png" width="100%" alt="Mizan Chain, Chapter 01. From event time to Elastic ingestion for one web request, the WAF took 30 seconds, Application Gateway 40 seconds and IIS 44 seconds.">
+</picture>
+
+[See the timestamps in Chapter 01](01-web-application-detection/README.md#3-technical-evidence)
 
 ## Dataset and attribution
 
