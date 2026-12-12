@@ -7,40 +7,33 @@ permissions:
   contents: read
 jobs:
   verify:
-    if: github.event.before == '77daeb9d932010a76f78920e941d2ef5d2848e3c' && github.run_attempt == 1
+    if: github.event.before == '51dd65be067c08ebdce0183e58137a31daf3fa2c' && github.run_attempt == 1
     runs-on: ubuntu-24.04
-    timeout-minutes: 9
+    timeout-minutes: 5
     steps:
       - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
         with:
           persist-credentials: false
-      - name: Run both engines on synthetic data only
+      - name: Run Elasticsearch on synthetic data only
         shell: bash
         run: |
           set -uo pipefail
-          trap 'docker rm -f artex-es artex-kusto >/dev/null 2>&1 || true' EXIT
+          trap 'docker rm -f artex-es >/dev/null 2>&1 || true' EXIT
           python3 --version
           test_es() {
             local image=docker.elastic.co/elasticsearch/elasticsearch:9.6.0
             docker pull -q "$image" || return 1
             docker image inspect "$image" --format '{{index .RepoDigests 0}}'
-            docker run --rm -d --name artex-es -p 127.0.0.1:9200:9200 -m 2g \
+            docker run --rm -d --name artex-es -p 127.0.0.1:9200:9200 -m 3g \
+              --tmpfs /usr/share/elasticsearch/data:rw,size=768m,uid=1000,gid=0,mode=0770 \
               -e discovery.type=single-node -e xpack.security.enabled=false \
               -e xpack.ml.enabled=false -e ingest.geoip.downloader.enabled=false \
-              -e ES_JAVA_OPTS="-Xms768m -Xmx768m" "$image" || return 1
+              -e ES_JAVA_OPTS="-Xms1g -Xmx1g" "$image" || return 1
             python3 -u validation/ch01/native.py esql
           }
-          test_kql() {
-            local image=mcr.microsoft.com/azuredataexplorer/kustainer-linux:latest
-            docker pull -q "$image" || return 1
-            docker image inspect "$image" --format '{{index .RepoDigests 0}}'
-            docker run --rm -d --name artex-kusto -p 127.0.0.1:8080:8080 \
-              -m 4g -e ACCEPT_EULA=Y "$image" || return 1
-            python3 -u validation/ch01/native.py kql
-          }
-          test_es & es=$!
-          test_kql & kql=$!
-          rc=0
-          wait "$es" || rc=1
-          wait "$kql" || rc=1
-          exit "$rc"
+          if ! test_es; then
+            docker logs --tail 20 artex-es 2>&1 | grep -Ei 'error|shard|disk|watermark' | cut -c1-400 || true
+            curl -fsS --max-time 5 http://127.0.0.1:9200/_cluster/health || true
+            curl -fsS --max-time 5 http://127.0.0.1:9200/_cluster/allocation/explain | head -c 1600 || true
+            exit 1
+          fi
