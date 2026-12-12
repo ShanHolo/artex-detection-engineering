@@ -47,7 +47,11 @@ For a backup response, check authorization and confirm what the server returned.
 
 Python replay produced the same in-run counts on the two IIS exports. Before the run the backup rule matched three rows in the Azure export and seven in the longer Elastic export. Those events are unlabelled. A production false-positive rate cannot be estimated here.
 
-The rules are experimental. Local tests passed. Sentinel and Elastic execution and Sigma conversion remain pending. See [field mappings, test cases and limitations](VALIDATION.md).
+All six original queries passed 33 synthetic cases in the Microsoft Kusto emulator and Elasticsearch 9.6.0. The Sigma conversions needed extra work. For 002, the Kusto backend required a manual aggregation. For Elastic, the converted queries needed consistent casing and a check for missing or empty server names.
+
+**Why casing matters.** In a local replay of 003 on the Elastic IIS export, a case-sensitive extension check missed all 1,415 matching rows. Lowercasing the path recovered them. The original ES|QL query already does this.
+
+The rules remain experimental. Scheduled alert delivery in a live SIEM remains untested. See the [lab results](../validation/ch01/RESULTS.md), [tested queries](../validation/ch01/tested-queries.json) and [field mappings](VALIDATION.md).
 
 ## 6. MITRE ATT&CK and sources
 

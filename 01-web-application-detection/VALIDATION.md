@@ -28,7 +28,9 @@ python3 replay.py "/path/to/AIR-DS-2026-001"
 | Predicate values | Consistent across the three files for each rule | Selected operators and constants extracted with Python |
 | Sigma schemas | 4 documents passed | 3 event definitions and 1 correlation in 3 YAML files |
 | Replay | Same in-run counts on both exports | Independent of native query compilers |
-| Native execution | Pending | Sentinel KQL, Elastic ES\|QL and converted Sigma |
+| Original queries | 6 of 6 passed | Kusto emulator and Elasticsearch 9.6.0, 33 synthetic cases per engine |
+| Sigma to Kusto | 001 and 003 passed with mappings | 002 required manual aggregation |
+| Sigma to Elastic | 3 of 3 passed after normalization | Mixed case and missing or empty server names affected the initial results |
 | SOC latency | Unknown | Ingestion is observable. No alert linked to this request was established. |
 
 The script parses a limited set of predicates from these drafts and evaluates a common Python model. It does not implement a KQL, ES|QL or Sigma engine. Local checks cannot establish runtime compatibility, scheduling behavior or production precision.
@@ -76,7 +78,11 @@ Sigma 002 includes the base event and the correlation in a single document strea
 
 A POST with HTTP 200 for an ASP.NET handler in an uploads directory. An approved application may serve these legitimately. Verify the deployment inventory and correlate with process evidence before inferring execution. Group repeated alerts by site, server and path while retaining event counts. The 1,415 matching rows do not count distinct web shells. MizanIIS_CL had a populated trace field on only 198 such rows.
 
-## Native test plan
+## Engine tests and next steps
+
+The [laboratory report](../validation/ch01/RESULTS.md) separates the results for each query from the results for the converted Sigma rules. The [test suite](../validation/ch01/README.md) used 13,224 synthetic rows. The original six queries passed. The [tested variants](../validation/ch01/tested-queries.json) include the extra handling needed for Sigma. No live SIEM rules were deployed.
+
+### Checks before deployment
 
 1. Check field types on both SIEMs and use the same event-time boundaries, restricting the source to the lab site. Replay the synthetic cases and compare the first event, totals and group keys with the JSON output. ES|QL output is capped at 10,000 rows per query. Partition wider checks so no results are truncated.
 2. Convert each Sigma document set using the target processing pipeline. Run the converted queries on the same fixtures. Record backend versions, field mappings and any differences. Reject a conversion that drops a filter or correlation.

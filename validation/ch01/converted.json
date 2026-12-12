@@ -1,0 +1,9 @@
+{
+  "kql1": "csMethod =~ \"GET\" and (scStatus in~ (\"200\", \"206\")) and csUriStem contains \"/backups/\" and (csUriStem endswith \".sql\" or csUriStem endswith \".bak\" or csUriStem endswith \".sql.gz\" or csUriStem endswith \".sql.zip\")",
+  "esql1": "from logs-iis.access-* metadata _id, _index, _version | where http.request.method==\"GET\" and (http.response.status_code in (200, 206)) and url.path like \"*/backups/*\" and (ends_with(url.path, \".sql\") or ends_with(url.path, \".bak\") or ends_with(url.path, \".sql.gz\") or ends_with(url.path, \".sql.zip\"))",
+  "unsupported_kql2": "Backend does not support correlation rules.",
+  "kql2_base": "csMethod =~ \"POST\"",
+  "esql2": "from logs-iis.access-* metadata _id, _index, _version | where http.request.method==\"POST\"\n| eval timebucket=date_trunc(1minutes, @timestamp) | stats event_count=count() by timebucket, host.name, MinuteUTC\n| where event_count >= 1000",
+  "kql3": "csMethod =~ \"POST\" and scStatus =~ \"200\" and csUriStem contains \"/uploads/\" and (csUriStem endswith \".ashx\" or csUriStem endswith \".aspx\")",
+  "esql3": "from logs-iis.access-* metadata _id, _index, _version | where http.request.method==\"POST\" and http.response.status_code==200 and url.path like \"*/uploads/*\" and (ends_with(url.path, \".ashx\") or ends_with(url.path, \".aspx\"))"
+}
