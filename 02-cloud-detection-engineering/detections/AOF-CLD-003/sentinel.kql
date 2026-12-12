@@ -1,0 +1,4 @@
+AzureActivity
+| where OperationNameValue in~ ("microsoft.storage/storageaccounts/listaccountsas/action", "microsoft.storage/storageaccounts/listservicesas/action", "microsoft.storage/storageaccounts/listkeys/action")
+| where ActivityStatusValue in~ ("success", "succeeded")
+| project TimeGenerated, EventDataId, CorrelationId, SubscriptionId, _ResourceId, OperationNameValue, ActivityStatusValue

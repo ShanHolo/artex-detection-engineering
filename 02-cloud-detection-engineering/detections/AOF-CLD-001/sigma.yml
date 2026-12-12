@@ -1,0 +1,24 @@
+title: Successful Azure VM Run Command action
+id: efaadf1a-1185-5ee3-b2d7-a058423f4147
+status: experimental
+description: Review successful control-plane actions against the approved automation inventory. A success does not establish
+  guest process behavior.
+author: ShanHolo
+date: '2026-12-12'
+references:
+- https://learn.microsoft.com/en-us/azure/azure-monitor/reference/tables/azureactivity
+tags:
+- attack.t1651
+logsource:
+  product: azure
+  service: activitylogs
+detection:
+  selection:
+    OperationNameValue: microsoft.compute/virtualmachines/runcommand/action
+    ActivityStatusValue:
+    - success
+    - succeeded
+  condition: selection
+falsepositives:
+- Approved administrative automation
+level: medium

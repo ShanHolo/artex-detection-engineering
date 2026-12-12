@@ -1,0 +1,4 @@
+AzureActivity
+| where OperationNameValue =~ "microsoft.compute/virtualmachines/runcommand/action"
+| where ActivityStatusValue in~ ("success", "succeeded")
+| project TimeGenerated, EventDataId, CorrelationId, SubscriptionId, _ResourceId, OperationNameValue, ActivityStatusValue

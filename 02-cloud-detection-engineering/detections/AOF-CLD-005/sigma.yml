@@ -1,0 +1,23 @@
+title: Entra application certificate or secret management
+id: 4a8c11dd-ac15-55d4-ba27-a7366ee50a4d
+status: experimental
+description: Review successful application credential management audit records. Confirm the change with the application owner.
+author: ShanHolo
+date: '2026-12-12'
+references:
+- https://learn.microsoft.com/en-us/azure/azure-monitor/reference/tables/auditlogs
+tags:
+- attack.t1098.001
+logsource:
+  product: azure
+  service: auditlogs
+detection:
+  selection:
+    OperationName:
+    - create application – certificates and secrets management
+    - update application – certificates and secrets management
+    Result: success
+  condition: selection
+falsepositives:
+- Scheduled certificate renewals and approved application maintenance
+level: medium

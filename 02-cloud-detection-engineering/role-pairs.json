@@ -1,0 +1,79 @@
+{
+  "start_utc_inclusive": "2026-12-06T18:46:01Z",
+  "end_utc_inclusive": "2026-12-07T00:05:03Z",
+  "time_precision": "UTC seconds, truncated before subtraction",
+  "role": "Global Administrator",
+  "azure": {
+    "audit_rows": 4,
+    "direct_grants": 2,
+    "pim_notices": 2,
+    "distinct_grant_recipients": 2,
+    "distinct_correlation_ids": 4,
+    "one_to_one_pairs": 2,
+    "unpaired_grant_rows": 0,
+    "unpaired_notice_rows": 0,
+    "pairs": [
+      {
+        "direct_grant": {
+          "event_utc": "2026-12-06T23:00:19Z"
+        },
+        "pim_notice": {
+          "event_utc": "2026-12-06T23:01:36Z"
+        },
+        "notice_delay_seconds": 77,
+        "different_correlation_ids": true
+      },
+      {
+        "direct_grant": {
+          "event_utc": "2026-12-06T23:21:53Z"
+        },
+        "pim_notice": {
+          "event_utc": "2026-12-06T23:22:58Z"
+        },
+        "notice_delay_seconds": 65,
+        "different_correlation_ids": true
+      }
+    ]
+  },
+  "elastic": {
+    "audit_rows": 4,
+    "direct_grants": 2,
+    "pim_notices": 2,
+    "distinct_grant_recipients": 2,
+    "distinct_correlation_ids": 4,
+    "one_to_one_pairs": 2,
+    "unpaired_grant_rows": 0,
+    "unpaired_notice_rows": 0,
+    "pairs": [
+      {
+        "direct_grant": {
+          "event_utc": "2026-12-06T23:00:19Z",
+          "ingested_utc": "2026-12-06T23:02:56Z",
+          "ingestion_lag_seconds": 157
+        },
+        "pim_notice": {
+          "event_utc": "2026-12-06T23:01:36Z",
+          "ingested_utc": "2026-12-06T23:08:50Z",
+          "ingestion_lag_seconds": 434
+        },
+        "notice_delay_seconds": 77,
+        "different_correlation_ids": true
+      },
+      {
+        "direct_grant": {
+          "event_utc": "2026-12-06T23:21:53Z",
+          "ingested_utc": "2026-12-06T23:24:11Z",
+          "ingestion_lag_seconds": 138
+        },
+        "pim_notice": {
+          "event_utc": "2026-12-06T23:22:58Z",
+          "ingested_utc": "2026-12-06T23:30:23Z",
+          "ingestion_lag_seconds": 445
+        },
+        "notice_delay_seconds": 65,
+        "different_correlation_ids": true
+      }
+    ]
+  },
+  "same_unique_activity": true
+}

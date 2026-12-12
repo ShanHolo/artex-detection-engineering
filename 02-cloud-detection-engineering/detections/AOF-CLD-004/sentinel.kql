@@ -1,0 +1,4 @@
+AuditLogs
+| where OperationName =~ "add member to role outside of pim (permanent)"
+| where Result =~ "success"
+| project TimeGenerated, Id, CorrelationId, OperationName, Result

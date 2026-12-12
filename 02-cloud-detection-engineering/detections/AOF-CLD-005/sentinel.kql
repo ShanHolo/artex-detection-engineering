@@ -1,0 +1,4 @@
+AuditLogs
+| where trim(" +", OperationName) in~ ("create application – certificates and secrets management", "update application – certificates and secrets management")
+| where Result =~ "success"
+| project TimeGenerated, Id, CorrelationId, OperationName, Result

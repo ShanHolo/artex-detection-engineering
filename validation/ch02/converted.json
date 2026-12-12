@@ -1,0 +1,13 @@
+{
+  "kql1": "OperationNameValue =~ \"microsoft.compute/virtualmachines/runcommand/action\" and (ActivityStatusValue in~ (\"success\", \"succeeded\"))",
+  "esql1": "from logs-azure.activitylogs-* metadata _id, _index, _version | where event.action==\"microsoft.compute/virtualmachines/runcommand/action\" and (event.outcome in (\"success\", \"succeeded\"))",
+  "unsupported_kql2": "Backend does not support correlation rules.",
+  "kql2_base": "OperationNameValue =~ \"microsoft.compute/virtualmachines/runcommand/action\" and (ActivityStatusValue in~ (\"failure\", \"failed\"))",
+  "esql2": "from logs-azure.activitylogs-* metadata _id, _index, _version | where event.action==\"microsoft.compute/virtualmachines/runcommand/action\" and (event.outcome in (\"failure\", \"failed\"))\n| eval timebucket=date_trunc(1minutes, @timestamp) | stats value_count=count_distinct(azure.resource.id) by timebucket, azure.subscription_id, MinuteUTC\n| where value_count >= 2",
+  "kql3": "(OperationNameValue in~ (\"microsoft.storage/storageaccounts/listaccountsas/action\", \"microsoft.storage/storageaccounts/listservicesas/action\", \"microsoft.storage/storageaccounts/listkeys/action\")) and (ActivityStatusValue in~ (\"success\", \"succeeded\"))",
+  "esql3": "from logs-azure.activitylogs-* metadata _id, _index, _version | where (event.action in (\"microsoft.storage/storageaccounts/listaccountsas/action\", \"microsoft.storage/storageaccounts/listservicesas/action\", \"microsoft.storage/storageaccounts/listkeys/action\")) and (event.outcome in (\"success\", \"succeeded\"))",
+  "kql4": "OperationName =~ \"add member to role outside of pim (permanent)\" and Result =~ \"success\"",
+  "esql4": "from logs-azure.auditlogs-* metadata _id, _index, _version | where event.action==\"add member to role outside of pim (permanent)\" and event.outcome==\"success\"",
+  "kql5": "(OperationName in~ (\"create application \u2013 certificates and secrets management\", \"update application \u2013 certificates and secrets management\")) and Result =~ \"success\"",
+  "esql5": "from logs-azure.auditlogs-* metadata _id, _index, _version | where (event.action in (\"create application \u2013 certificates and secrets management\", \"update application \u2013 certificates and secrets management\")) and event.outcome==\"success\""
+}

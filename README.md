@@ -17,7 +17,7 @@ Chapter 01 starts with the customer portal that Cruz describes in [How it grew](
 | Chapter | Research area | Status |
 |---|---|---|
 | 01 | [Web Application Detection](01-web-application-detection/README.md) | [Lab results and Sigma adaptations](validation/ch01/RESULTS.md) |
-| 02 | Cloud Detection Engineering | Planned |
+| 02 | [Cloud Detection Engineering](02-cloud-detection-engineering/README.md) | [Lab results and Sigma adaptations](validation/ch02/RESULTS.md) |
 | 03 | Active Directory Detection | Planned |
 | 04 | Cross-Domain Correlation | Planned |
 | 05 | Endpoint Detection | Planned |

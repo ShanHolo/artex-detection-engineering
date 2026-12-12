@@ -1,0 +1,198 @@
+{
+  "job": "https://github.com/ShanHolo/artex-detection-engineering/actions/runs/48977880618/job/150643467515",
+  "sha": "593d18fc1be9da5d999f916be4482cba113bda75",
+  "started_at": "2026-12-12T13:07:28Z",
+  "completed_at": "2026-12-12T13:08:52Z",
+  "conclusion": "success",
+  "expected_rows": [
+    3,
+    7,
+    3,
+    3,
+    4
+  ],
+  "variants": [
+    {
+      "engine": "kql",
+      "mode": "original",
+      "rule": "AOF-CLD-001",
+      "result": "PASS",
+      "rows": 3
+    },
+    {
+      "engine": "kql",
+      "mode": "mapped",
+      "rule": "AOF-CLD-001",
+      "result": "PASS",
+      "rows": 3
+    },
+    {
+      "engine": "kql",
+      "mode": "original",
+      "rule": "AOF-CLD-002",
+      "result": "PASS",
+      "rows": 7
+    },
+    {
+      "engine": "kql",
+      "mode": "manual-correlation",
+      "rule": "AOF-CLD-002",
+      "result": "PASS",
+      "rows": 7
+    },
+    {
+      "engine": "kql",
+      "mode": "original",
+      "rule": "AOF-CLD-003",
+      "result": "PASS",
+      "rows": 3
+    },
+    {
+      "engine": "kql",
+      "mode": "mapped",
+      "rule": "AOF-CLD-003",
+      "result": "PASS",
+      "rows": 3
+    },
+    {
+      "engine": "kql",
+      "mode": "original",
+      "rule": "AOF-CLD-004",
+      "result": "PASS",
+      "rows": 3
+    },
+    {
+      "engine": "kql",
+      "mode": "mapped",
+      "rule": "AOF-CLD-004",
+      "result": "PASS",
+      "rows": 3
+    },
+    {
+      "engine": "kql",
+      "mode": "original",
+      "rule": "AOF-CLD-005",
+      "result": "PASS",
+      "rows": 4
+    },
+    {
+      "engine": "kql",
+      "mode": "mapped",
+      "rule": "AOF-CLD-005",
+      "result": "DIFF",
+      "rows": 1
+    },
+    {
+      "engine": "kql",
+      "mode": "normalized",
+      "rule": "AOF-CLD-005",
+      "result": "PASS",
+      "rows": 4
+    },
+    {
+      "engine": "esql",
+      "mode": "original",
+      "rule": "AOF-CLD-001",
+      "result": "PASS",
+      "rows": 3
+    },
+    {
+      "engine": "esql",
+      "mode": "mapped",
+      "rule": "AOF-CLD-001",
+      "result": "DIFF",
+      "rows": 1
+    },
+    {
+      "engine": "esql",
+      "mode": "normalized",
+      "rule": "AOF-CLD-001",
+      "result": "PASS",
+      "rows": 3
+    },
+    {
+      "engine": "esql",
+      "mode": "original",
+      "rule": "AOF-CLD-002",
+      "result": "PASS",
+      "rows": 7
+    },
+    {
+      "engine": "esql",
+      "mode": "mapped",
+      "rule": "AOF-CLD-002",
+      "result": "DIFF",
+      "rows": 1
+    },
+    {
+      "engine": "esql",
+      "mode": "normalized",
+      "rule": "AOF-CLD-002",
+      "result": "PASS",
+      "rows": 7
+    },
+    {
+      "engine": "esql",
+      "mode": "original",
+      "rule": "AOF-CLD-003",
+      "result": "PASS",
+      "rows": 3
+    },
+    {
+      "engine": "esql",
+      "mode": "mapped",
+      "rule": "AOF-CLD-003",
+      "result": "DIFF",
+      "rows": 1
+    },
+    {
+      "engine": "esql",
+      "mode": "normalized",
+      "rule": "AOF-CLD-003",
+      "result": "PASS",
+      "rows": 3
+    },
+    {
+      "engine": "esql",
+      "mode": "original",
+      "rule": "AOF-CLD-004",
+      "result": "PASS",
+      "rows": 3
+    },
+    {
+      "engine": "esql",
+      "mode": "mapped",
+      "rule": "AOF-CLD-004",
+      "result": "DIFF",
+      "rows": 1
+    },
+    {
+      "engine": "esql",
+      "mode": "normalized",
+      "rule": "AOF-CLD-004",
+      "result": "PASS",
+      "rows": 3
+    },
+    {
+      "engine": "esql",
+      "mode": "original",
+      "rule": "AOF-CLD-005",
+      "result": "PASS",
+      "rows": 4
+    },
+    {
+      "engine": "esql",
+      "mode": "mapped",
+      "rule": "AOF-CLD-005",
+      "result": "DIFF",
+      "rows": 1
+    },
+    {
+      "engine": "esql",
+      "mode": "normalized",
+      "rule": "AOF-CLD-005",
+      "result": "PASS",
+      "rows": 4
+    }
+  ]
+}

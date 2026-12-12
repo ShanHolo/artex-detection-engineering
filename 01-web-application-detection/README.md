@@ -59,4 +59,4 @@ The author describes [password guessing](https://attack.mitre.org/techniques/T11
 
 Thanks to Renzon Cruz for building Mizan Chain and sharing [AIR-DS-2026-001 v1.0.0](https://huggingface.co/datasets/r3nzsec/air-ds-2026-001-artex-mizan-chain) under [CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/). This chapter is independent research on the published simulation.
 
-[Series index](../README.md) · Next chapter planned for cloud detection engineering.
+[Series index](../README.md) · [Next · Cloud Detection Engineering](../02-cloud-detection-engineering/README.md)

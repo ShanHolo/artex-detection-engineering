@@ -1,0 +1,24 @@
+title: Successful Azure Storage SAS or key listing operation
+id: d44667c2-b646-565e-b123-53c315dfd421
+status: experimental
+description: Review administrative storage access events. Success does not establish subsequent use or access to data.
+author: ShanHolo
+date: '2026-12-12'
+references:
+- https://learn.microsoft.com/en-us/azure/azure-monitor/reference/tables/azureactivity
+logsource:
+  product: azure
+  service: activitylogs
+detection:
+  selection:
+    OperationNameValue:
+    - microsoft.storage/storageaccounts/listaccountsas/action
+    - microsoft.storage/storageaccounts/listservicesas/action
+    - microsoft.storage/storageaccounts/listkeys/action
+    ActivityStatusValue:
+    - success
+    - succeeded
+  condition: selection
+falsepositives:
+- Scheduled automation and approved storage administration
+level: medium

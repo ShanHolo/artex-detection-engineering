@@ -1,0 +1,5 @@
+FROM logs-azure.auditlogs-* METADATA _id
+| WHERE TO_LOWER(event.action) == "add member to role outside of pim (permanent)"
+| WHERE TO_LOWER(event.outcome) == "success"
+| KEEP _id, @timestamp, event.action, event.outcome
+| LIMIT 10000

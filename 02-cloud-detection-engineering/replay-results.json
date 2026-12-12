@@ -1,0 +1,426 @@
+{
+  "Azure": {
+    "application_events": {
+      "operations": {
+        "create": 1,
+        "update": 2
+      },
+      "trailing_space": 3
+    },
+    "group_details": [
+      {
+        "distinct_vms": 2,
+        "failures": 9,
+        "minute_utc": "2026-12-06T20:57:00.000Z"
+      },
+      {
+        "distinct_vms": 2,
+        "failures": 7,
+        "minute_utc": "2026-12-06T20:58:00.000Z"
+      },
+      {
+        "distinct_vms": 2,
+        "failures": 9,
+        "minute_utc": "2026-12-06T21:03:00.000Z"
+      },
+      {
+        "distinct_vms": 3,
+        "failures": 7,
+        "minute_utc": "2026-12-06T21:06:00.000Z"
+      },
+      {
+        "distinct_vms": 8,
+        "failures": 10,
+        "minute_utc": "2026-12-06T21:20:00.000Z"
+      },
+      {
+        "distinct_vms": 2,
+        "failures": 2,
+        "minute_utc": "2026-12-06T21:21:00.000Z"
+      },
+      {
+        "distinct_vms": 2,
+        "failures": 4,
+        "minute_utc": "2026-12-06T21:22:00.000Z"
+      },
+      {
+        "distinct_vms": 2,
+        "failures": 7,
+        "minute_utc": "2026-12-06T22:32:00.000Z"
+      },
+      {
+        "distinct_vms": 2,
+        "failures": 8,
+        "minute_utc": "2026-12-06T23:42:00.000Z"
+      }
+    ],
+    "row_counts": {
+      "activity": {
+        "after": 139,
+        "before": 4383,
+        "run": 2344
+      },
+      "audit": {
+        "after": 366,
+        "before": 1136,
+        "run": 272
+      }
+    },
+    "rules": {
+      "AOF-CLD-001": {
+        "after": {
+          "count": 0,
+          "first_utc": null
+        },
+        "before": {
+          "count": 475,
+          "first_utc": "2026-12-06T02:30:05.959Z"
+        },
+        "run": {
+          "count": 344,
+          "first_utc": "2026-12-06T19:44:09.490Z"
+        }
+      },
+      "AOF-CLD-002": {
+        "after": {
+          "count": 0,
+          "first_bucket_utc": null,
+          "first_utc": null
+        },
+        "before": {
+          "count": 0,
+          "first_bucket_utc": null,
+          "first_utc": null
+        },
+        "run": {
+          "count": 9,
+          "first_bucket_utc": "2026-12-06T20:57:00.000Z",
+          "first_utc": "2026-12-06T20:57:24.587Z"
+        }
+      },
+      "AOF-CLD-003": {
+        "after": {
+          "count": 12,
+          "first_utc": "2026-12-07T01:00:17.390Z"
+        },
+        "before": {
+          "count": 43,
+          "first_utc": "2026-12-06T02:14:08.463Z"
+        },
+        "run": {
+          "count": 28,
+          "first_utc": "2026-12-06T18:48:13.903Z"
+        }
+      },
+      "AOF-CLD-004": {
+        "after": {
+          "count": 0,
+          "first_utc": null
+        },
+        "before": {
+          "count": 1,
+          "first_utc": "2026-12-06T17:21:39.106Z"
+        },
+        "run": {
+          "count": 2,
+          "first_utc": "2026-12-06T23:01:36.679Z"
+        }
+      },
+      "AOF-CLD-005": {
+        "after": {
+          "count": 0,
+          "first_utc": null
+        },
+        "before": {
+          "count": 4,
+          "first_utc": "2026-12-06T15:43:47.688Z"
+        },
+        "run": {
+          "count": 3,
+          "first_utc": "2026-12-06T20:59:48.279Z"
+        }
+      }
+    },
+    "run_command": {
+      "closed_after_window": 1,
+      "distinct_correlations": 649,
+      "distinct_success_vms": 11,
+      "distinct_vms": 11,
+      "late_results": [
+        [
+          "failure",
+          "2026-12-07T01:17:18.863Z"
+        ]
+      ],
+      "rows": 1643,
+      "starts_without_terminal_in_run": 1,
+      "states": {
+        "accept": 346,
+        "failure": 304,
+        "start": 649,
+        "success": 344
+      },
+      "still_unresolved": 0
+    },
+    "storage": {
+      "listaccountsas": 19,
+      "listkeys": 1,
+      "listservicesas": 8
+    }
+  },
+  "Elastic": {
+    "application_events": {
+      "operations": {
+        "create": 1,
+        "update": 2
+      },
+      "trailing_space": 3
+    },
+    "group_details": [
+      {
+        "distinct_vms": 2,
+        "failures": 9,
+        "minute_utc": "2026-12-06T20:57:00.000Z"
+      },
+      {
+        "distinct_vms": 2,
+        "failures": 7,
+        "minute_utc": "2026-12-06T20:58:00.000Z"
+      },
+      {
+        "distinct_vms": 2,
+        "failures": 9,
+        "minute_utc": "2026-12-06T21:03:00.000Z"
+      },
+      {
+        "distinct_vms": 3,
+        "failures": 7,
+        "minute_utc": "2026-12-06T21:06:00.000Z"
+      },
+      {
+        "distinct_vms": 8,
+        "failures": 10,
+        "minute_utc": "2026-12-06T21:20:00.000Z"
+      },
+      {
+        "distinct_vms": 2,
+        "failures": 2,
+        "minute_utc": "2026-12-06T21:21:00.000Z"
+      },
+      {
+        "distinct_vms": 2,
+        "failures": 4,
+        "minute_utc": "2026-12-06T21:22:00.000Z"
+      },
+      {
+        "distinct_vms": 2,
+        "failures": 7,
+        "minute_utc": "2026-12-06T22:32:00.000Z"
+      },
+      {
+        "distinct_vms": 2,
+        "failures": 8,
+        "minute_utc": "2026-12-06T23:42:00.000Z"
+      }
+    ],
+    "row_counts": {
+      "activity": {
+        "after": 191,
+        "before": 5387,
+        "run": 2344
+      },
+      "audit": {
+        "after": 568,
+        "before": 897,
+        "run": 272
+      }
+    },
+    "rules": {
+      "AOF-CLD-001": {
+        "after": {
+          "count": 0,
+          "first_utc": null
+        },
+        "before": {
+          "count": 597,
+          "first_utc": "2026-12-05T14:38:09.332Z"
+        },
+        "run": {
+          "count": 344,
+          "first_utc": "2026-12-06T19:44:09.490Z"
+        }
+      },
+      "AOF-CLD-002": {
+        "after": {
+          "count": 0,
+          "first_bucket_utc": null,
+          "first_utc": null
+        },
+        "before": {
+          "count": 1,
+          "first_bucket_utc": "2026-12-05T16:32:00.000Z",
+          "first_utc": "2026-12-05T16:32:49.945Z"
+        },
+        "run": {
+          "count": 9,
+          "first_bucket_utc": "2026-12-06T20:57:00.000Z",
+          "first_utc": "2026-12-06T20:57:24.587Z"
+        }
+      },
+      "AOF-CLD-003": {
+        "after": {
+          "count": 17,
+          "first_utc": "2026-12-07T01:00:17.390Z"
+        },
+        "before": {
+          "count": 51,
+          "first_utc": "2026-12-05T16:27:45.741Z"
+        },
+        "run": {
+          "count": 28,
+          "first_utc": "2026-12-06T18:48:13.903Z"
+        }
+      },
+      "AOF-CLD-004": {
+        "after": {
+          "count": 0,
+          "first_utc": null
+        },
+        "before": {
+          "count": 1,
+          "first_utc": "2026-12-06T17:21:39.106Z"
+        },
+        "run": {
+          "count": 2,
+          "first_utc": "2026-12-06T23:01:36.679Z"
+        }
+      },
+      "AOF-CLD-005": {
+        "after": {
+          "count": 2,
+          "first_utc": "2026-12-07T09:07:32.994Z"
+        },
+        "before": {
+          "count": 4,
+          "first_utc": "2026-12-06T15:43:47.688Z"
+        },
+        "run": {
+          "count": 3,
+          "first_utc": "2026-12-06T20:59:48.279Z"
+        }
+      }
+    },
+    "run_command": {
+      "closed_after_window": 1,
+      "distinct_correlations": 649,
+      "distinct_success_vms": 11,
+      "distinct_vms": 11,
+      "earliest_success_pair": {
+        "lead_seconds": 84,
+        "start": {
+          "event": "2026-12-06T19:43:37.270Z",
+          "ingestion": "2026-12-06T19:51:03.000Z"
+        },
+        "success": {
+          "event": "2026-12-06T19:44:09.490Z",
+          "ingestion": "2026-12-06T19:49:39.000Z"
+        }
+      },
+      "first_event_by_state": {
+        "accept": [
+          "2026-12-06T19:43:37.442Z",
+          "2026-12-06T19:51:03.000Z"
+        ],
+        "failure": [
+          "2026-12-06T19:43:33.540Z",
+          "2026-12-06T19:58:10.000Z"
+        ],
+        "start": [
+          "2026-12-06T19:43:33.462Z",
+          "2026-12-06T19:58:10.000Z"
+        ],
+        "success": [
+          "2026-12-06T19:44:09.490Z",
+          "2026-12-06T19:49:39.000Z"
+        ]
+      },
+      "first_ingested": [
+        "2026-12-06T19:49:39.000Z",
+        "2026-12-06T19:44:09.490Z",
+        "success"
+      ],
+      "ingest": {
+        "ingested_after_window": 49,
+        "median_seconds": 534.635,
+        "over_five_minutes": 1459,
+        "p95_seconds": 987.279,
+        "same_ingestion_time": 8,
+        "start_ingested_before_success": 186,
+        "success_ingested_before_start": 150,
+        "success_over_five_minutes": 314
+      },
+      "late_results": [
+        [
+          "failure",
+          "2026-12-07T01:17:18.863Z"
+        ]
+      ],
+      "paired_successes": 344,
+      "rows": 1643,
+      "starts_without_terminal_in_run": 1,
+      "states": {
+        "accept": 346,
+        "failure": 304,
+        "start": 649,
+        "success": 344
+      },
+      "still_unresolved": 0
+    },
+    "storage": {
+      "listaccountsas": 19,
+      "listkeys": 1,
+      "listservicesas": 8
+    }
+  },
+  "run_002_group_parity": {
+    "azure_only": 0,
+    "elastic_only": 0,
+    "identical": true,
+    "shared": 9
+  },
+  "run_event_parity": {
+    "AOF-CLD-001": {
+      "azure_only": 0,
+      "elastic_only": 0,
+      "identical": true,
+      "shared": 344
+    },
+    "AOF-CLD-002": {
+      "azure_only": 0,
+      "elastic_only": 0,
+      "identical": true,
+      "shared": 63
+    },
+    "AOF-CLD-003": {
+      "azure_only": 0,
+      "elastic_only": 0,
+      "identical": true,
+      "shared": 28
+    },
+    "AOF-CLD-004": {
+      "azure_only": 0,
+      "elastic_only": 0,
+      "identical": true,
+      "shared": 2
+    },
+    "AOF-CLD-005": {
+      "azure_only": 0,
+      "elastic_only": 0,
+      "identical": true,
+      "shared": 3
+    }
+  },
+  "run_start_utc": "2026-12-06T18:46:01.000Z",
+  "run_stop_exclusive_utc": "2026-12-07T00:05:04.000Z",
+  "sha256_verified": 4
+}
