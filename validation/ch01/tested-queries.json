@@ -1,0 +1,91 @@
+{
+  "kql": [
+    {
+      "mode": "original",
+      "rule": "AOF-WEB-001",
+      "query": "W3CIISLog\n| where csMethod =~ \"GET\"\n| where scStatus in (\"200\", \"206\")\n| where csUriStem contains \"/backups/\"\n| where csUriStem endswith \".sql\" or csUriStem endswith \".bak\" or csUriStem endswith \".sql.gz\" or csUriStem endswith \".sql.zip\"\n| project TimeGenerated, Computer, csMethod, scStatus, csUriStem, scBytes"
+    },
+    {
+      "mode": "sigma-mapped",
+      "rule": "AOF-WEB-001",
+      "query": "W3CIISLog | where csMethod =~ \"GET\" and (scStatus in~ (\"200\", \"206\")) and csUriStem contains \"/backups/\" and (csUriStem endswith \".sql\" or csUriStem endswith \".bak\" or csUriStem endswith \".sql.gz\" or csUriStem endswith \".sql.zip\")"
+    },
+    {
+      "mode": "original",
+      "rule": "AOF-WEB-002",
+      "query": "W3CIISLog\n| where csMethod =~ \"POST\" and isnotempty(Computer)\n| summarize Requests = count() by Computer, MinuteUTC = bin(TimeGenerated, 1m)\n| where Requests >= 1000\n| project TimeGenerated = MinuteUTC, Computer, Requests"
+    },
+    {
+      "mode": "manual-correlation",
+      "rule": "AOF-WEB-002",
+      "query": "W3CIISLog | where csMethod =~ \"POST\" and isnotempty(Computer) | summarize Requests=count() by Computer, MinuteUTC | where Requests >= 1000"
+    },
+    {
+      "mode": "original",
+      "rule": "AOF-WEB-003",
+      "query": "W3CIISLog\n| where csMethod =~ \"POST\"\n| where scStatus in (\"200\")\n| where csUriStem contains \"/uploads/\"\n| where csUriStem endswith \".ashx\" or csUriStem endswith \".aspx\"\n| project TimeGenerated, Computer, csMethod, scStatus, csUriStem, scBytes"
+    },
+    {
+      "mode": "sigma-mapped",
+      "rule": "AOF-WEB-003",
+      "query": "W3CIISLog | where csMethod =~ \"POST\" and scStatus =~ \"200\" and csUriStem contains \"/uploads/\" and (csUriStem endswith \".ashx\" or csUriStem endswith \".aspx\")"
+    }
+  ],
+  "esql": [
+    {
+      "mode": "original",
+      "rule": "AOF-WEB-001",
+      "query": "FROM logs-iis.access-*\n| WHERE TO_UPPER(http.request.method) == \"GET\"\n| WHERE http.response.status_code IN (200, 206)\n| EVAL path_lc = TO_LOWER(url.path)\n| WHERE path_lc LIKE \"*/backups/*\"\n| WHERE path_lc LIKE \"*.sql\" OR path_lc LIKE \"*.bak\" OR path_lc LIKE \"*.sql.gz\" OR path_lc LIKE \"*.sql.zip\"\n| KEEP @timestamp, host.name, http.request.method, http.response.status_code, url.path\n| LIMIT 10000"
+    },
+    {
+      "mode": "sigma-mapped",
+      "rule": "AOF-WEB-001",
+      "query": "from logs-iis.access-* metadata _id, _index, _version | where http.request.method==\"GET\" and (http.response.status_code in (200, 206)) and url.path like \"*/backups/*\" and (ends_with(url.path, \".sql\") or ends_with(url.path, \".bak\") or ends_with(url.path, \".sql.gz\") or ends_with(url.path, \".sql.zip\"))"
+    },
+    {
+      "mode": "id-preserved",
+      "rule": "AOF-WEB-001",
+      "query": "FROM logs-iis.access-* METADATA _id\n| WHERE TO_UPPER(http.request.method) == \"GET\"\n| WHERE http.response.status_code IN (200, 206)\n| EVAL path_lc = TO_LOWER(url.path)\n| WHERE path_lc LIKE \"*/backups/*\"\n| WHERE path_lc LIKE \"*.sql\" OR path_lc LIKE \"*.bak\" OR path_lc LIKE \"*.sql.gz\" OR path_lc LIKE \"*.sql.zip\"\n| KEEP _id, @timestamp, host.name, http.request.method, http.response.status_code, url.path\n| LIMIT 10000"
+    },
+    {
+      "mode": "sigma-normalized",
+      "rule": "AOF-WEB-001",
+      "query": "from logs-iis.access-* metadata _id, _index, _version | eval http.request.method=to_upper(http.request.method) | eval url.path=to_lower(url.path) | where http.request.method==\"GET\" and (http.response.status_code in (200, 206)) and url.path like \"*/backups/*\" and (ends_with(url.path, \".sql\") or ends_with(url.path, \".bak\") or ends_with(url.path, \".sql.gz\") or ends_with(url.path, \".sql.zip\"))"
+    },
+    {
+      "mode": "original",
+      "rule": "AOF-WEB-002",
+      "query": "FROM logs-iis.access-*\n| WHERE TO_UPPER(http.request.method) == \"POST\" AND host.name IS NOT NULL AND host.name != \"\"\n| STATS Requests = COUNT(*) BY host.name, MinuteUTC = DATE_TRUNC(1 minute, @timestamp)\n| WHERE Requests >= 1000\n| LIMIT 10000"
+    },
+    {
+      "mode": "sigma-mapped",
+      "rule": "AOF-WEB-002",
+      "query": "from logs-iis.access-* metadata _id, _index, _version | where http.request.method==\"POST\"\n| eval timebucket=date_trunc(1minutes, @timestamp) | stats event_count=count() by timebucket, host.name, MinuteUTC\n| where event_count >= 1000"
+    },
+    {
+      "mode": "sigma-normalized",
+      "rule": "AOF-WEB-002",
+      "query": "from logs-iis.access-* metadata _id, _index, _version | eval http.request.method=to_upper(http.request.method) | where host.name is not null and host.name != \"\" | where http.request.method==\"POST\"\n| eval timebucket=date_trunc(1minutes, @timestamp) | stats event_count=count() by timebucket, host.name, MinuteUTC\n| where event_count >= 1000"
+    },
+    {
+      "mode": "original",
+      "rule": "AOF-WEB-003",
+      "query": "FROM logs-iis.access-*\n| WHERE TO_UPPER(http.request.method) == \"POST\"\n| WHERE http.response.status_code IN (200)\n| EVAL path_lc = TO_LOWER(url.path)\n| WHERE path_lc LIKE \"*/uploads/*\"\n| WHERE path_lc LIKE \"*.ashx\" OR path_lc LIKE \"*.aspx\"\n| KEEP @timestamp, host.name, http.request.method, http.response.status_code, url.path\n| LIMIT 10000"
+    },
+    {
+      "mode": "sigma-mapped",
+      "rule": "AOF-WEB-003",
+      "query": "from logs-iis.access-* metadata _id, _index, _version | where http.request.method==\"POST\" and http.response.status_code==200 and url.path like \"*/uploads/*\" and (ends_with(url.path, \".ashx\") or ends_with(url.path, \".aspx\"))"
+    },
+    {
+      "mode": "id-preserved",
+      "rule": "AOF-WEB-003",
+      "query": "FROM logs-iis.access-* METADATA _id\n| WHERE TO_UPPER(http.request.method) == \"POST\"\n| WHERE http.response.status_code IN (200)\n| EVAL path_lc = TO_LOWER(url.path)\n| WHERE path_lc LIKE \"*/uploads/*\"\n| WHERE path_lc LIKE \"*.ashx\" OR path_lc LIKE \"*.aspx\"\n| KEEP _id, @timestamp, host.name, http.request.method, http.response.status_code, url.path\n| LIMIT 10000"
+    },
+    {
+      "mode": "sigma-normalized",
+      "rule": "AOF-WEB-003",
+      "query": "from logs-iis.access-* metadata _id, _index, _version | eval http.request.method=to_upper(http.request.method) | eval url.path=to_lower(url.path) | where http.request.method==\"POST\" and http.response.status_code==200 and url.path like \"*/uploads/*\" and (ends_with(url.path, \".ashx\") or ends_with(url.path, \".aspx\"))"
+    }
+  ]
+}
