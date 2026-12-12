@@ -32,27 +32,6 @@ Chapter 01 starts with the customer portal that Cruz describes in [How it grew](
 
 Each chapter distinguishes event time, ingestion time and alert time. I’ll also assess whether the available files or memory artifacts support a YARA rule.
 
-## Featured finding
-
-<picture>
-  <source media="(max-width: 640px)" srcset="assets/artex-arrival-order-mobile.png">
-  <img src="assets/artex-arrival-order.png" width="100%" alt="Of 344 successful Azure Run Command requests, Elastic ingested Success first for 150 (43.6%), Start first for 186 (54.1%) and both at the same timestamp for 8 (2.3%). In one example, Success arrived at 19:49:39 UTC and Start at 19:51:03 UTC, 84 seconds later.">
-</picture>
-
-[Azure Run Command timeline](02-cloud-detection-engineering/README.md#2-key-findings) · [How two Microsoft Entra ID role assignments produced four audit records](02-cloud-detection-engineering/README.md#3-technical-evidence)
-
-<details>
-<summary>Chapter 01 · One request, three ingestion delays</summary>
-
-<picture>
-  <source media="(max-width: 640px)" srcset="assets/artex-delays-mobile.png">
-  <img src="assets/artex-delays.png" width="100%" alt="Mizan Chain, Chapter 01. From event time to Elastic ingestion for one web request, the WAF took 30 seconds, Application Gateway 40 seconds and IIS 44 seconds.">
-</picture>
-
-[See the timestamps in Chapter 01](01-web-application-detection/README.md#3-technical-evidence)
-
-</details>
-
 ## Dataset and attribution
 
 [Simulation replay](https://www.agenticir.si/embeds/artex-mizan-replay.html) · [Dataset v1.0.0](https://huggingface.co/datasets/r3nzsec/air-ds-2026-001-artex-mizan-chain)
