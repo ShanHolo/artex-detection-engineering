@@ -1,0 +1,8 @@
+FROM logs-iis.access-*
+| WHERE TO_UPPER(http.request.method) == "POST"
+| WHERE http.response.status_code IN (200)
+| EVAL path_lc = TO_LOWER(url.path)
+| WHERE path_lc LIKE "*/uploads/*"
+| WHERE path_lc LIKE "*.ashx" OR path_lc LIKE "*.aspx"
+| KEEP @timestamp, host.name, http.request.method, http.response.status_code, url.path
+| LIMIT 10000

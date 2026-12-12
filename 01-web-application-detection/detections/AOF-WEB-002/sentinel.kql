@@ -1,0 +1,5 @@
+W3CIISLog
+| where csMethod =~ "POST" and isnotempty(Computer)
+| summarize Requests = count() by Computer, MinuteUTC = bin(TimeGenerated, 1m)
+| where Requests >= 1000
+| project TimeGenerated = MinuteUTC, Computer, Requests

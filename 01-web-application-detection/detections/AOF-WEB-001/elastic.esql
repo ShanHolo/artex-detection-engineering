@@ -1,0 +1,8 @@
+FROM logs-iis.access-*
+| WHERE TO_UPPER(http.request.method) == "GET"
+| WHERE http.response.status_code IN (200, 206)
+| EVAL path_lc = TO_LOWER(url.path)
+| WHERE path_lc LIKE "*/backups/*"
+| WHERE path_lc LIKE "*.sql" OR path_lc LIKE "*.bak" OR path_lc LIKE "*.sql.gz" OR path_lc LIKE "*.sql.zip"
+| KEEP @timestamp, host.name, http.request.method, http.response.status_code, url.path
+| LIMIT 10000

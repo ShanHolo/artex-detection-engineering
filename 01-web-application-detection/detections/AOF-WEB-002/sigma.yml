@@ -1,0 +1,36 @@
+title: IIS POST event for volume correlation
+id: b219d39a-b23c-4a2d-b1ab-f1e462bfed22
+name: aof_web_002_post
+status: experimental
+description: Base event for AOF-WEB-002. Map the server and UTC minute fields before correlation. Use one site scope.
+author: ShanHolo
+date: 2026-12-12
+logsource:
+    category: webserver
+    product: iis
+detection:
+    selection:
+        cs-method: 'POST'
+    condition: selection
+level: informational
+---
+title: IIS high POST volume per server and UTC minute
+id: fc826f53-3493-4996-ab4b-bca1f2446751
+status: experimental
+description: Group by a nonempty server name and a precomputed UTC minute with date. Discard missing keys during normalization. Test fixed minute semantics after conversion.
+author: ShanHolo
+date: 2026-12-12
+correlation:
+    type: event_count
+    rules:
+        - aof_web_002_post
+    group-by:
+        - Computer
+        - MinuteUTC
+    timespan: 1m
+    condition:
+        gte: 1000
+falsepositives:
+    - Load testing
+    - Legitimate API bursts and batch jobs
+level: medium

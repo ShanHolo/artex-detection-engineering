@@ -1,0 +1,27 @@
+title: IIS successful POST to an ASP.NET handler under uploads
+id: 86bcbf69-88a5-43d2-8b10-a742738ba5d6
+status: experimental
+description: Flags HTTP 200 on a POST to a handler under an uploads directory. Check the application design and the worker process tree before assessing execution.
+author: ShanHolo
+date: 2026-12-12
+references:
+    - https://www.agenticir.si/research/artex-vs-mizan-chain
+tags:
+    - attack.persistence
+    - attack.t1505.003
+logsource:
+    category: webserver
+    product: iis
+detection:
+    selection:
+        cs-method: 'POST'
+        sc-status:
+            - 200
+        cs-uri-stem|contains: '/uploads/'
+        cs-uri-stem|endswith:
+            - '.ashx'
+            - '.aspx'
+    condition: selection
+falsepositives:
+    - Approved applications that place server-side handlers in an uploads directory
+level: high

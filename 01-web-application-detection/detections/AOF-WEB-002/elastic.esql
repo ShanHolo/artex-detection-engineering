@@ -1,0 +1,5 @@
+FROM logs-iis.access-*
+| WHERE TO_UPPER(http.request.method) == "POST" AND host.name IS NOT NULL AND host.name != ""
+| STATS Requests = COUNT(*) BY host.name, MinuteUTC = DATE_TRUNC(1 minute, @timestamp)
+| WHERE Requests >= 1000
+| LIMIT 10000

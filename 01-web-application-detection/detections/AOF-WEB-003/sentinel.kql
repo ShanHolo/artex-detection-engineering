@@ -1,0 +1,6 @@
+W3CIISLog
+| where csMethod =~ "POST"
+| where scStatus in ("200")
+| where csUriStem contains "/uploads/"
+| where csUriStem endswith ".ashx" or csUriStem endswith ".aspx"
+| project TimeGenerated, Computer, csMethod, scStatus, csUriStem, scBytes

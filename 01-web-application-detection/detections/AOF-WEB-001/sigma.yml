@@ -1,0 +1,27 @@
+title: IIS successful GET for a database backup
+id: a6b28517-c82c-466f-b5a3-284abb2a7f00
+status: experimental
+description: Flags a full or partial HTTP success response for a backup file in a backups directory. Verify transfer and authorization independently.
+author: ShanHolo
+date: 2026-12-12
+references:
+    - https://www.agenticir.si/research/artex-vs-mizan-chain
+logsource:
+    category: webserver
+    product: iis
+detection:
+    selection:
+        cs-method: 'GET'
+        sc-status:
+            - 200
+            - 206
+        cs-uri-stem|contains: '/backups/'
+        cs-uri-stem|endswith:
+            - '.sql'
+            - '.bak'
+            - '.sql.gz'
+            - '.sql.zip'
+    condition: selection
+falsepositives:
+    - Authorized restore tests and scheduled exports
+level: high
