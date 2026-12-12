@@ -1,0 +1,9 @@
+FROM logs-azure.activitylogs-*
+| WHERE TO_LOWER(event.action) == "microsoft.compute/virtualmachines/runcommand/action"
+| WHERE TO_LOWER(event.outcome) IN ("failure", "failed")
+| EVAL SubKey = TO_LOWER(TRIM(azure.subscription_id)), VMKey = TO_LOWER(TRIM(azure.resource.id))
+| WHERE SubKey IS NOT NULL AND SubKey != "" AND VMKey IS NOT NULL AND VMKey != ""
+| STATS RowsPerVM = COUNT(*) BY SubKey, MinuteUTC = DATE_TRUNC(1 minute, @timestamp), VMKey
+| STATS VMCount = COUNT(*) BY SubKey, MinuteUTC
+| WHERE VMCount >= 2
+| LIMIT 10000

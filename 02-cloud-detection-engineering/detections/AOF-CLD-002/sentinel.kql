@@ -1,0 +1,9 @@
+AzureActivity
+| where OperationNameValue =~ "microsoft.compute/virtualmachines/runcommand/action"
+| where ActivityStatusValue in~ ("failure", "failed")
+| extend SubKey = tolower(trim(" +", SubscriptionId)), VMKey = tolower(trim(" +", _ResourceId))
+| where isnotempty(SubKey) and isnotempty(VMKey)
+| summarize by SubKey, MinuteUTC = bin(TimeGenerated, 1m), VMKey
+| summarize VMCount = count() by SubKey, MinuteUTC
+| where VMCount >= 2
+| project TimeGenerated = MinuteUTC, SubKey, VMCount

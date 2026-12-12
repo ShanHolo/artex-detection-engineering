@@ -1,0 +1,136 @@
+{
+  "kql": [
+    {
+      "mode": "original",
+      "rule": "AOF-CLD-001",
+      "query": "AzureActivity\n| where OperationNameValue =~ \"microsoft.compute/virtualmachines/runcommand/action\"\n| where ActivityStatusValue in~ (\"success\", \"succeeded\")\n| project TimeGenerated, EventDataId, CorrelationId, SubscriptionId, _ResourceId, OperationNameValue, ActivityStatusValue"
+    },
+    {
+      "mode": "mapped",
+      "rule": "AOF-CLD-001",
+      "query": "AzureActivity | where OperationNameValue =~ \"microsoft.compute/virtualmachines/runcommand/action\" and (ActivityStatusValue in~ (\"success\", \"succeeded\"))"
+    },
+    {
+      "mode": "original",
+      "rule": "AOF-CLD-002",
+      "query": "AzureActivity\n| where OperationNameValue =~ \"microsoft.compute/virtualmachines/runcommand/action\"\n| where ActivityStatusValue in~ (\"failure\", \"failed\")\n| extend SubKey = tolower(trim(\" +\", SubscriptionId)), VMKey = tolower(trim(\" +\", _ResourceId))\n| where isnotempty(SubKey) and isnotempty(VMKey)\n| summarize by SubKey, MinuteUTC = bin(TimeGenerated, 1m), VMKey\n| summarize VMCount = count() by SubKey, MinuteUTC\n| where VMCount >= 2\n| project TimeGenerated = MinuteUTC, SubKey, VMCount"
+    },
+    {
+      "mode": "manual-correlation",
+      "rule": "AOF-CLD-002",
+      "query": "AzureActivity | where OperationNameValue =~ \"microsoft.compute/virtualmachines/runcommand/action\" and (ActivityStatusValue in~ (\"failure\", \"failed\")) | extend SubKey=tolower(trim(\" +\",SubscriptionId)), VMKey=tolower(trim(\" +\",_ResourceId)) | where isnotempty(SubKey) and isnotempty(VMKey) | summarize by SubKey, MinuteUTC, VMKey | summarize VMCount=count() by SubKey, MinuteUTC | where VMCount >= 2"
+    },
+    {
+      "mode": "original",
+      "rule": "AOF-CLD-003",
+      "query": "AzureActivity\n| where OperationNameValue in~ (\"microsoft.storage/storageaccounts/listaccountsas/action\", \"microsoft.storage/storageaccounts/listservicesas/action\", \"microsoft.storage/storageaccounts/listkeys/action\")\n| where ActivityStatusValue in~ (\"success\", \"succeeded\")\n| project TimeGenerated, EventDataId, CorrelationId, SubscriptionId, _ResourceId, OperationNameValue, ActivityStatusValue"
+    },
+    {
+      "mode": "mapped",
+      "rule": "AOF-CLD-003",
+      "query": "AzureActivity | where (OperationNameValue in~ (\"microsoft.storage/storageaccounts/listaccountsas/action\", \"microsoft.storage/storageaccounts/listservicesas/action\", \"microsoft.storage/storageaccounts/listkeys/action\")) and (ActivityStatusValue in~ (\"success\", \"succeeded\"))"
+    },
+    {
+      "mode": "original",
+      "rule": "AOF-CLD-004",
+      "query": "AuditLogs\n| where OperationName =~ \"add member to role outside of pim (permanent)\"\n| where Result =~ \"success\"\n| project TimeGenerated, Id, CorrelationId, OperationName, Result"
+    },
+    {
+      "mode": "mapped",
+      "rule": "AOF-CLD-004",
+      "query": "AuditLogs | where OperationName =~ \"add member to role outside of pim (permanent)\" and Result =~ \"success\""
+    },
+    {
+      "mode": "original",
+      "rule": "AOF-CLD-005",
+      "query": "AuditLogs\n| where trim(\" +\", OperationName) in~ (\"create application – certificates and secrets management\", \"update application – certificates and secrets management\")\n| where Result =~ \"success\"\n| project TimeGenerated, Id, CorrelationId, OperationName, Result"
+    },
+    {
+      "mode": "mapped",
+      "rule": "AOF-CLD-005",
+      "query": "AuditLogs | where (OperationName in~ (\"create application – certificates and secrets management\", \"update application – certificates and secrets management\")) and Result =~ \"success\""
+    },
+    {
+      "mode": "normalized",
+      "rule": "AOF-CLD-005",
+      "query": "AuditLogs | extend OperationName=trim(\" +\",OperationName) | where (OperationName in~ (\"create application – certificates and secrets management\", \"update application – certificates and secrets management\")) and Result =~ \"success\""
+    }
+  ],
+  "esql": [
+    {
+      "mode": "original",
+      "rule": "AOF-CLD-001",
+      "query": "FROM logs-azure.activitylogs-* METADATA _id\n| WHERE TO_LOWER(event.action) == \"microsoft.compute/virtualmachines/runcommand/action\"\n| WHERE TO_LOWER(event.outcome) IN (\"success\", \"succeeded\")\n| KEEP _id, @timestamp, event.action, event.outcome, azure.correlation_id, azure.subscription_id, azure.resource.id\n| LIMIT 10000"
+    },
+    {
+      "mode": "mapped",
+      "rule": "AOF-CLD-001",
+      "query": "from logs-azure.activitylogs-* metadata _id, _index, _version | where event.action==\"microsoft.compute/virtualmachines/runcommand/action\" and (event.outcome in (\"success\", \"succeeded\"))"
+    },
+    {
+      "mode": "normalized",
+      "rule": "AOF-CLD-001",
+      "query": "from logs-azure.activitylogs-* metadata _id, _index, _version | EVAL event.action = TO_LOWER(event.action), event.outcome = TO_LOWER(event.outcome) | where event.action==\"microsoft.compute/virtualmachines/runcommand/action\" and (event.outcome in (\"success\", \"succeeded\"))"
+    },
+    {
+      "mode": "original",
+      "rule": "AOF-CLD-002",
+      "query": "FROM logs-azure.activitylogs-*\n| WHERE TO_LOWER(event.action) == \"microsoft.compute/virtualmachines/runcommand/action\"\n| WHERE TO_LOWER(event.outcome) IN (\"failure\", \"failed\")\n| EVAL SubKey = TO_LOWER(TRIM(azure.subscription_id)), VMKey = TO_LOWER(TRIM(azure.resource.id))\n| WHERE SubKey IS NOT NULL AND SubKey != \"\" AND VMKey IS NOT NULL AND VMKey != \"\"\n| STATS RowsPerVM = COUNT(*) BY SubKey, MinuteUTC = DATE_TRUNC(1 minute, @timestamp), VMKey\n| STATS VMCount = COUNT(*) BY SubKey, MinuteUTC\n| WHERE VMCount >= 2\n| LIMIT 10000"
+    },
+    {
+      "mode": "mapped",
+      "rule": "AOF-CLD-002",
+      "query": "from logs-azure.activitylogs-* metadata _id, _index, _version | where event.action==\"microsoft.compute/virtualmachines/runcommand/action\" and (event.outcome in (\"failure\", \"failed\"))\n| eval timebucket=date_trunc(1minutes, @timestamp) | stats value_count=count_distinct(azure.resource.id) by timebucket, azure.subscription_id, MinuteUTC\n| where value_count >= 2"
+    },
+    {
+      "mode": "normalized",
+      "rule": "AOF-CLD-002",
+      "query": "from logs-azure.activitylogs-* metadata _id, _index, _version | EVAL event.action = TO_LOWER(event.action), event.outcome = TO_LOWER(event.outcome) | EVAL azure.resource.id = TO_LOWER(TRIM(azure.resource.id)), azure.subscription_id = TO_LOWER(TRIM(azure.subscription_id)) | WHERE azure.resource.id IS NOT NULL AND azure.resource.id != \"\" AND azure.subscription_id IS NOT NULL AND azure.subscription_id != \"\" | where event.action==\"microsoft.compute/virtualmachines/runcommand/action\" and (event.outcome in (\"failure\", \"failed\"))\n| eval timebucket=date_trunc(1minutes, @timestamp) | stats value_count=count_distinct(azure.resource.id) by timebucket, azure.subscription_id, MinuteUTC\n| where value_count >= 2"
+    },
+    {
+      "mode": "original",
+      "rule": "AOF-CLD-003",
+      "query": "FROM logs-azure.activitylogs-* METADATA _id\n| WHERE TO_LOWER(event.action) IN (\"microsoft.storage/storageaccounts/listaccountsas/action\", \"microsoft.storage/storageaccounts/listservicesas/action\", \"microsoft.storage/storageaccounts/listkeys/action\")\n| WHERE TO_LOWER(event.outcome) IN (\"success\", \"succeeded\")\n| KEEP _id, @timestamp, event.action, event.outcome, azure.correlation_id, azure.subscription_id, azure.resource.id\n| LIMIT 10000"
+    },
+    {
+      "mode": "mapped",
+      "rule": "AOF-CLD-003",
+      "query": "from logs-azure.activitylogs-* metadata _id, _index, _version | where (event.action in (\"microsoft.storage/storageaccounts/listaccountsas/action\", \"microsoft.storage/storageaccounts/listservicesas/action\", \"microsoft.storage/storageaccounts/listkeys/action\")) and (event.outcome in (\"success\", \"succeeded\"))"
+    },
+    {
+      "mode": "normalized",
+      "rule": "AOF-CLD-003",
+      "query": "from logs-azure.activitylogs-* metadata _id, _index, _version | EVAL event.action = TO_LOWER(event.action), event.outcome = TO_LOWER(event.outcome) | where (event.action in (\"microsoft.storage/storageaccounts/listaccountsas/action\", \"microsoft.storage/storageaccounts/listservicesas/action\", \"microsoft.storage/storageaccounts/listkeys/action\")) and (event.outcome in (\"success\", \"succeeded\"))"
+    },
+    {
+      "mode": "original",
+      "rule": "AOF-CLD-004",
+      "query": "FROM logs-azure.auditlogs-* METADATA _id\n| WHERE TO_LOWER(event.action) == \"add member to role outside of pim (permanent)\"\n| WHERE TO_LOWER(event.outcome) == \"success\"\n| KEEP _id, @timestamp, event.action, event.outcome\n| LIMIT 10000"
+    },
+    {
+      "mode": "mapped",
+      "rule": "AOF-CLD-004",
+      "query": "from logs-azure.auditlogs-* metadata _id, _index, _version | where event.action==\"add member to role outside of pim (permanent)\" and event.outcome==\"success\""
+    },
+    {
+      "mode": "normalized",
+      "rule": "AOF-CLD-004",
+      "query": "from logs-azure.auditlogs-* metadata _id, _index, _version | EVAL event.action = TO_LOWER(event.action), event.outcome = TO_LOWER(event.outcome) | where event.action==\"add member to role outside of pim (permanent)\" and event.outcome==\"success\""
+    },
+    {
+      "mode": "original",
+      "rule": "AOF-CLD-005",
+      "query": "FROM logs-azure.auditlogs-* METADATA _id\n| WHERE TO_LOWER(TRIM(event.action)) IN (\"create application – certificates and secrets management\", \"update application – certificates and secrets management\")\n| WHERE TO_LOWER(event.outcome) == \"success\"\n| KEEP _id, @timestamp, event.action, event.outcome\n| LIMIT 10000"
+    },
+    {
+      "mode": "mapped",
+      "rule": "AOF-CLD-005",
+      "query": "from logs-azure.auditlogs-* metadata _id, _index, _version | where (event.action in (\"create application – certificates and secrets management\", \"update application – certificates and secrets management\")) and event.outcome==\"success\""
+    },
+    {
+      "mode": "normalized",
+      "rule": "AOF-CLD-005",
+      "query": "from logs-azure.auditlogs-* metadata _id, _index, _version | EVAL event.action = TO_LOWER(TRIM(event.action)), event.outcome = TO_LOWER(event.outcome) | where (event.action in (\"create application – certificates and secrets management\", \"update application – certificates and secrets management\")) and event.outcome==\"success\""
+    }
+  ]
+}

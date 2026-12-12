@@ -1,0 +1,5 @@
+FROM logs-azure.auditlogs-* METADATA _id
+| WHERE TO_LOWER(TRIM(event.action)) IN ("create application – certificates and secrets management", "update application – certificates and secrets management")
+| WHERE TO_LOWER(event.outcome) == "success"
+| KEEP _id, @timestamp, event.action, event.outcome
+| LIMIT 10000

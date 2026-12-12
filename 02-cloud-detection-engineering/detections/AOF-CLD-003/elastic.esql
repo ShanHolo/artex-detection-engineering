@@ -1,0 +1,5 @@
+FROM logs-azure.activitylogs-* METADATA _id
+| WHERE TO_LOWER(event.action) IN ("microsoft.storage/storageaccounts/listaccountsas/action", "microsoft.storage/storageaccounts/listservicesas/action", "microsoft.storage/storageaccounts/listkeys/action")
+| WHERE TO_LOWER(event.outcome) IN ("success", "succeeded")
+| KEEP _id, @timestamp, event.action, event.outcome, azure.correlation_id, azure.subscription_id, azure.resource.id
+| LIMIT 10000
