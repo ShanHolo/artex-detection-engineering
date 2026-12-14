@@ -1,0 +1,149 @@
+{
+  "scope": "Offline synthetic checks of Python replay and restricted KQL, ES|QL and Sigma predicates",
+  "rule_order": [
+    "AOF-AD-001",
+    "AOF-AD-002",
+    "AOF-AD-003"
+  ],
+  "fixture_count": 52,
+  "checks_by_adapter": {
+    "azure_replay": 49,
+    "elastic_replay": 52,
+    "sigma_subset": 49,
+    "kql_subset": 49,
+    "esql_subset": 52
+  },
+  "matches_by_adapter": {
+    "azure_replay": [
+      4,
+      5,
+      4
+    ],
+    "elastic_replay": [
+      4,
+      5,
+      5
+    ],
+    "sigma_subset": [
+      4,
+      5,
+      4
+    ],
+    "kql_subset": [
+      4,
+      5,
+      4
+    ],
+    "esql_subset": [
+      4,
+      5,
+      5
+    ]
+  },
+  "synthetic_authorized_controls": {
+    "issue_approved_renewal": [
+      1
+    ],
+    "issue_ordinary_user": [],
+    "reset_approved_admin": [
+      2
+    ],
+    "reset_ordinary_user": [],
+    "ds_success": [],
+    "ds_approved_test_failure": [
+      3
+    ]
+  },
+  "timeline": {
+    "rows_per_export": 14,
+    "matches": {
+      "before": [
+        1,
+        0,
+        0
+      ],
+      "exercise": [
+        3,
+        1,
+        1
+      ],
+      "after": [
+        1,
+        0,
+        0
+      ]
+    },
+    "paired": true,
+    "missing_observation_rejected": true,
+    "checks": "passed"
+  },
+  "detected_mutations": [
+    {
+      "adapter": "sigma_subset",
+      "rule": 1,
+      "removed": "Requester",
+      "witness": "issue_ordinary_user"
+    },
+    {
+      "adapter": "sigma_subset",
+      "rule": 2,
+      "removed": "TargetUserName",
+      "witness": "reset_ordinary_user"
+    },
+    {
+      "adapter": "sigma_subset",
+      "rule": 3,
+      "removed": "Properties",
+      "witness": "ds_unrelated_right"
+    },
+    {
+      "adapter": "kql_subset",
+      "rule": 1,
+      "removed": "Requester",
+      "witness": "issue_ordinary_user"
+    },
+    {
+      "adapter": "kql_subset",
+      "rule": 2,
+      "removed": "TargetUserName",
+      "witness": "reset_ordinary_user"
+    },
+    {
+      "adapter": "kql_subset",
+      "rule": 3,
+      "removed": "Properties",
+      "witness": "ds_unrelated_right"
+    },
+    {
+      "adapter": "esql_subset",
+      "rule": 1,
+      "removed": "winlog.event_data.Requester",
+      "witness": "issue_ordinary_user"
+    },
+    {
+      "adapter": "esql_subset",
+      "rule": 2,
+      "removed": "winlog.event_data.TargetUserName",
+      "witness": "reset_ordinary_user"
+    },
+    {
+      "adapter": "esql_subset",
+      "rule": 3,
+      "removed": "winlog.event_data.Properties",
+      "witness": "ds_unrelated_right"
+    }
+  ],
+  "sha256": {
+    "03-active-directory-detection/replay.py": "26ff75d5d0a144e1d6c019de2111951fef66a5ea33fca39380891e2e3091496e",
+    "03-active-directory-detection/detections/AOF-AD-001/sigma.yml": "271f709fea9eca909709e84a0ae0d1925eacda4a93f1d85c0e85f5a86c97332d",
+    "03-active-directory-detection/detections/AOF-AD-002/sigma.yml": "91e47e446b9e6917fdf713fb57a73256ddbb342a9a1f6678d77d484c656af2ac",
+    "03-active-directory-detection/detections/AOF-AD-003/sigma.yml": "5528f27d5f546e05d90c2e90ed06dfbd9f6190c90fbd1a419e369e5b72708158",
+    "03-active-directory-detection/detections/AOF-AD-001/sentinel.kql": "fc1242115421d85b15c8739ad3d7f39e3d7ea820dce5022114f40ada0363d453",
+    "03-active-directory-detection/detections/AOF-AD-002/sentinel.kql": "44fae93ed6062cb2c16e644a4f43152fb186b3b06e5da46d24b309451eb46545",
+    "03-active-directory-detection/detections/AOF-AD-003/sentinel.kql": "827fb5e15e643dfb7fa5806f2bc16fb07ea97e9e003342544ed1df133538a1f2",
+    "03-active-directory-detection/detections/AOF-AD-001/elastic.esql": "846f6c8030475b640f6c8543619e11f85616df851240192e945a0cd2c135bb1a",
+    "03-active-directory-detection/detections/AOF-AD-002/elastic.esql": "1fad855122af66863b7db5dca2f14680f96874a36e659afdb1041aa751bdf992",
+    "03-active-directory-detection/detections/AOF-AD-003/elastic.esql": "47246ff7ba6f26ebb4243bf992a15af3eb25764998a083b37e9dae484911dd54"
+  },
+  "status": "passed"
+}

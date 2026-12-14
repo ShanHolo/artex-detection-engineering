@@ -1,0 +1,349 @@
+{
+  "scope": "Synthetic Python replay and restricted Sigma model, no native engines",
+  "scenarios": 48,
+  "assertions_by_source": {
+    "Azure": 48,
+    "Elastic": 48,
+    "Sigma model": 48
+  },
+  "rules": {
+    "AOF-COR-001": {
+      "scenarios": 23,
+      "matching": 10,
+      "nonmatching": 13,
+      "benign": 3,
+      "benign_matching": 1,
+      "native_static_checks": {
+        "sentinel.kql": {
+          "clauses_found": 15,
+          "mutations_rejected": [
+            "order",
+            "bucket"
+          ]
+        },
+        "elastic.esql": {
+          "clauses_found": 13,
+          "mutations_rejected": [
+            "order",
+            "bucket"
+          ]
+        }
+      },
+      "cases": [
+        {
+          "case": "ordered_pair",
+          "expected_groups": 1,
+          "observed_groups_each": 1,
+          "benign_scenario": false
+        },
+        {
+          "case": "reverse_delivery",
+          "expected_groups": 1,
+          "observed_groups_each": 1,
+          "benign_scenario": false
+        },
+        {
+          "case": "reverse_event_order",
+          "expected_groups": 0,
+          "observed_groups_each": 0,
+          "benign_scenario": false
+        },
+        {
+          "case": "timestamp_tie",
+          "expected_groups": 0,
+          "observed_groups_each": 0,
+          "benign_scenario": false
+        },
+        {
+          "case": "one_millisecond_apart",
+          "expected_groups": 1,
+          "observed_groups_each": 1,
+          "benign_scenario": false
+        },
+        {
+          "case": "last_millisecond_in_block",
+          "expected_groups": 1,
+          "observed_groups_each": 1,
+          "benign_scenario": false
+        },
+        {
+          "case": "at_next_boundary",
+          "expected_groups": 0,
+          "observed_groups_each": 0,
+          "benign_scenario": false
+        },
+        {
+          "case": "one_ms_across_boundary",
+          "expected_groups": 0,
+          "observed_groups_each": 0,
+          "benign_scenario": false
+        },
+        {
+          "case": "two_blocks",
+          "expected_groups": 2,
+          "observed_groups_each": 2,
+          "benign_scenario": false
+        },
+        {
+          "case": "repeated_rows",
+          "expected_groups": 1,
+          "observed_groups_each": 1,
+          "benign_scenario": false
+        },
+        {
+          "case": "two_valid_principals",
+          "expected_groups": 2,
+          "observed_groups_each": 2,
+          "benign_scenario": false
+        },
+        {
+          "case": "later_run_qualifies",
+          "expected_groups": 1,
+          "observed_groups_each": 1,
+          "benign_scenario": false
+        },
+        {
+          "case": "different_tenant",
+          "expected_groups": 0,
+          "observed_groups_each": 0,
+          "benign_scenario": false
+        },
+        {
+          "case": "different_principal",
+          "expected_groups": 0,
+          "observed_groups_each": 0,
+          "benign_scenario": false
+        },
+        {
+          "case": "missing_tenant",
+          "expected_groups": 0,
+          "observed_groups_each": 0,
+          "benign_scenario": false
+        },
+        {
+          "case": "missing_principal",
+          "expected_groups": 0,
+          "observed_groups_each": 0,
+          "benign_scenario": false
+        },
+        {
+          "case": "identifier_case",
+          "expected_groups": 1,
+          "observed_groups_each": 1,
+          "benign_scenario": false
+        },
+        {
+          "case": "failed_signin",
+          "expected_groups": 0,
+          "observed_groups_each": 0,
+          "benign_scenario": false
+        },
+        {
+          "case": "different_operation",
+          "expected_groups": 0,
+          "observed_groups_each": 0,
+          "benign_scenario": false
+        },
+        {
+          "case": "failed_operation",
+          "expected_groups": 0,
+          "observed_groups_each": 0,
+          "benign_scenario": false
+        },
+        {
+          "case": "approved_maintenance",
+          "expected_groups": 1,
+          "observed_groups_each": 1,
+          "benign_scenario": true
+        },
+        {
+          "case": "routine_signin_only",
+          "expected_groups": 0,
+          "observed_groups_each": 0,
+          "benign_scenario": true
+        },
+        {
+          "case": "routine_job_only",
+          "expected_groups": 0,
+          "observed_groups_each": 0,
+          "benign_scenario": true
+        }
+      ]
+    },
+    "AOF-COR-002": {
+      "scenarios": 25,
+      "matching": 11,
+      "nonmatching": 14,
+      "benign": 3,
+      "benign_matching": 1,
+      "native_static_checks": {
+        "sentinel.kql": {
+          "clauses_found": 10,
+          "mutations_rejected": [
+            "status",
+            "bucket"
+          ]
+        },
+        "elastic.esql": {
+          "clauses_found": 10,
+          "mutations_rejected": [
+            "status",
+            "bucket"
+          ]
+        }
+      },
+      "cases": [
+        {
+          "case": "waf_then_response",
+          "expected_groups": 1,
+          "observed_groups_each": 1,
+          "benign_scenario": false
+        },
+        {
+          "case": "response_then_waf",
+          "expected_groups": 1,
+          "observed_groups_each": 1,
+          "benign_scenario": false
+        },
+        {
+          "case": "reverse_delivery",
+          "expected_groups": 1,
+          "observed_groups_each": 1,
+          "benign_scenario": false
+        },
+        {
+          "case": "timestamp_tie",
+          "expected_groups": 1,
+          "observed_groups_each": 1,
+          "benign_scenario": false
+        },
+        {
+          "case": "last_millisecond_in_block",
+          "expected_groups": 1,
+          "observed_groups_each": 1,
+          "benign_scenario": false
+        },
+        {
+          "case": "at_next_boundary",
+          "expected_groups": 0,
+          "observed_groups_each": 0,
+          "benign_scenario": false
+        },
+        {
+          "case": "one_ms_across_boundary",
+          "expected_groups": 0,
+          "observed_groups_each": 0,
+          "benign_scenario": false
+        },
+        {
+          "case": "two_blocks",
+          "expected_groups": 2,
+          "observed_groups_each": 2,
+          "benign_scenario": false
+        },
+        {
+          "case": "repeated_rows",
+          "expected_groups": 1,
+          "observed_groups_each": 1,
+          "benign_scenario": false
+        },
+        {
+          "case": "two_valid_traces",
+          "expected_groups": 2,
+          "observed_groups_each": 2,
+          "benign_scenario": false
+        },
+        {
+          "case": "different_trace",
+          "expected_groups": 0,
+          "observed_groups_each": 0,
+          "benign_scenario": false
+        },
+        {
+          "case": "missing_trace",
+          "expected_groups": 0,
+          "observed_groups_each": 0,
+          "benign_scenario": false
+        },
+        {
+          "case": "non_hex_trace",
+          "expected_groups": 0,
+          "observed_groups_each": 0,
+          "benign_scenario": false
+        },
+        {
+          "case": "short_trace",
+          "expected_groups": 0,
+          "observed_groups_each": 0,
+          "benign_scenario": false
+        },
+        {
+          "case": "method_and_path_case",
+          "expected_groups": 1,
+          "observed_groups_each": 1,
+          "benign_scenario": false
+        },
+        {
+          "case": "trace_case_and_hyphens",
+          "expected_groups": 1,
+          "observed_groups_each": 1,
+          "benign_scenario": false
+        },
+        {
+          "case": "waf_match_only",
+          "expected_groups": 0,
+          "observed_groups_each": 0,
+          "benign_scenario": false
+        },
+        {
+          "case": "unrelated_path",
+          "expected_groups": 0,
+          "observed_groups_each": 0,
+          "benign_scenario": false
+        },
+        {
+          "case": "wrong_extension",
+          "expected_groups": 0,
+          "observed_groups_each": 0,
+          "benign_scenario": false
+        },
+        {
+          "case": "wrong_method",
+          "expected_groups": 0,
+          "observed_groups_each": 0,
+          "benign_scenario": false
+        },
+        {
+          "case": "partial_response",
+          "expected_groups": 0,
+          "observed_groups_each": 0,
+          "benign_scenario": false
+        },
+        {
+          "case": "failed_response",
+          "expected_groups": 0,
+          "observed_groups_each": 0,
+          "benign_scenario": false
+        },
+        {
+          "case": "approved_archive_check",
+          "expected_groups": 1,
+          "observed_groups_each": 1,
+          "benign_scenario": true
+        },
+        {
+          "case": "routine_waf_only",
+          "expected_groups": 0,
+          "observed_groups_each": 0,
+          "benign_scenario": true
+        },
+        {
+          "case": "routine_iis_only",
+          "expected_groups": 0,
+          "observed_groups_each": 0,
+          "benign_scenario": true
+        }
+      ]
+    }
+  }
+}

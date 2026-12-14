@@ -1,0 +1,44 @@
+{
+  "001": {
+    "bucket_minutes": 5,
+    "groups": 22,
+    "delay_after_close_seconds": [
+      279.0,
+      226.0,
+      375.0,
+      320.0,
+      136.0,
+      132.0,
+      226.0,
+      136.0,
+      152.0,
+      122.0,
+      185.0,
+      251.0,
+      291.0,
+      171.0,
+      146.0,
+      112.0,
+      117.0,
+      342.0,
+      144.0,
+      152.0,
+      172.0,
+      413.0
+    ],
+    "available_by_close": 0,
+    "available_by_close_plus_5m": 18,
+    "available_by_close_plus_10m": 22
+  },
+  "002": {
+    "bucket_minutes": 2,
+    "groups": 2,
+    "delay_after_close_seconds": [
+      -46.0,
+      -57.0
+    ],
+    "available_by_close": 2,
+    "available_by_close_plus_5m": 2,
+    "available_by_close_plus_10m": 2
+  }
+}

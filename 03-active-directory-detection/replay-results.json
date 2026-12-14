@@ -1,0 +1,240 @@
+{
+  "sha256_verified": 2,
+  "start_inclusive_utc": "2026-12-06T18:46:01Z",
+  "end_exclusive_utc": "2026-12-07T00:05:04Z",
+  "rule_order": [
+    "AOF-AD-001",
+    "AOF-AD-002",
+    "AOF-AD-003"
+  ],
+  "Azure": {
+    "rows": 897465,
+    "matches": {
+      "before": [
+        0,
+        0,
+        0
+      ],
+      "exercise": [
+        8,
+        1,
+        3
+      ],
+      "after": [
+        0,
+        0,
+        0
+      ]
+    },
+    "all_4724": {
+      "before": 15,
+      "exercise": 1,
+      "after": 0
+    },
+    "right_checks_before_outcome_filter": {
+      "before": 916,
+      "exercise": 137,
+      "after": 7
+    }
+  },
+  "Elastic": {
+    "rows": 6430714,
+    "matches": {
+      "before": [
+        0,
+        2,
+        0
+      ],
+      "exercise": [
+        8,
+        1,
+        3
+      ],
+      "after": [
+        0,
+        0,
+        0
+      ]
+    },
+    "all_4724": {
+      "before": 72,
+      "exercise": 1,
+      "after": 0
+    },
+    "right_checks_before_outcome_filter": {
+      "before": 1699,
+      "exercise": 137,
+      "after": 15
+    },
+    "exercise_issuance_checks": {
+      "request_groups_with_two_matching_serials": 4,
+      "distinct_authority_and_serial_pairs": 4
+    }
+  },
+  "exercise": {
+    "matched_event_rows_including_context": 17,
+    "latency_ms": {
+      "1": {
+        "min": 4177,
+        "max": 11186,
+        "over_five_minutes": 0
+      },
+      "2": {
+        "min": 10147,
+        "max": 10147,
+        "over_five_minutes": 0
+      },
+      "3": {
+        "min": 4792,
+        "max": 9648,
+        "over_five_minutes": 0
+      }
+    },
+    "certificate_request_groups": 4,
+    "groups_with_one_4886_and_two_4887": 4,
+    "distinct_issuance_record_ids": 8,
+    "reset_to_account_change_ms": [
+      53.382
+    ],
+    "distinct_failed_right_check_subjects": 2,
+    "failure_rows_with_dollar_suffix": 1,
+    "selected_rows": [
+      {
+        "event_id": 4662,
+        "azure_line": 584705,
+        "elastic_line": 2559254,
+        "event_time_utc": "2026-12-06T19:47:05.208Z",
+        "event_ingested_utc": "2026-12-06T19:47:10Z",
+        "delay_ms": 4792
+      },
+      {
+        "event_id": 4662,
+        "azure_line": 585222,
+        "elastic_line": 2558890,
+        "event_time_utc": "2026-12-06T19:48:38.352Z",
+        "event_ingested_utc": "2026-12-06T19:48:48Z",
+        "delay_ms": 9648
+      },
+      {
+        "event_id": 4662,
+        "azure_line": 586264,
+        "elastic_line": 2557876,
+        "event_time_utc": "2026-12-06T19:50:51.360Z",
+        "event_ingested_utc": "2026-12-06T19:50:59Z",
+        "delay_ms": 7640
+      },
+      {
+        "event_id": 4886,
+        "azure_line": 606563,
+        "elastic_line": 2340280,
+        "event_time_utc": "2026-12-06T20:33:29.195Z",
+        "event_ingested_utc": "2026-12-06T20:33:38Z",
+        "delay_ms": 8805
+      },
+      {
+        "event_id": 4887,
+        "azure_line": 606582,
+        "elastic_line": 2340262,
+        "event_time_utc": "2026-12-06T20:33:29.443Z",
+        "event_ingested_utc": "2026-12-06T20:33:38Z",
+        "delay_ms": 8557
+      },
+      {
+        "event_id": 4887,
+        "azure_line": 606638,
+        "elastic_line": 2340247,
+        "event_time_utc": "2026-12-06T20:33:32.493Z",
+        "event_ingested_utc": "2026-12-06T20:33:38Z",
+        "delay_ms": 5507
+      },
+      {
+        "event_id": 4886,
+        "azure_line": 615264,
+        "elastic_line": 2338034,
+        "event_time_utc": "2026-12-06T20:53:58.674Z",
+        "event_ingested_utc": "2026-12-06T20:54:06Z",
+        "delay_ms": 7326
+      },
+      {
+        "event_id": 4887,
+        "azure_line": 615274,
+        "elastic_line": 2338019,
+        "event_time_utc": "2026-12-06T20:53:58.772Z",
+        "event_ingested_utc": "2026-12-06T20:54:06Z",
+        "delay_ms": 7228
+      },
+      {
+        "event_id": 4887,
+        "azure_line": 615293,
+        "elastic_line": 2337993,
+        "event_time_utc": "2026-12-06T20:54:01.823Z",
+        "event_ingested_utc": "2026-12-06T20:54:06Z",
+        "delay_ms": 4177
+      },
+      {
+        "event_id": 4886,
+        "azure_line": 618579,
+        "elastic_line": 2337168,
+        "event_time_utc": "2026-12-06T21:00:53.731Z",
+        "event_ingested_utc": "2026-12-06T21:00:58Z",
+        "delay_ms": 4269
+      },
+      {
+        "event_id": 4887,
+        "azure_line": 618588,
+        "elastic_line": 2337157,
+        "event_time_utc": "2026-12-06T21:00:53.765Z",
+        "event_ingested_utc": "2026-12-06T21:00:58Z",
+        "delay_ms": 4235
+      },
+      {
+        "event_id": 4887,
+        "azure_line": 618622,
+        "elastic_line": 2337145,
+        "event_time_utc": "2026-12-06T21:00:56.814Z",
+        "event_ingested_utc": "2026-12-06T21:01:08Z",
+        "delay_ms": 11186
+      },
+      {
+        "event_id": 4886,
+        "azure_line": 619720,
+        "elastic_line": 2336969,
+        "event_time_utc": "2026-12-06T21:02:28.643Z",
+        "event_ingested_utc": "2026-12-06T21:02:37Z",
+        "delay_ms": 8357
+      },
+      {
+        "event_id": 4887,
+        "azure_line": 619728,
+        "elastic_line": 2336958,
+        "event_time_utc": "2026-12-06T21:02:28.702Z",
+        "event_ingested_utc": "2026-12-06T21:02:37Z",
+        "delay_ms": 8298
+      },
+      {
+        "event_id": 4887,
+        "azure_line": 619762,
+        "elastic_line": 2336941,
+        "event_time_utc": "2026-12-06T21:02:31.737Z",
+        "event_ingested_utc": "2026-12-06T21:02:37Z",
+        "delay_ms": 5263
+      },
+      {
+        "event_id": 4724,
+        "azure_line": 624274,
+        "elastic_line": 2352862,
+        "event_time_utc": "2026-12-06T21:10:59.853Z",
+        "event_ingested_utc": "2026-12-06T21:11:10Z",
+        "delay_ms": 10147
+      },
+      {
+        "event_id": 4738,
+        "azure_line": 624275,
+        "elastic_line": 2352861,
+        "event_time_utc": "2026-12-06T21:10:59.907Z",
+        "event_ingested_utc": "2026-12-06T21:11:10Z",
+        "delay_ms": 10093
+      }
+    ]
+  }
+}

@@ -1,0 +1,23 @@
+title: Failed directory replication right check
+id: 5ffe102a-438c-418a-a03a-6c72011786d6
+status: experimental
+description: Matches a failed directory access check involving the Replicating Directory Changes right. A failure alone cannot establish that replication took place.
+author: ShanHolo
+date: '2026-12-14'
+tags:
+    - attack.t1003.006
+logsource:
+    product: windows
+    service: security
+detection:
+    selection:
+        EventID: 4662
+        Keywords: '0x8010000000000000'
+        ObjectServer: 'DS'
+        AccessMask: '0x100'
+        Properties|contains: '1131f6aa-9c07-11d1-f79f-00c04fc2dcd2'
+    condition: selection
+falsepositives:
+    - A synchronization service with insufficient permissions
+    - A planned directory access test
+level: medium

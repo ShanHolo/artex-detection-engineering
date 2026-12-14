@@ -23,8 +23,8 @@ Chapter 01 starts with the customer portal that Cruz describes in [How it grew](
 |---|---|---|
 | 01 | [Web Application Detection](01-web-application-detection/README.md) | [Lab results and Sigma adaptations](validation/ch01/RESULTS.md) |
 | 02 | [Azure & Microsoft Entra ID Detection Engineering](02-cloud-detection-engineering/README.md) | [Lab results and Sigma adaptations](validation/ch02/RESULTS.md) |
-| 03 | Active Directory Detection | Planned |
-| 04 | Cross-Domain Correlation | Planned |
+| 03 | [Active Directory Detection](03-active-directory-detection/README.md) | [Lab checks and limits](validation/ch03/README.md) |
+| 04 | [Cross-Domain Correlation](04-cross-domain-correlation/README.md) | [Correlation checks and timing](validation/ch04/README.md) |
 | 05 | Endpoint Detection | Planned |
 | 06 | Kubernetes Detection | Planned |
 | 07 | Network Detection | Planned |
@@ -36,4 +36,4 @@ Each chapter distinguishes event time, ingestion time and alert time. I’ll als
 
 [Simulation replay](https://www.agenticir.si/embeds/artex-mizan-replay.html) · [Dataset v1.0.0](https://huggingface.co/datasets/r3nzsec/air-ds-2026-001-artex-mizan-chain)
 
-Dataset by Renzon Cruz, Agentic Incident Response (2026), AIR-DS-2026-001, ARTEX vs Mizan Chain. Derived evidence summaries are shared with attribution under [CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/). Only aggregate observations are included here. The original logs stay with the data owner.
+Dataset by Renzon Cruz, Agentic Incident Response (2026), AIR-DS-2026-001, ARTEX vs Mizan Chain. Derived evidence summaries are shared with attribution under [CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/). The chapters include aggregate results and selected fields from the simulation. The full log exports stay outside this repository.

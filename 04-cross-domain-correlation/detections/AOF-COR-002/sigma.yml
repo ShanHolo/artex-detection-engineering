@@ -1,0 +1,57 @@
+title: Azure WAF Detected Event for Request Correlation
+id: 79cb9f2d-c44f-4dea-b988-59efa3ce5b36
+name: aof_cor_002_waf
+status: experimental
+description: Normalize the transaction ID as TraceKey and derive Bucket2m before correlation.
+author: ShanHolo
+date: '2026-12-14'
+logsource:
+    product: azure
+    service: application_gateway
+detection:
+    selection:
+        Action: Detected
+    condition: selection
+falsepositives:
+    - Legitimate requests matching a firewall policy
+level: informational
+---
+title: IIS SQL Backup Response for Request Correlation
+id: e8c0eb9c-f915-4e8d-a60c-d740573ac49e
+name: aof_cor_002_iis
+status: experimental
+description: Use custom IIS fields and normalize the trace ID as TraceKey. Derive Bucket2m before correlation.
+author: ShanHolo
+date: '2026-12-14'
+logsource:
+    product: windows
+    service: iis
+detection:
+    selection:
+        Method: GET
+        Status: 200
+        UriStem|contains: /backups/
+        UriStem|endswith: .sql
+    condition: selection
+falsepositives:
+    - Authorized backups and integration tests
+level: informational
+---
+title: WAF Detection and Successful IIS SQL Backup Request With Shared Trace
+id: e1ffae1b-80fe-471f-9999-b14b717efb5b
+status: experimental
+description: Match either event order using a shared trace and two-minute UTC bucket. Consolidate output by both fields.
+author: ShanHolo
+date: '2026-12-14'
+correlation:
+    type: temporal
+    rules:
+        - aof_cor_002_waf
+        - aof_cor_002_iis
+    group-by:
+        - TraceKey
+        - Bucket2m
+    timespan: 2m
+falsepositives:
+    - Approved file transfers matching policy
+level: medium

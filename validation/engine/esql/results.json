@@ -1,0 +1,34 @@
+{
+  "scope": "ES|QL grammar only. No cluster execution or field/type resolution.",
+  "grammar": "elastic/elasticsearch v9.6.0",
+  "antlr": "4.13.2",
+  "compiler": "ECJ 3.40.0",
+  "negative_control": "Incomplete WHERE rejected",
+  "queries": [
+    {
+      "path": "03-active-directory-detection/detections/AOF-AD-001/elastic.esql",
+      "sha256": "846f6c8030475b640f6c8543619e11f85616df851240192e945a0cd2c135bb1a",
+      "syntax_errors": 0
+    },
+    {
+      "path": "03-active-directory-detection/detections/AOF-AD-002/elastic.esql",
+      "sha256": "1fad855122af66863b7db5dca2f14680f96874a36e659afdb1041aa751bdf992",
+      "syntax_errors": 0
+    },
+    {
+      "path": "03-active-directory-detection/detections/AOF-AD-003/elastic.esql",
+      "sha256": "47246ff7ba6f26ebb4243bf992a15af3eb25764998a083b37e9dae484911dd54",
+      "syntax_errors": 0
+    },
+    {
+      "path": "04-cross-domain-correlation/detections/AOF-COR-001/elastic.esql",
+      "sha256": "c20a23461b52fbd8aeb95545819ce21075a930df56e01ffa35979dc9c02537cd",
+      "syntax_errors": 0
+    },
+    {
+      "path": "04-cross-domain-correlation/detections/AOF-COR-002/elastic.esql",
+      "sha256": "ff84e2a01de96fe796f16419e43808345255f745e7044b69836848c5ecfa7107",
+      "syntax_errors": 0
+    }
+  ]
+}

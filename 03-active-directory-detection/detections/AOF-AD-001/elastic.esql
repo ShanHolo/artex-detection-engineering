@@ -1,0 +1,5 @@
+FROM logs-system.security-*
+| WHERE event.code == "4887"
+| WHERE LOCATE(TO_LOWER(winlog.event_data.Requester), "\\svc_") > 0
+| KEEP @timestamp, winlog.computer_name, event.code, winlog.record_id, winlog.event_data.RequestId, winlog.event_data.Requester
+| LIMIT 10000

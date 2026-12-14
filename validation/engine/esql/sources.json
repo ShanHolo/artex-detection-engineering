@@ -1,0 +1,134 @@
+{
+  "grammars/EsqlBaseLexer.g4": {
+    "url": "https://raw.githubusercontent.com/elastic/elasticsearch/v9.6.0/x-pack/plugin/esql/src/main/antlr/EsqlBaseLexer.g4",
+    "sha256": "2d17e4a88a10498aa62c2360b0d996ffe2a9dd61a5e87b5ce68f5eb24b6613d8"
+  },
+  "grammars/EsqlBaseParser.g4": {
+    "url": "https://raw.githubusercontent.com/elastic/elasticsearch/v9.6.0/x-pack/plugin/esql/src/main/antlr/EsqlBaseParser.g4",
+    "sha256": "5f9b72278731f84a797dc262f7a520bf7f6b43dcc8087c8b60035231650faca9"
+  },
+  "grammars/lexer/ChangePoint.g4": {
+    "url": "https://raw.githubusercontent.com/elastic/elasticsearch/v9.6.0/x-pack/plugin/esql/src/main/antlr/lexer/ChangePoint.g4",
+    "sha256": "b7c94559fa65ea75d2bbfde04f89ab98436fc2acfb06f6ccf1b1325bba5f3c9f"
+  },
+  "grammars/lexer/Dedup.g4": {
+    "url": "https://raw.githubusercontent.com/elastic/elasticsearch/v9.6.0/x-pack/plugin/esql/src/main/antlr/lexer/Dedup.g4",
+    "sha256": "059b5881766298302f2d91bbaa2afc7f5bbc36f0a5672a30437679cfa4f30f0b"
+  },
+  "grammars/lexer/DenseVector.g4": {
+    "url": "https://raw.githubusercontent.com/elastic/elasticsearch/v9.6.0/x-pack/plugin/esql/src/main/antlr/lexer/DenseVector.g4",
+    "sha256": "3ea9a3903b5470401e6ad886347f3c2b31c6ac29fabe8adbbea423bb6c40f766"
+  },
+  "grammars/lexer/Enrich.g4": {
+    "url": "https://raw.githubusercontent.com/elastic/elasticsearch/v9.6.0/x-pack/plugin/esql/src/main/antlr/lexer/Enrich.g4",
+    "sha256": "a7756504386e49b0c4779fa61ba64cb57c55ae72de8009b3920117a548e253c5"
+  },
+  "grammars/lexer/Explain.g4": {
+    "url": "https://raw.githubusercontent.com/elastic/elasticsearch/v9.6.0/x-pack/plugin/esql/src/main/antlr/lexer/Explain.g4",
+    "sha256": "31b9bb8a33873d786abf87057ee84cfc1a4f8a70bd0c4c749f88477aaad0abd2"
+  },
+  "grammars/lexer/Expression.g4": {
+    "url": "https://raw.githubusercontent.com/elastic/elasticsearch/v9.6.0/x-pack/plugin/esql/src/main/antlr/lexer/Expression.g4",
+    "sha256": "e7cb23444e2fa598aea82bd1872bdce2e42bd2902c566fbcecbeecb632c118b5"
+  },
+  "grammars/lexer/FillNull.g4": {
+    "url": "https://raw.githubusercontent.com/elastic/elasticsearch/v9.6.0/x-pack/plugin/esql/src/main/antlr/lexer/FillNull.g4",
+    "sha256": "08b1b6be2715487cd7cabd17ceb26a9f7a76e7a210b3dcf61c33a2693f0838e4"
+  },
+  "grammars/lexer/Fork.g4": {
+    "url": "https://raw.githubusercontent.com/elastic/elasticsearch/v9.6.0/x-pack/plugin/esql/src/main/antlr/lexer/Fork.g4",
+    "sha256": "49fa2770e51b260c23da5c0ca901dd936ef69d8554f164d67919c518d50188c6"
+  },
+  "grammars/lexer/From.g4": {
+    "url": "https://raw.githubusercontent.com/elastic/elasticsearch/v9.6.0/x-pack/plugin/esql/src/main/antlr/lexer/From.g4",
+    "sha256": "a3728164c349c989c8d03a100f92931ff9bc68f1702ad00627c866f6aa380158"
+  },
+  "grammars/lexer/Fuse.g4": {
+    "url": "https://raw.githubusercontent.com/elastic/elasticsearch/v9.6.0/x-pack/plugin/esql/src/main/antlr/lexer/Fuse.g4",
+    "sha256": "580b29c963f162a9c01c42ad659aae3127be086dfafbe813b091cfa7bee81abf"
+  },
+  "grammars/lexer/Highlight.g4": {
+    "url": "https://raw.githubusercontent.com/elastic/elasticsearch/v9.6.0/x-pack/plugin/esql/src/main/antlr/lexer/Highlight.g4",
+    "sha256": "ef0564d3adb4e5f74a9e6fece0ca524d707fc023139607fcd1f6a0e179cefb1a"
+  },
+  "grammars/lexer/InExpression.g4": {
+    "url": "https://raw.githubusercontent.com/elastic/elasticsearch/v9.6.0/x-pack/plugin/esql/src/main/antlr/lexer/InExpression.g4",
+    "sha256": "df7bf4a670d0b41151ac4de916e60152d5ec4713bfece331368b097b6a2afb62"
+  },
+  "grammars/lexer/Inline.g4": {
+    "url": "https://raw.githubusercontent.com/elastic/elasticsearch/v9.6.0/x-pack/plugin/esql/src/main/antlr/lexer/Inline.g4",
+    "sha256": "1495b459a464c7c43e481a4460b0c6636e1107816fe648e93fe024523b77e079"
+  },
+  "grammars/lexer/Join.g4": {
+    "url": "https://raw.githubusercontent.com/elastic/elasticsearch/v9.6.0/x-pack/plugin/esql/src/main/antlr/lexer/Join.g4",
+    "sha256": "9ebb66b1806a38cb22ed85970167f6964c702f3346da1a5bb45da85d85123089"
+  },
+  "grammars/lexer/Let.g4": {
+    "url": "https://raw.githubusercontent.com/elastic/elasticsearch/v9.6.0/x-pack/plugin/esql/src/main/antlr/lexer/Let.g4",
+    "sha256": "1ed0cfc2233ebb3d355d988a9c4d94e9d052135f0619643be99e30b4c3200af4"
+  },
+  "grammars/lexer/Lookup.g4": {
+    "url": "https://raw.githubusercontent.com/elastic/elasticsearch/v9.6.0/x-pack/plugin/esql/src/main/antlr/lexer/Lookup.g4",
+    "sha256": "a6a66a04a55eef9db9fe12a502556f0c6a978433d4085cbccdaf7055315b2de4"
+  },
+  "grammars/lexer/MMR.g4": {
+    "url": "https://raw.githubusercontent.com/elastic/elasticsearch/v9.6.0/x-pack/plugin/esql/src/main/antlr/lexer/MMR.g4",
+    "sha256": "c83e3a97d86114748a687ad035b5bbb5d400f04ef3b81c4abc667c4b7de14280"
+  },
+  "grammars/lexer/MvExpand.g4": {
+    "url": "https://raw.githubusercontent.com/elastic/elasticsearch/v9.6.0/x-pack/plugin/esql/src/main/antlr/lexer/MvExpand.g4",
+    "sha256": "06985d6a22ca3c0abea65a08ce7bb57737aef0e072410d9567e46c6070663492"
+  },
+  "grammars/lexer/Project.g4": {
+    "url": "https://raw.githubusercontent.com/elastic/elasticsearch/v9.6.0/x-pack/plugin/esql/src/main/antlr/lexer/Project.g4",
+    "sha256": "10e505b00c89a079e24544bf69927bafc8427a34970fefd43961469b454baa90"
+  },
+  "grammars/lexer/Promql.g4": {
+    "url": "https://raw.githubusercontent.com/elastic/elasticsearch/v9.6.0/x-pack/plugin/esql/src/main/antlr/lexer/Promql.g4",
+    "sha256": "ab136dc43e0c0b871abb4ba68c6790d8b029db7db98f5c716a3bf76d4f523820"
+  },
+  "grammars/lexer/Rename.g4": {
+    "url": "https://raw.githubusercontent.com/elastic/elasticsearch/v9.6.0/x-pack/plugin/esql/src/main/antlr/lexer/Rename.g4",
+    "sha256": "ad18bdf9677c269810c51dabde57c040794f6bcd7111cb0c5094cdb34a55c8c4"
+  },
+  "grammars/lexer/Set.g4": {
+    "url": "https://raw.githubusercontent.com/elastic/elasticsearch/v9.6.0/x-pack/plugin/esql/src/main/antlr/lexer/Set.g4",
+    "sha256": "cabf491476c3bba85d2297938534bacbf01931cca7cbecd4040a13ca860e2cd8"
+  },
+  "grammars/lexer/Show.g4": {
+    "url": "https://raw.githubusercontent.com/elastic/elasticsearch/v9.6.0/x-pack/plugin/esql/src/main/antlr/lexer/Show.g4",
+    "sha256": "233f27fb58e12c347944b16d27abed120d26e39689793674200a09282bab47aa"
+  },
+  "grammars/lexer/UnknownCommand.g4": {
+    "url": "https://raw.githubusercontent.com/elastic/elasticsearch/v9.6.0/x-pack/plugin/esql/src/main/antlr/lexer/UnknownCommand.g4",
+    "sha256": "2f24488791581bfa9edc81f5986f772c02daf2d0f71ac5503a8bd088bdff7d96"
+  },
+  "grammars/parser/Expression.g4": {
+    "url": "https://raw.githubusercontent.com/elastic/elasticsearch/v9.6.0/x-pack/plugin/esql/src/main/antlr/parser/Expression.g4",
+    "sha256": "71a3debfcef89f2bb6365c7fb0da4213007fb7c691ed9fc0e9202ffa506ce7ce"
+  },
+  "grammars/parser/Join.g4": {
+    "url": "https://raw.githubusercontent.com/elastic/elasticsearch/v9.6.0/x-pack/plugin/esql/src/main/antlr/parser/Join.g4",
+    "sha256": "d96516047c500b2202e8fc0b99f01d61acfe128b3d8b333767b1c760effc9aa5"
+  },
+  "grammars/parser/Promql.g4": {
+    "url": "https://raw.githubusercontent.com/elastic/elasticsearch/v9.6.0/x-pack/plugin/esql/src/main/antlr/parser/Promql.g4",
+    "sha256": "63bf11e137a0bedc98564f2304f5d95e566b8accc28bbbee28db2385766be0a1"
+  },
+  "LexerConfig.java": {
+    "url": "https://raw.githubusercontent.com/elastic/elasticsearch/v9.6.0/x-pack/plugin/esql/src/main/java/org/elasticsearch/xpack/esql/parser/LexerConfig.java",
+    "sha256": "d59d5dc587f95a339bc227b632d677dfb609009609d68d14f0ec642c00ce6c00"
+  },
+  "ParserConfig.java": {
+    "url": "https://raw.githubusercontent.com/elastic/elasticsearch/v9.6.0/x-pack/plugin/esql/src/main/java/org/elasticsearch/xpack/esql/parser/ParserConfig.java",
+    "sha256": "c82aa98894c3a168274f0f2154176b276dcd32dc8d8052d648f2eb1c9d010d8e"
+  },
+  "antlr.jar": {
+    "url": "https://repo.maven.apache.org/maven2/org/antlr/antlr4/4.13.2/antlr4-4.13.2-complete.jar",
+    "sha256": "eae2dfa119a64327444672aff63e9ec35a20180dc5b8090b7a6ab85125df4d76"
+  },
+  "ecj.jar": {
+    "url": "https://repo.maven.apache.org/maven2/org/eclipse/jdt/ecj/3.40.0/ecj-3.40.0.jar",
+    "sha256": "05cc22a24e7982970f63a405fc6c820bc80b806f27f3c5a6236fc475f8f7152b"
+  }
+}

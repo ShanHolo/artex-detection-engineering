@@ -1,0 +1,93 @@
+{
+  "conversion_scope": "Stock pySigma converters without normalization pipelines. Successful conversion does not imply equivalent behavior. Native queries are maintained separately.",
+  "files": {
+    "AOF-AD-001": {
+      "documents": 1,
+      "schema": "pass",
+      "parse": "pass",
+      "sha256": "271f709fea9eca909709e84a0ae0d1925eacda4a93f1d85c0e85f5a86c97332d",
+      "kusto": {
+        "result": "generated",
+        "queries": [
+          "EventID == 4887 and Requester contains \"\\\\svc_\""
+        ]
+      },
+      "esql": {
+        "result": "generated",
+        "queries": [
+          "from * metadata _id, _index, _version | where EventID==4887 and Requester like \"*\\\\svc_*\""
+        ]
+      }
+    },
+    "AOF-AD-002": {
+      "documents": 1,
+      "schema": "pass",
+      "parse": "pass",
+      "sha256": "91e47e446b9e6917fdf713fb57a73256ddbb342a9a1f6678d77d484c656af2ac",
+      "kusto": {
+        "result": "generated",
+        "queries": [
+          "EventID == 4724 and TargetUserName startswith \"adm.\""
+        ]
+      },
+      "esql": {
+        "result": "generated",
+        "queries": [
+          "from * metadata _id, _index, _version | where EventID==4724 and starts_with(TargetUserName, \"adm.\")"
+        ]
+      }
+    },
+    "AOF-AD-003": {
+      "documents": 1,
+      "schema": "pass",
+      "parse": "pass",
+      "sha256": "5528f27d5f546e05d90c2e90ed06dfbd9f6190c90fbd1a419e369e5b72708158",
+      "kusto": {
+        "result": "generated",
+        "queries": [
+          "EventID == 4662 and Keywords =~ \"0x8010000000000000\" and ObjectServer =~ \"DS\" and AccessMask =~ \"0x100\" and Properties contains \"1131f6aa-9c07-11d1-f79f-00c04fc2dcd2\""
+        ]
+      },
+      "esql": {
+        "result": "generated",
+        "queries": [
+          "from * metadata _id, _index, _version | where EventID==4662 and Keywords==\"0x8010000000000000\" and ObjectServer==\"DS\" and AccessMask==\"0x100\" and Properties like \"*1131f6aa-9c07-11d1-f79f-00c04fc2dcd2*\""
+        ]
+      }
+    },
+    "AOF-COR-001": {
+      "documents": 3,
+      "schema": "pass",
+      "parse": "pass",
+      "sha256": "9f0ab590304e620c585e9ae4fda4ce730ea33363a21c475715255babaccd8cf9",
+      "kusto": {
+        "result": "unsupported or failed",
+        "exception": "NotImplementedError",
+        "reason": "Backend does not support correlation rules."
+      },
+      "esql": {
+        "result": "unsupported or failed",
+        "exception": "NotImplementedError",
+        "reason": "Correlation type 'temporal_ordered' is not supported by backend."
+      }
+    },
+    "AOF-COR-002": {
+      "documents": 3,
+      "schema": "pass",
+      "parse": "pass",
+      "sha256": "7e2ad09a5a6acc5f35ff16158d405bd2819e91cfa9ad36d7771b117f8a133e96",
+      "kusto": {
+        "result": "unsupported or failed",
+        "exception": "NotImplementedError",
+        "reason": "Backend does not support correlation rules."
+      },
+      "esql": {
+        "result": "generated",
+        "queries": [
+          "from * metadata _id, _index, _version | where (Action==\"Detected\") or (Method==\"GET\" and Status==200 and UriStem like \"*/backups/*\" and ends_with(UriStem, \".sql\"))\n| eval event_type=case(Action==\"Detected\", \"aof_cor_002_waf\", Method==\"GET\" and Status==200 and UriStem like \"*/backups/*\" and ends_with(UriStem, \".sql\"), \"aof_cor_002_iis\")\n| eval timebucket=date_trunc(2minutes, @timestamp) | stats event_type_count=count_distinct(event_type) by timebucket, TraceKey, Bucket2m\n| where event_type_count >= 2"
+        ]
+      }
+    }
+  },
+  "unique_documents": 9
+}

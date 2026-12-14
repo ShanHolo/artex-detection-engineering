@@ -251,4 +251,4 @@ For investigation, I mapped the VM activity to [Cloud Administration Command](ht
 
 Thank you to Renzon Cruz for building Mizan Chain and sharing [AIR-DS-2026-001 v1.0.0](https://huggingface.co/datasets/r3nzsec/air-ds-2026-001-artex-mizan-chain) under [CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/). I selected and formatted fields from the simulation logs for the evidence figures. This chapter is part of my independent, not-for-profit learning project.
 
-[Previous · Web Application Detection](../01-web-application-detection/README.md) · [Series index](../README.md) · Next chapter planned for Active Directory detection.
+[Previous · Web Application Detection](../01-web-application-detection/README.md) · [Series index](../README.md) · [Next · Active Directory Detection](../03-active-directory-detection/README.md)

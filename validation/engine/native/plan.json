@@ -1,0 +1,45 @@
+{
+  "status": "plan only, no engine contacted",
+  "kql": {
+    "scenarios": {
+      "AD": 49,
+      "COR-001": 23,
+      "COR-002": 25
+    },
+    "input_rows": {
+      "SecurityEvent": 49,
+      "AADServicePrincipalSignInLogs": 25,
+      "AzureActivity": 26,
+      "AGWFirewallLogs": 27,
+      "MizanIIS_CL": 27
+    },
+    "expected_total_by_query": {
+      "AD-001": 4,
+      "AD-002": 5,
+      "AD-003": 4,
+      "COR-001": 12,
+      "COR-002": 13
+    }
+  },
+  "esql": {
+    "scenarios": {
+      "AD": 52,
+      "COR-001": 23,
+      "COR-002": 25
+    },
+    "input_rows": {
+      "system.security": 52,
+      "azure.signinlogs": 25,
+      "azure.activitylogs": 26,
+      "azure.application_gateway": 27,
+      "iis.access": 27
+    },
+    "expected_total_by_query": {
+      "AD-001": 4,
+      "AD-002": 5,
+      "AD-003": 5,
+      "COR-001": 12,
+      "COR-002": 13
+    }
+  }
+}

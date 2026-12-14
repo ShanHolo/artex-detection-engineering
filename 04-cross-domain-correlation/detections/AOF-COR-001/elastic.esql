@@ -1,0 +1,9 @@
+FROM logs-azure.signinlogs-*, logs-azure.activitylogs-*
+| WHERE (event.dataset == "azure.signinlogs" AND TO_LOWER(azure.signinlogs.category) == "serviceprincipalsigninlogs" AND TO_LOWER(event.outcome) == "success")
+     OR (event.dataset == "azure.activitylogs" AND TO_LOWER(event.action) == "microsoft.compute/virtualmachines/runcommand/action" AND TO_LOWER(event.outcome) IN ("success", "succeeded"))
+| EVAL is_signin = event.dataset == "azure.signinlogs"
+| EVAL TenantKey = TO_LOWER(azure.tenant_id), PrincipalKey = TO_LOWER(CASE(is_signin, azure.signinlogs.properties.service_principal_id, `azure.activitylogs.identity.claims.http://schemas_microsoft_com/identity/claims/objectidentifier`)), Bucket5m = DATE_TRUNC(5 minutes, @timestamp)
+| WHERE TenantKey IS NOT NULL AND TenantKey != "" AND PrincipalKey IS NOT NULL AND PrincipalKey != ""
+| STATS FirstSignIn = MIN(@timestamp) WHERE is_signin == true, LastRun = MAX(@timestamp) WHERE is_signin == false, SignInRows = COUNT(*) WHERE is_signin == true, RunRows = COUNT(*) WHERE is_signin == false BY TenantKey, PrincipalKey, Bucket5m
+| WHERE SignInRows > 0 AND RunRows > 0 AND FirstSignIn < LastRun
+| LIMIT 10000

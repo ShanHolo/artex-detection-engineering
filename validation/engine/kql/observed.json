@@ -1,0 +1,34 @@
+{
+  "engine": "@kusto/language-service-next 12.4.1",
+  "mode": "ParseAndAnalyze with typed empty tables; no execution",
+  "controls": [
+    [
+      "KS142"
+    ],
+    [
+      "KS005"
+    ]
+  ],
+  "queries": {
+    "AOF-AD-001": {
+      "sha256": "fc1242115421d85b15c8739ad3d7f39e3d7ea820dce5022114f40ada0363d453",
+      "diagnostics": []
+    },
+    "AOF-AD-002": {
+      "sha256": "44fae93ed6062cb2c16e644a4f43152fb186b3b06e5da46d24b309451eb46545",
+      "diagnostics": []
+    },
+    "AOF-AD-003": {
+      "sha256": "827fb5e15e643dfb7fa5806f2bc16fb07ea97e9e003342544ed1df133538a1f2",
+      "diagnostics": []
+    },
+    "AOF-COR-001": {
+      "sha256": "a683ade8a75c472475b709100d3ccf2604d67843673e9db55325f1a25dfe59a7",
+      "diagnostics": []
+    },
+    "AOF-COR-002": {
+      "sha256": "df50dae528d27b012f0f4614bde092c54341bd6dae1e6909fec87030b47e0219",
+      "diagnostics": []
+    }
+  }
+}

@@ -1,0 +1,17 @@
+title: Password reset attempt on an admin-prefixed account
+id: 89631776-6cf3-4f99-bb88-6c8cc2c56ea7
+status: experimental
+description: Flags reset attempts for accounts using the local adm. prefix. Confirm privileges, outcome and change approval independently.
+author: ShanHolo
+date: '2026-12-14'
+logsource:
+    product: windows
+    service: security
+detection:
+    selection:
+        EventID: 4724
+        TargetUserName|startswith: 'adm.'
+    condition: selection
+falsepositives:
+    - Authorized administrator password reset
+level: medium

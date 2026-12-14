@@ -1,0 +1,72 @@
+{
+  "date": "2026-12-14",
+  "workflow": "https://github.com/ShanHolo/artex-detection-engineering/actions/runs/49253101794",
+  "job": "https://github.com/ShanHolo/artex-detection-engineering/actions/runs/49253101794/job/151527869762",
+  "revision": "679ba458b112a3e7f450c87fbb6cad4ca6293f4b",
+  "conclusion": "success",
+  "scope": "Generated fixtures only. Native KQL and ES|QL queries. No alert delivery or Sigma translations.",
+  "image_digests": [
+    "docker.elastic.co/elasticsearch/elasticsearch@sha256:af6b869f3145a0f58406a780a6a212e50f54ab52f7eee94b402790d45858cb17",
+    "mcr.microsoft.com/azuredataexplorer/kustainer-linux@sha256:b6942a9cc485b9ef3bc2605b6b377c70ce15370ab7fcad8d792ca61ebbf4c7ed"
+  ],
+  "results": [
+    {
+      "engine": "kql",
+      "expected_total_by_query": {
+        "AD-001": 4,
+        "AD-002": 5,
+        "AD-003": 4,
+        "COR-001": 12,
+        "COR-002": 13
+      },
+      "input_rows": {
+        "AADServicePrincipalSignInLogs": 25,
+        "AGWFirewallLogs": 27,
+        "AzureActivity": 26,
+        "MizanIIS_CL": 27,
+        "SecurityEvent": 49
+      },
+      "observed": {
+        "AD-001": 4,
+        "AD-002": 5,
+        "AD-003": 4,
+        "COR-001": 12,
+        "COR-002": 13
+      },
+      "scenarios": {
+        "AD": 49,
+        "COR-001": 23,
+        "COR-002": 25
+      }
+    },
+    {
+      "engine": "esql",
+      "expected_total_by_query": {
+        "AD-001": 4,
+        "AD-002": 5,
+        "AD-003": 5,
+        "COR-001": 12,
+        "COR-002": 13
+      },
+      "input_rows": {
+        "azure.activitylogs": 26,
+        "azure.application_gateway": 27,
+        "azure.signinlogs": 25,
+        "iis.access": 27,
+        "system.security": 52
+      },
+      "observed": {
+        "AD-001": 4,
+        "AD-002": 5,
+        "AD-003": 5,
+        "COR-001": 12,
+        "COR-002": 13
+      },
+      "scenarios": {
+        "AD": 52,
+        "COR-001": 23,
+        "COR-002": 25
+      }
+    }
+  ]
+}
