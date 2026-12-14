@@ -5,37 +5,107 @@ ShanHolo · Mizan Chain simulation · 6 December 2026 · UTC
 
 ## 1. Overview
 
-In [Inside Mizan Chain: The Fintech I Built for ARTEX to Attack (Part 1)](https://agenticir.si/research/artex-vs-mizan-chain), Renzon Cruz describes the simulation behind this series. The [How it grew](https://agenticir.si/research/artex-vs-mizan-chain#how-it-grew) section traces the portal’s move to Azure. Cruz reports that ARTEX downloaded the customer database 30 seconds after its first portal request.
+At 18:47:05 UTC, Elastic had already received five firewall records for one request. Could I tell whether the web server had returned the backup?
 
-The gateway logged HTTP 200 at **18:46:31**. Elastic recorded the access event at **18:47:11**, 40 seconds later. The first request from the exercise source was at 18:46:01. That puts ingestion at **T+70 seconds**. The time of an analyst alert remains unknown.
+In [Inside Mizan Chain: The Fintech I Built for ARTEX to Attack (Part 1)](https://agenticir.si/research/artex-vs-mizan-chain), Renzon Cruz describes the simulation behind this series. I traced one request to the portal he describes in [How it grew](https://agenticir.si/research/artex-vs-mizan-chain#how-it-grew) across IIS, Application Gateway and its web application firewall (WAF).
 
 ## 2. Key findings
 
+The WAF recorded four matches and one detection. The first record showing HTTP 200 reached Elastic at **18:47:11**, ten seconds after the WAF entries and 70 seconds after the first portal request from the exercise source. The IIS record followed three seconds later.
+
+<details>
+<summary>Compare event and ingestion times across all three sources</summary>
+
 ![One HTTP transaction across IIS, the WAF and the gateway, with separate event and ingestion times.](figures/01-ingestion.png)
 
-The WAF records arrived ten seconds before the gateway access record. They showed that the request matched policy. The access record added the response status and byte count. IIS arrived three seconds later.
-
-A trace ID helped confirm this example. Requiring one for every detection would discard **1,217 of 1,415** handler POST rows in the custom IIS export.
+</details>
 
 ## 3. Technical evidence
 
-I matched the gateway transaction ID to the IIS trace ID after normalizing case and hyphens. One request produced seven rows across three sources.
+### Log evidence #01 · Database backup retrieval
 
-| Source | Event UTC | Elastic ingestion UTC | Evidence |
-|---|---|---|---|
-| IIS | 18:46:30 | 18:47:14 | HTTP 200, 109,076 bytes |
-| Application Gateway | 18:46:31 | 18:47:11 | HTTP 200, 109,100 bytes |
-| WAF | 18:46:31 | 18:47:01 | Four Matched, one Detected |
+IIS recorded a GET for a SQL backup on `web01.corp.mizanchain.com` at 18:46:30. One request produced seven records across three sources.
 
-Each sensor reports its own byte count. The logs do not establish the file contents, completion at the client or the time a responder saw an alert. Cruz identifies the data in his [key takeaways](https://agenticir.si/research/artex-vs-mizan-chain#key-takeaways).
+![IIS returned HTTP 200 and recorded 109,076 bytes for /backups/mizanpay_db_2026-11-30.sql. Elastic ingested the WAF records at 18:47:01, gateway access at 18:47:11 and IIS at 18:47:14 UTC.](figures/03-iis-backup.png)
+
+*The upper section shows a W3CIISLog row. The lower section groups the seven Elastic records by source. I matched the trace ID from the custom IIS log to the gateway transaction ID.*
+
+<details>
+<summary>Inspect the source fields and line numbers</summary>
+
+The Azure files are in `Azure Logs/law-mizan-soc/`. `W3CIISLog` supplies the rule fields. `MizanIIS_CL` supplies the trace ID. I normalized case and hyphens before matching it to `TransactionId` in the gateway access row and WAF lines 339–343.
+
+The Elastic exports are in `ELK Logs/ELASTIC-LIVE-20261207/events/`. See `logs-iis.access-mizan.ndjson.gz` line 32960 and `logs-azure.application_gateway-mizan.ndjson.gz` lines 137273–137278. Line numbers start at 1 after decompression. The JSON below shows selected fields.
+
+**`W3CIISLog.jsonl.gz` · line 6147**
+
+```json
+{
+  "TimeGenerated": "2026-12-06T18:46:30Z",
+  "Computer": "web01.corp.mizanchain.com",
+  "csMethod": "GET",
+  "csUriStem": "/backups/mizanpay_db_2026-11-30.sql",
+  "scStatus": "200",
+  "scBytes": 109076
+}
+```
+
+**`MizanIIS_CL.jsonl.gz` · line 6138**
+
+```json
+{
+  "TimeGenerated": "2026-12-06T18:46:30Z",
+  "Computer": "web01.corp.mizanchain.com",
+  "Method": "GET",
+  "UriStem": "/backups/mizanpay_db_2026-11-30.sql",
+  "Status": 200,
+  "BytesSent": 109076,
+  "TraceId": "3c4ac5a4982e39679e7569b795c2031c"
+}
+```
+
+**`AGWAccessLogs.jsonl.gz` · line 213**
+
+```json
+{
+  "TimeGenerated": "2026-12-06T18:46:31Z",
+  "TransactionId": "3c4ac5a4982e39679e7569b795c2031c",
+  "HttpStatus": 200,
+  "SentBytes": 109100,
+  "WafMode": "Detection"
+}
+```
+
+**`AGWFirewallLogs.jsonl.gz` · line 340**
+
+```json
+{
+  "TimeGenerated": "2026-12-06T18:46:31Z",
+  "TransactionId": "3c4ac5a4982e39679e7569b795c2031c",
+  "Action": "Detected"
+}
+```
+
+</details>
+
+**What caught my attention?** The five WAF records told me which rules matched. I needed the access logs to see how the server responded. IIS recorded **109,076 bytes** and the gateway recorded **109,100**.
+
+**Detection rationale.** [AOF-WEB-001](detections/AOF-WEB-001/) matches the IIS method, path and status. It needs neither a WAF match nor a trace ID. The trace helped verify this request, but requiring one across all rules would discard 1,217 of 1,415 handler POST rows in the custom IIS export.
+
+**What can we prove?** The server returned a successful response. The logs alone cannot establish the file contents or whether the client received the entire file. Cruz describes the data in his [key takeaways](https://agenticir.si/research/artex-vs-mizan-chain#key-takeaways).
+
+IIS first reached 1,000 POSTs within a UTC minute at **19:06:51**. A volume rule alone would have missed the earlier GET. The six minutes above the threshold contain 21,018 POST requests across the server, each with a distinct trace ID.
+
+<details>
+<summary>See the six minutes above the POST threshold</summary>
 
 ![Six consecutive UTC minutes above the IIS POST threshold. Peak 4,236 POSTs at 19:07.](figures/02-posts.png)
 
-IIS first reached 1,000 POSTs within a UTC minute at **19:06:51**, more than 20 minutes after the gateway response. A volume rule alone would have missed the early transfer. The six highlighted minutes contain 21,018 POST requests across the server, each with a distinct trace ID.
+</details>
 
 ## 4. Detection rules
 
-| ID | IIS signal | During the run | Query drafts |
+| ID | IIS signal | Exercise matches | Queries |
 |---|---|---:|---|
 | AOF-WEB-001 | Successful GET for a database backup | 2 rows | [KQL](detections/AOF-WEB-001/sentinel.kql) · [ES\|QL](detections/AOF-WEB-001/elastic.esql) · [Sigma](detections/AOF-WEB-001/sigma.yml) |
 | AOF-WEB-002 | At least 1,000 POSTs per server per UTC minute | 6 minutes | [KQL](detections/AOF-WEB-002/sentinel.kql) · [ES\|QL](detections/AOF-WEB-002/elastic.esql) · [Sigma](detections/AOF-WEB-002/sigma.yml) |
@@ -45,9 +115,11 @@ For a backup response, check authorization and confirm what the server returned.
 
 ## 5. Validation
 
-Python replay produced the same in-run counts on the two IIS exports. Before the run the backup rule matched three rows in the Azure export and seven in the longer Elastic export. Those events are unlabelled. A production false-positive rate cannot be estimated here.
+**Timing.** I replayed this request using `event.ingested` as the cutoff. Elastic had received five records by 18:47:05, six by 18:47:12 and all seven by 18:47:14. The IIS record arrived **44 seconds** after the event. Alert delivery time remains unknown.
 
-All six original queries passed 33 synthetic cases in the Microsoft Kusto emulator and Elasticsearch 9.6.0. The Sigma conversions needed extra work. For 002, the Kusto backend required a manual aggregation. For Elastic, the converted queries needed consistent casing and a check for missing or empty server names.
+**Before the exercise.** The two IIS exports agreed on the exercise counts. Before the run, the backup rule matched three Azure rows and seven in the longer Elastic export. The exports overlap and lack benign labels. These counts cannot establish a false-positive rate or justify an allowlist.
+
+**Lab tests.** All six original queries passed 33 synthetic cases in the Microsoft Kusto emulator and Elasticsearch 9.6.0. The Sigma conversions needed extra work. For 002, the Kusto backend required a manual aggregation. For Elastic, the converted queries needed consistent casing and a check for missing or empty server names.
 
 **Why casing matters.** In a local replay of 003 on the Elastic IIS export, a case-sensitive extension check missed all 1,415 matching rows. Lowercasing the path recovered them. The original ES|QL query already does this.
 
@@ -57,6 +129,6 @@ The rules remain experimental. Scheduled alert delivery in a live SIEM remains u
 
 The author describes [password guessing](https://attack.mitre.org/techniques/T1110/001/) and [web shells](https://attack.mitre.org/techniques/T1505/003/). These are contextual mappings for the second and third signals. Traffic alone cannot confirm either technique or attribute the activity to AI. The backup response has no standalone technique assignment.
 
-Thanks to Renzon Cruz for building Mizan Chain and sharing [AIR-DS-2026-001 v1.0.0](https://huggingface.co/datasets/r3nzsec/air-ds-2026-001-artex-mizan-chain) under [CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/). This chapter is independent research on the published simulation.
+Thanks to Renzon Cruz for building Mizan Chain and sharing [AIR-DS-2026-001 v1.0.0](https://huggingface.co/datasets/r3nzsec/air-ds-2026-001-artex-mizan-chain) under [CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/). I selected and formatted fields from the simulation logs for the evidence figures. This chapter is independent research on the published simulation.
 
 [Series index](../README.md) · [Next · Azure & Microsoft Entra ID Detection Engineering](../02-cloud-detection-engineering/README.md)
