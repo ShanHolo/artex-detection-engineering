@@ -1,0 +1,38 @@
+title: IIS backup response with HTTP status and size context
+id: a8fd67cd-3d40-4488-8fde-d4a10be7a0a3
+related:
+    - id: a6b28517-c82c-466f-b5a3-284abb2a7f00
+      type: derived
+status: experimental
+description: Keep one record per qualifying response. Surface status 200 and 206 separately, retain missing enrichment fields, and check authorization independently.
+author: ShanHolo
+date: '2026-12-14'
+references:
+    - https://www.agenticir.si/research/artex-vs-mizan-chain
+logsource:
+    category: webserver
+    product: iis
+fields:
+    - Computer
+    - s-sitename
+    - c-ip
+    - cs-method
+    - cs-uri-stem
+    - sc-status
+    - sc-bytes
+detection:
+    selection:
+        cs-method: 'GET'
+        sc-status:
+            - 200
+            - 206
+        cs-uri-stem|contains: '/backups/'
+        cs-uri-stem|endswith:
+            - '.sql'
+            - '.bak'
+            - '.sql.gz'
+            - '.sql.zip'
+    condition: selection
+falsepositives:
+    - Authorized restore tests and scheduled exports
+level: high

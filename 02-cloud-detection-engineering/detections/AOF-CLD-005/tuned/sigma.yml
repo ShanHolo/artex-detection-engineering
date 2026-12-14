@@ -1,0 +1,34 @@
+title: Entra Application Certificate or Secret Management With Object Context
+id: 5fa44faa-e03f-4e31-badc-020cbf7644f3
+name: artex_cld_005_tuned_app
+related:
+  - id: 4a8c11dd-ac15-55d4-ba27-a7366ee50a4d
+    type: derived
+status: experimental
+description: Trim outer whitespace from OperationName before matching. Project a unique ApplicationObjectId when present. Retain the audit when it is absent.
+author: ShanHolo
+date: '2026-12-14'
+references:
+  - https://learn.microsoft.com/en-us/azure/azure-monitor/reference/tables/auditlogs
+tags:
+  - attack.t1098.001
+logsource:
+  product: azure
+  service: auditlogs
+detection:
+  selection:
+    NormalizedOperationName:
+      - create application – certificates and secrets management
+      - update application – certificates and secrets management
+    Result: success
+  condition: selection
+fields:
+  - Id
+  - AADTenantId
+  - CorrelationId
+  - ApplicationObjectId
+  - NormalizedOperationName
+  - Result
+falsepositives:
+  - Scheduled certificate renewal and approved application maintenance
+level: medium

@@ -17,6 +17,8 @@ If you try a rule, I’d love to hear what it caught, what it missed or how you 
 
 ## Chapters
 
+[Compare the 13 tuned detections with their original lab results](validation/tuning/README.md)
+
 Chapter 01 starts with the customer portal that Cruz describes in [How it grew](https://agenticir.si/research/artex-vs-mizan-chain#how-it-grew).
 
 | Chapter | Research area | Status |

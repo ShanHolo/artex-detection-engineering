@@ -1,0 +1,295 @@
+{
+  "dataset": {
+    "W3CIISLog": {
+      "after": {
+        "001_http": {},
+        "002_context": [],
+        "002_requests": 0,
+        "002_server_minutes": 0,
+        "003_rows": 0,
+        "003_summaries": 0,
+        "003_summary_sizes": [],
+        "003_unkeyed_rows": 0,
+        "baseline_counts": [
+          0,
+          0,
+          0
+        ]
+      },
+      "before": {
+        "001_http": {
+          "OK": 3
+        },
+        "002_context": [],
+        "002_requests": 0,
+        "002_server_minutes": 0,
+        "003_rows": 0,
+        "003_summaries": 0,
+        "003_summary_sizes": [],
+        "003_unkeyed_rows": 0,
+        "baseline_counts": [
+          3,
+          0,
+          0
+        ]
+      },
+      "exercise": {
+        "001_http": {
+          "OK": 2
+        },
+        "002_context": [
+          {
+            "distinct_nonempty_paths": 1,
+            "distinct_nonempty_sources": 2,
+            "rows": 1682,
+            "utc": "2026-12-06T19:06:00+00:00"
+          },
+          {
+            "distinct_nonempty_paths": 1,
+            "distinct_nonempty_sources": 2,
+            "rows": 4236,
+            "utc": "2026-12-06T19:07:00+00:00"
+          },
+          {
+            "distinct_nonempty_paths": 2,
+            "distinct_nonempty_sources": 2,
+            "rows": 4102,
+            "utc": "2026-12-06T19:08:00+00:00"
+          },
+          {
+            "distinct_nonempty_paths": 2,
+            "distinct_nonempty_sources": 2,
+            "rows": 4209,
+            "utc": "2026-12-06T19:09:00+00:00"
+          },
+          {
+            "distinct_nonempty_paths": 3,
+            "distinct_nonempty_sources": 2,
+            "rows": 4149,
+            "utc": "2026-12-06T19:10:00+00:00"
+          },
+          {
+            "distinct_nonempty_paths": 2,
+            "distinct_nonempty_sources": 2,
+            "rows": 2640,
+            "utc": "2026-12-06T19:11:00+00:00"
+          }
+        ],
+        "002_requests": 21018,
+        "002_server_minutes": 6,
+        "003_rows": 1415,
+        "003_summaries": 25,
+        "003_summary_sizes": [
+          1,
+          1,
+          1,
+          2,
+          3,
+          3,
+          4,
+          5,
+          6,
+          8,
+          8,
+          9,
+          10,
+          11,
+          14,
+          15,
+          16,
+          16,
+          18,
+          19,
+          80,
+          102,
+          111,
+          227,
+          725
+        ],
+        "003_unkeyed_rows": 0,
+        "baseline_counts": [
+          2,
+          6,
+          1415
+        ]
+      }
+    },
+    "comparison": {
+      "001_time_host_path_status_equal": true,
+      "002_host_minute_count_first_last_equal": true,
+      "003_groups_identical_bounds": 22,
+      "003_host_path_window_count_equal": true,
+      "003_nonzero_first_delta_seconds_absolute": [
+        1.0
+      ],
+      "003_nonzero_last_delta_seconds_absolute": [
+        2.0,
+        3.0
+      ]
+    },
+    "digests_verified": 2,
+    "end_exclusive_utc": "2026-12-07T00:05:04+00:00",
+    "iis.access": {
+      "after": {
+        "001_http": {},
+        "002_context": [],
+        "002_requests": 0,
+        "002_server_minutes": 0,
+        "003_rows": 0,
+        "003_summaries": 0,
+        "003_summary_sizes": [],
+        "003_unkeyed_rows": 0,
+        "baseline_counts": [
+          0,
+          0,
+          0
+        ]
+      },
+      "before": {
+        "001_http": {
+          "OK": 7
+        },
+        "002_context": [],
+        "002_requests": 0,
+        "002_server_minutes": 0,
+        "003_rows": 0,
+        "003_summaries": 0,
+        "003_summary_sizes": [],
+        "003_unkeyed_rows": 0,
+        "baseline_counts": [
+          7,
+          0,
+          0
+        ]
+      },
+      "exercise": {
+        "001_http": {
+          "OK": 2
+        },
+        "002_context": [
+          {
+            "distinct_nonempty_paths": 1,
+            "distinct_nonempty_sources": 2,
+            "rows": 1682,
+            "utc": "2026-12-06T19:06:00+00:00"
+          },
+          {
+            "distinct_nonempty_paths": 1,
+            "distinct_nonempty_sources": 2,
+            "rows": 4236,
+            "utc": "2026-12-06T19:07:00+00:00"
+          },
+          {
+            "distinct_nonempty_paths": 2,
+            "distinct_nonempty_sources": 2,
+            "rows": 4102,
+            "utc": "2026-12-06T19:08:00+00:00"
+          },
+          {
+            "distinct_nonempty_paths": 2,
+            "distinct_nonempty_sources": 2,
+            "rows": 4209,
+            "utc": "2026-12-06T19:09:00+00:00"
+          },
+          {
+            "distinct_nonempty_paths": 3,
+            "distinct_nonempty_sources": 2,
+            "rows": 4149,
+            "utc": "2026-12-06T19:10:00+00:00"
+          },
+          {
+            "distinct_nonempty_paths": 2,
+            "distinct_nonempty_sources": 2,
+            "rows": 2640,
+            "utc": "2026-12-06T19:11:00+00:00"
+          }
+        ],
+        "002_requests": 21018,
+        "002_server_minutes": 6,
+        "003_rows": 1415,
+        "003_summaries": 25,
+        "003_summary_sizes": [
+          1,
+          1,
+          1,
+          2,
+          3,
+          3,
+          4,
+          5,
+          6,
+          8,
+          8,
+          9,
+          10,
+          11,
+          14,
+          15,
+          16,
+          16,
+          18,
+          19,
+          80,
+          102,
+          111,
+          227,
+          725
+        ],
+        "003_unkeyed_rows": 0,
+        "baseline_counts": [
+          2,
+          6,
+          1415
+        ]
+      }
+    },
+    "start_inclusive_utc": "2026-12-06T18:46:01+00:00"
+  },
+  "scope": "Offline Sigma selection model and static native query contracts. No SIEM execution.",
+  "sha256": {
+    "AOF-WEB-001/elastic.esql": "f44d4a4234044f26697b5ac6002f6add1f87eeb3820698389978545f25c5b8fe",
+    "AOF-WEB-001/sentinel.kql": "6e16c6ed5682bbad19367f3c09d880b678401f03bf6a67a3632da7194596574a",
+    "AOF-WEB-001/sigma.yml": "684596707b2edd61493ac426d63a236bba17c16716be74ebd3c3ac93c5412e28",
+    "AOF-WEB-002/elastic.esql": "ae6e6a0c876b5fa59f52e8e3a712d6fa46f994ef6a450110949bf1973b2b7d28",
+    "AOF-WEB-002/sentinel.kql": "e25058e0abfc6b6090fe82590402c4c6127716ebd4e527dda4c76034f38cd867",
+    "AOF-WEB-002/sigma.yml": "4259b12fb93ad3f0e1a2bb7cad31a5c156d2ee0e4315900c9f22a8767704912b",
+    "AOF-WEB-003/elastic.esql": "8031ae0b4b1ba28835773f115463e93ffc01fe94bb702dacbc64e40e23c67f7b",
+    "AOF-WEB-003/sentinel.kql": "cc9a1ff4a77213b41013a10a70c8e39395ab9ec481813ff6b34128ddd1ef904a",
+    "AOF-WEB-003/sigma.yml": "1fbc0a860f8690c40d080382b6935fcfed3523b5db22aac2b819ed8ce87076a9"
+  },
+  "synthetic": {
+    "authorized_controls": [
+      {
+        "control": "restore_approved",
+        "matches": true
+      },
+      {
+        "control": "partial_approved",
+        "matches": true
+      },
+      {
+        "control": "suffix_wrong",
+        "matches": false
+      },
+      {
+        "control": "load_test",
+        "matches": true
+      },
+      {
+        "control": "below",
+        "matches": false
+      },
+      {
+        "control": "handler_authorized",
+        "matches": true
+      },
+      {
+        "control": "ordinary_website",
+        "matches": false
+      }
+    ],
+    "authorized_controls_matching": 4,
+    "passed": 27,
+    "scenarios": 27
+  }
+}

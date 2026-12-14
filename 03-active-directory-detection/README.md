@@ -179,6 +179,22 @@ Selected Azure fields
 
 ## 4. Detection rules
 
+### Tuned rules · Experimental
+
+The counts below come from offline replay, including the documented post-processing. The tuned queries passed static checks. Native engine results in section 5 apply to the original queries only.
+
+| Rule | Review output | Change | Tuned queries |
+|---|---:|---|---|
+| AOF-AD-001 | 4 requests | Group eight audit records by issuing host, request, requester and serial. Keep record IDs. | [KQL](detections/AOF-AD-001/tuned/sentinel.kql) · [ES\|QL](detections/AOF-AD-001/tuned/elastic.esql) · [Sigma](detections/AOF-AD-001/tuned/sigma.yml) |
+| AOF-AD-002 | 1 attempt | Keep each 4724 and its outcome. Test an optional 4738 association separately. | [KQL](detections/AOF-AD-002/tuned/sentinel.kql) · [ES\|QL](detections/AOF-AD-002/tuned/elastic.esql) · [Sigma](detections/AOF-AD-002/tuned/sigma.yml) |
+| AOF-AD-003 | 2 subjects | Group three failed checks by controller and subject. Preserve the account ending in $. | [KQL](detections/AOF-AD-003/tuned/sentinel.kql) · [ES\|QL](detections/AOF-AD-003/tuned/elastic.esql) · [Sigma](detections/AOF-AD-003/tuned/sigma.yml) |
+
+[Active Directory tests and limits](../validation/tuning/ch03/README.md) · [Validation overview](../validation/tuning/README.md)
+
+The 4738 context check runs separately. The queries keep each reset attempt even without a match.
+
+### Original queries · Lab reference
+
 | ID | Signal | Exercise matches | Queries |
 |---|---|---:|---|
 | AOF-AD-001 | Certificate issuance for a local service account prefix | 8 rows | [KQL](detections/AOF-AD-001/sentinel.kql) · [ES\|QL](detections/AOF-AD-001/elastic.esql) · [Sigma](detections/AOF-AD-001/sigma.yml) |

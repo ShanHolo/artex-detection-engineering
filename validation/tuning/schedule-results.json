@@ -1,0 +1,107 @@
+{
+  "synthetic_checks": 9,
+  "replay": {
+    "rule": "AOF-CLD-001",
+    "source": "Elastic",
+    "sha256": "420317e23aa23f852b5e8871be271fc00a48068653b89fb9c9fbb14fa18ffaa7",
+    "start": "2026-12-06T18:46:01Z",
+    "end_exclusive": "2026-12-07T00:05:04Z",
+    "records": 344,
+    "max_delay_ms": 1015441,
+    "period_seconds": 300,
+    "whole_second_offsets": 300,
+    "window_minutes": {
+      "5": {
+        "unique_range": [
+          0,
+          20
+        ],
+        "raw_range": [
+          0,
+          20
+        ],
+        "aligned_unique": 0,
+        "aligned_raw": 0,
+        "aligned_repeats": 0
+      },
+      "10": {
+        "unique_range": [
+          106,
+          135
+        ],
+        "raw_range": [
+          113,
+          141
+        ],
+        "aligned_unique": 117,
+        "aligned_raw": 117,
+        "aligned_repeats": 0
+      },
+      "15": {
+        "unique_range": [
+          277,
+          311
+        ],
+        "raw_range": [
+          407,
+          429
+        ],
+        "aligned_unique": 311,
+        "aligned_raw": 428,
+        "aligned_repeats": 117
+      },
+      "20": {
+        "unique_range": [
+          340,
+          344
+        ],
+        "raw_range": [
+          749,
+          773
+        ],
+        "aligned_unique": 344,
+        "aligned_raw": 772,
+        "aligned_repeats": 428
+      },
+      "21": {
+        "unique_range": [
+          342,
+          344
+        ],
+        "raw_range": [
+          815,
+          841
+        ],
+        "aligned_unique": 344,
+        "aligned_raw": 832,
+        "aligned_repeats": 488
+      },
+      "22": {
+        "unique_range": [
+          344,
+          344
+        ],
+        "raw_range": [
+          883,
+          917
+        ],
+        "aligned_unique": 344,
+        "aligned_raw": 899,
+        "aligned_repeats": 555
+      },
+      "25": {
+        "unique_range": [
+          344,
+          344
+        ],
+        "raw_range": [
+          1093,
+          1117
+        ],
+        "aligned_unique": 344,
+        "aligned_raw": 1116,
+        "aligned_repeats": 772
+      }
+    }
+  }
+}

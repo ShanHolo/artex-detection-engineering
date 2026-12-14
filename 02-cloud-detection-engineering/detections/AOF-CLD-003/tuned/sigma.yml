@@ -1,0 +1,37 @@
+title: Azure Storage listing activity by operation type
+id: 955bf4f9-cf14-4e19-86e3-4c5973849791
+related:
+- id: d44667c2-b646-565e-b123-53c315dfd421
+  type: derived
+status: experimental
+description: Select successful storage listing operations. Retain the original action to distinguish account
+  SAS, service SAS and key listing. Never export response contents. This record cannot establish subsequent
+  use.
+author: ShanHolo
+date: '2026-12-14'
+references:
+- https://learn.microsoft.com/en-us/azure/azure-monitor/reference/tables/azureactivity
+logsource:
+  product: azure
+  service: activitylogs
+detection:
+  selection:
+    OperationNameValue:
+    - microsoft.storage/storageaccounts/listaccountsas/action
+    - microsoft.storage/storageaccounts/listservicesas/action
+    - microsoft.storage/storageaccounts/listkeys/action
+    ActivityStatusValue:
+    - success
+    - succeeded
+  condition: selection
+fields:
+- TimeGenerated
+- EventDataId
+- SubscriptionId
+- _ResourceId
+- CorrelationId
+- OperationNameValue
+- ActivityStatusValue
+falsepositives:
+- Scheduled automation and approved storage administration
+level: medium

@@ -1,0 +1,165 @@
+{
+  "scope": "Python replay of tuned semantics. Native and Sigma checks are separate.",
+  "synthetic": {
+    "001": {
+      "scenarios": 26,
+      "source_shapes": 2,
+      "matched_cases": 13,
+      "benign_cases": 3,
+      "benign_matches": [
+        "approved_maintenance"
+      ],
+      "added_cases": [
+        "tie_and_prior_run_excluded",
+        "multiple_signins_no_fanout",
+        "same_service_second_tenant"
+      ]
+    },
+    "002": {
+      "scenarios": 28,
+      "source_shapes": 2,
+      "matched_cases": 14,
+      "benign_cases": 3,
+      "benign_matches": [
+        "approved_archive_check"
+      ],
+      "added_cases": [
+        "two_waf_rows_one_second",
+        "one_ms_over_second_boundary",
+        "multiple_iis_rows_preserved"
+      ]
+    },
+    "extra_late_arrival_control": "Passed. One valid key still missing at +10 minutes."
+  },
+  "dataset": {
+    "verified_files": 8,
+    "start_inclusive": "2026-12-06T18:46:01.000Z",
+    "end_exclusive": "2026-12-07T00:05:04.000Z",
+    "001": {
+      "Azure": {
+        "before_groups": 0,
+        "run_groups": 22,
+        "run_rows_in_groups": 174,
+        "runs_after_signin": 134,
+        "excluded_at_or_before_signin": 40,
+        "after_groups": 0
+      },
+      "Elastic": {
+        "before_groups": 0,
+        "run_groups": 22,
+        "run_rows_in_groups": 174,
+        "runs_after_signin": 134,
+        "excluded_at_or_before_signin": 40,
+        "snapshots": [
+          {
+            "wait_minutes": 0,
+            "keys": 0,
+            "new_keys": 0,
+            "existing_keys_revisited": 0,
+            "changed_existing": 0,
+            "complete_keys": 0,
+            "runs_after_signin": 0
+          },
+          {
+            "wait_minutes": 5,
+            "keys": 18,
+            "new_keys": 18,
+            "existing_keys_revisited": 0,
+            "changed_existing": 0,
+            "complete_keys": 1,
+            "runs_after_signin": 47
+          },
+          {
+            "wait_minutes": 10,
+            "keys": 22,
+            "new_keys": 4,
+            "existing_keys_revisited": 18,
+            "changed_existing": 17,
+            "complete_keys": 10,
+            "runs_after_signin": 118
+          },
+          {
+            "wait_minutes": 15,
+            "keys": 22,
+            "new_keys": 0,
+            "existing_keys_revisited": 22,
+            "changed_existing": 12,
+            "complete_keys": 22,
+            "runs_after_signin": 134
+          }
+        ],
+        "all_input_delay_from_close_seconds_min_max": [
+          279.0,
+          878.0
+        ],
+        "last_input_utc": "2026-12-07T00:16:43.000Z",
+        "groups_with_inputs_after_exercise": 3,
+        "after_groups": 0
+      },
+      "same_exercise_keys_counts_and_times": true
+    },
+    "002": {
+      "Azure": {
+        "before_groups": 1,
+        "run_groups": 2,
+        "waf_rows_all": 3008,
+        "waf_seconds_all": 3008,
+        "waf_rows_in_groups": 2,
+        "waf_seconds_in_groups": 2,
+        "iis_before_waf": 1,
+        "after_groups": 0
+      },
+      "Elastic": {
+        "before_groups": 2,
+        "run_groups": 2,
+        "waf_rows_all": 3013,
+        "waf_seconds_all": 3008,
+        "waf_rows_in_groups": 2,
+        "waf_seconds_in_groups": 2,
+        "iis_before_waf": 1,
+        "snapshots": [
+          {
+            "wait_minutes": 0,
+            "keys": 2,
+            "new_keys": 2,
+            "existing_keys_revisited": 0,
+            "changed_existing": 0,
+            "complete_keys": 2
+          },
+          {
+            "wait_minutes": 5,
+            "keys": 2,
+            "new_keys": 0,
+            "existing_keys_revisited": 2,
+            "changed_existing": 0,
+            "complete_keys": 2
+          },
+          {
+            "wait_minutes": 10,
+            "keys": 2,
+            "new_keys": 0,
+            "existing_keys_revisited": 2,
+            "changed_existing": 0,
+            "complete_keys": 2
+          },
+          {
+            "wait_minutes": 15,
+            "keys": 2,
+            "new_keys": 0,
+            "existing_keys_revisited": 2,
+            "changed_existing": 0,
+            "complete_keys": 2
+          }
+        ],
+        "all_input_delay_from_close_seconds_min_max": [
+          -57.0,
+          -46.0
+        ],
+        "last_input_utc": "2026-12-06T19:51:03.000Z",
+        "groups_with_inputs_after_exercise": 0,
+        "after_groups": 0
+      },
+      "same_exercise_keys_counts_and_times": true
+    }
+  }
+}

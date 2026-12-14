@@ -1,0 +1,65 @@
+title: Failed Azure VM Run Command with review context
+id: 909fe25a-a7be-4062-9748-04d7c746d608
+related:
+- id: ac23b28b-5293-51f2-88a4-b3305bdc0ebe
+  type: derived
+status: experimental
+description: Base selection for the tuned rule. Require nonempty normalized subscription and VM IDs and derive
+  MinuteUTC before counting. Preserve rows without a caller.
+author: ShanHolo
+date: '2026-12-14'
+references:
+- https://learn.microsoft.com/en-us/azure/azure-monitor/reference/tables/azureactivity
+name: aof_cld_002_failure_tuned
+tags:
+- attack.t1651
+logsource:
+  product: azure
+  service: activitylogs
+detection:
+  selection:
+    OperationNameValue: microsoft.compute/virtualmachines/runcommand/action
+    ActivityStatusValue:
+    - failure
+    - failed
+  condition: selection
+fields:
+- TimeGenerated
+- EventDataId
+- SubscriptionId
+- _ResourceId
+- CorrelationId
+- OperationNameValue
+- ActivityStatusValue
+falsepositives:
+- Parallel maintenance and orchestration conflicts
+level: informational
+---
+title: Azure Run Command failures across distinct VMs in one UTC minute
+id: 437ff755-d3dc-4316-822c-38ee21f3b4b1
+related:
+- id: c86b1063-9745-5fa1-9498-57b7e85d6f26
+  type: derived
+status: experimental
+description: Count distinct VM resource IDs in one subscription and fixed UTC minute. Keep the failed row count
+  and tenant-scoped caller samples as enrichment outside the grouping key.
+author: ShanHolo
+date: '2026-12-14'
+references:
+- https://learn.microsoft.com/en-us/azure/azure-monitor/reference/tables/azureactivity
+tags:
+- attack.t1651
+correlation:
+  type: value_count
+  rules:
+  - aof_cld_002_failure_tuned
+  group-by:
+  - SubscriptionId
+  - MinuteUTC
+  timespan: 1m
+  condition:
+    field: _ResourceId
+    gte: 2
+falsepositives:
+- Parallel maintenance and orchestration conflicts
+level: medium

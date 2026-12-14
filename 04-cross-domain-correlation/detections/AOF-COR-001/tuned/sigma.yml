@@ -1,0 +1,72 @@
+title: Tuned Successful Entra Service Principal Sign-in for Correlation
+id: d0e4c29a-1bb6-490a-bf02-ed3934f8544c
+related:
+    - id: e9b4e306-7008-4798-b483-332eece072ae
+      type: derived
+name: aof_cor_001_tuned_signin
+status: experimental
+description: Normalize tenant and principal object IDs and derive Bucket5m before correlation. Discard missing keys.
+author: ShanHolo
+date: '2026-12-14'
+logsource:
+    product: azure
+    service: signinlogs
+detection:
+    selection:
+        Category: ServicePrincipalSignInLogs
+        ResultType: '0'
+    condition: selection
+falsepositives:
+    - Scheduled automation
+level: informational
+---
+title: Tuned Successful Azure Run Command for Identity Correlation
+id: fe62980c-6616-452a-8b01-a7b478feb22f
+related:
+    - id: a353e21c-c4fa-4a46-8dfd-d5bb1ae7cc0a
+      type: derived
+name: aof_cor_001_tuned_run
+status: experimental
+description: Map caller tenant and object identifier to the same fields as the Entra sign-in. Derive Bucket5m before correlation.
+author: ShanHolo
+date: '2026-12-14'
+tags:
+    - attack.t1651
+logsource:
+    product: azure
+    service: activitylogs
+detection:
+    selection:
+        OperationNameValue: microsoft.compute/virtualmachines/runcommand/action
+        ActivityStatusValue:
+            - success
+            - succeeded
+    condition: selection
+falsepositives:
+    - Approved VM maintenance
+level: informational
+---
+title: Tuned Entra Service Principal Sign-in Followed by Azure VM Run Command
+id: 9fc782bf-3e30-4df4-b856-6f4b02cb8ae3
+related:
+    - id: 98a0a9ce-3d51-49bd-a046-25c4164be4d9
+      type: derived
+status: experimental
+description: Require a strictly earlier sign-in in the same fixed UTC bucket. Upsert by the three keys. Count only later run rows in a downstream aggregation and replay late inputs.
+author: ShanHolo
+date: '2026-12-14'
+tags:
+    - attack.t1651
+correlation:
+    type: temporal_ordered
+    rules:
+        - aof_cor_001_tuned_signin
+        - aof_cor_001_tuned_run
+    group-by:
+        - TenantKey
+        - PrincipalKey
+        - Bucket5m
+    timespan: 5m
+falsepositives:
+    - Authorized deployment automation
+level: medium

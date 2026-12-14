@@ -1,0 +1,16 @@
+AzureActivity
+| where OperationNameValue =~ "microsoft.compute/virtualmachines/runcommand/action"
+| where ActivityStatusValue in~ ("failure", "failed")
+| extend SubKey = tolower(trim(" +", SubscriptionId)), VMKey = tolower(trim(" +", _ResourceId))
+| where isnotempty(SubKey) and isnotempty(VMKey)
+| extend ClaimsBag = parse_json(tostring(Claims_d))
+| extend TenantKey = tolower(tostring(ClaimsBag["http://schemas.microsoft.com/identity/claims/tenantid"])),
+         CallerObjectKey = tolower(tostring(ClaimsBag["http://schemas.microsoft.com/identity/claims/objectidentifier"]))
+| extend CallerKey = iff(isnotempty(TenantKey) and isnotempty(CallerObjectKey), strcat(TenantKey, "/", CallerObjectKey), "")
+| summarize RowsPerVM = count(), KnownPerVM = countif(isnotempty(CallerKey)), CallerSample = take_anyif(CallerKey, isnotempty(CallerKey))
+    by SubKey, MinuteUTC = bin(TimeGenerated, 1m), VMKey
+| summarize VMCount = count(), FailureRows = sum(RowsPerVM), KnownCallerRows = sum(KnownPerVM),
+            CallerExamples = make_set_if(CallerSample, isnotempty(CallerSample))
+    by SubKey, MinuteUTC
+| where VMCount >= 2
+| project TimeGenerated = MinuteUTC, SubKey, VMCount, FailureRows, KnownCallerRows, CallerExamples

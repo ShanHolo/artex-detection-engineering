@@ -1,0 +1,8 @@
+W3CIISLog
+| where csMethod =~ "POST" and isnotempty(Computer)
+| summarize Requests = count(), FirstEvent = min(TimeGenerated), LastEvent = max(TimeGenerated),
+            PathExamples = make_set_if(csUriStem, isnotempty(csUriStem), 8),
+            SourceExamples = make_set_if(cIP, isnotempty(cIP), 8)
+            by Computer, MinuteUTC = bin(TimeGenerated, 1m)
+| where Requests >= 1000
+| project TimeGenerated = MinuteUTC, Computer, Requests, FirstEvent, LastEvent, PathExamples, SourceExamples

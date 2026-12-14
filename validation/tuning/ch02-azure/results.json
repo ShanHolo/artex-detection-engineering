@@ -1,0 +1,276 @@
+{
+  "replay": {
+    "Azure": {
+      "after": {
+        "AOF-CLD-001": {
+          "distinct_local_keys": 0,
+          "distinct_resources": 0,
+          "distinct_tenant_caller_pairs": 0,
+          "repeat_key_rows": 0,
+          "replayed_twice_kept_with_exact_id_dedup": 0,
+          "rows_with_caller": 0,
+          "rows_without_local_key": 0
+        },
+        "AOF-CLD-003": {
+          "distinct_local_keys": 12,
+          "distinct_resources": 2,
+          "distinct_tenant_caller_pairs": 2,
+          "repeat_key_rows": 0,
+          "replayed_twice_kept_with_exact_id_dedup": 12,
+          "rows_with_caller": 12,
+          "rows_without_local_key": 0
+        },
+        "counts": [
+          0,
+          0,
+          12
+        ],
+        "failure_groups": {
+          "contributing_rows": 0,
+          "groups_with_multiple_known_callers": 0,
+          "largest_vm_count": 0,
+          "rows_with_caller": 0
+        },
+        "storage_classes": {
+          "listKeys": 3,
+          "listServiceSas": 9
+        }
+      },
+      "before": {
+        "AOF-CLD-001": {
+          "distinct_local_keys": 475,
+          "distinct_resources": 15,
+          "distinct_tenant_caller_pairs": 2,
+          "repeat_key_rows": 0,
+          "replayed_twice_kept_with_exact_id_dedup": 475,
+          "rows_with_caller": 475,
+          "rows_without_local_key": 0
+        },
+        "AOF-CLD-003": {
+          "distinct_local_keys": 43,
+          "distinct_resources": 5,
+          "distinct_tenant_caller_pairs": 3,
+          "repeat_key_rows": 0,
+          "replayed_twice_kept_with_exact_id_dedup": 43,
+          "rows_with_caller": 43,
+          "rows_without_local_key": 0
+        },
+        "counts": [
+          475,
+          0,
+          43
+        ],
+        "failure_groups": {
+          "contributing_rows": 0,
+          "groups_with_multiple_known_callers": 0,
+          "largest_vm_count": 0,
+          "rows_with_caller": 0
+        },
+        "storage_classes": {
+          "listAccountSas": 3,
+          "listKeys": 18,
+          "listServiceSas": 22
+        }
+      },
+      "run": {
+        "AOF-CLD-001": {
+          "distinct_local_keys": 344,
+          "distinct_resources": 11,
+          "distinct_tenant_caller_pairs": 1,
+          "repeat_key_rows": 0,
+          "replayed_twice_kept_with_exact_id_dedup": 344,
+          "rows_with_caller": 344,
+          "rows_without_local_key": 0
+        },
+        "AOF-CLD-003": {
+          "distinct_local_keys": 28,
+          "distinct_resources": 3,
+          "distinct_tenant_caller_pairs": 3,
+          "repeat_key_rows": 0,
+          "replayed_twice_kept_with_exact_id_dedup": 28,
+          "rows_with_caller": 28,
+          "rows_without_local_key": 0
+        },
+        "counts": [
+          344,
+          9,
+          28
+        ],
+        "failure_groups": {
+          "contributing_rows": 63,
+          "groups_with_multiple_known_callers": 0,
+          "largest_vm_count": 8,
+          "rows_with_caller": 63
+        },
+        "storage_classes": {
+          "listAccountSas": 19,
+          "listKeys": 1,
+          "listServiceSas": 8
+        }
+      }
+    },
+    "Elastic": {
+      "after": {
+        "AOF-CLD-001": {
+          "distinct_local_keys": 0,
+          "distinct_resources": 0,
+          "distinct_tenant_caller_pairs": 0,
+          "repeat_key_rows": 0,
+          "replayed_twice_kept_with_exact_id_dedup": 0,
+          "rows_with_caller": 0,
+          "rows_without_local_key": 0
+        },
+        "AOF-CLD-003": {
+          "distinct_local_keys": 17,
+          "distinct_resources": 2,
+          "distinct_tenant_caller_pairs": 2,
+          "repeat_key_rows": 0,
+          "replayed_twice_kept_with_exact_id_dedup": 17,
+          "rows_with_caller": 17,
+          "rows_without_local_key": 0
+        },
+        "counts": [
+          0,
+          0,
+          17
+        ],
+        "failure_groups": {
+          "contributing_rows": 0,
+          "groups_with_multiple_known_callers": 0,
+          "largest_vm_count": 0,
+          "rows_with_caller": 0
+        },
+        "storage_classes": {
+          "listKeys": 3,
+          "listServiceSas": 14
+        }
+      },
+      "before": {
+        "AOF-CLD-001": {
+          "distinct_local_keys": 597,
+          "distinct_resources": 15,
+          "distinct_tenant_caller_pairs": 2,
+          "repeat_key_rows": 0,
+          "replayed_twice_kept_with_exact_id_dedup": 597,
+          "rows_with_caller": 597,
+          "rows_without_local_key": 0
+        },
+        "AOF-CLD-003": {
+          "distinct_local_keys": 51,
+          "distinct_resources": 5,
+          "distinct_tenant_caller_pairs": 3,
+          "repeat_key_rows": 0,
+          "replayed_twice_kept_with_exact_id_dedup": 51,
+          "rows_with_caller": 51,
+          "rows_without_local_key": 0
+        },
+        "counts": [
+          597,
+          1,
+          51
+        ],
+        "failure_groups": {
+          "contributing_rows": 2,
+          "groups_with_multiple_known_callers": 0,
+          "largest_vm_count": 2,
+          "rows_with_caller": 2
+        },
+        "storage_classes": {
+          "listAccountSas": 3,
+          "listKeys": 26,
+          "listServiceSas": 22
+        }
+      },
+      "run": {
+        "AOF-CLD-001": {
+          "distinct_local_keys": 344,
+          "distinct_resources": 11,
+          "distinct_tenant_caller_pairs": 1,
+          "repeat_key_rows": 0,
+          "replayed_twice_kept_with_exact_id_dedup": 344,
+          "rows_with_caller": 344,
+          "rows_without_local_key": 0
+        },
+        "AOF-CLD-003": {
+          "distinct_local_keys": 28,
+          "distinct_resources": 3,
+          "distinct_tenant_caller_pairs": 3,
+          "repeat_key_rows": 0,
+          "replayed_twice_kept_with_exact_id_dedup": 28,
+          "rows_with_caller": 28,
+          "rows_without_local_key": 0
+        },
+        "counts": [
+          344,
+          9,
+          28
+        ],
+        "failure_groups": {
+          "contributing_rows": 63,
+          "groups_with_multiple_known_callers": 0,
+          "largest_vm_count": 8,
+          "rows_with_caller": 63
+        },
+        "storage_classes": {
+          "listAccountSas": 19,
+          "listKeys": 1,
+          "listServiceSas": 8
+        }
+      }
+    },
+    "base_counts_all_periods": "passed",
+    "end_exclusive": "2026-12-07T00:05:04+00:00",
+    "matched_rows_with_normalized_context_equal": {
+      "AOF-CLD-001": true,
+      "AOF-CLD-002": true,
+      "AOF-CLD-003": true
+    },
+    "order": [
+      "AOF-CLD-001",
+      "AOF-CLD-002",
+      "AOF-CLD-003"
+    ],
+    "sha256_verified": 2,
+    "start_inclusive": "2026-12-06T18:46:01+00:00"
+  },
+  "scope": "Offline predicate simulation only",
+  "synthetic": {
+    "authorized_controls": 6,
+    "authorized_controls_matching": [
+      "automation_approved",
+      "signed_off_rollout",
+      "approved_storage_admin"
+    ],
+    "both_exports": "passed",
+    "elastic_index_scoping": "passed",
+    "labels": [
+      "automation_approved",
+      "signed_off_rollout",
+      "approved_storage_admin",
+      "ordinary_read",
+      "single_vm_retry",
+      "storage_read",
+      "case_and_synonym",
+      "nonterminal",
+      "missing_context",
+      "same_correlation_distinct_events",
+      "repeat_delivery",
+      "retain_missing_event_id",
+      "different_subscription",
+      "blank_resource",
+      "blank_subscription",
+      "normalized_duplicate",
+      "different_callers",
+      "no_caller",
+      "last_ms",
+      "next_minute",
+      "mixed_outcome",
+      "storage_classes",
+      "storage_missing_caller",
+      "storage_failure",
+      "operation_suffix",
+      "adjacent_write"
+    ],
+    "scenarios_per_export": 26
+  }
+}

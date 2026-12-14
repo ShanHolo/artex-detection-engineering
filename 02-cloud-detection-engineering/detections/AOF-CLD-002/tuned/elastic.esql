@@ -1,0 +1,12 @@
+FROM logs-azure.activitylogs-*
+| WHERE TO_LOWER(event.action) == "microsoft.compute/virtualmachines/runcommand/action"
+| WHERE TO_LOWER(event.outcome) IN ("failure", "failed")
+| EVAL SubKey = TO_LOWER(TRIM(azure.subscription_id)), VMKey = TO_LOWER(TRIM(azure.resource.id))
+| WHERE SubKey IS NOT NULL AND SubKey != "" AND VMKey IS NOT NULL AND VMKey != ""
+| EVAL TenantKey = TO_LOWER(azure.tenant_id), CallerObjectKey = TO_LOWER(`azure.activitylogs.identity.claims.http://schemas_microsoft_com/identity/claims/objectidentifier`)
+| EVAL CallerKey = CASE(COALESCE(TenantKey, "") != "" AND COALESCE(CallerObjectKey, "") != "", CONCAT(TenantKey, "/", CallerObjectKey), null)
+| STATS RowsPerVM = COUNT(*), KnownPerVM = COUNT(CallerKey), CallerSet = VALUES(CallerKey) BY SubKey, MinuteUTC = DATE_TRUNC(1 minute, @timestamp), VMKey
+| EVAL CallerSample = MV_FIRST(CallerSet)
+| STATS VMCount = COUNT(*), FailureRows = SUM(RowsPerVM), KnownCallerRows = SUM(KnownPerVM), CallerExamples = VALUES(CallerSample) BY SubKey, MinuteUTC
+| WHERE VMCount >= 2
+| LIMIT 10000

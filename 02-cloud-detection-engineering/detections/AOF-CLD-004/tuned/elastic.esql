@@ -1,0 +1,6 @@
+FROM logs-azure.auditlogs-* METADATA _id
+| WHERE TO_LOWER(event.outcome) == "success"
+| WHERE TO_LOWER(event.action) IN ("add member to role", "add member to role outside of pim (permanent)")
+| EVAL Stage = CASE(TO_LOWER(event.action) == "add member to role", "needs_template_check", "notice")
+| KEEP _id, @timestamp, azure.auditlogs.Id, azure.auditlogs.AADTenantId, azure.auditlogs.CorrelationId, event.action, event.outcome, Stage
+| LIMIT 10000

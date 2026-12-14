@@ -1,0 +1,35 @@
+title: IIS handler POST for five-minute investigation summaries
+id: 47d6d328-642e-46b6-8ad1-82bebbb09467
+related:
+    - id: 86bcbf69-88a5-43d2-8b10-a742738ba5d6
+      type: derived
+status: experimental
+description: Preserve all matching events. After selection group by exact host, exact path and UTC five-minute start. Keep unmatched host identities as individual events. Preserve the count and time span.
+author: ShanHolo
+date: '2026-12-14'
+references:
+    - https://www.agenticir.si/research/artex-vs-mizan-chain
+tags:
+    - attack.persistence
+    - attack.t1505.003
+logsource:
+    category: webserver
+    product: iis
+fields:
+    - Computer
+    - cs-uri-stem
+    - cs-method
+    - sc-status
+detection:
+    selection:
+        cs-method: 'POST'
+        sc-status:
+            - 200
+        cs-uri-stem|contains: '/uploads/'
+        cs-uri-stem|endswith:
+            - '.ashx'
+            - '.aspx'
+    condition: selection
+falsepositives:
+    - Approved applications that place server-side handlers in an uploads directory
+level: high

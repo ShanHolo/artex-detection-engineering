@@ -1,0 +1,210 @@
+{
+  "synthetic": {
+    "passed_cases": 34,
+    "evaluations": 68,
+    "by_rule": {
+      "AOF-AD-001": 13,
+      "AOF-AD-002": 10,
+      "AOF-AD-003": 11
+    },
+    "input_schemas": [
+      "Azure SecurityEvent",
+      "Elastic system.security"
+    ],
+    "checks": [
+      "authorized renewal remains visible",
+      "receipt alone",
+      "unmatched requester",
+      "case normalization",
+      "missing certificate serial",
+      "missing certificate dc",
+      "missing certificate record",
+      "missing certificate request",
+      "conflicting serial",
+      "conflicting request",
+      "conflicting requester",
+      "conflicting dc",
+      "repeated audit ID",
+      "approved reset remains visible",
+      "ordinary target",
+      "unknown status, no SID",
+      "actor mismatch",
+      "context at -1 ms",
+      "context at 0 ms",
+      "context at 1000 ms",
+      "context at 1001 ms",
+      "ambiguous context",
+      "multiple attempts preserved",
+      "approved successful check",
+      "permission test remains visible",
+      "dollar suffix retained",
+      "different actor domain",
+      "different actor sid",
+      "different actor dc",
+      "missing actor isolated",
+      "nonmatching outcome",
+      "nonmatching mask",
+      "nonmatching server",
+      "nonmatching right"
+    ]
+  },
+  "dataset": {
+    "verified_sha256_files": 2,
+    "Azure": {
+      "before": {
+        "AOF-AD-001": {
+          "base_rows": 0,
+          "output_rows": 0,
+          "isolated_rows": 0,
+          "retained_record_id_memberships": 0
+        },
+        "AOF-AD-002": {
+          "base_rows": 0,
+          "output_rows": 0,
+          "outcomes": {},
+          "optional_4738_context": {}
+        },
+        "AOF-AD-003": {
+          "base_rows": 0,
+          "output_rows": 0,
+          "isolated_rows": 0,
+          "retained_record_id_memberships": 0,
+          "groups_by_name_pattern": {},
+          "dollar_suffix_rows": 0
+        }
+      },
+      "exercise": {
+        "AOF-AD-001": {
+          "base_rows": 8,
+          "output_rows": 4,
+          "isolated_rows": 0,
+          "retained_record_id_memberships": 8
+        },
+        "AOF-AD-002": {
+          "base_rows": 1,
+          "output_rows": 1,
+          "outcomes": {
+            "success": 1
+          },
+          "optional_4738_context": {
+            "one_candidate": 1
+          }
+        },
+        "AOF-AD-003": {
+          "base_rows": 3,
+          "output_rows": 2,
+          "isolated_rows": 0,
+          "retained_record_id_memberships": 3,
+          "groups_by_name_pattern": {
+            "dollar_suffix": 1,
+            "other": 1
+          },
+          "dollar_suffix_rows": 1
+        }
+      },
+      "after": {
+        "AOF-AD-001": {
+          "base_rows": 0,
+          "output_rows": 0,
+          "isolated_rows": 0,
+          "retained_record_id_memberships": 0
+        },
+        "AOF-AD-002": {
+          "base_rows": 0,
+          "output_rows": 0,
+          "outcomes": {},
+          "optional_4738_context": {}
+        },
+        "AOF-AD-003": {
+          "base_rows": 0,
+          "output_rows": 0,
+          "isolated_rows": 0,
+          "retained_record_id_memberships": 0,
+          "groups_by_name_pattern": {},
+          "dollar_suffix_rows": 0
+        }
+      }
+    },
+    "Elastic": {
+      "before": {
+        "AOF-AD-001": {
+          "base_rows": 0,
+          "output_rows": 0,
+          "isolated_rows": 0,
+          "retained_record_id_memberships": 0
+        },
+        "AOF-AD-002": {
+          "base_rows": 2,
+          "output_rows": 2,
+          "outcomes": {
+            "success": 2
+          },
+          "optional_4738_context": {
+            "ambiguous": 1,
+            "one_candidate": 1
+          }
+        },
+        "AOF-AD-003": {
+          "base_rows": 0,
+          "output_rows": 0,
+          "isolated_rows": 0,
+          "retained_record_id_memberships": 0,
+          "groups_by_name_pattern": {},
+          "dollar_suffix_rows": 0
+        }
+      },
+      "exercise": {
+        "AOF-AD-001": {
+          "base_rows": 8,
+          "output_rows": 4,
+          "isolated_rows": 0,
+          "retained_record_id_memberships": 8
+        },
+        "AOF-AD-002": {
+          "base_rows": 1,
+          "output_rows": 1,
+          "outcomes": {
+            "success": 1
+          },
+          "optional_4738_context": {
+            "one_candidate": 1
+          }
+        },
+        "AOF-AD-003": {
+          "base_rows": 3,
+          "output_rows": 2,
+          "isolated_rows": 0,
+          "retained_record_id_memberships": 3,
+          "groups_by_name_pattern": {
+            "dollar_suffix": 1,
+            "other": 1
+          },
+          "dollar_suffix_rows": 1
+        }
+      },
+      "after": {
+        "AOF-AD-001": {
+          "base_rows": 0,
+          "output_rows": 0,
+          "isolated_rows": 0,
+          "retained_record_id_memberships": 0
+        },
+        "AOF-AD-002": {
+          "base_rows": 0,
+          "output_rows": 0,
+          "outcomes": {},
+          "optional_4738_context": {}
+        },
+        "AOF-AD-003": {
+          "base_rows": 0,
+          "output_rows": 0,
+          "isolated_rows": 0,
+          "retained_record_id_memberships": 0,
+          "groups_by_name_pattern": {},
+          "dollar_suffix_rows": 0
+        }
+      }
+    },
+    "same_exercise_event_keys_with_multiplicity": true
+  }
+}

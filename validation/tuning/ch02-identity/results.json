@@ -1,0 +1,142 @@
+{
+  "replay": {
+    "Azure": {
+      "after": {
+        "004_baseline_notices_retained": 0,
+        "004_different_correlation_ids": 0,
+        "004_provisional_grants": 0,
+        "004_review_items_after_reconciliation": 0,
+        "004_unique_pairs": 0,
+        "004_unpaired_notices": 0,
+        "004_unpaired_provisionals": 0,
+        "005_actions": {
+          "create": 0,
+          "update": 0
+        },
+        "005_baseline_matches": 0,
+        "005_distinct_tenant_object_pairs": 0,
+        "005_matches": 0,
+        "005_trimmed": 0,
+        "005_with_object_id": 0
+      },
+      "before": {
+        "004_baseline_notices_retained": 1,
+        "004_different_correlation_ids": 0,
+        "004_provisional_grants": 0,
+        "004_review_items_after_reconciliation": 1,
+        "004_unique_pairs": 0,
+        "004_unpaired_notices": 1,
+        "004_unpaired_provisionals": 0,
+        "005_actions": {
+          "create": 2,
+          "update": 2
+        },
+        "005_baseline_matches": 4,
+        "005_distinct_tenant_object_pairs": 2,
+        "005_matches": 4,
+        "005_trimmed": 4,
+        "005_with_object_id": 4
+      },
+      "exercise": {
+        "004_baseline_notices_retained": 2,
+        "004_different_correlation_ids": 2,
+        "004_provisional_grants": 2,
+        "004_review_items_after_reconciliation": 2,
+        "004_unique_pairs": 2,
+        "004_unpaired_notices": 0,
+        "004_unpaired_provisionals": 0,
+        "005_actions": {
+          "create": 1,
+          "update": 2
+        },
+        "005_baseline_matches": 3,
+        "005_distinct_tenant_object_pairs": 2,
+        "005_matches": 3,
+        "005_trimmed": 3,
+        "005_with_object_id": 3
+      },
+      "rows": {
+        "after": 366,
+        "before": 1136,
+        "exercise": 272
+      }
+    },
+    "Elastic": {
+      "after": {
+        "004_baseline_notices_retained": 0,
+        "004_different_correlation_ids": 0,
+        "004_ingestion_lead_seconds_in_grant_order": [],
+        "004_provisional_grants": 0,
+        "004_review_items_after_reconciliation": 0,
+        "004_unique_pairs": 0,
+        "004_unpaired_notices": 0,
+        "004_unpaired_provisionals": 0,
+        "005_actions": {
+          "create": 1,
+          "update": 1
+        },
+        "005_baseline_matches": 2,
+        "005_distinct_tenant_object_pairs": 1,
+        "005_matches": 2,
+        "005_trimmed": 2,
+        "005_with_object_id": 2
+      },
+      "before": {
+        "004_baseline_notices_retained": 1,
+        "004_different_correlation_ids": 0,
+        "004_ingestion_lead_seconds_in_grant_order": [],
+        "004_provisional_grants": 0,
+        "004_review_items_after_reconciliation": 1,
+        "004_unique_pairs": 0,
+        "004_unpaired_notices": 1,
+        "004_unpaired_provisionals": 0,
+        "005_actions": {
+          "create": 2,
+          "update": 2
+        },
+        "005_baseline_matches": 4,
+        "005_distinct_tenant_object_pairs": 2,
+        "005_matches": 4,
+        "005_trimmed": 4,
+        "005_with_object_id": 4
+      },
+      "exercise": {
+        "004_baseline_notices_retained": 2,
+        "004_different_correlation_ids": 2,
+        "004_ingestion_lead_seconds_in_grant_order": [
+          354.0,
+          372.0
+        ],
+        "004_provisional_grants": 2,
+        "004_review_items_after_reconciliation": 2,
+        "004_unique_pairs": 2,
+        "004_unpaired_notices": 0,
+        "004_unpaired_provisionals": 0,
+        "005_actions": {
+          "create": 1,
+          "update": 2
+        },
+        "005_baseline_matches": 3,
+        "005_distinct_tenant_object_pairs": 2,
+        "005_matches": 3,
+        "005_trimmed": 3,
+        "005_with_object_id": 3
+      },
+      "rows": {
+        "after": 568,
+        "before": 897,
+        "exercise": 272
+      }
+    },
+    "end_exclusive": "2026-12-07T00:05:04Z",
+    "same_exercise_events_including_multiplicity": true,
+    "start_inclusive": "2026-12-06T18:46:01Z",
+    "verified_sha256": 2
+  },
+  "synthetic": {
+    "event_cases_per_source": 18,
+    "passed": true,
+    "reconciliation_cases": 16,
+    "source_shapes": 2
+  }
+}

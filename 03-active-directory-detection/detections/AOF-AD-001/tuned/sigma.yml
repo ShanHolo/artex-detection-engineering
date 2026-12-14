@@ -1,0 +1,25 @@
+title: Service-prefixed certificate issuance review by authority and request
+id: fd13da19-bdd5-423a-bd68-7d545af74ec8
+related:
+    - id: bfb28c66-d453-4f66-87e4-159beee5cfeb
+      type: derived
+status: experimental
+description: Select individual audit records. Group only complete matching CA, request ID, requester and serial keys downstream. Keep distinct record IDs and withhold serials from reports.
+author: ShanHolo
+date: '2026-12-14'
+logsource:
+    product: windows
+    service: security
+detection:
+    selection:
+        EventID: 4887
+        Requester|contains: '\svc_'
+    condition: selection
+fields:
+    - Computer
+    - EventRecordID
+    - RequestId
+    - Requester
+falsepositives:
+    - Approved service enrollment and renewal
+level: medium

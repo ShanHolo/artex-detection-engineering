@@ -1,0 +1,7 @@
+FROM logs-azure.auditlogs-* METADATA _id
+| WHERE TO_LOWER(event.outcome) == "success"
+| EVAL Action = TO_LOWER(TRIM(event.action))
+| WHERE Action IN ("create application – certificates and secrets management", "update application – certificates and secrets management")
+| EVAL ApplicationObjectId = CASE(MV_COUNT(azure.auditlogs.TargetResources.type) == 1 AND MV_COUNT(azure.auditlogs.TargetResources.id) == 1 AND TO_LOWER(MV_FIRST(azure.auditlogs.TargetResources.type)) == "application", MV_FIRST(azure.auditlogs.TargetResources.id), "")
+| KEEP _id, @timestamp, azure.auditlogs.Id, azure.auditlogs.AADTenantId, azure.auditlogs.CorrelationId, Action, event.outcome, ApplicationObjectId
+| LIMIT 10000

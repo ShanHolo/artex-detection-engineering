@@ -223,6 +223,24 @@ The figure uses `TimeGenerated`. I parsed `TargetResources`, matched `AADTenantI
 
 ## 4. Detection rules
 
+### Tuned rules · Experimental
+
+The counts below come from offline replay, including the documented post-processing. The tuned queries passed static checks. Native engine results in section 5 apply to the original queries only.
+
+| Rule | Review output | Change | Tuned queries |
+|---|---:|---|---|
+| AOF-CLD-001 | 344 operations | Use a source event key for repeated reads. Identify the caller and resource. | [KQL](detections/AOF-CLD-001/tuned/sentinel.kql) · [ES\|QL](detections/AOF-CLD-001/tuned/elastic.esql) · [Sigma](detections/AOF-CLD-001/tuned/sigma.yml) |
+| AOF-CLD-002 | 9 groups | Count distinct VMs in a subscription-minute. Include failure volume and caller coverage. | [KQL](detections/AOF-CLD-002/tuned/sentinel.kql) · [ES\|QL](detections/AOF-CLD-002/tuned/elastic.esql) · [Sigma](detections/AOF-CLD-002/tuned/sigma.yml) |
+| AOF-CLD-003 | 28 events | Distinguish account SAS, service SAS and key listing activity. Keep caller and resource context. | [KQL](detections/AOF-CLD-003/tuned/sentinel.kql) · [ES\|QL](detections/AOF-CLD-003/tuned/elastic.esql) · [Sigma](detections/AOF-CLD-003/tuned/sigma.yml) |
+| AOF-CLD-004 | 2 review items | Keep both notices. Link two provisional grants only after checking structured role and user data. | [KQL](detections/AOF-CLD-004/tuned/sentinel.kql) · [ES\|QL](detections/AOF-CLD-004/tuned/elastic.esql) · [Sigma](detections/AOF-CLD-004/tuned/sigma.yml) |
+| AOF-CLD-005 | 3 changes | Normalize outer whitespace. Identify the directory application object where unambiguous. | [KQL](detections/AOF-CLD-005/tuned/sentinel.kql) · [ES\|QL](detections/AOF-CLD-005/tuned/elastic.esql) · [Sigma](detections/AOF-CLD-005/tuned/sigma.yml) |
+
+[Azure tests](../validation/tuning/ch02-azure/README.md) · [Entra tests](../validation/tuning/ch02-identity/README.md) · [Schedule simulation](../validation/tuning/README.md#late-arrivals) · [Validation overview](../validation/tuning/README.md)
+
+For CLD-004 the Elastic query returns candidates. Verify the structured role target before triage. The reference model reconciles unique pairs in a second step.
+
+### Original queries · Lab reference
+
 | ID | Signal | Exercise matches | Queries |
 |---|---|---:|---|
 | AOF-CLD-001 | Successful VM Run Command action | 344 events | [KQL](detections/AOF-CLD-001/sentinel.kql) · [ES\|QL](detections/AOF-CLD-001/elastic.esql) · [Sigma](detections/AOF-CLD-001/sigma.yml) |

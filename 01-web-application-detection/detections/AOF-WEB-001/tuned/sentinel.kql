@@ -1,0 +1,6 @@
+W3CIISLog
+| where csMethod =~ "GET" and scStatus in ("200", "206")
+| where csUriStem contains "/backups/"
+| where csUriStem endswith ".sql" or csUriStem endswith ".bak" or csUriStem endswith ".sql.gz" or csUriStem endswith ".sql.zip"
+| extend ResponseKind = iff(scStatus == "206", "Partial Content", "OK")
+| project TimeGenerated, Computer, sSiteName, cIP, csMethod, csUriStem, scStatus, ResponseKind, scBytes

@@ -15,7 +15,7 @@ I revisited the [cloud activity](../02-cloud-detection-engineering/README.md) an
 
 I found **22 five-minute intervals** with a successful service principal sign-in followed by a successful Azure VM Run Command operation. All 22 involved the same principal.
 
-At the close of each interval, **none** had enough records in Elastic to form a match. Rechecking those same intervals five minutes later recovered 18. After ten minutes all 22 were observable.
+At the close of each interval, **none** had enough records in Elastic to form a match. Rechecking those same intervals five minutes later recovered 18. After ten minutes all 22 were observable. Only 10 contained all their evidence at that point. All 22 were complete at the fifteen-minute check.
 
 <details>
 <summary>Compare the three replay checkpoints</summary>
@@ -80,6 +80,19 @@ I compared `AGWFirewallLogs.TransactionId` with `MizanIIS_CL.TraceId` after remo
 
 ## 4. Detection rules
 
+### Tuned rules · Experimental
+
+The counts below come from offline replay, including the documented post-processing. The tuned queries passed static checks. Native engine results in section 5 apply to the original queries only.
+
+| Rule | Review output | Change | Tuned queries |
+|---|---:|---|---|
+| AOF-COR-001 | 22 groups | Count 134 operations strictly after a sign-in out of 174 in matching intervals. Revisit late arrivals. | [KQL](detections/AOF-COR-001/tuned/sentinel.kql) · [ES\|QL](detections/AOF-COR-001/tuned/elastic.esql) · [Sigma](detections/AOF-COR-001/tuned/sigma.yml) |
+| AOF-COR-002 | 2 trace groups | Keep both orders of WAF and IIS events and count distinct WAF trace-seconds alongside raw rows. | [KQL](detections/AOF-COR-002/tuned/sentinel.kql) · [ES\|QL](detections/AOF-COR-002/tuned/elastic.esql) · [Sigma](detections/AOF-COR-002/tuned/sigma.yml) |
+
+[Correlation tests and arrival times](../validation/tuning/ch04/README.md) · [Validation overview](../validation/tuning/README.md)
+
+### Original queries · Lab reference
+
 | ID | Signal | Exercise matches | Queries |
 |---|---|---:|---|
 | AOF-COR-001 | Entra service principal sign-in followed by an Azure VM operation | 22 identity intervals | [KQL](detections/AOF-COR-001/sentinel.kql) · [ES\|QL](detections/AOF-COR-001/elastic.esql) · [Sigma](detections/AOF-COR-001/sigma.yml) |
@@ -87,7 +100,7 @@ I compared `AGWFirewallLogs.TransactionId` with `MizanIIS_CL.TraceId` after remo
 
 ## 5. Validation
 
-**Timing.** I replayed every eligible pair using `event.ingested`. The first complete identity matches appeared **112–413 seconds after interval close**. The final one became observable at 00:11:53 UTC on 7 December, after the exercise ended. Both web matches were available before their intervals closed.
+**Timing.** I replayed every eligible pair using `event.ingested`. The first qualifying pair for each identity group became visible **112–413 seconds after interval close**. The last group first qualified at 00:11:53 UTC on 7 December. The final contributing record arrived at 00:16:43 UTC. Both web matches were available before their intervals closed.
 
 **Noise.** Earlier logs contained no matching identity intervals. The web rule matched once in Azure and twice in the longer Elastic export. Two of six synthetic authorized scenarios matched, an approved deployment and a legitimate file transfer. The earlier traffic lacks benign labels.
 

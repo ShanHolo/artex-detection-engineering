@@ -1,0 +1,226 @@
+{
+  "status": "plan only, no engines contacted",
+  "plans": [
+    {
+      "engine": "kql",
+      "input_rows": {
+        "W3CIISLog": 2009,
+        "MizanIIS_CL": 2,
+        "AGWFirewallLogs": 5,
+        "SecurityEvent": 14,
+        "AADServicePrincipalSignInLogs": 3,
+        "AzureActivity": 13,
+        "AuditLogs": 8
+      },
+      "expected": {
+        "WEB-001": {
+          "rows": 2,
+          "checked_columns": [
+            "ResponseKind"
+          ]
+        },
+        "WEB-002": {
+          "rows": 1,
+          "checked_columns": [
+            "Requests"
+          ]
+        },
+        "WEB-003": {
+          "rows": 4,
+          "checked_columns": [
+            "Requests"
+          ]
+        },
+        "AD-001": {
+          "rows": 3,
+          "checked_columns": [
+            "KeyState",
+            "AuditRows"
+          ]
+        },
+        "AD-002": {
+          "rows": 3,
+          "checked_columns": [
+            "AuditResult",
+            "ContextState"
+          ]
+        },
+        "AD-003": {
+          "rows": 3,
+          "checked_columns": [
+            "KeyState",
+            "FailureRows",
+            "NamePattern"
+          ]
+        },
+        "CLD-001": {
+          "rows": 5,
+          "checked_columns": [
+            "TenantKey",
+            "CallerObjectKey",
+            "CorrelationKey"
+          ]
+        },
+        "CLD-002": {
+          "rows": 1,
+          "checked_columns": [
+            "SubKey",
+            "VMCount",
+            "FailureRows",
+            "KnownCallerRows"
+          ]
+        },
+        "CLD-003": {
+          "rows": 3,
+          "checked_columns": [
+            "StorageOperation"
+          ]
+        },
+        "CLD-004": {
+          "rows": 2,
+          "checked_columns": [
+            "Id",
+            "Stage"
+          ]
+        },
+        "CLD-005": {
+          "rows": 2,
+          "checked_columns": [
+            "Id",
+            "ApplicationObjectId"
+          ]
+        },
+        "COR-001": {
+          "rows": 1,
+          "checked_columns": [
+            "TenantKey",
+            "PrincipalKey",
+            "SignInRows",
+            "RunRows",
+            "RunsAfterSignIn",
+            "FirstRunAfterSignIn"
+          ]
+        },
+        "COR-002": {
+          "rows": 1,
+          "checked_columns": [
+            "TraceKey",
+            "WafRows",
+            "WafSeconds",
+            "IISRows"
+          ]
+        }
+      }
+    },
+    {
+      "engine": "esql",
+      "input_rows": {
+        "iis.access": 2009,
+        "azure.application_gateway": 5,
+        "system.security": 14,
+        "azure.signinlogs": 3,
+        "azure.activitylogs": 13,
+        "azure.auditlogs": 8
+      },
+      "expected": {
+        "WEB-001": {
+          "rows": 2,
+          "checked_columns": [
+            "ResponseKind"
+          ]
+        },
+        "WEB-002": {
+          "rows": 1,
+          "checked_columns": [
+            "Requests"
+          ]
+        },
+        "WEB-003": {
+          "rows": 4,
+          "checked_columns": [
+            "Requests"
+          ]
+        },
+        "AD-001": {
+          "rows": 3,
+          "checked_columns": [
+            "KeyState",
+            "AuditRows"
+          ]
+        },
+        "AD-002": {
+          "rows": 3,
+          "checked_columns": [
+            "AuditResult",
+            "ContextState"
+          ]
+        },
+        "AD-003": {
+          "rows": 3,
+          "checked_columns": [
+            "KeyState",
+            "FailureRows",
+            "NamePattern"
+          ]
+        },
+        "CLD-001": {
+          "rows": 5,
+          "checked_columns": [
+            "TenantKey",
+            "CallerObjectKey",
+            "CorrelationKey"
+          ]
+        },
+        "CLD-002": {
+          "rows": 1,
+          "checked_columns": [
+            "SubKey",
+            "VMCount",
+            "FailureRows",
+            "KnownCallerRows"
+          ]
+        },
+        "CLD-003": {
+          "rows": 3,
+          "checked_columns": [
+            "StorageOperation"
+          ]
+        },
+        "CLD-004": {
+          "rows": 3,
+          "checked_columns": [
+            "azure.auditlogs.Id",
+            "Stage"
+          ]
+        },
+        "CLD-005": {
+          "rows": 2,
+          "checked_columns": [
+            "azure.auditlogs.Id",
+            "ApplicationObjectId"
+          ]
+        },
+        "COR-001": {
+          "rows": 1,
+          "checked_columns": [
+            "TenantKey",
+            "PrincipalKey",
+            "SignInRows",
+            "RunRows",
+            "RunsAfterSignIn",
+            "FirstRunAfterSignIn"
+          ]
+        },
+        "COR-002": {
+          "rows": 1,
+          "checked_columns": [
+            "TraceKey",
+            "WafRows",
+            "WafSeconds",
+            "IISRows"
+          ]
+        }
+      }
+    }
+  ]
+}

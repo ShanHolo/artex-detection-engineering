@@ -1,0 +1,11 @@
+FROM logs-system.security-* METADATA _index, _id
+| WHERE event.code == "4662" AND TO_LOWER(event.outcome) == "failure"
+| WHERE TO_LOWER(winlog.event_data.ObjectServer) == "ds"
+| WHERE MV_COUNT(winlog.event_data.AccessMask) == 1 AND TO_LOWER(MV_FIRST(winlog.event_data.AccessMask)) == "0x100"
+| WHERE TO_LOWER(winlog.event_data.Properties) LIKE "*1131f6aa-9c07-11d1-f79f-00c04fc2dcd2*"
+| EVAL dc = TO_LOWER(TRIM(winlog.computer_name)), actor_domain = TO_LOWER(TRIM(winlog.event_data.SubjectDomainName)), actor_name = TO_LOWER(TRIM(winlog.event_data.SubjectUserName)), actor_sid = TO_LOWER(TRIM(winlog.event_data.SubjectUserSid)), audit_id = TRIM(TO_STRING(winlog.record_id))
+| EVAL single_row = CASE(COALESCE(dc, "") == "" OR COALESCE(actor_domain, "") == "" OR COALESCE(actor_name, "") == "" OR COALESCE(actor_sid, "") == "" OR COALESCE(audit_id, "") == "", CONCAT(_index, "/", _id), "")
+| STATS failure_rows = COUNT(*), first_event = MIN(@timestamp), last_event = MAX(@timestamp), event_record_ids = VALUES(audit_id) BY dc, actor_domain, actor_name, actor_sid, single_row
+| EVAL name_pattern = CASE(COALESCE(actor_name, "") == "", "unknown", actor_name LIKE "*$", "dollar_suffix", "other"), key_state = CASE(single_row == "", "complete", "incomplete")
+| KEEP dc, actor_domain, actor_name, actor_sid, name_pattern, first_event, last_event, failure_rows, event_record_ids, key_state
+| LIMIT 10000

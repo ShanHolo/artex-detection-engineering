@@ -1,0 +1,9 @@
+FROM logs-iis.access-* METADATA _index, _id
+| WHERE TO_UPPER(http.request.method) == "POST" AND http.response.status_code == 200
+| EVAL path_lc = TO_LOWER(url.path)
+| WHERE path_lc LIKE "*/uploads/*"
+| WHERE path_lc LIKE "*.ashx" OR path_lc LIKE "*.aspx"
+| EVAL MissingHostRow = CASE(host.name IS NULL OR TRIM(host.name) == "", CONCAT(_index, "/", _id), "")
+| STATS Requests = COUNT(*), FirstEvent = MIN(@timestamp), LastEvent = MAX(@timestamp)
+        BY host.name, url.path, Bucket5m = DATE_TRUNC(5 minutes, @timestamp), MissingHostRow
+| LIMIT 10000

@@ -1,0 +1,10 @@
+FROM logs-system.security-* METADATA _index, _id
+| WHERE event.code == "4887"
+| WHERE LOCATE(TO_LOWER(winlog.event_data.Requester), "\\svc_") > 0
+| EVAL authority = TO_LOWER(TRIM(winlog.computer_name)), request_key = TRIM(TO_STRING(winlog.event_data.RequestId)), principal = TO_LOWER(TRIM(winlog.event_data.Requester))
+| EVAL serial_key = TO_LOWER(TRIM(TO_STRING(winlog.event_data.SerialNumber))), audit_id = TRIM(TO_STRING(winlog.record_id))
+| EVAL single_row = CASE(COALESCE(authority, "") == "" OR COALESCE(request_key, "") == "" OR COALESCE(principal, "") == "" OR COALESCE(serial_key, "") == "" OR COALESCE(audit_id, "") == "", CONCAT(_index, "/", _id), "")
+| STATS audit_rows = COUNT(*), first_event = MIN(@timestamp), last_event = MAX(@timestamp), event_record_ids = VALUES(audit_id) BY authority, request_key, principal, serial_key, single_row
+| EVAL key_state = CASE(single_row == "", "complete", "incomplete")
+| KEEP authority, request_key, principal, first_event, last_event, audit_rows, event_record_ids, key_state
+| LIMIT 10000

@@ -1,0 +1,66 @@
+title: Tuned Azure WAF Detected Event for Request Correlation
+id: 62e9f273-b892-4cba-8745-20786045b0b3
+related:
+    - id: 79cb9f2d-c44f-4dea-b988-59efa3ce5b36
+      type: derived
+name: aof_cor_002_tuned_waf
+status: experimental
+description: Normalize TransactionId as TraceKey and derive Bucket2m. Consolidate detected rows per trace and UTC second before correlation while retaining the earliest timestamp.
+author: ShanHolo
+date: '2026-12-14'
+logsource:
+    product: azure
+    service: application_gateway
+detection:
+    selection:
+        Action: Detected
+    condition: selection
+falsepositives:
+    - Legitimate requests matching a firewall policy
+level: informational
+---
+title: Tuned IIS SQL Backup Response for Request Correlation
+id: 408e2877-3093-4ac0-8b86-4f6fbe032e51
+related:
+    - id: e8c0eb9c-f915-4e8d-a60c-d740573ac49e
+      type: derived
+name: aof_cor_002_tuned_iis
+status: experimental
+description: Use custom IIS fields and normalize the trace ID as TraceKey. Derive Bucket2m before correlation.
+author: ShanHolo
+date: '2026-12-14'
+logsource:
+    product: windows
+    service: iis
+detection:
+    selection:
+        Method: GET
+        Status: 200
+        UriStem|contains: /backups/
+        UriStem|endswith: .sql
+    condition: selection
+falsepositives:
+    - Authorized backups and integration tests
+level: informational
+---
+title: Tuned WAF Detection and Successful IIS SQL Backup Request With Shared Trace
+id: 51fda723-a47e-439f-aa07-041df2aae055
+related:
+    - id: e1ffae1b-80fe-471f-9999-b14b717efb5b
+      type: derived
+status: experimental
+description: Match both sources in either event order in a fixed UTC bucket. Upsert by both keys. The pipeline must deduplicate WAF evidence by trace and UTC second.
+author: ShanHolo
+date: '2026-12-14'
+correlation:
+    type: temporal
+    rules:
+        - aof_cor_002_tuned_waf
+        - aof_cor_002_tuned_iis
+    group-by:
+        - TraceKey
+        - Bucket2m
+    timespan: 2m
+falsepositives:
+    - Approved file transfers matching policy
+level: medium

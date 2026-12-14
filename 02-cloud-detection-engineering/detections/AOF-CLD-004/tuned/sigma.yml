@@ -1,0 +1,63 @@
+title: Successful Outside-PIM Permanent Entra Role Notice
+id: b41eea2a-c88a-4851-a148-ab73ff6df951
+name: artex_cld_004_tuned_notice
+related:
+  - id: 77f84893-6bc5-5a46-bc79-482544fd715c
+    type: derived
+status: experimental
+description: Keep successful permanent assignment notices for every role. Link an unambiguous earlier grant after selection.
+author: ShanHolo
+date: '2026-12-14'
+references:
+  - https://learn.microsoft.com/en-us/azure/azure-monitor/reference/tables/auditlogs
+tags:
+  - attack.t1098.003
+logsource:
+  product: azure
+  service: auditlogs
+detection:
+  selection:
+    OperationName: add member to role outside of pim (permanent)
+    Result: success
+  condition: selection
+fields:
+  - Id
+  - AADTenantId
+  - CorrelationId
+  - OperationName
+  - Result
+falsepositives:
+  - Approved permanent role assignments
+level: high
+---
+title: Provisional Entra Global Administrator Direct Assignment
+id: ed20c890-5d28-446f-bd19-dc05bd111bc0
+name: artex_cld_004_tuned_direct
+related:
+  - id: 77f84893-6bc5-5a46-bc79-482544fd715c
+    type: derived
+status: experimental
+description: Requires UserRoleTemplateId derived from Role.TemplateId under the User target. Keep the grant provisional until the audit notice is linked.
+author: ShanHolo
+date: '2026-12-14'
+references:
+  - https://learn.microsoft.com/en-us/azure/azure-monitor/reference/tables/auditlogs
+tags:
+  - attack.t1098.003
+logsource:
+  product: azure
+  service: auditlogs
+detection:
+  selection:
+    OperationName: add member to role
+    Result: success
+    UserRoleTemplateId: '62e90394-69f5-4237-9190-012177145e10'
+  condition: selection
+fields:
+  - Id
+  - AADTenantId
+  - CorrelationId
+  - UserRoleTemplateId
+falsepositives:
+  - Approved administrator changes and time-limited activations
+level: medium

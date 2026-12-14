@@ -1,0 +1,11 @@
+FROM logs-iis.access-*
+| WHERE TO_UPPER(http.request.method) == "POST" AND host.name IS NOT NULL AND host.name != ""
+| STATS Requests = COUNT(*), FirstEvent = MIN(@timestamp), LastEvent = MAX(@timestamp),
+        PathSet = VALUES(url.path) WHERE url.path != "",
+        SourceSet = VALUES(source.ip)
+        BY host.name, MinuteUTC = DATE_TRUNC(1 minute, @timestamp)
+| WHERE Requests >= 1000
+| EVAL PathExamples = CASE(MV_COUNT(PathSet) > 8, MV_SLICE(PathSet, 0, 7), PathSet),
+       SourceExamples = CASE(MV_COUNT(SourceSet) > 8, MV_SLICE(SourceSet, 0, 7), SourceSet)
+| KEEP MinuteUTC, host.name, Requests, FirstEvent, LastEvent, PathExamples, SourceExamples
+| LIMIT 10000

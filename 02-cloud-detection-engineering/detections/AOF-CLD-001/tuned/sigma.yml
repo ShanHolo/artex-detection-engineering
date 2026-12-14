@@ -1,0 +1,35 @@
+title: Successful Azure VM Run Command with source event context
+id: 29daa1c0-9fa5-4907-9b77-ce817b555ac5
+related:
+- id: efaadf1a-1185-5ee3-b2d7-a058423f4147
+  type: derived
+status: experimental
+description: Select each successful control-plane event. Retain the source event ID for overlap checks. Map
+  tenant and caller object IDs as optional review fields. The operation alone does not establish guest behavior.
+author: ShanHolo
+date: '2026-12-14'
+references:
+- https://learn.microsoft.com/en-us/azure/azure-monitor/reference/tables/azureactivity
+tags:
+- attack.t1651
+logsource:
+  product: azure
+  service: activitylogs
+detection:
+  selection:
+    OperationNameValue: microsoft.compute/virtualmachines/runcommand/action
+    ActivityStatusValue:
+    - success
+    - succeeded
+  condition: selection
+fields:
+- TimeGenerated
+- EventDataId
+- SubscriptionId
+- _ResourceId
+- CorrelationId
+- OperationNameValue
+- ActivityStatusValue
+falsepositives:
+- Approved administrative automation
+level: medium

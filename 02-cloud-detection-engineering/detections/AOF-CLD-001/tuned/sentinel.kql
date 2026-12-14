@@ -1,0 +1,11 @@
+AzureActivity
+| where OperationNameValue =~ "microsoft.compute/virtualmachines/runcommand/action"
+| where ActivityStatusValue in~ ("success", "succeeded")
+| extend ClaimsBag = parse_json(tostring(Claims_d))
+| extend TenantKey = tolower(tostring(ClaimsBag["http://schemas.microsoft.com/identity/claims/tenantid"])),
+         CallerObjectKey = tolower(tostring(ClaimsBag["http://schemas.microsoft.com/identity/claims/objectidentifier"])),
+         SubKey = tolower(trim(" +", SubscriptionId)), ResourceKey = tolower(trim(" +", _ResourceId)),
+         OperationKey = tolower(OperationNameValue), CorrelationKey = tolower(trim(" +", CorrelationId)),
+         EventUTC = bin(TimeGenerated, 1ms), ReviewKey = tolower(trim(" +", tostring(EventDataId)))
+| project TimeGenerated, EventDataId, CorrelationId, SubscriptionId, _ResourceId, OperationNameValue, ActivityStatusValue,
+          EventUTC, ReviewKey, TenantKey, CallerObjectKey, SubKey, ResourceKey, OperationKey, CorrelationKey

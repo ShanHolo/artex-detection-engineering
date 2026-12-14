@@ -1,0 +1,16 @@
+// Direct assignments are provisional. Keep every successful outside-PIM notice.
+// Reconcile by tenant, user object and role template in the downstream stage.
+let grants = AuditLogs
+| where Result =~ "success" and OperationName =~ "add member to role"
+| mv-apply Target = parse_json(tostring(TargetResources)) on (
+    where tostring(Target.type) =~ "User"
+    | mv-expand Change = Target.modifiedProperties
+    | where tostring(Change.displayName) =~ "Role.TemplateId"
+    | where tostring(parse_json(tostring(Change.newValue))) =~ "62e90394-69f5-4237-9190-012177145e10"
+    | take 1
+)
+| project TimeGenerated, Id, AADTenantId, CorrelationId, OperationName, Result, Stage = "provisional";
+let notices = AuditLogs
+| where Result =~ "success" and OperationName =~ "add member to role outside of pim (permanent)"
+| project TimeGenerated, Id, AADTenantId, CorrelationId, OperationName, Result, Stage = "notice";
+union grants, notices

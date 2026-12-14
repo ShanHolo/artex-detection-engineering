@@ -1,0 +1,74 @@
+{
+  "scope": "ES|QL grammar only. No cluster execution or field/type resolution.",
+  "grammar": "elastic/elasticsearch v9.6.0",
+  "antlr": "4.13.2",
+  "compiler": "ECJ 3.40.0",
+  "negative_control": "Incomplete WHERE rejected",
+  "queries": [
+    {
+      "path": "01-web-application-detection/detections/AOF-WEB-001/tuned/elastic.esql",
+      "sha256": "f44d4a4234044f26697b5ac6002f6add1f87eeb3820698389978545f25c5b8fe",
+      "syntax_errors": 0
+    },
+    {
+      "path": "01-web-application-detection/detections/AOF-WEB-002/tuned/elastic.esql",
+      "sha256": "ae6e6a0c876b5fa59f52e8e3a712d6fa46f994ef6a450110949bf1973b2b7d28",
+      "syntax_errors": 0
+    },
+    {
+      "path": "01-web-application-detection/detections/AOF-WEB-003/tuned/elastic.esql",
+      "sha256": "8031ae0b4b1ba28835773f115463e93ffc01fe94bb702dacbc64e40e23c67f7b",
+      "syntax_errors": 0
+    },
+    {
+      "path": "02-cloud-detection-engineering/detections/AOF-CLD-001/tuned/elastic.esql",
+      "sha256": "60f74bbb10d90a13fd0d5f73a23f7f3ae2d7825fd1fc42f945c579e44c840aaf",
+      "syntax_errors": 0
+    },
+    {
+      "path": "02-cloud-detection-engineering/detections/AOF-CLD-002/tuned/elastic.esql",
+      "sha256": "3202507762b1c5c1ee52c042aad7ab279de4b86aa97d88ddc492913dcf4099aa",
+      "syntax_errors": 0
+    },
+    {
+      "path": "02-cloud-detection-engineering/detections/AOF-CLD-003/tuned/elastic.esql",
+      "sha256": "1340a8d89c7a0ec8cf4a4b6dddcb75c8fabc2f47b1c8e0c02578cbcc41ccbab7",
+      "syntax_errors": 0
+    },
+    {
+      "path": "02-cloud-detection-engineering/detections/AOF-CLD-004/tuned/elastic.esql",
+      "sha256": "911c67a7e7ee2c1bb938b3149892d70beb1798f2b9477542ebfb20696da4dc61",
+      "syntax_errors": 0
+    },
+    {
+      "path": "02-cloud-detection-engineering/detections/AOF-CLD-005/tuned/elastic.esql",
+      "sha256": "fdce2b09ae5159736cb0793e7efb3e1731a461168912221973dd198639baacc9",
+      "syntax_errors": 0
+    },
+    {
+      "path": "03-active-directory-detection/detections/AOF-AD-001/tuned/elastic.esql",
+      "sha256": "a069d952acb42870b9c8514a7fb47790fb517b898843da966c5925bc35b46faf",
+      "syntax_errors": 0
+    },
+    {
+      "path": "03-active-directory-detection/detections/AOF-AD-002/tuned/elastic.esql",
+      "sha256": "45a77775532740a282fa34e5fd89d290827ad7d7f23d45406dc6004987f191bd",
+      "syntax_errors": 0
+    },
+    {
+      "path": "03-active-directory-detection/detections/AOF-AD-003/tuned/elastic.esql",
+      "sha256": "de231d571ff68fd14d0638b16b343766630476d07e7479a48fd168780dfd73ce",
+      "syntax_errors": 0
+    },
+    {
+      "path": "04-cross-domain-correlation/detections/AOF-COR-001/tuned/elastic.esql",
+      "sha256": "531e4a25512debd0c06ea46117286971418e51d7a847379f30ac735190667f3c",
+      "syntax_errors": 0
+    },
+    {
+      "path": "04-cross-domain-correlation/detections/AOF-COR-002/tuned/elastic.esql",
+      "sha256": "52f221fac9169d1ad5645ac27165bf7234a6a6dc622cd0b489783eddfb1a8df1",
+      "syntax_errors": 0
+    }
+  ]
+}

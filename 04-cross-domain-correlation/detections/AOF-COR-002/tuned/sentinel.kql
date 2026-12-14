@@ -1,0 +1,17 @@
+// Upsert by (TraceKey, Bucket2m) within AOF-COR-002. Either event order is valid.
+// A WAF evidence unit is one trace and UTC second. Keep raw row counts for review.
+let waf = AGWFirewallLogs
+| where Action =~ "Detected"
+| project TraceKey = tolower(replace_string(tostring(TransactionId), "-", "")), EventUTC = bin(TimeGenerated, 1ms)
+| where TraceKey matches regex "^[a-f0-9]{32}$"
+| summarize Seen = min(EventUTC), Copies = count() by TraceKey, EventSecond = bin(EventUTC, 1s)
+| summarize FirstWaf = min(Seen), WafRows = sum(Copies), WafSeconds = count() by TraceKey, Bucket2m = bin(EventSecond, 2m);
+let iis = MizanIIS_CL
+| where Method =~ "GET" and tostring(Status) == "200"
+| where UriStem contains "/backups/" and UriStem endswith ".sql"
+| project TraceKey = tolower(replace_string(tostring(TraceId), "-", "")), EventUTC = bin(TimeGenerated, 1ms)
+| where TraceKey matches regex "^[a-f0-9]{32}$"
+| summarize LastIIS = max(EventUTC), IISRows = count() by TraceKey, Bucket2m = bin(EventUTC, 2m);
+waf
+| join kind=inner (iis) on TraceKey, Bucket2m
+| project TraceKey, Bucket2m, FirstWaf, LastIIS, WafRows, WafSeconds, IISRows

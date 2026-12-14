@@ -1,0 +1,10 @@
+SecurityEvent
+| where EventID == 4887
+| where Requester contains @"\svc_"
+| extend Authority = tolower(trim(@"\s+", Computer)), RequestKey = trim(@"\s+", tostring(RequestId)), Principal = tolower(trim(@"\s+", Requester))
+| extend SerialKey = tolower(trim(@"\s+", extract(@'<Data\s+Name=["\x27]SerialNumber["\x27]\s*>([^<]+)</Data>', 1, tostring(EventData)))), AuditId = trim(@"\s+", tostring(EventRecordId))
+| serialize RowOrdinal = row_number()
+| extend SingleRow = iff(isempty(Authority) or isempty(RequestKey) or isempty(Principal) or isempty(SerialKey) or isempty(AuditId), RowOrdinal, long(0))
+| summarize AuditRows=count(), FirstEvent=min(TimeGenerated), LastEvent=max(TimeGenerated), EventRecordIds=make_set(AuditId) by Authority, RequestKey, Principal, SerialKey, SingleRow
+| extend KeyState = iff(SingleRow == 0, "complete", "incomplete")
+| project Authority, RequestKey, Principal, FirstEvent, LastEvent, AuditRows, EventRecordIds, KeyState

@@ -1,0 +1,8 @@
+// Keep the audit even if the application object cannot be identified uniquely.
+AuditLogs
+| where Result =~ "success"
+| extend Action = tolower(trim(@"\s+", OperationName))
+| where Action in ("create application – certificates and secrets management", "update application – certificates and secrets management")
+| extend Targets = parse_json(tostring(TargetResources))
+| extend ApplicationObjectId = iff(array_length(Targets) == 1 and tostring(Targets[0].type) =~ "Application", tostring(Targets[0].id), "")
+| project TimeGenerated, Id, AADTenantId, CorrelationId, Action, Result, ApplicationObjectId

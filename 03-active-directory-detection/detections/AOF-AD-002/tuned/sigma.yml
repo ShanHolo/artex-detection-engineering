@@ -1,0 +1,30 @@
+title: Reset attempt on an admin-prefixed target with actor and target identity
+id: 8225da31-7cd6-422e-8138-c96c7f7e8379
+related:
+    - id: 89631776-6cf3-4f99-bb88-6c8cc2c56ea7
+      type: derived
+status: experimental
+description: Keep each matching reset attempt. Check actor SID, target SID and DC against optional account-change context downstream. Verify privilege separately.
+author: ShanHolo
+date: '2026-12-14'
+logsource:
+    product: windows
+    service: security
+detection:
+    selection:
+        EventID: 4724
+        TargetUserName|startswith: 'adm.'
+    condition: selection
+fields:
+    - Computer
+    - EventRecordID
+    - SubjectDomainName
+    - SubjectUserName
+    - SubjectUserSid
+    - TargetDomainName
+    - TargetUserName
+    - TargetSid
+    - Keywords
+falsepositives:
+    - Approved service desk resets
+level: medium

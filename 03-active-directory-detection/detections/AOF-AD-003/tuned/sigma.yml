@@ -1,0 +1,33 @@
+title: Failed directory replication right checks by subject
+id: 162aa773-9502-4092-9555-fff61810ac35
+related:
+    - id: 5ffe102a-438c-418a-a03a-6c72011786d6
+      type: derived
+status: experimental
+description: Select failed checks only. Group by DC, domain, account name and SID downstream. Keep dollar-suffixed principals and verify the account type separately.
+author: ShanHolo
+date: '2026-12-14'
+tags:
+    - attack.t1003.006
+logsource:
+    product: windows
+    service: security
+detection:
+    selection:
+        EventID: 4662
+        Keywords: '0x8010000000000000'
+        ObjectServer: 'DS'
+        AccessMask: '0x100'
+        Properties|contains: '1131f6aa-9c07-11d1-f79f-00c04fc2dcd2'
+    condition: selection
+fields:
+    - Computer
+    - EventRecordID
+    - SubjectDomainName
+    - SubjectUserName
+    - SubjectUserSid
+    - Keywords
+falsepositives:
+    - Authorized directory service permission tests
+    - Misconfigured synchronization jobs
+level: medium

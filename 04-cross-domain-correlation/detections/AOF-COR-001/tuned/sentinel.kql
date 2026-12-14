@@ -1,0 +1,19 @@
+// Scope both inputs to the same complete UTC buckets. Revisit late arrivals.
+// Upsert on (TenantKey, PrincipalKey, Bucket5m) within AOF-COR-001.
+let first_signins = AADServicePrincipalSignInLogs
+| where tostring(ResultType) == "0"
+| project TenantKey = tolower(tostring(AADTenantId)), PrincipalKey = tolower(tostring(ServicePrincipalId)), EventUTC = bin(TimeGenerated, 1ms)
+| where isnotempty(TenantKey) and isnotempty(PrincipalKey)
+| summarize FirstSignIn = min(EventUTC), SignInRows = count() by TenantKey, PrincipalKey, Bucket5m = bin(EventUTC, 5m);
+let runs = AzureActivity
+| where OperationNameValue =~ "microsoft.compute/virtualmachines/runcommand/action"
+| where ActivityStatusValue in~ ("success", "succeeded")
+| extend ClaimsBag = parse_json(tostring(Claims_d))
+| project TenantKey = tolower(tostring(ClaimsBag["http://schemas.microsoft.com/identity/claims/tenantid"])), PrincipalKey = tolower(tostring(ClaimsBag["http://schemas.microsoft.com/identity/claims/objectidentifier"])), EventUTC = bin(TimeGenerated, 1ms)
+| where isnotempty(TenantKey) and isnotempty(PrincipalKey)
+| extend Bucket5m = bin(EventUTC, 5m);
+first_signins
+| join kind=inner (runs) on TenantKey, PrincipalKey, Bucket5m
+| summarize RunRows = count(), RunsAfterSignIn = countif(EventUTC > FirstSignIn), FirstRunAfterSignIn = minif(EventUTC, EventUTC > FirstSignIn), LastRun = max(EventUTC) by TenantKey, PrincipalKey, Bucket5m, FirstSignIn, SignInRows
+| where RunsAfterSignIn > 0
+| project TenantKey, PrincipalKey, Bucket5m, FirstSignIn, FirstRunAfterSignIn, LastRun, SignInRows, RunRows, RunsAfterSignIn

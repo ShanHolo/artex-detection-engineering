@@ -105,6 +105,20 @@ IIS first reached 1,000 POSTs within a UTC minute at **19:06:51**. A volume rule
 
 ## 4. Detection rules
 
+### Tuned rules · Experimental
+
+The counts below come from offline replay, including the documented post-processing. The tuned queries passed static checks. Native engine results in section 5 apply to the original queries only.
+
+| Rule | Review output | Change | Tuned queries |
+|---|---:|---|---|
+| AOF-WEB-001 | 2 responses | Separate full and partial status codes and include the server, site, source and response bytes. | [KQL](detections/AOF-WEB-001/tuned/sentinel.kql) · [ES\|QL](detections/AOF-WEB-001/tuned/elastic.esql) · [Sigma](detections/AOF-WEB-001/tuned/sigma.yml) |
+| AOF-WEB-002 | 6 server-minutes | Keep the threshold per server. Show time bounds and examples of paths and sources. | [KQL](detections/AOF-WEB-002/tuned/sentinel.kql) · [ES\|QL](detections/AOF-WEB-002/tuned/elastic.esql) · [Sigma](detections/AOF-WEB-002/tuned/sigma.yml) |
+| AOF-WEB-003 | 25 summaries | Group all 1,415 matches by server, exact path and five-minute UTC interval. | [KQL](detections/AOF-WEB-003/tuned/sentinel.kql) · [ES\|QL](detections/AOF-WEB-003/tuned/elastic.esql) · [Sigma](detections/AOF-WEB-003/tuned/sigma.yml) |
+
+[IIS tests and limits](../validation/tuning/ch01/README.md) · [Validation overview](../validation/tuning/README.md)
+
+### Original queries · Lab reference
+
 | ID | IIS signal | Exercise matches | Queries |
 |---|---|---:|---|
 | AOF-WEB-001 | Successful GET for a database backup | 2 rows | [KQL](detections/AOF-WEB-001/sentinel.kql) · [ES\|QL](detections/AOF-WEB-001/elastic.esql) · [Sigma](detections/AOF-WEB-001/sigma.yml) |

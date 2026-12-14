@@ -1,0 +1,194 @@
+{
+  "conversion_scope": "Stock pySigma converters without normalization pipelines. Successful conversion does not imply equivalent behavior. Native queries are maintained separately.",
+  "files": {
+    "AOF-WEB-001": {
+      "documents": 1,
+      "schema": "pass",
+      "parse": "pass",
+      "sha256": "684596707b2edd61493ac426d63a236bba17c16716be74ebd3c3ac93c5412e28",
+      "kusto": {
+        "result": "generated",
+        "count": 1
+      },
+      "esql": {
+        "result": "generated",
+        "count": 1
+      }
+    },
+    "AOF-WEB-002": {
+      "documents": 2,
+      "schema": "pass",
+      "parse": "pass",
+      "sha256": "4259b12fb93ad3f0e1a2bb7cad31a5c156d2ee0e4315900c9f22a8767704912b",
+      "kusto": {
+        "result": "unsupported or failed",
+        "exception": "NotImplementedError",
+        "reason": "Backend does not support correlation rules."
+      },
+      "esql": {
+        "result": "generated",
+        "count": 1
+      }
+    },
+    "AOF-WEB-003": {
+      "documents": 1,
+      "schema": "pass",
+      "parse": "pass",
+      "sha256": "1fbc0a860f8690c40d080382b6935fcfed3523b5db22aac2b819ed8ce87076a9",
+      "kusto": {
+        "result": "generated",
+        "count": 1
+      },
+      "esql": {
+        "result": "generated",
+        "count": 1
+      }
+    },
+    "AOF-CLD-001": {
+      "documents": 1,
+      "schema": "pass",
+      "parse": "pass",
+      "sha256": "1902fc5a98a5bf4856dfae5bf979bba1080b0b4da87e920116f781b090ab55a6",
+      "kusto": {
+        "result": "generated",
+        "count": 1
+      },
+      "esql": {
+        "result": "generated",
+        "count": 1
+      }
+    },
+    "AOF-CLD-002": {
+      "documents": 2,
+      "schema": "pass",
+      "parse": "pass",
+      "sha256": "db0b388f152eb28fb5d535ca65d08c1f3480b3a564b21f6a80de0fb5f3e275db",
+      "kusto": {
+        "result": "unsupported or failed",
+        "exception": "NotImplementedError",
+        "reason": "Backend does not support correlation rules."
+      },
+      "esql": {
+        "result": "generated",
+        "count": 1
+      }
+    },
+    "AOF-CLD-003": {
+      "documents": 1,
+      "schema": "pass",
+      "parse": "pass",
+      "sha256": "87bcb11e85f09ddfd8f4471fde6e90cab2bc5142bde1a358f23c5b487cd493f6",
+      "kusto": {
+        "result": "generated",
+        "count": 1
+      },
+      "esql": {
+        "result": "generated",
+        "count": 1
+      }
+    },
+    "AOF-CLD-004": {
+      "documents": 2,
+      "schema": "pass",
+      "parse": "pass",
+      "sha256": "50f59851d191042b5d34d4c0468301ea70efc05ad54be9e659d94754434c3c3f",
+      "kusto": {
+        "result": "generated",
+        "count": 2
+      },
+      "esql": {
+        "result": "generated",
+        "count": 2
+      }
+    },
+    "AOF-CLD-005": {
+      "documents": 1,
+      "schema": "pass",
+      "parse": "pass",
+      "sha256": "d9159586554ee91a9bba62e3f7a9eeb7254648222a876c5f20f3a916de2b0e74",
+      "kusto": {
+        "result": "generated",
+        "count": 1
+      },
+      "esql": {
+        "result": "generated",
+        "count": 1
+      }
+    },
+    "AOF-AD-001": {
+      "documents": 1,
+      "schema": "pass",
+      "parse": "pass",
+      "sha256": "40a6078998f17f6b314ab16cda2e9f13c3065e738206b63f3ae82ee32ac6c4e1",
+      "kusto": {
+        "result": "generated",
+        "count": 1
+      },
+      "esql": {
+        "result": "generated",
+        "count": 1
+      }
+    },
+    "AOF-AD-002": {
+      "documents": 1,
+      "schema": "pass",
+      "parse": "pass",
+      "sha256": "f16b130436a599095aa0bd081fc812a055519acec5c964098ffecc78b29411a3",
+      "kusto": {
+        "result": "generated",
+        "count": 1
+      },
+      "esql": {
+        "result": "generated",
+        "count": 1
+      }
+    },
+    "AOF-AD-003": {
+      "documents": 1,
+      "schema": "pass",
+      "parse": "pass",
+      "sha256": "ea6044a424b4ab7a888aa950ccc185376142bed74808e4e9ef5a08f1e2687b99",
+      "kusto": {
+        "result": "generated",
+        "count": 1
+      },
+      "esql": {
+        "result": "generated",
+        "count": 1
+      }
+    },
+    "AOF-COR-001": {
+      "documents": 3,
+      "schema": "pass",
+      "parse": "pass",
+      "sha256": "0e0b58fdc8e1c546c815a7fc30af831bf64594b167256da2f7c7fcce0bd73a38",
+      "kusto": {
+        "result": "unsupported or failed",
+        "exception": "NotImplementedError",
+        "reason": "Backend does not support correlation rules."
+      },
+      "esql": {
+        "result": "unsupported or failed",
+        "exception": "NotImplementedError",
+        "reason": "Correlation type 'temporal_ordered' is not supported by backend."
+      }
+    },
+    "AOF-COR-002": {
+      "documents": 3,
+      "schema": "pass",
+      "parse": "pass",
+      "sha256": "a6ac6412a5e4fd39f39017e02f4e46975a4000d11cd3f402a8b9a40254490177",
+      "kusto": {
+        "result": "unsupported or failed",
+        "exception": "NotImplementedError",
+        "reason": "Backend does not support correlation rules."
+      },
+      "esql": {
+        "result": "generated",
+        "count": 1
+      }
+    }
+  },
+  "baseline_ids_unique_from_tuned": true,
+  "unique_documents": 20
+}

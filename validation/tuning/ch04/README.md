@@ -1,0 +1,48 @@
+# Chapter 04 · Correlation tuning
+
+[Chapter](../../../04-cross-domain-correlation/README.md) · [Original field mappings](../../../04-cross-domain-correlation/VALIDATION.md) · [Recorded results](results.json)
+
+## 001 · Count only operations after a sign-in
+
+[Sentinel](../../../04-cross-domain-correlation/detections/AOF-COR-001/tuned/sentinel.kql) · [Elastic](../../../04-cross-domain-correlation/detections/AOF-COR-001/tuned/elastic.esql) · [Sigma](../../../04-cross-domain-correlation/detections/AOF-COR-001/tuned/sigma.yml)
+
+Both exports retained the same 22 groups. `RunRows` counts all 174 successful operation records in those groups. `RunsAfterSignIn` counts 134 strictly later than the earliest matching sign-in in each bucket. The other 40 fall at or before that sign-in. Multiple sign-ins never multiply a run row. The sequence cannot identify the session that authorized an operation.
+
+### When did each group become complete?
+
+For each five-minute UTC bucket, the model included Elastic rows with `event.ingested` at or before each cutoff. It recomputed the entire bucket and replaced the result keyed by rule, tenant, principal object ID and bucket start. A result is complete here when all output fields equal the final replay.
+
+| Time after close | Keys | New | Revisited | Changed | Complete | Runs after sign-in |
+|---|---:|---:|---:|---:|---:|---:|
+| At close | 0 | 0 | 0 | 0 | 0 | 0 |
+| 5 min | 18 | 18 | 0 | 0 | 1 | 47 |
+| 10 min | 22 | 4 | 18 | 17 | 10 | 118 |
+| 15 min | 22 | 0 | 22 | 12 | 22 | 134 |
+
+At ten minutes, all 22 keys existed but 12 still lacked evidence. The last eligible input for each group arrived 279–878 seconds after its bucket closed. Three groups received more data after the exercise ended. The final input arrived at 00:16:43 UTC on 7 December 2026.
+
+**Proposed control.** Revisit closed buckets and replace each keyed result. Notify once on first appearance, then attach updated evidence. Retrieve the whole original bucket on every pass. A five-minute bucket checked 15 minutes after close requires at least 20 minutes of event history. Measure delays locally before picking a schedule. The queries return groups. The scheduler and persistent upsert store are separate deployment responsibilities.
+
+## 002 · Count WAF evidence by trace and UTC second
+
+[Sentinel](../../../04-cross-domain-correlation/detections/AOF-COR-002/tuned/sentinel.kql) · [Elastic](../../../04-cross-domain-correlation/detections/AOF-COR-002/tuned/elastic.esql) · [Sigma](../../../04-cross-domain-correlation/detections/AOF-COR-002/tuned/sigma.yml)
+
+Each export contained 3,008 distinct trace-second combinations. Elastic supplied 3,013 eligible WAF rows and Azure supplied 3,008. The tuned queries retain `WafRows` alongside `WafSeconds`. Both sources still produced two groups, one in each event order. Neither match contained a repeated WAF second. Both groups were complete at bucket close.
+
+**Proposed control.** Upsert by rule, normalized trace and two-minute UTC bucket. Preserve raw counts because different policy events can share a second. Treat this as a measure of repeated evidence. An authorized transfer can still match.
+
+## Reproduce the checks
+
+Run from this directory using Python 3.11+ and the repository's original Chapter 04 fixtures and readers.
+
+```sh
+python3 tests.py
+python3 tests.py --dataset "/path/to/AIR-DS-2026-001" > reproduced.json
+diff -u results.json reproduced.json
+```
+
+The first command exercises 54 scenarios against both export formats, plus a separate arrival-boundary check with a key still missing at ten minutes. Each rule matched one of three designed benign controls. Approved maintenance and an approved archive check still require context. These controls cannot establish a production false-positive rate. Review ownership, scope and approved times before any exception.
+
+The optional replay verifies eight input hashes, filters by event time from 18:46:01 UTC on 6 December 2026 through 00:05:04 UTC on 7 December, end exclusive, and checks original group coverage. Earlier records yielded zero groups for 001 and one Azure versus two Elastic groups for 002. They lack benign labels.
+
+**Limits.** The replay models query semantics in Python. Native engine checks are separate. ES|QL 001 requires `INLINE STATS`. Sigma needs the normalized keys and fixed UTC buckets described in the original mappings. Enforce strict millisecond order and calculate the later-run count downstream for 001. Consolidate WAF rows upstream for 002. Neither Sigma correlation performs persistent upserts or simulates late arrivals. Fixed buckets can miss events straddling a boundary.

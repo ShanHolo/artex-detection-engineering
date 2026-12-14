@@ -1,0 +1,9 @@
+W3CIISLog
+| where csMethod =~ "POST" and scStatus == "200"
+| where csUriStem contains "/uploads/"
+| where csUriStem endswith ".ashx" or csUriStem endswith ".aspx"
+| serialize RowOrdinal = row_number()
+| extend MissingHostRow = iff(isempty(trim(" +", Computer)), RowOrdinal, long(0))
+| summarize Requests = count(), FirstEvent = min(TimeGenerated), LastEvent = max(TimeGenerated)
+            by Computer, csUriStem, Bucket5m = bin(TimeGenerated, 5m), MissingHostRow
+| project TimeGenerated = Bucket5m, Computer, csUriStem, Requests, FirstEvent, LastEvent, MissingHostRow

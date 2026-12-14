@@ -1,0 +1,6 @@
+SecurityEvent
+| where EventID == 4724
+| where TargetUserName startswith "adm."
+| extend AuditResult = case(Keywords =~ "0x8020000000000000", "success", Keywords =~ "0x8010000000000000", "failure", "unknown")
+| extend ContextState = iff(isempty(trim(@"\s+", Computer)) or isempty(trim(@"\s+", TargetSid)) or isempty(trim(@"\s+", SubjectUserSid)), "insufficient_keys", "check_4738")
+| project TimeGenerated, Computer, EventID, EventRecordId, SubjectDomainName, SubjectUserName, SubjectUserSid, TargetDomainName, TargetUserName, TargetSid, AuditResult, ContextState
