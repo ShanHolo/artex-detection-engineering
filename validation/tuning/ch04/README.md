@@ -6,7 +6,9 @@
 
 [Sentinel](../../../04-cross-domain-correlation/detections/AOF-COR-001/tuned/sentinel.kql) · [Elastic](../../../04-cross-domain-correlation/detections/AOF-COR-001/tuned/elastic.esql) · [Sigma](../../../04-cross-domain-correlation/detections/AOF-COR-001/tuned/sigma.yml)
 
-Both exports retained the same 22 groups. `RunRows` counts all 174 successful operation records in those groups. `RunsAfterSignIn` counts 134 strictly later than the earliest matching sign-in in each bucket. The other 40 fall at or before that sign-in. Multiple sign-ins never multiply a run row. The sequence cannot identify the session that authorized an operation.
+Both exports retained the same 22 groups. `RunRows` counts all 174 successful operation records in those groups. `RunsAfterSignIn` counts 134 strictly later than the earliest matching sign-in in each bucket. The other 40 fall at or before that sign-in. Multiple sign-ins never multiply a run row. The association does not establish which credential use authorized an operation.
+
+The fixed five-minute UTC buckets remain the primary rule. A separate research comparison matched each operation once when the same tenant and principal had a sign-in with a strict event-time difference of more than zero and less than five minutes. It found 182 of the 344 eligible operations in each export. This includes the 134 in the primary rule and 48 additional associations across bucket boundaries. This comparison is not an additional alert and does not change the primary rule output. Its synthetic controls cover an exact tie, the excluded five-minute boundary, repeated sign-ins, and tenant/principal isolation.
 
 ### When did each group become complete?
 
@@ -23,6 +25,8 @@ At ten minutes, all 22 keys existed but 12 still lacked evidence. The last eligi
 
 **Proposed control.** Revisit closed buckets and replace each keyed result. Notify once on first appearance, then attach updated evidence. Retrieve the whole original bucket on every pass. A five-minute bucket checked 15 minutes after close requires at least 20 minutes of event history. Measure delays locally before picking a schedule. The queries return groups. The scheduler and persistent upsert store are separate deployment responsibilities.
 
+**Output time contract.** The Sentinel query emits `TimeGenerated = LastRun` and retains `LastRun` and every existing evidence column. This gives scheduled results a deterministic event-time anchor without changing the grouping key.
+
 ## 002 · Count WAF evidence by trace and UTC second
 
 [Sentinel](../../../04-cross-domain-correlation/detections/AOF-COR-002/tuned/sentinel.kql) · [Elastic](../../../04-cross-domain-correlation/detections/AOF-COR-002/tuned/elastic.esql) · [Sigma](../../../04-cross-domain-correlation/detections/AOF-COR-002/tuned/sigma.yml)
@@ -30,6 +34,8 @@ At ten minutes, all 22 keys existed but 12 still lacked evidence. The last eligi
 Each export contained 3,008 distinct trace-second combinations. Elastic supplied 3,013 eligible WAF rows and Azure supplied 3,008. The tuned queries retain `WafRows` alongside `WafSeconds`. Both sources still produced two groups, one in each event order. Neither match contained a repeated WAF second. Both groups were complete at bucket close.
 
 **Proposed control.** Upsert by rule, normalized trace and two-minute UTC bucket. Preserve raw counts because different policy events can share a second. Treat this as a measure of repeated evidence. An authorized transfer can still match.
+
+**Output time contract.** The Sentinel query emits `TimeGenerated` as the later of `FirstWaf` and `LastIIS`, while retaining both timestamps and every existing evidence column.
 
 ## Reproduce the checks
 
@@ -41,8 +47,8 @@ python3 tests.py --dataset "/path/to/AIR-DS-2026-001" > reproduced.json
 diff -u results.json reproduced.json
 ```
 
-The first command exercises 54 scenarios against both export formats, plus a separate arrival-boundary check with a key still missing at ten minutes. Each rule matched one of three designed benign controls. Approved maintenance and an approved archive check still require context. These controls cannot establish a production false-positive rate. Review ownership, scope and approved times before any exception.
+The first command exercises 54 scenarios against both export formats, ten strict rolling-window controls, and a separate arrival-boundary check with a key still missing at ten minutes. Each rule matched one of three designed benign controls. Approved maintenance and an approved archive check still require context. These controls cannot establish a production false-positive rate. Review ownership, scope and approved times before any exception.
 
 The optional replay verifies eight input hashes, filters by event time from 18:46:01 UTC on 6 December 2026 through 00:05:04 UTC on 7 December, end exclusive, and checks original group coverage. Earlier records yielded zero groups for 001 and one Azure versus two Elastic groups for 002. They lack benign labels.
 
-**Limits.** The replay models query semantics in Python. Native engine checks are separate. ES|QL 001 requires `INLINE STATS`. Sigma needs the normalized keys and fixed UTC buckets described in the original mappings. Enforce strict millisecond order and calculate the later-run count downstream for 001. Consolidate WAF rows upstream for 002. Neither Sigma correlation performs persistent upserts or simulates late arrivals. Fixed buckets can miss events straddling a boundary.
+**Limits.** The replay models query semantics in Python. Native engine checks are separate. ES|QL 001 requires `INLINE STATS`. Sigma needs normalized keys and fixed UTC buckets supplied by the pipeline, strict millisecond ordering and the later-run count downstream for 001, and WAF trace-second consolidation upstream for 002. Sigma correlation does not emit the Sentinel `TimeGenerated` contract, perform persistent upserts, or simulate late arrivals. Fixed buckets can miss events straddling a boundary; the optional rolling comparison measures that difference but is not enabled as an alert.

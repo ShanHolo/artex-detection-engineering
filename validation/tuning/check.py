@@ -2,6 +2,7 @@
 import argparse
 import hashlib
 import json
+import re
 from pathlib import Path
 import subprocess
 import sys
@@ -38,6 +39,14 @@ def verify_reports():
     for d in dirs:
         rid = d.parent.name
         require(not k[rid]["diagnostics"] and e[rid]["syntax_errors"] == 0, rid)
+        require(k[rid]["timeGeneratedType"] == "datetime", "Missing event time in " + rid)
+        if rid in {"AOF-WEB-001", "AOF-AD-002"}:
+            q = (d / "elastic.esql").read_text()
+            metadata = re.search(r"(?im)\bMETADATA\s+([^|\n]+)", q)
+            keep = re.search(r"(?im)\|\s*KEEP\s+([^|]+)", q)
+            for match in (metadata, keep):
+                require(match and {"_index", "_id"} <= {x.strip() for x in match.group(1).split(",")},
+                        "Missing source identity in " + rid)
         require(s[rid]["parse"] == s[rid]["schema"] == "pass", rid)
         for report, name in ((k, "sentinel.kql"), (e, "elastic.esql"), (s, "sigma.yml")):
             digest = hashlib.sha256((d / name).read_bytes()).hexdigest()

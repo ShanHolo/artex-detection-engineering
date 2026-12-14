@@ -1,8 +1,8 @@
-FROM logs-iis.access-*
+FROM logs-iis.access-* METADATA _index, _id
 | WHERE TO_UPPER(http.request.method) == "GET" AND http.response.status_code IN (200, 206)
 | EVAL path_lc = TO_LOWER(url.path)
 | WHERE path_lc LIKE "*/backups/*"
 | WHERE path_lc LIKE "*.sql" OR path_lc LIKE "*.bak" OR path_lc LIKE "*.sql.gz" OR path_lc LIKE "*.sql.zip"
 | EVAL ResponseKind = CASE(http.response.status_code == 206, "Partial Content", "OK")
-| KEEP @timestamp, host.name, iis.access.site_name, source.ip, http.request.method, url.path, http.response.status_code, ResponseKind, http.response.body.bytes
+| KEEP _index, _id, @timestamp, host.name, iis.access.site_name, source.ip, http.request.method, url.path, http.response.status_code, ResponseKind, http.response.body.bytes
 | LIMIT 10000

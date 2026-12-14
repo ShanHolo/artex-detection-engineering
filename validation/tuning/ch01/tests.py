@@ -50,22 +50,27 @@ def contracts():
             require(corr["type"] == "event_count" and corr["condition"] == {"gte": 1000}
                     and corr["timespan"] == "1m" and corr["group-by"] == ["Computer", "MinuteUTC"],
                     "threshold or group key changed")
+            require("MinuteUTC" not in docs[0].get("fields", []),
+                    "MinuteUTC must be derived by the target pipeline, not mapped from IIS")
+        if number == 3:
+            require("s-sitename" in docs[0].get("fields", []), "WEB-003 Sigma site field")
         expected_kql = {
             1: ['scStatus in ("200", "206")', 'iff(scStatus == "206", "Partial Content", "OK")',
                 'Computer, sSiteName, cIP', 'scBytes'],
             2: ['isnotempty(Computer)', 'Requests = count()', 'Requests >= 1000',
                 'by Computer, MinuteUTC = bin(TimeGenerated, 1m)', 'make_set_if(csUriStem', 'make_set_if(cIP'],
-            3: ['scStatus == "200"', 'row_number()', 'MissingHostRow', 'Requests = count()',
-                'by Computer, csUriStem, Bucket5m = bin(TimeGenerated, 5m), MissingHostRow']
+            3: ['scStatus == "200"', 'row_number()', 'MissingIdentityRow', 'Requests = count()',
+                'by Computer, sSiteName, csUriStem, Bucket5m = bin(TimeGenerated, 5m), MissingIdentityRow']
         }
         expected_es = {
-            1: ['http.response.status_code IN (200, 206)', '== 206, "Partial Content", "OK"',
+            1: ['METADATA _index, _id', 'KEEP _index, _id, @timestamp',
+                'http.response.status_code IN (200, 206)', '== 206, "Partial Content", "OK"',
                 'iis.access.site_name, source.ip', 'http.response.body.bytes'],
             2: ['host.name IS NOT NULL AND host.name != ""', 'Requests = COUNT(*)',
                 'Requests >= 1000', 'BY host.name, MinuteUTC = DATE_TRUNC(1 minute, @timestamp)',
                 'VALUES(url.path)', 'VALUES(source.ip)'],
-            3: ['http.response.status_code == 200', 'METADATA _index, _id',
-                'Requests = COUNT(*)', 'BY host.name, url.path, Bucket5m = DATE_TRUNC(5 minutes, @timestamp), MissingHostRow']
+            3: ['http.response.status_code == 200', 'METADATA _index, _id', 'MissingIdentityRow',
+                'Requests = COUNT(*)', 'BY host.name, iis.access.site_name, url.path, Bucket5m = DATE_TRUNC(5 minutes, @timestamp), MissingIdentityRow']
         }
         for f, required in [('sentinel.kql',expected_kql[number]),('elastic.esql',expected_es[number])]:
             text = ' '.join((src / f).read_text().split())
@@ -89,11 +94,12 @@ def source_rows(path, elastic):
                 r = obj.get('_source',obj)
                 http = r.get('http',{})
                 yield (datetime.fromisoformat(r['@timestamp']),r.get('host',{}).get('name'),
+                       (r.get('iis',{}).get('access') or {}).get('site_name'),
                        http.get('request',{}).get('method'), r.get('url',{}).get('path'),
                        http.get('response',{}).get('status_code'),r.get('source',{}).get('ip'),
                        (obj['_index'],obj['_id']))
             else:
-                yield (datetime.fromisoformat(obj['TimeGenerated']),obj.get('Computer'),obj.get('csMethod'),
+                yield (datetime.fromisoformat(obj['TimeGenerated']),obj.get('Computer'),obj.get('sSiteName'),obj.get('csMethod'),
                        obj.get('csUriStem'),obj.get('scStatus'),obj.get('cIP'),i)
 
 
@@ -114,7 +120,7 @@ def period(t):
 
 def process(rows, selections):
     backups, minutes, handlers = [], defaultdict(list), defaultdict(list)
-    for t, host, method, path, status, client, uid in rows:
+    for t, host, site, method, path, status, client, uid in rows:
         require(t.tzinfo is not None, "Missing offset")
         t = t.astimezone(timezone.utc)
         if classify(method, path, status, selections[1]):
@@ -123,8 +129,8 @@ def process(rows, selections):
         if (method or '').upper() == selections[2]['cs-method'] and host:
             minutes[host,bucket(t,1)].append((t,path,client))
         if classify(method, path, status, selections[3]):
-            fallback = uid if not (host or '').strip(' ') else None
-            handlers[host,path,bucket(t,5),fallback].append(t)
+            fallback = uid if not (host or '').strip(' ') or not (site or '').strip(' ') else None
+            handlers[host,site,path,bucket(t,5),fallback].append(t)
     bursts = {key:vals for key,vals in minutes.items() if len(vals)>=1000}
     return backups,bursts,handlers
 
@@ -154,7 +160,9 @@ def compare(result):
         Counter((t,host(h),p,kind) for t,h,p,kind in events),
         Counter((host(h),b,len(v),min(t for t,_,_ in v),max(t for t,_,_ in v))
                 for (h,b),v in bursts.items()),
-        Counter((host(h),p,b,len(v),min(v),max(v)) for (h,p,b,_),v in groups.items())
+        # Site identifiers are source-specific in this dataset (MizanPay vs W3SVC2).
+        # Site remains part of each backend's grouping key; compare shared event keys here.
+        Counter((host(h),p,b,len(v),min(v),max(v)) for (h,_s,p,b,_),v in groups.items())
     )
 
 
@@ -197,7 +205,7 @@ def replay(root, selections):
     report['comparison'] = {
         '001_time_host_path_status_equal':True,
         '002_host_minute_count_first_last_equal':True,
-        '003_host_path_window_count_equal':True,
+        '003_source_local_site_grouping_and_shared_event_keys_equal':True,
         '003_groups_identical_bounds':sum(not any(pair) for pair in shifts),
         '003_nonzero_first_delta_seconds_absolute':sorted(x for x,_ in shifts if x),
         '003_nonzero_last_delta_seconds_absolute':sorted(y for _,y in shifts if y),
@@ -208,8 +216,8 @@ def replay(root, selections):
 def cases(sel):
     t = datetime.fromisoformat('2026-01-02T03:00:00Z')
     hand = '/uploads/app.ashx'
-    def row(method='POST', status=200, path=hand, host='host', ms=0, client='test', count=1):
-        return [(t+timedelta(milliseconds=ms),host,method,path,status,client)] * count
+    def row(method='POST', status=200, path=hand, host='host', site='portal', ms=0, client='test', count=1):
+        return [(t+timedelta(milliseconds=ms),host,site,method,path,status,client)] * count
     def backup(**kw):
         return row(**{'method':'GET','path':'/backups/db.sql',**kw})
     tests = [
@@ -236,6 +244,9 @@ def cases(sel):
         ('missing_handler_host',False,row(count=2,host=None),(0,0,0,2,2)),
         ('blank_handler_host',False,row(count=2,host=' '),(0,0,0,2,2)),
         ('host_split',False,row()+row(host='other'),(0,0,0,2,2)),
+        ('site_split_same_host_path_bucket',False,row()+row(site='other-portal'),(0,0,0,2,2)),
+        ('missing_handler_site',False,row(count=2,site=None),(0,0,0,2,2)),
+        ('blank_handler_site',False,row(count=2,site=' '),(0,0,0,2,2)),
         ('handler_wrong_status',False,row(status='206'),(0,0,0,0,0)),
         ('empty_fields',False,row(method=None,status=None,path=None,host=None),(0,0,0,0,0)),
         ('unordered',False,row(ms=20000)+row(ms=1000),(0,0,0,2,1)),

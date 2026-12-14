@@ -16,4 +16,4 @@ first_signins
 | join kind=inner (runs) on TenantKey, PrincipalKey, Bucket5m
 | summarize RunRows = count(), RunsAfterSignIn = countif(EventUTC > FirstSignIn), FirstRunAfterSignIn = minif(EventUTC, EventUTC > FirstSignIn), LastRun = max(EventUTC) by TenantKey, PrincipalKey, Bucket5m, FirstSignIn, SignInRows
 | where RunsAfterSignIn > 0
-| project TenantKey, PrincipalKey, Bucket5m, FirstSignIn, FirstRunAfterSignIn, LastRun, SignInRows, RunRows, RunsAfterSignIn
+| project TimeGenerated = LastRun, TenantKey, PrincipalKey, Bucket5m, FirstSignIn, FirstRunAfterSignIn, LastRun, SignInRows, RunRows, RunsAfterSignIn

@@ -60,7 +60,9 @@ def project(row, elastic):
         key = (dc, norm(data.get('SubjectDomainName')), actor, sid)
     return dict(rule=rule, context=correlation, when=datetime.fromisoformat(ts),
                 computer=dc, record=str(audit or '').strip(), actor=actor, key=key,
-                outcome=outcome if outcome in ('success', 'failure') else 'unknown')
+                outcome=outcome if outcome in ('success', 'failure') else 'unknown',
+                source_index=r.get('_index') if elastic else None,
+                source_id=r.get('_id') if elastic else None)
 
 
 def model(records):
@@ -163,7 +165,8 @@ def synthetic():
             d['SerialNumber'] = x['serial']
             if d['AccessMask'] and not isinstance(d['AccessMask'], list):
                 d['AccessMask'] = [d['AccessMask']]
-            return {'@timestamp': ts, 'winlog': {'computer_name': x['dc'], 'record_id': x['record'],
+            return {'_index': 'logs-system.security-test', '_id': 'doc-' + str(x['record']),
+                    '@timestamp': ts, 'winlog': {'computer_name': x['dc'], 'record_id': x['record'],
                      'event_data': d}, 'event': {'code': str(x['eid']), 'outcome': x['outcome']}}
         d['EventData'] = ('<EventData><Data Name="SerialNumber">' + x['serial']
                           + '</Data></EventData>') if x['serial'] else '<EventData/>'
@@ -216,7 +219,11 @@ def synthetic():
     counts = Counter()
     for name, rule, rows, expected in cases:
         for el in (False, True):
-            report = model([e for x in rows if (e:=project(wire(x, el), el)) is not None])
+            projected = [e for x in rows if (e:=project(wire(x, el), el)) is not None]
+            if el and rule == 2:
+                check(all(e['source_index'] and e['source_id'] for e in projected if e['rule'] == 2),
+                      name + ' Elastic metadata identifiers')
+            report = model(projected)
             got = report[f'AOF-AD-{rule:03d}']
             check(all(got[k] == v for k,v in expected.items()), name + (' Elastic' if el else ' Azure'))
         counts[f'AOF-AD-{rule:03d}'] += 1

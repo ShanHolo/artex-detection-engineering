@@ -134,7 +134,7 @@
     "verified_sha256": 2
   },
   "synthetic": {
-    "event_cases_per_source": 18,
+    "event_cases_per_source": 19,
     "passed": true,
     "reconciliation_cases": 16,
     "source_shapes": 2

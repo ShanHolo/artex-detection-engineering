@@ -29,6 +29,7 @@
         "multiple_iis_rows_preserved"
       ]
     },
+    "rolling_window_controls": 10,
     "extra_late_arrival_control": "Passed. One valid key still missing at +10 minutes."
   },
   "dataset": {
@@ -42,6 +43,8 @@
         "run_rows_in_groups": 174,
         "runs_after_signin": 134,
         "excluded_at_or_before_signin": 40,
+        "strict_rolling_runs": 182,
+        "additional_vs_fixed_bucket_runs": 48,
         "after_groups": 0
       },
       "Elastic": {
@@ -50,6 +53,8 @@
         "run_rows_in_groups": 174,
         "runs_after_signin": 134,
         "excluded_at_or_before_signin": 40,
+        "strict_rolling_runs": 182,
+        "additional_vs_fixed_bucket_runs": 48,
         "snapshots": [
           {
             "wait_minutes": 0,

@@ -3,7 +3,8 @@ FROM logs-iis.access-* METADATA _index, _id
 | EVAL path_lc = TO_LOWER(url.path)
 | WHERE path_lc LIKE "*/uploads/*"
 | WHERE path_lc LIKE "*.ashx" OR path_lc LIKE "*.aspx"
-| EVAL MissingHostRow = CASE(host.name IS NULL OR TRIM(host.name) == "", CONCAT(_index, "/", _id), "")
+| EVAL MissingIdentityRow = CASE(host.name IS NULL OR TRIM(host.name) == "" OR iis.access.site_name IS NULL OR TRIM(iis.access.site_name) == "", CONCAT(_index, "/", _id), "")
 | STATS Requests = COUNT(*), FirstEvent = MIN(@timestamp), LastEvent = MAX(@timestamp)
-        BY host.name, url.path, Bucket5m = DATE_TRUNC(5 minutes, @timestamp), MissingHostRow
+        BY host.name, iis.access.site_name, url.path, Bucket5m = DATE_TRUNC(5 minutes, @timestamp), MissingIdentityRow
+| KEEP host.name, iis.access.site_name, url.path, Bucket5m, MissingIdentityRow, Requests, FirstEvent, LastEvent
 | LIMIT 10000

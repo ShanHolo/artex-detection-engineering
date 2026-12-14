@@ -10,7 +10,7 @@ python3 validation/tuning/native/check.py
 python3 validation/engine/native/check_guards.py
 ```
 
-The runner verifies [query hashes](queries.json) and prepares a shared [synthetic batch](fixtures.py) for each engine. The offline self-test checks the fixture builders and rejects a simulated missing result in each of 26 comparisons. These checks do not execute the queries.
+The runner verifies [query hashes](queries.json) and prepares a shared [synthetic batch](fixtures.py) for each engine. The offline self-test checks the fixture builders and rejects a simulated missing result in each of 26 comparisons. It also rejects merged IIS sites, incorrect timestamps and altered document metadata. These checks do not execute the queries.
 
 ## Optional engine execution
 
@@ -24,3 +24,5 @@ python3 validation/tuning/native/run.py --engine esql --confirm-disposable
 Kusto receives in-memory tables. Elastic receives synthetic documents in six new indices via unique aliases. The existing lab adapter refuses nonempty clusters and external URLs. Discard the disposable instance after each run. The runner never deletes indices.
 
 The live comparison checks exact row multiplicity and selected columns, including the 999/1,000 POST boundary, eight-example caps, incomplete grouping keys, caller and role context, strict time order and WAF counts by second. For CLD-004, Elastic should return one additional direct-grant candidate for downstream template verification. The tests do not cover every output column, downstream reconciliation, Sigma translations or alert scheduling.
+
+WEB-003 must return separate groups for two IIS sites sharing a host, path and five-minute bucket. KQL checks `TimeGenerated` against the expected `LastEvent` for AD-001 and AD-003, `LastRun` for COR-001 and the later of `FirstWaf` and `LastIIS` for COR-002 in both event orders. For WEB-001 and AD-002, ES|QL must return the fixture index and exact bulk document ID in `_index` and `_id`.

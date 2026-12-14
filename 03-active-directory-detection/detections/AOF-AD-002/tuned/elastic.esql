@@ -1,7 +1,7 @@
-FROM logs-system.security-*
+FROM logs-system.security-* METADATA _index, _id
 | WHERE event.code == "4724"
 | WHERE TO_LOWER(winlog.event_data.TargetUserName) LIKE "adm.*"
 | EVAL audit_result = CASE(TO_LOWER(event.outcome) == "success", "success", TO_LOWER(event.outcome) == "failure", "failure", "unknown")
 | EVAL context_state = CASE(COALESCE(TRIM(winlog.computer_name), "") == "" OR COALESCE(TRIM(winlog.event_data.TargetSid), "") == "" OR COALESCE(TRIM(winlog.event_data.SubjectUserSid), "") == "", "insufficient_keys", "check_4738")
-| KEEP @timestamp, winlog.computer_name, event.code, winlog.record_id, winlog.event_data.SubjectDomainName, winlog.event_data.SubjectUserName, winlog.event_data.SubjectUserSid, winlog.event_data.TargetDomainName, winlog.event_data.TargetUserName, winlog.event_data.TargetSid, audit_result, context_state
+| KEEP _index, _id, @timestamp, winlog.computer_name, event.code, winlog.record_id, winlog.event_data.SubjectDomainName, winlog.event_data.SubjectUserName, winlog.event_data.SubjectUserSid, winlog.event_data.TargetDomainName, winlog.event_data.TargetUserName, winlog.event_data.TargetSid, audit_result, context_state
 | LIMIT 10000

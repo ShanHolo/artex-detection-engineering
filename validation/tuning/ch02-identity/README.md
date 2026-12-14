@@ -8,7 +8,7 @@ python3 -B tests.py --dataset "/path/to/extracted/dataset" > replay.json
 diff -u results.json replay.json
 ```
 
-The first command checks 18 synthetic events in each of two source formats and 16 pairing cases. The second verifies both compressed files against their supplied SHA-256 manifests, then replays the Python reference logic. It prints aggregate counts only. This exercise does not execute the SIEM queries or measure a live alerting system.
+The first command checks 19 synthetic events in each of two source formats and 16 pairing cases. The tests cover raw and JSON-quoted role template IDs. The second verifies both compressed files against their supplied SHA-256 manifests, then replays the Python reference logic. It prints aggregate counts only. This exercise does not execute the SIEM queries or measure a live alerting system.
 
 ## Results
 

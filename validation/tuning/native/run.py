@@ -1,6 +1,6 @@
 """Generate an offline plan, or verify tuned query outputs in a fresh loopback lab."""
 import argparse
-from datetime import datetime
+from datetime import datetime, timedelta
 import hashlib
 import importlib.util
 import json
@@ -52,13 +52,25 @@ def index(rows):
     return mapping, payload
 
 
-def expected(kql):
+TIME_FIELDS = {"FirstRunAfterSignIn", "TimeGenerated", "Bucket5m", "LastEvent",
+               "LastRun", "FirstWaf", "LastIIS"}
+
+
+def expected(kql, owned=None):
     """Output projection and hand-labelled rows for a shared synthetic batch."""
     audit = "Id" if kql else "azure.auditlogs.Id"
-    return {
-        "WEB-001": ("ResponseKind", [("OK",), ("Partial Content",)]),
+    grouping = ("Computer sSiteName csUriStem TimeGenerated" if kql else
+                "host.name iis.access.site_name url.path Bucket5m")
+    path = "/uploads/example.ashx"
+    trace = TRACE.replace("-", "")
+    labels = {
+        "WEB-001": ("ResponseKind", [("OK",), ("Partial Content",), ("OK",)]),
         "WEB-002": ("Requests", [(1000,)]),
-        "WEB-003": ("Requests", [(2,), (1,), (1,), (1,)]),
+        "WEB-003": (grouping + " Requests", [
+            ("w1", "example", path, 0, 2), ("w1", "second", path, 0, 2),
+            ("w1", "example", path, 300000, 1),
+            ("", "example", path, 0, 1), ("", "example", path, 0, 1),
+            ("w1", "", path, 0, 1), ("w1", "", path, 0, 1)]),
         "AD-001": ("KeyState AuditRows", [("complete", 2), ("incomplete", 1), ("incomplete", 1)]),
         "AD-002": ("AuditResult ContextState", [("success", "check_4738"),
                    ("failure", "insufficient_keys"), ("unknown", "check_4738")]),
@@ -75,12 +87,34 @@ def expected(kql):
         "CLD-005": (audit + " ApplicationObjectId", [("audit5", ACTOR), ("audit6", "")]),
         "COR-001": ("TenantKey PrincipalKey SignInRows RunRows RunsAfterSignIn FirstRunAfterSignIn",
                     [(TENANT, ACTOR, 2, 4, 2, 1001)]),
-        "COR-002": ("TraceKey WafRows WafSeconds IISRows", [(TRACE.replace("-", ""), 3, 2, 1)]),
+        "COR-002": ("TraceKey WafRows WafSeconds IISRows FirstWaf LastIIS",
+                    [(trace, 3, 2, 1, 1010, 1000), (trace, 1, 1, 1, 121000, 122000)]),
     }
+
+    def add_columns(rule, names, values):
+        cols, rows = labels[rule]
+        labels[rule] = (cols + " " + names, [r + v for r, v in zip(rows, values, strict=True)])
+
+    if kql:
+        add_columns("AD-001", "LastEvent TimeGenerated", [(2, 2), (3, 3), (4, 4)])
+        add_columns("AD-003", "LastEvent TimeGenerated", [(11, 11), (12, 12), (13, 13)])
+        add_columns("COR-001", "LastRun TimeGenerated", [(2300, 2300)])
+        add_columns("COR-002", "TimeGenerated", [(1010,), (122000,)])
+    else:
+        # Bulk create uses zero-based document IDs. The live lab owns one index per stream.
+        for rule, stream, ids in [("WEB-001", "iis.access", ("0", "1", "4")),
+                                  ("AD-002", "system.security", ("5", "6", "7"))]:
+            name = stream
+            if owned is not None:
+                matches = [idx for alias, idx in owned.items() if alias.startswith(f"logs-{stream}-artex")]
+                check(len(matches) == 1, f"Expected one fixture index for {stream}")
+                name = matches[0]
+            add_columns(rule, "_index _id", [(name, doc) for doc in ids])
+    return labels
 
 
 def compact(name):
-    return name.lower().replace("_", "")
+    return name if name in ("TimeGenerated", "_index", "_id") else name.lower().replace("_", "")
 
 
 def verify(rule, rows, expectation):
@@ -88,9 +122,12 @@ def verify(rule, rows, expectation):
     observed = []
     for row in rows:
         rec = {compact(k): v for k, v in row.items()}
-        if rule == "COR-001":
-            instant = datetime.fromisoformat(rec["firstrunaftersignin"])
-            rec["firstrunaftersignin"] = round((instant - BASE).total_seconds() * 1000)
+        for col in columns.split():
+            key = compact(col)
+            check(key in rec and rec[key] is not None, f"{rule} missing {col}")
+            if col in TIME_FIELDS:
+                instant = datetime.fromisoformat(rec[key])
+                rec[key] = (instant - BASE) / timedelta(milliseconds=1)
         if rule == "WEB-002":
             for key in ("pathexamples", "sourceexamples"):
                 vals = rec[key]
@@ -145,6 +182,8 @@ def main():
     from local_lab import Elastic, Kusto
     lab = Kusto() if args.engine == "kql" else Elastic()
     lab.prepare(tables, plan["input_rows"])
+    if args.engine == "esql":
+        labels = expected(False, lab.owned)
     plan["observed"] = {}
     for rule, query in queries.items():
         rows = lab.query(query)

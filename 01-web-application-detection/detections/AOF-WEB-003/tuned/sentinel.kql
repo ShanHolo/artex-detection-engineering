@@ -3,7 +3,7 @@ W3CIISLog
 | where csUriStem contains "/uploads/"
 | where csUriStem endswith ".ashx" or csUriStem endswith ".aspx"
 | serialize RowOrdinal = row_number()
-| extend MissingHostRow = iff(isempty(trim(" +", Computer)), RowOrdinal, long(0))
+| extend MissingIdentityRow = iff(isempty(trim(" +", Computer)) or isempty(trim(" +", sSiteName)), RowOrdinal, long(0))
 | summarize Requests = count(), FirstEvent = min(TimeGenerated), LastEvent = max(TimeGenerated)
-            by Computer, csUriStem, Bucket5m = bin(TimeGenerated, 5m), MissingHostRow
-| project TimeGenerated = Bucket5m, Computer, csUriStem, Requests, FirstEvent, LastEvent, MissingHostRow
+            by Computer, sSiteName, csUriStem, Bucket5m = bin(TimeGenerated, 5m), MissingIdentityRow
+| project TimeGenerated = Bucket5m, Computer, sSiteName, csUriStem, Requests, FirstEvent, LastEvent, MissingIdentityRow

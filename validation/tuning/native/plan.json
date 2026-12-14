@@ -4,9 +4,9 @@
     {
       "engine": "kql",
       "input_rows": {
-        "W3CIISLog": 2009,
-        "MizanIIS_CL": 2,
-        "AGWFirewallLogs": 5,
+        "W3CIISLog": 2014,
+        "MizanIIS_CL": 3,
+        "AGWFirewallLogs": 6,
         "SecurityEvent": 14,
         "AADServicePrincipalSignInLogs": 3,
         "AzureActivity": 13,
@@ -14,7 +14,7 @@
       },
       "expected": {
         "WEB-001": {
-          "rows": 2,
+          "rows": 3,
           "checked_columns": [
             "ResponseKind"
           ]
@@ -26,8 +26,12 @@
           ]
         },
         "WEB-003": {
-          "rows": 4,
+          "rows": 7,
           "checked_columns": [
+            "Computer",
+            "sSiteName",
+            "csUriStem",
+            "TimeGenerated",
             "Requests"
           ]
         },
@@ -35,7 +39,9 @@
           "rows": 3,
           "checked_columns": [
             "KeyState",
-            "AuditRows"
+            "AuditRows",
+            "LastEvent",
+            "TimeGenerated"
           ]
         },
         "AD-002": {
@@ -50,7 +56,9 @@
           "checked_columns": [
             "KeyState",
             "FailureRows",
-            "NamePattern"
+            "NamePattern",
+            "LastEvent",
+            "TimeGenerated"
           ]
         },
         "CLD-001": {
@@ -98,16 +106,21 @@
             "SignInRows",
             "RunRows",
             "RunsAfterSignIn",
-            "FirstRunAfterSignIn"
+            "FirstRunAfterSignIn",
+            "LastRun",
+            "TimeGenerated"
           ]
         },
         "COR-002": {
-          "rows": 1,
+          "rows": 2,
           "checked_columns": [
             "TraceKey",
             "WafRows",
             "WafSeconds",
-            "IISRows"
+            "IISRows",
+            "FirstWaf",
+            "LastIIS",
+            "TimeGenerated"
           ]
         }
       }
@@ -115,8 +128,8 @@
     {
       "engine": "esql",
       "input_rows": {
-        "iis.access": 2009,
-        "azure.application_gateway": 5,
+        "iis.access": 2014,
+        "azure.application_gateway": 6,
         "system.security": 14,
         "azure.signinlogs": 3,
         "azure.activitylogs": 13,
@@ -124,9 +137,11 @@
       },
       "expected": {
         "WEB-001": {
-          "rows": 2,
+          "rows": 3,
           "checked_columns": [
-            "ResponseKind"
+            "ResponseKind",
+            "_index",
+            "_id"
           ]
         },
         "WEB-002": {
@@ -136,8 +151,12 @@
           ]
         },
         "WEB-003": {
-          "rows": 4,
+          "rows": 7,
           "checked_columns": [
+            "host.name",
+            "iis.access.site_name",
+            "url.path",
+            "Bucket5m",
             "Requests"
           ]
         },
@@ -152,7 +171,9 @@
           "rows": 3,
           "checked_columns": [
             "AuditResult",
-            "ContextState"
+            "ContextState",
+            "_index",
+            "_id"
           ]
         },
         "AD-003": {
@@ -212,12 +233,14 @@
           ]
         },
         "COR-002": {
-          "rows": 1,
+          "rows": 2,
           "checked_columns": [
             "TraceKey",
             "WafRows",
             "WafSeconds",
-            "IISRows"
+            "IISRows",
+            "FirstWaf",
+            "LastIIS"
           ]
         }
       }

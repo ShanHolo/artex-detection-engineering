@@ -6,7 +6,13 @@ from datetime import datetime
 from hashlib import file_digest
 from pathlib import Path
 
-PERIOD = 300_000
+SCHEDULE = (Path(__file__).resolve().parents[2] / "02-cloud-detection-engineering" /
+            "detections/AOF-CLD-001/tuned/elastic-schedule.json")
+settings = json.loads(SCHEDULE.read_text())
+if settings != {"interval": "5m", "from": "now-23m", "to": "now"}:
+    raise ValueError("Check the Elastic schedule against the tested lab settings")
+PERIOD = int(settings["interval"][:-1]) * 60_000
+WINDOW = int(settings["from"][4:-1])
 ACTION = "microsoft.compute/virtualmachines/runcommand/action"
 START = "2026-12-06T18:46:01Z"
 END = "2026-12-07T00:05:04Z"
@@ -69,25 +75,42 @@ def run_ticks(rows, minutes, offset=0):
     return len(seen), observations
 
 
+def measure(rows, minutes, extra_seconds=0):
+    """Test the same source documents at every whole-second start offset."""
+    available = [(key, t, ingested + extra_seconds * 1000) for key, t, ingested in rows]
+    per_offset = []
+    for seconds in range(PERIOD // 1000):
+        counts = [appearances(t, a, minutes * 60_000, seconds * 1000) for _, t, a in available]
+        result = sum(c > 0 for c in counts), sum(counts)
+        if seconds in (0, 60, 120, 180, 240, 299):
+            assert result == run_ticks(available, minutes, seconds * 1000)
+        per_offset.append(result)
+    seen, hits = zip(*per_offset)
+    return dict(unique_range=[min(seen), max(seen)], raw_range=[min(hits), max(hits)],
+                aligned_unique=seen[0], aligned_raw=hits[0], aligned_repeats=hits[0]-seen[0],
+                offsets_with_full_coverage=seen.count(len(rows)))
+
+
 def replay(root):
     rows, digest = read_events(root)
     assert len(rows) == 344
-    summary = {}
-    for minutes in (5, 10, 15, 20, 21, 22, 25):
-        per_offset = []
-        for seconds in range(300):
-            counts = [appearances(t, a, minutes * 60_000, seconds * 1000) for _, t, a in rows]
-            result = sum(c > 0 for c in counts), sum(counts)
-            if seconds in (0, 60, 120, 180, 240, 299):
-                assert result == run_ticks(rows, minutes, seconds * 1000)
-            per_offset.append(result)
-        seen, hits = zip(*per_offset)
-        summary[minutes] = dict(unique_range=[min(seen), max(seen)], raw_range=[min(hits), max(hits)],
-                                aligned_unique=seen[0], aligned_raw=hits[0], aligned_repeats=hits[0]-seen[0])
+    summary = {m: measure(rows, m) for m in (5, 10, 15, 20, 21, 22, WINDOW, 25)}
     assert summary[22]["unique_range"] == [344, 344] and summary[21]["unique_range"][0] < 344
+    # Extra availability delay is a sensitivity test, not a measured search or alert latency.
+    sensitivity = {}
+    for minutes in (22, WINDOW):
+        series = {0: summary[minutes]}
+        series.update({extra: measure(rows, minutes, extra) for extra in (10, 30, 60)})
+        sensitivity[minutes] = {
+            extra: {k: v[k] for k in ("unique_range", "offsets_with_full_coverage")}
+            for extra, v in series.items()
+        }
+    assert [v["offsets_with_full_coverage"] for v in sensitivity[22].values()] == [300, 295, 275, 197]
+    assert all(v["offsets_with_full_coverage"] == 300 for v in sensitivity[WINDOW].values())
     return dict(rule="AOF-CLD-001", source="Elastic", sha256=digest, start=START, end_exclusive=END,
-                records=len(rows), max_delay_ms=max(a-t for _, t, a in rows), period_seconds=300,
-                whole_second_offsets=300, window_minutes=summary)
+                records=len(rows), max_delay_ms=max(a-t for _, t, a in rows), period_seconds=PERIOD // 1000,
+                whole_second_offsets=PERIOD // 1000, window_minutes=summary, lab_schedule=settings,
+                simulated_extra_delay_seconds_by_window=sensitivity)
 
 
 def controls():
@@ -104,7 +127,11 @@ def controls():
     for *args, expected in cases:
         assert appearances(*args) == expected
     assert run_ticks([(("a", "1"), 1, 1), (("b", "1"), 1, 1)], 22) == (2, 8)
-    return len(cases) + 1
+    # A document visible at second 1,321 is too late for 22 minutes, inside 23.
+    assert appearances(0, 1_321_000, 22 * 60_000, 125_000) == 0
+    assert appearances(0, 1_321_000, WINDOW * 60_000, 125_000) == 1
+    assert run_ticks([(("a", "1"), 0, 1_321_000)], WINDOW, 125_000) == (1, 1)
+    return len(cases) + 4
 
 
 if __name__ == "__main__":

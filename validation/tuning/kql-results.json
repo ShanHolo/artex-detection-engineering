@@ -12,55 +12,72 @@
   "queries": {
     "AOF-WEB-001": {
       "sha256": "6e16c6ed5682bbad19367f3c09d880b678401f03bf6a67a3632da7194596574a",
-      "diagnostics": []
+      "diagnostics": [],
+      "timeGeneratedType": "datetime"
     },
     "AOF-WEB-002": {
       "sha256": "e25058e0abfc6b6090fe82590402c4c6127716ebd4e527dda4c76034f38cd867",
-      "diagnostics": []
+      "diagnostics": [],
+      "timeGeneratedType": "datetime"
     },
     "AOF-WEB-003": {
-      "sha256": "cc9a1ff4a77213b41013a10a70c8e39395ab9ec481813ff6b34128ddd1ef904a",
-      "diagnostics": []
+      "sha256": "0408b558484005f9ea43ce0f232193105fe58a95668a4e66075ee64b41b9f947",
+      "diagnostics": [],
+      "timeGeneratedType": "datetime"
     },
     "AOF-CLD-001": {
       "sha256": "0711c0368d93fa7b7912af52359dbcb0c4ac85555092d3397897c4827460cf85",
-      "diagnostics": []
+      "diagnostics": [],
+      "timeGeneratedType": "datetime"
     },
     "AOF-CLD-002": {
       "sha256": "ef65bf831d5138f8a6fa82e098e15510f2d00bdd0fe75b451aa85bb42940a470",
-      "diagnostics": []
+      "diagnostics": [],
+      "timeGeneratedType": "datetime"
     },
     "AOF-CLD-003": {
       "sha256": "7a5f489fe1b47cae48decf77856cf0987d543a241f9eb4bc6cb413075798ffb2",
-      "diagnostics": []
+      "diagnostics": [],
+      "timeGeneratedType": "datetime"
     },
     "AOF-CLD-004": {
       "sha256": "bdfbea64634c73dfbc207b09c0aa0f937d74c077f9a89533fbbd6c2f2a7d9d1f",
-      "diagnostics": []
+      "diagnostics": [],
+      "timeGeneratedType": "datetime"
     },
     "AOF-CLD-005": {
       "sha256": "e285fdc515c744e3834883734c0290f7e3b688fecbf1f7f19a383d13a3ab59ad",
-      "diagnostics": []
+      "diagnostics": [],
+      "timeGeneratedType": "datetime"
     },
     "AOF-AD-001": {
-      "sha256": "4d56d27431c2ab12eefea652ed98530a1caf0a5f664c859ad0cca5d94a5c6aed",
-      "diagnostics": []
+      "sha256": "d255fbb690f36f01bba251a339b31c8e1f9b0f5942d96194a36c2d4c869ef8cf",
+      "diagnostics": [],
+      "timeGeneratedType": "datetime"
     },
     "AOF-AD-002": {
       "sha256": "a370daee48962e73813bf418efc5f081749046a72a6a6dad7e0b98cd623a95f3",
-      "diagnostics": []
+      "diagnostics": [],
+      "timeGeneratedType": "datetime"
     },
     "AOF-AD-003": {
-      "sha256": "8679d5367fe31e0dc0c99e08e83c208670c0aadb0e6e262a108a25e49191addb",
-      "diagnostics": []
+      "sha256": "1531a5469283bc75e12b3cd5854aff4b59ccd016fd6b51b24746ebce6d42b155",
+      "diagnostics": [],
+      "timeGeneratedType": "datetime"
     },
     "AOF-COR-001": {
-      "sha256": "fcc418e3b9e9240c8144055006247f1f5d9d289951ba9271b954bcded5664020",
-      "diagnostics": []
+      "sha256": "9cd22adb28daf48975b3d8b02b0971e4f5f9a7efdf6b0487034bf83334369035",
+      "diagnostics": [],
+      "timeGeneratedType": "datetime"
     },
     "AOF-COR-002": {
-      "sha256": "456dc8ac42eb2f60fa4cd4b184cdfcdbf9b342b68ae4e417774ab372aa33399a",
-      "diagnostics": []
+      "sha256": "a7eadd30d076bd3c8b70f0134dc3690c5ae3d127adb677e8b04be820e4e4b080",
+      "diagnostics": [],
+      "timeGeneratedType": "datetime"
     }
-  }
+  },
+  "outputControls": [
+    "missing TimeGenerated rejected",
+    "string TimeGenerated rejected"
+  ]
 }

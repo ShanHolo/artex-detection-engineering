@@ -1,6 +1,7 @@
 """Model tuned group semantics on synthetic fixtures or verified exports (Python 3.11+)."""
 import argparse
-from collections import defaultdict
+from bisect import bisect_left
+from collections import Counter, defaultdict
 import gzip
 import importlib.util
 import json
@@ -50,6 +51,44 @@ def tuned(left, right, rid):
                               WafSeconds=len(distinct), IISRows=len(b))
     require(out.keys() == base.correlate(left, right, rid).keys(), 'Group coverage changed')
     return out
+
+
+def strict_rolling_runs(signins, runs, width=WIDTH['001']):
+    """Return each run once when the same identity has a strictly earlier sign-in < width ago."""
+    by_identity = defaultdict(list)
+    for row in signins:
+        by_identity[row[1]].append(row[0])
+    for times in by_identity.values():
+        times.sort()
+    matched = []
+    for run in runs:
+        run_time, identity = run[0], run[1]
+        times = by_identity.get(identity, [])
+        # The newest strictly earlier event is sufficient. Ignore ties even if present.
+        pos = bisect_left(times, run_time)
+        if pos and run_time - times[pos - 1] < width:
+            matched.append(run)
+    return matched
+
+
+def rolling_controls():
+    """Boundary, tie, repeated sign-ins and identity isolation for the research comparison."""
+    def row(t, identity):
+        return (t, identity, None, t, None)
+    a, b, c, other = ('t', 'a'), ('t', 'b'), ('t', 'c'), ('other', 'a')
+    signins = [row(0, a), row(1, a), row(0, b), row(10, c), row(20, other)]
+    runs = [row(0, a), row(2, a), row(300_000, b), row(11, c), row(21, ('t', 'missing')),
+            row(21, other)]
+    observed = strict_rolling_runs(signins, runs)
+    require(observed == [runs[1], runs[3], runs[5]], 'Strict rolling-window controls')
+    require(strict_rolling_runs([row(299_999, a)], [row(300_000, a)]) == [row(300_000, a)],
+            'One millisecond across a bucket boundary')
+    require(not strict_rolling_runs([row(0, a)], [row(1, other)]), 'Tenant mismatch')
+    require(strict_rolling_runs([row(1, a), row(0, a)], [row(1, a)]) == [row(1, a)],
+            'Earlier sign-in before a tied one')
+    require(len(strict_rolling_runs([row(0, a)], [row(1, a), row(1, a)])) == 2,
+            'Distinct run rows with the same timestamp are preserved')
+    return 10
 
 
 def simulation(left, right, rid, final, waits=(0, 5, 10, 15)):
@@ -132,6 +171,7 @@ def synthetic():
     rows = simulation(left, right, '001', tuned(left, right, '001'), (0, 5, 10, 11))
     require([(r['keys'], r['complete_keys']) for r in rows] == [(0, 0), (1, 0), (1, 1), (2, 2)],
             'Ingestion cutoff boundaries')
+    summary['rolling_window_controls'] = rolling_controls()
     summary['extra_late_arrival_control'] = 'Passed. One valid key still missing at +10 minutes.'
     return summary
 
@@ -143,6 +183,7 @@ def replay(root):
     out = dict(verified_files=0, start_inclusive=base.fmt(base.START), end_exclusive=base.fmt(base.END))
     for rid, sources in base.SOURCES.items():
         exercise = {}
+        rolling_exercise = {}
         out[rid] = {}
         for provider, streams in sources.items():
             sides = []
@@ -164,6 +205,10 @@ def replay(root):
                     data['run_rows_in_groups'] = sum(v['RunRows'] for v in groups.values())
                     data['runs_after_signin'] = sum(v['RunsAfterSignIn'] for v in groups.values())
                     data['excluded_at_or_before_signin'] = data['run_rows_in_groups'] - data['runs_after_signin']
+                    rolling = strict_rolling_runs(left, right)
+                    data['strict_rolling_runs'] = len(rolling)
+                    data['additional_vs_fixed_bucket_runs'] = len(rolling) - data['runs_after_signin']
+                    rolling_exercise[provider] = Counter((row[0], row[1]) for row in rolling)
                 else:
                     data['waf_rows_all'] = len(left)
                     data['waf_seconds_all'] = len({(e[1], e[0] // 1000) for e in left})
@@ -182,6 +227,9 @@ def replay(root):
                     data['last_input_utc'] = base.fmt(max(complete.values()))
                     data['groups_with_inputs_after_exercise'] = sum(t >= base.END for t in complete.values())
         require(exercise['Azure'] == exercise['Elastic'], rid + ' aggregate mismatch')
+        if rid == '001':
+            require(rolling_exercise['Azure'] == rolling_exercise['Elastic'],
+                    rid + ' rolling-window export mismatch')
         out[rid]['same_exercise_keys_counts_and_times'] = True
     return out
 

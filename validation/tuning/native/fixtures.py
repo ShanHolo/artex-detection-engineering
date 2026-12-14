@@ -32,10 +32,10 @@ def fixtures():
             elastic[stream].append({"@timestamp": iso(ms), "event.dataset": stream,
                                     "event.ingested": iso(ms + 60000), **e})
 
-    def web(ms, method, status, path, host="w1", ip="192.0.2.1", trace="", volume=False):
-        a = dict(Computer=host, sSiteName="example", cIP=ip, csMethod=method, csUriStem=path,
+    def web(ms, method, status, path, host="w1", ip="192.0.2.1", trace="", volume=False, site="example"):
+        a = dict(Computer=host, sSiteName=site, cIP=ip, csMethod=method, csUriStem=path,
                  scStatus=str(status), scBytes=300)
-        e = {"host.name": host, "iis.access.site_name": "example", "source.ip": ip,
+        e = {"host.name": host, "iis.access.site_name": site, "source.ip": ip,
              "http.request.method": method, "url.path": path, "http.response.status_code": status,
              "http.response.body.bytes": 300, "mizan.trace_id": trace}
         # Generate the two large Azure sets with range in the lab adapter.
@@ -47,8 +47,12 @@ def fixtures():
     web(2000, "GET", 206, "/BACKUPS/snapshot.SQL.ZIP", trace=OTHER)
     web(3000, "GET", 404, "/backups/missing.bak")
     web(4000, "GET", 200, "/reports/example.sql")
+    # Same trace in another bucket, with IIS later than the first WAF event.
+    web(122000, "GET", 200, "/backups/example.sql", trace=TRACE)
     for ms, host in [(0, "w1"), (1, "w1"), (10, ""), (11, ""), (300000, "w1")]:
         web(ms, "POST", 200, "/uploads/example.ashx", host)
+    for ms, site in [(2, "second"), (3, "second"), (12, ""), (13, "")]:
+        web(ms, "POST", 200, "/uploads/example.ashx", site=site)
     web(15, "POST", 403, "/uploads/ignore.aspx")
     for host, count in (("hit", 1000), ("below", 999)):
         for i in range(count):
@@ -56,7 +60,7 @@ def fixtures():
                 "192.0.2." + str(1 + i % 10), volume=True)
     for ms, trace, action in [(1010, TRACE, "Detected"), (1020, TRACE, "Detected"),
                               (2000, TRACE, "Detected"), (3000, OTHER, "Detected"),
-                              (4000, TRACE, "Matched")]:
+                              (4000, TRACE, "Matched"), (121000, TRACE, "Detected")]:
         put("AGWFirewallLogs", "azure.application_gateway", ms, dict(Action=action, TransactionId=trace),
             {"event.action": action, "mizan.trace_id": trace.replace("-", "").upper()})
 

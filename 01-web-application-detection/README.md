@@ -113,7 +113,7 @@ The counts below come from offline replay, including the documented post-process
 |---|---:|---|---|
 | AOF-WEB-001 | 2 responses | Separate full and partial status codes and include the server, site, source and response bytes. | [KQL](detections/AOF-WEB-001/tuned/sentinel.kql) · [ES\|QL](detections/AOF-WEB-001/tuned/elastic.esql) · [Sigma](detections/AOF-WEB-001/tuned/sigma.yml) |
 | AOF-WEB-002 | 6 server-minutes | Keep the threshold per server. Show time bounds and examples of paths and sources. | [KQL](detections/AOF-WEB-002/tuned/sentinel.kql) · [ES\|QL](detections/AOF-WEB-002/tuned/elastic.esql) · [Sigma](detections/AOF-WEB-002/tuned/sigma.yml) |
-| AOF-WEB-003 | 25 summaries | Group all 1,415 matches by server, exact path and five-minute UTC interval. | [KQL](detections/AOF-WEB-003/tuned/sentinel.kql) · [ES\|QL](detections/AOF-WEB-003/tuned/elastic.esql) · [Sigma](detections/AOF-WEB-003/tuned/sigma.yml) |
+| AOF-WEB-003 | 25 summaries | Group all 1,415 matches by server, source-local IIS site, exact path and five-minute UTC interval. | [KQL](detections/AOF-WEB-003/tuned/sentinel.kql) · [ES\|QL](detections/AOF-WEB-003/tuned/elastic.esql) · [Sigma](detections/AOF-WEB-003/tuned/sigma.yml) |
 
 [IIS tests and limits](../validation/tuning/ch01/README.md) · [Validation overview](../validation/tuning/README.md)
 

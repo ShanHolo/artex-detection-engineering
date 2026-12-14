@@ -195,10 +195,13 @@ def synthetic():
     u = {'type': 'User', 'id': user}
     grant = dict(u, modifiedProperties=[{'displayName': 'Role.TemplateId',
                                          'newValue': json.dumps(ROLE.upper())}])
+    raw_grant = dict(u, modifiedProperties=[{'displayName': 'Role.TemplateId',
+                                             'newValue': ROLE.upper()}])
     role = {'type': 'Role', 'modifiedProperties': [{'displayName': 'TemplateId', 'newValue': ROLE}]}
     app = {'type': 'Application', 'id': app_id, 'appId': other}
     cases = [
         ('direct', DIRECT, [grant], 'success', 'grant', None),
+        ('direct raw template id', DIRECT, [raw_grant], 'success', 'grant', None),
         ('notice', NOTICE, [role, u], 'success', 'notice', None),
         ('unrelated role', DIRECT, [dict(u, modifiedProperties=[
             {'displayName': 'Role.TemplateId', 'newValue': other}])], 'success', None, None),

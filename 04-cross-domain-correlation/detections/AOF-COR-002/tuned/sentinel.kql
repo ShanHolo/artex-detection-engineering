@@ -14,4 +14,4 @@ let iis = MizanIIS_CL
 | summarize LastIIS = max(EventUTC), IISRows = count() by TraceKey, Bucket2m = bin(EventUTC, 2m);
 waf
 | join kind=inner (iis) on TraceKey, Bucket2m
-| project TraceKey, Bucket2m, FirstWaf, LastIIS, WafRows, WafSeconds, IISRows
+| project TimeGenerated = max_of(FirstWaf, LastIIS), TraceKey, Bucket2m, FirstWaf, LastIIS, WafRows, WafSeconds, IISRows

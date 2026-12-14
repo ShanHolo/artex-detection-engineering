@@ -7,7 +7,7 @@
   "queries": [
     {
       "path": "01-web-application-detection/detections/AOF-WEB-001/tuned/elastic.esql",
-      "sha256": "f44d4a4234044f26697b5ac6002f6add1f87eeb3820698389978545f25c5b8fe",
+      "sha256": "382de91380899ddd77bfa7c230705b37f07d9d9831c32d689e27ddaf44d27d34",
       "syntax_errors": 0
     },
     {
@@ -17,7 +17,7 @@
     },
     {
       "path": "01-web-application-detection/detections/AOF-WEB-003/tuned/elastic.esql",
-      "sha256": "8031ae0b4b1ba28835773f115463e93ffc01fe94bb702dacbc64e40e23c67f7b",
+      "sha256": "f3797be46726a2a1f0d0d3a6122fd79d7d601b55219a14ec212cfc99da8ccb14",
       "syntax_errors": 0
     },
     {
@@ -52,7 +52,7 @@
     },
     {
       "path": "03-active-directory-detection/detections/AOF-AD-002/tuned/elastic.esql",
-      "sha256": "45a77775532740a282fa34e5fd89d290827ad7d7f23d45406dc6004987f191bd",
+      "sha256": "e7c5490e9c01bd06df268b937afda835331a8746ee6e2c6bf84636bc14d70c11",
       "syntax_errors": 0
     },
     {

@@ -118,14 +118,14 @@
       "001_time_host_path_status_equal": true,
       "002_host_minute_count_first_last_equal": true,
       "003_groups_identical_bounds": 22,
-      "003_host_path_window_count_equal": true,
       "003_nonzero_first_delta_seconds_absolute": [
         1.0
       ],
       "003_nonzero_last_delta_seconds_absolute": [
         2.0,
         3.0
-      ]
+      ],
+      "003_source_local_site_grouping_and_shared_event_keys_equal": true
     },
     "digests_verified": 2,
     "end_exclusive_utc": "2026-12-07T00:05:04+00:00",
@@ -247,15 +247,15 @@
   },
   "scope": "Offline Sigma selection model and static native query contracts. No SIEM execution.",
   "sha256": {
-    "AOF-WEB-001/elastic.esql": "f44d4a4234044f26697b5ac6002f6add1f87eeb3820698389978545f25c5b8fe",
+    "AOF-WEB-001/elastic.esql": "382de91380899ddd77bfa7c230705b37f07d9d9831c32d689e27ddaf44d27d34",
     "AOF-WEB-001/sentinel.kql": "6e16c6ed5682bbad19367f3c09d880b678401f03bf6a67a3632da7194596574a",
     "AOF-WEB-001/sigma.yml": "684596707b2edd61493ac426d63a236bba17c16716be74ebd3c3ac93c5412e28",
     "AOF-WEB-002/elastic.esql": "ae6e6a0c876b5fa59f52e8e3a712d6fa46f994ef6a450110949bf1973b2b7d28",
     "AOF-WEB-002/sentinel.kql": "e25058e0abfc6b6090fe82590402c4c6127716ebd4e527dda4c76034f38cd867",
     "AOF-WEB-002/sigma.yml": "4259b12fb93ad3f0e1a2bb7cad31a5c156d2ee0e4315900c9f22a8767704912b",
-    "AOF-WEB-003/elastic.esql": "8031ae0b4b1ba28835773f115463e93ffc01fe94bb702dacbc64e40e23c67f7b",
-    "AOF-WEB-003/sentinel.kql": "cc9a1ff4a77213b41013a10a70c8e39395ab9ec481813ff6b34128ddd1ef904a",
-    "AOF-WEB-003/sigma.yml": "1fbc0a860f8690c40d080382b6935fcfed3523b5db22aac2b819ed8ce87076a9"
+    "AOF-WEB-003/elastic.esql": "f3797be46726a2a1f0d0d3a6122fd79d7d601b55219a14ec212cfc99da8ccb14",
+    "AOF-WEB-003/sentinel.kql": "0408b558484005f9ea43ce0f232193105fe58a95668a4e66075ee64b41b9f947",
+    "AOF-WEB-003/sigma.yml": "19066cab17f80b8459bf2135512c29d855b8a5e3a72c55165f7e4c90c941e8db"
   },
   "synthetic": {
     "authorized_controls": [
@@ -289,7 +289,7 @@
       }
     ],
     "authorized_controls_matching": 4,
-    "passed": 27,
-    "scenarios": 27
+    "passed": 30,
+    "scenarios": 30
   }
 }

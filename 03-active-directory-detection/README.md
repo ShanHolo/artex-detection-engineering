@@ -185,9 +185,9 @@ The counts below come from offline replay, including the documented post-process
 
 | Rule | Review output | Change | Tuned queries |
 |---|---:|---|---|
-| AOF-AD-001 | 4 requests | Group eight audit records by issuing host, request, requester and serial. Keep record IDs. | [KQL](detections/AOF-AD-001/tuned/sentinel.kql) · [ES\|QL](detections/AOF-AD-001/tuned/elastic.esql) · [Sigma](detections/AOF-AD-001/tuned/sigma.yml) |
-| AOF-AD-002 | 1 attempt | Keep each 4724 and its outcome. Test an optional 4738 association separately. | [KQL](detections/AOF-AD-002/tuned/sentinel.kql) · [ES\|QL](detections/AOF-AD-002/tuned/elastic.esql) · [Sigma](detections/AOF-AD-002/tuned/sigma.yml) |
-| AOF-AD-003 | 2 subjects | Group three failed checks by controller and subject. Preserve the account ending in $. | [KQL](detections/AOF-AD-003/tuned/sentinel.kql) · [ES\|QL](detections/AOF-AD-003/tuned/elastic.esql) · [Sigma](detections/AOF-AD-003/tuned/sigma.yml) |
+| AOF-AD-001 | 4 requests | Group eight audit records and keep record IDs. Sentinel uses the last event time. | [KQL](detections/AOF-AD-001/tuned/sentinel.kql) · [ES\|QL](detections/AOF-AD-001/tuned/elastic.esql) · [Sigma](detections/AOF-AD-001/tuned/sigma.yml) |
+| AOF-AD-002 | 1 attempt | Keep each 4724 and its outcome. Elastic retains source identifiers for deduplication. | [KQL](detections/AOF-AD-002/tuned/sentinel.kql) · [ES\|QL](detections/AOF-AD-002/tuned/elastic.esql) · [Sigma](detections/AOF-AD-002/tuned/sigma.yml) |
+| AOF-AD-003 | 2 subjects | Group failed checks and preserve the `$` account. Sentinel uses the last event time. | [KQL](detections/AOF-AD-003/tuned/sentinel.kql) · [ES\|QL](detections/AOF-AD-003/tuned/elastic.esql) · [Sigma](detections/AOF-AD-003/tuned/sigma.yml) |
 
 [Active Directory tests and limits](../validation/tuning/ch03/README.md) · [Validation overview](../validation/tuning/README.md)
 
