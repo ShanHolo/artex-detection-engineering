@@ -1,0 +1,6 @@
+SecurityEvent
+| where EventID == 4662
+| where Keywords =~ "0x8010000000000000"
+| where ObjectServer =~ "DS" and AccessMask =~ "0x100"
+| where Properties contains "1131f6aa-9c07-11d1-f79f-00c04fc2dcd2"
+| project TimeGenerated, Computer, EventID, EventRecordId, SubjectUserName, ObjectServer, AccessMask, Keywords

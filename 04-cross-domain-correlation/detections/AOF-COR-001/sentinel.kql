@@ -1,0 +1,13 @@
+// Set the event-time range for both inputs before grouping. Consume complete UTC buckets.
+let signins = AADServicePrincipalSignInLogs
+| where tostring(ResultType) == "0"
+| project TenantKey = tolower(tostring(AADTenantId)), PrincipalKey = tolower(tostring(ServicePrincipalId)), EventUTC = bin(TimeGenerated, 1ms), SourceKind = "signin";
+let runs = AzureActivity
+| where OperationNameValue =~ "microsoft.compute/virtualmachines/runcommand/action"
+| where ActivityStatusValue in~ ("success", "succeeded")
+| extend ClaimsBag = parse_json(tostring(Claims_d))
+| project TenantKey = tolower(tostring(ClaimsBag["http://schemas.microsoft.com/identity/claims/tenantid"])), PrincipalKey = tolower(tostring(ClaimsBag["http://schemas.microsoft.com/identity/claims/objectidentifier"])), EventUTC = bin(TimeGenerated, 1ms), SourceKind = "run";
+union signins, runs
+| where isnotempty(TenantKey) and isnotempty(PrincipalKey)
+| summarize FirstSignIn = minif(EventUTC, SourceKind == "signin"), LastRun = maxif(EventUTC, SourceKind == "run"), SignInRows = countif(SourceKind == "signin"), RunRows = countif(SourceKind == "run") by TenantKey, PrincipalKey, Bucket5m = bin(EventUTC, 5m)
+| where SignInRows > 0 and RunRows > 0 and FirstSignIn < LastRun

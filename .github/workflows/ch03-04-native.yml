@@ -1,0 +1,54 @@
+name: ARTEX chapters 03 and 04 native verification
+on:
+  push:
+    branches: [validation/ch03-04-native]
+    paths: ['.github/workflows/ch03-04-native.yml']
+permissions:
+  contents: read
+jobs:
+  verify:
+    if: github.event.before == '53d4995354d78af5ffa1a63344bee3a0b2e56566' && github.run_attempt == 1
+    runs-on: ubuntu-24.04
+    timeout-minutes: 7
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+      - name: Run both engines against generated fixtures only
+        shell: bash
+        run: |
+          set -uo pipefail
+          trap 'docker rm -f artex-es artex-kusto >/dev/null 2>&1 || true' EXIT
+          python3 --version
+          export PYTHONDONTWRITEBYTECODE=1
+          python3 validation/engine/native/check_guards.py || exit 1
+          python3 validation/engine/native/run.py --dry-run > /dev/null || exit 1
+          run_lab() {
+            local engine="$1"
+            python3 -u validation/engine/native/ci_check.py "$engine"
+          }
+          test_es() {
+            local image=docker.elastic.co/elasticsearch/elasticsearch:9.6.0
+            docker pull -q "$image" || return 1
+            docker image inspect "$image" --format '{{index .RepoDigests 0}}'
+            docker run --rm -d --name artex-es -p 127.0.0.1:9200:9200 -m 3g \
+              --tmpfs /usr/share/elasticsearch/data:rw,size=768m,uid=1000,gid=0,mode=0770 \
+              -e discovery.type=single-node -e cluster.name=artex-synthetic-0304 \
+              -e xpack.security.enabled=false -e xpack.ml.enabled=false \
+              -e ingest.geoip.downloader.enabled=false -e ES_JAVA_OPTS="-Xms1g -Xmx1g" "$image" || return 1
+            run_lab esql
+          }
+          test_kql() {
+            local image=mcr.microsoft.com/azuredataexplorer/kustainer-linux@sha256:b6942a9cc485b9ef3bc2605b6b377c70ce15370ab7fcad8d792ca61ebbf4c7ed
+            docker pull -q "$image" || return 1
+            docker image inspect "$image" --format '{{index .RepoDigests 0}}'
+            docker run --rm -d --name artex-kusto -p 127.0.0.1:8080:8080 \
+              -m 4g -e ACCEPT_EULA=Y "$image" || return 1
+            run_lab kql
+          }
+          test_es & es=$!
+          test_kql & kql=$!
+          rc=0
+          wait "$es" || rc=1
+          wait "$kql" || rc=1
+          exit "$rc"

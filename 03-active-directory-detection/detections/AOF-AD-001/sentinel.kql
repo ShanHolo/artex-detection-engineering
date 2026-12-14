@@ -1,0 +1,4 @@
+SecurityEvent
+| where EventID == 4887
+| where Requester contains @"\svc_"
+| project TimeGenerated, Computer, EventID, EventRecordId, RequestId, Requester

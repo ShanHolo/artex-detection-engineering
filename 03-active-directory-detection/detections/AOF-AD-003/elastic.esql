@@ -1,0 +1,7 @@
+FROM logs-system.security-*
+| WHERE event.code == "4662" AND TO_LOWER(event.outcome) == "failure"
+| WHERE TO_LOWER(winlog.event_data.ObjectServer) == "ds"
+| WHERE MV_COUNT(winlog.event_data.AccessMask) == 1 AND TO_LOWER(MV_FIRST(winlog.event_data.AccessMask)) == "0x100"
+| WHERE TO_LOWER(winlog.event_data.Properties) LIKE "*1131f6aa-9c07-11d1-f79f-00c04fc2dcd2*"
+| KEEP @timestamp, winlog.computer_name, event.code, winlog.record_id, winlog.event_data.SubjectUserName, winlog.event_data.ObjectServer, winlog.event_data.AccessMask, event.outcome
+| LIMIT 10000

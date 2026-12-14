@@ -1,0 +1,12 @@
+// Set the event-time range for both inputs before grouping. Use the custom IIS trace.
+let waf = AGWFirewallLogs
+| where Action =~ "Detected"
+| project TraceKey = tolower(replace_string(tostring(TransactionId), "-", "")), EventUTC = bin(TimeGenerated, 1ms), SourceKind = "waf";
+let iis = MizanIIS_CL
+| where Method =~ "GET" and tostring(Status) == "200"
+| where UriStem contains "/backups/" and UriStem endswith ".sql"
+| project TraceKey = tolower(replace_string(tostring(TraceId), "-", "")), EventUTC = bin(TimeGenerated, 1ms), SourceKind = "iis";
+union waf, iis
+| where TraceKey matches regex "^[a-f0-9]{32}$"
+| summarize FirstWaf = minif(EventUTC, SourceKind == "waf"), LastIIS = maxif(EventUTC, SourceKind == "iis"), WafRows = countif(SourceKind == "waf"), IISRows = countif(SourceKind == "iis") by TraceKey, Bucket2m = bin(EventUTC, 2m)
+| where WafRows > 0 and IISRows > 0

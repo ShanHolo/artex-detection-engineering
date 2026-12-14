@@ -1,0 +1,4 @@
+SecurityEvent
+| where EventID == 4724
+| where TargetUserName startswith "adm."
+| project TimeGenerated, Computer, EventID, EventRecordId, SubjectUserName, TargetUserName, TargetSid

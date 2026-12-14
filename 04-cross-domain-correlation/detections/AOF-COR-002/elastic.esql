@@ -1,0 +1,8 @@
+FROM logs-azure.application_gateway-*, logs-iis.access-*
+| WHERE (event.dataset == "azure.application_gateway" AND TO_LOWER(event.action) == "detected")
+     OR (event.dataset == "iis.access" AND TO_UPPER(http.request.method) == "GET" AND http.response.status_code == 200 AND TO_LOWER(url.path) LIKE "*/backups/*.sql")
+| EVAL TraceKey = TO_LOWER(REPLACE(mizan.trace_id, "-", "")), Bucket2m = DATE_TRUNC(2 minutes, @timestamp)
+| WHERE TraceKey RLIKE "[a-f0-9]{32}"
+| STATS FirstWaf = MIN(@timestamp) WHERE event.dataset == "azure.application_gateway", LastIIS = MAX(@timestamp) WHERE event.dataset == "iis.access", WafRows = COUNT(*) WHERE event.dataset == "azure.application_gateway", IISRows = COUNT(*) WHERE event.dataset == "iis.access" BY TraceKey, Bucket2m
+| WHERE WafRows > 0 AND IISRows > 0
+| LIMIT 10000
