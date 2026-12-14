@@ -23,8 +23,8 @@ Chapter 01 starts with the customer portal that Cruz describes in [How it grew](
 |---|---|---|
 | 01 | [Web Application Detection](01-web-application-detection/README.md) | [Lab results and Sigma adaptations](validation/ch01/RESULTS.md) |
 | 02 | [Azure & Microsoft Entra ID Detection Engineering](02-cloud-detection-engineering/README.md) | [Lab results and Sigma adaptations](validation/ch02/RESULTS.md) |
-| 03 | [Active Directory Detection](03-active-directory-detection/README.md) | [Lab checks and limits](validation/ch03/README.md) |
-| 04 | [Cross-Domain Correlation](04-cross-domain-correlation/README.md) | [Correlation checks and timing](validation/ch04/README.md) |
+| 03 | [Active Directory Detection](03-active-directory-detection/README.md) | [Lab results and Sigma adaptations](validation/ch03/README.md) |
+| 04 | [Cross-Domain Correlation](04-cross-domain-correlation/README.md) | [Lab results and Sigma adaptations](validation/ch04/README.md) |
 | 05 | Endpoint Detection | Planned |
 | 06 | Kubernetes Detection | Planned |
 | 07 | Network Detection | Planned |
