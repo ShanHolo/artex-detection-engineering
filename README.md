@@ -17,8 +17,6 @@ If you try a rule, I’d love to hear what it caught, what it missed or how you 
 
 ## Chapters
 
-[Compare the 13 tuned detections with their original lab results](validation/tuning/README.md)
-
 Chapter 01 starts with the customer portal that Cruz describes in [How it grew](https://agenticir.si/research/artex-vs-mizan-chain#how-it-grew).
 
 | Chapter | Research area | Status |
@@ -33,6 +31,12 @@ Chapter 01 starts with the customer portal that Cruz describes in [How it grew](
 | 08 | Malware & Forensic Research | Planned |
 
 Each chapter distinguishes event time, ingestion time and alert time. I’ll also assess whether the available files or memory artifacts support a YARA rule.
+
+## Validation
+
+All 26 original queries passed lab tests on synthetic data. The 13 tuned detections passed offline checks. Native engine tests for those revisions are pending.
+
+[Check the results for each rule](validation/README.md) · [Compare original and tuned detections](validation/tuning/README.md)
 
 ## Dataset and attribution
 
