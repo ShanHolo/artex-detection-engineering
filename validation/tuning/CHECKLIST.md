@@ -19,6 +19,6 @@ Use this checklist for revisions and for new chapters. Chapter 04 includes [proc
 
 | Planned chapter | First test to define when work begins |
 |---|---|
-| 06 · Kubernetes | Distinguish workload identity, namespace and cluster across rescheduling. |
-| 07 · Network | Check sensor overlap, direction and capture time before counting sessions. |
-| 08 · Malware and forensic research | Establish artifact provenance and a benign comparison set before deciding whether YARA is appropriate. |
+| 05 · Kubernetes Detection | Distinguish workload identity, namespace and cluster across rescheduling. |
+| 06 · Network Detection | Check sensor overlap, direction and capture time before counting sessions. |
+| 07 · Malware & Forensic Research | Establish artifact provenance and a benign comparison set before deciding whether YARA is appropriate. |
