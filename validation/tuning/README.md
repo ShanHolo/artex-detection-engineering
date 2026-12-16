@@ -1,4 +1,4 @@
-# Detection tuning · Chapters 01–04
+# Detection tuning · Chapters 01–03 and 08
 
 [Series index](../../README.md) · [Native lab plan](native/README.md) · [Validation checklist](CHECKLIST.md)
 
@@ -15,9 +15,9 @@ Six existing rules now retain the context needed to review file versions, VM exe
 | [CLD-002](ch02-azure/README.md#optional-vm-context) | The nine alert groups remain unchanged. A separate check on the full activity stream found two accepted, failed operations with a process start. |
 | [AD-001](ch03/README.md#optional-evidence) | All four requests had one receipt. One had a nearby connection to the CA. |
 | [AD-003](ch03/README.md#optional-evidence) | All three failed checks matched network logons from the same source address. |
-| [COR-001](ch04/README.md#vm-process-timing) | Of the 134 later successes, 122 processes started after the first sign-in. The other 12 started at or before it. |
+| [COR-001](ch08/README.md#vm-process-timing) | Of the 134 later successes, 122 processes started after the first sign-in. The other 12 started at or before it. |
 
-The primary queries still work without endpoint feeds. Each chapter explains which review fields the queries return directly and which require local processing. These checks use the same lab data as chapter 05. They do not measure production alert delivery.
+The primary queries still work without endpoint feeds. Each chapter explains which review fields the queries return directly and which require local processing. These checks use the same lab data as chapter 04. They do not measure production alert delivery.
 
 ## What changed
 
@@ -27,7 +27,7 @@ The primary queries still work without endpoint feeds. Each chapter explains whi
 | [02 · Azure](../../02-cloud-detection-engineering/README.md#4-detection-rules) | 344 VM operations, 9 failure groups, 28 storage events | Stable source keys, exact VM counts, caller context and three storage operation classes | [26 scenarios and 17 context checks](ch02-azure/README.md) |
 | [02 · Entra ID](../../02-cloud-detection-engineering/README.md#4-detection-rules) | 2 permanent role notices and 3 application changes | 2 provisional grants matched to 2 notices in the reference model. 3 changes across 2 application objects. | [19 event cases and 16 pairing cases](ch02-identity/README.md) |
 | [03 · Active Directory](../../03-active-directory-detection/README.md#4-detection-rules) | 8 issuance records, 1 reset attempt, 3 failed directory checks | 4 requests, 1 attempt, 2 subject groups. All 12 audit records accounted for. | [56 scenarios](ch03/README.md) |
-| [04 · Correlation](../../04-cross-domain-correlation/README.md#4-detection-rules) | 22 identity intervals and 2 WAF/IIS traces | 134 of 174 VM operations strictly followed the first sign-in within the same interval. A separate five-minute rolling comparison found 48 more associations. Both trace groups remain visible. | [54 scenarios, 15 context checks, 10 rolling controls and a late-arrival check](ch04/README.md) |
+| [08 · Correlation](../../08-cross-domain-correlation/README.md#4-detection-rules) | 22 identity intervals and 2 WAF/IIS traces | 134 of 174 VM operations strictly followed the first sign-in within the same interval. A separate five-minute rolling comparison found 48 more associations. Both trace groups remain visible. | [54 scenarios, 15 context checks, 10 rolling controls and a late-arrival check](ch08/README.md) |
 
 These figures come from Python models of the rules on Azure and Elastic exports of the same exercise. I counted each source separately. The interval starts at 18:46:01 UTC on 6 December 2026 and ends just before 00:05:04 UTC on 7 December. The models verify input hashes and retain aggregate measurements only.
 
@@ -57,7 +57,7 @@ With ingestion as the availability time, the aligned 22-minute run read 899 rows
 
 The extra delay is hypothetical. The model tests a timing margin and the additional reads it costs. It cannot measure indexing speed, actual search visibility or alert delivery. See the [12 controls and replay](schedule.py), [results](schedule-results.json) and [Elastic rule settings](https://www.elastic.co/docs/api/kibana/operation/operation-createrule).
 
-**COR-001.** One qualifying pair makes a group visible. Later input can change its count. Five, ten and fifteen minutes after the close of each UTC bucket, 18, 22 and 22 groups were visible. Only 1, 10 and 22 were complete at those times. Update the same tenant, principal and interval key after each pass. The [model](ch04/tests.py) tests this in memory. A deployment needs persistent state, confirmation of ingestion behavior and an alert delivery test.
+**COR-001.** One qualifying pair makes a group visible. Later input can change its count. Five, ten and fifteen minutes after the close of each UTC bucket, 18, 22 and 22 groups were visible. Only 1, 10 and 22 were complete at those times. Update the same tenant, principal and interval key after each pass. The [model](ch08/tests.py) tests this in memory. A deployment needs persistent state, confirmation of ingestion behavior and an alert delivery test.
 
 ## Portability and limits
 

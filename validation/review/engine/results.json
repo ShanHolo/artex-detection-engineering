@@ -1,0 +1,79 @@
+{
+  "scope": "Offline validation only. Native execution and alert delivery remain untested.",
+  "kql": "@kusto/language-service-next 12.4.1, input types and output keys checked",
+  "esql": "Elasticsearch 9.6.0 grammar only",
+  "rules": {
+    "AOF-COR-003": {
+      "sha256": {
+        "sentinel.kql": "1dd99cca74e83c59218a202e61a218ad244fa1ca072cf3a28b02f87c80259325",
+        "elastic.esql": "aefc75971408f0b8edae71af481c82616073929e05fc89aa2afff6ec393482ae",
+        "sigma.yml": "4d092ce60f2f076eac16538b1beec33849ab9220dab036381bdb23889fdee2fb"
+      },
+      "sigma": {
+        "stages": 3,
+        "schema": "pass",
+        "parse": "pass",
+        "KustoBackend": "unsupported",
+        "ESQLBackend": "unsupported"
+      }
+    },
+    "AOF-COR-004": {
+      "sha256": {
+        "sentinel.kql": "d3479d66407e7236dd50dc37a05c27ffbf7ddb186a6bde25dd967ab570053b62",
+        "elastic.esql": "2a366630a5b7f617651697cb11be36f27d1b2ccde4575f77510f7c9f285b0116",
+        "sigma.yml": "a58b9e1ce2f5fe6a442367c47d1e3c6fa570e15afbb797ea293401da2fb77087"
+      },
+      "sigma": {
+        "stages": 3,
+        "schema": "pass",
+        "parse": "pass",
+        "KustoBackend": "unsupported",
+        "ESQLBackend": "unsupported"
+      }
+    },
+    "AOF-COR-005": {
+      "sha256": {
+        "sentinel.kql": "7f79bf4a7d604e852f6d8bed8a79832304c0b746300ae80f68d75e4bedf669ff",
+        "elastic.esql": "79aeab9f7df660bb193cb2ef875f31a1ffbccc4e80d6274025e3f70467636a8d",
+        "sigma.yml": "70be7bd9eb19cca7403f24c6ff01963f7ba58dd3e901d31a03ec72c215b90ed3"
+      },
+      "sigma": {
+        "stages": 4,
+        "schema": "pass",
+        "parse": "pass",
+        "KustoBackend": "unsupported",
+        "ESQLBackend": "unsupported"
+      }
+    },
+    "AOF-COR-006": {
+      "sha256": {
+        "sentinel.kql": "743d3f66bedfb2fb567b2c67dc33b3d0700d07dcdabbe21345d26de248df8e7b",
+        "elastic.esql": "d5b6259de17a5abf3f732ec3cc99dddac9ae39ecfc1d7d75e93d894538b9f178",
+        "sigma.yml": "65659dbc96478ba3f34670aa182ee525ae7ed24b9902a9a169e5f1ea30056eeb"
+      },
+      "sigma": {
+        "stages": 4,
+        "schema": "pass",
+        "parse": "pass",
+        "KustoBackend": "unsupported",
+        "ESQLBackend": "unsupported"
+      }
+    },
+    "AOF-COR-007": {
+      "sha256": {
+        "sentinel.kql": "55ee130999c112d4aaa9019322c7ba709014c935c9de2cf49c59b0de4ad9181f",
+        "elastic.esql": "7bc1aecf1438ca2a3942e9dfef826877deb71d848807f646c3276efb1c82f33c",
+        "sigma.yml": "2ad534f92933b64ec201aa770b3b4850395a85f9de29c18bac29eddc90ea3a45"
+      },
+      "sigma": {
+        "stages": 3,
+        "schema": "pass",
+        "parse": "pass",
+        "KustoBackend": "unsupported",
+        "ESQLBackend": "unsupported"
+      }
+    }
+  },
+  "sigma_documents": 22,
+  "existing_uuids_checked": 44
+}

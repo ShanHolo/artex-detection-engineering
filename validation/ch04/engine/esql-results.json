@@ -1,0 +1,38 @@
+{
+  "scope": "Grammar and explicit document identifiers. No cluster execution or field type checks.",
+  "metadata": [
+    "_index",
+    "_id"
+  ],
+  "grammar": "Elasticsearch 9.6.0",
+  "antlr": "4.13.2",
+  "compiler": "ECJ 3.40.0",
+  "negative_control": "Incomplete WHERE rejected",
+  "queries": [
+    {
+      "path": "04-endpoint-detection/detections/AOF-END-001/elastic.esql",
+      "sha256": "c3f16b1d8b586fdd5a26281b158d3e12eee598503168ef9fa05919636578a4e0",
+      "syntax_errors": 0
+    },
+    {
+      "path": "04-endpoint-detection/detections/AOF-END-002/elastic.esql",
+      "sha256": "46cae204a5762a93aeb410baf4893183a2b408ddef0fae45297b0a1107ef6c34",
+      "syntax_errors": 0
+    },
+    {
+      "path": "04-endpoint-detection/detections/AOF-END-003/elastic.esql",
+      "sha256": "870fc3d1304cf7130a305e82a43e37b9078564546c7b2c437c5ff918e27392bb",
+      "syntax_errors": 0
+    },
+    {
+      "path": "04-endpoint-detection/detections/AOF-END-004/elastic.esql",
+      "sha256": "3c8c52e36947279f797ce805ba35b8cc9de61e27699a0fa3ad7b4aad0fe0adec",
+      "syntax_errors": 0
+    },
+    {
+      "path": "04-endpoint-detection/detections/AOF-END-005/elastic.esql",
+      "sha256": "79deb04f9bf04730347f92ad3f5de622a1c48be6f89c51250c43f293c16e137e",
+      "syntax_errors": 0
+    }
+  ]
+}

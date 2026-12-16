@@ -19,7 +19,7 @@ let results={engine:"@kusto/language-service-next "+require("@kusto/language-ser
 for (const s of ['SecurityEvent | where UnknownField == 1','SecurityEvent | where (EventID == 1']) {
  let d=diagnose(s);assert(d.some(x=>x.severity==='Error'));results.controls.push(d.map(x=>x.code));
 }
-for(const chapter of ['03-active-directory-detection','04-cross-domain-correlation']){
+for(const chapter of ['03-active-directory-detection','08-cross-domain-correlation']){
  const dir=path.join(root,chapter,'detections');
  for(const id of fs.readdirSync(dir).filter(x=>x.startsWith('AOF-')).sort()){
    const q=fs.readFileSync(path.join(dir,id,'sentinel.kql'),'utf-8'),diagnostics=diagnose(q);

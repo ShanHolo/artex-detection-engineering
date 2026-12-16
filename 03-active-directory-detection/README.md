@@ -221,4 +221,4 @@ Microsoft documents [certificate auditing](https://learn.microsoft.com/en-us/win
 
 Thanks to Renzon Cruz for building Mizan Chain and sharing [AIR-DS-2026-001 v1.0.0](https://huggingface.co/datasets/r3nzsec/air-ds-2026-001-artex-mizan-chain) under [CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/). I selected and formatted fields from the simulation logs and calculated the counts and timings. This is an independent, not-for-profit learning project.
 
-[Previous · Azure & Microsoft Entra ID](../02-cloud-detection-engineering/README.md) · [Series index](../README.md) · [Next · Cross-Domain Correlation](../04-cross-domain-correlation/README.md)
+[Previous · Azure & Microsoft Entra ID](../02-cloud-detection-engineering/README.md) · [Series index](../README.md) · [Next · Endpoint Detection](../04-endpoint-detection/README.md)

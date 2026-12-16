@@ -1,41 +1,44 @@
-# Chapter 04 · Synthetic correlation checks
+# Chapter 04 · Lab results and Sigma adaptations
 
-[Native engine results](../engine/native/README.md) · [Sigma conversion limits](../engine/README.md)
+[Endpoint Detection](../../04-endpoint-detection/README.md) · [Field mappings](../../04-endpoint-detection/VALIDATION.md) · [Validation index](../README.md)
 
-[Chapter](../../04-cross-domain-correlation/README.md) · [Field mappings](../../04-cross-domain-correlation/VALIDATION.md) · [Case results](tests-results.json)
+## Exercise replay
 
-I ran 48 independent scenarios through the Azure and Elastic readers in the chapter’s Python replay and a limited model of the Sigma YAML. All three paths returned the expected group counts and agreed on the group keys.
+Each source has its own counts. **Before / during / after** refer to the exercise window in [the methodology](../../04-endpoint-detection/VALIDATION.md#scope-and-clocks). The earlier periods lack benign labels.
 
-| Rule | Scenarios | At least one group | No groups | Benign controls matching |
-|---|---:|---:|---:|---:|
-| AOF-COR-001 | 23 | 10 | 13 | 1 of 3 |
-| AOF-COR-002 | 25 | 11 | 14 | 1 of 3 |
+| Rule | Defender XDR | Elastic | Unit and evidence |
+|---|---:|---:|---|
+| END-001 | 8 / 16 / 0 | 14 / 23 / 0 | [File events across 16 paths during the exercise](../../04-endpoint-detection/replay-results.json) |
+| END-002 | 0 / 22 / 0 | 0 / 190 / 0 | [Direct interpreter children of IIS](../../04-endpoint-detection/VALIDATION.md#matching-processes) |
+| END-003 | 0 / 40 / 0 | 0 / 40 / 0 | [40 paired process starts and 8 hashes](../../04-endpoint-detection/observed-sha256.csv) |
+| END-004 | 337 / 32 / 0 | 550 / 346 / 0 | [Shell starts under the VM extension](guest.md) |
+| END-005 | 16 / 7,796 / 0 | 41 / 9,495 / 0 | [Linux shell hunt under postgres](linux.md) |
 
-**Where alerts can be noisy.** Approved VM maintenance and an authorized archive check both matched. Four routine single-source controls did not. These deliberately constructed examples illustrate why business context matters. They cannot establish a production false-positive rate or justify an allowlist.
+## Checks and limitations
+
+| Check | Result | Scope |
+|---|---|---|
+| [Synthetic cases](tests-results.json) | 81 cases, 46 shared across formats | 57 KQL, 63 ES\|QL and 53 Sigma inputs evaluated against each of five selectors. All 865 comparisons matched the expected results. |
+| [Filter omissions](tests.py) | 50/50 detected | The model removed one condition at a time. Separate tests check reused PIDs, repeated reads, missing fields, timestamps and window edges. |
+| [Authorized examples](tests-results.json) | 5 of 10 matched | Each rule has one approved match and one quiet control. These examples cannot establish a false-positive rate. |
+| [KQL](engine/kql-results.json) | 5/5 | Static output types verified on two table schemas, including datetime `TimeGenerated`. |
+| [ES\|QL](engine/esql-results.json) | 5/5 | Elasticsearch 9.6.0 grammar and document identifiers. A live cluster must verify field types. |
+| [Sigma](engine/sigma-results.json) | 5/5 | Schema and parsing. Both stock converters emitted output for 4 of 5 rules. |
+| [Native lab plan](native/README.md) | 10 queries prepared | The offline checks rejected missing, duplicate and altered outputs. Kusto emulator and Elasticsearch execution are pending. |
+
+The [offline models](tests.py) cover the scalar predicates and normalized Sigma selections in these files. They assume the correct input stream and do not implement a full query engine. The replay uses separate Python implementations. No live alert was delivered or timed.
+
+## Sigma adaptations
+
+Map full Windows paths before applying suffix tests. Route Sysmon 11 to file creation and Sysmon 1 to process creation. Preserve uploader and child process identities. Check case handling in the destination. For END-005 both tested converters rejected `|cased`. Use the hand-written KQL or ES|QL query until a pipeline preserves exact case, successful execution and the effective account. [Engine checks and reproduction](engine/README.md)
 
 ## Reproduce
 
-From the repository root, use Python 3.11 or later with PyYAML 6. The test only uses synthetic records and temporary files.
+Run from the repository root with Python 3.11+ and PyYAML 6. The first command verifies the saved report hashes, reruns the synthetic controls, checks the observed hash inventory and reproduces the native test plan. The second also verifies seven compressed inputs and compares all three replays with the saved reports. Point it to the extracted [dataset root](../../README.md#dataset-and-attribution).
 
 ```sh
-python3 validation/ch04/tests.py > /tmp/artex-ch04-synthetic.json
-diff -u validation/ch04/tests-results.json /tmp/artex-ch04-synthetic.json
+python3 -B validation/ch04/check.py
+python3 -B validation/ch04/check.py --dataset "/path/to/air-ds-2026-001-artex-mizan-chain"
 ```
 
-## What the tests cover
-
-- **Replay.** Each case builds separate gzip streams and runs the chapter's field extraction and grouping functions. A repeated pair counts once per key and UTC block. A pair one millisecond apart across adjacent blocks is excluded. Reversing ingestion order leaves the event-time result unchanged.
-- **Order.** Rule 001 requires a strictly earlier sign-in. Rule 002 permits either order, including tied timestamps. Other cases check missing or mismatched keys, case and hyphen normalization, failed results and irrelevant requests.
-- **Sigma.** The model reads the submitted YAML, evaluates named selections, then checks the two temporal predicates using the documented normalized keys. It implements equality, list alternatives, substring and suffix matching. A backend must supply the normalized fields, enforce the chosen tie behavior and consolidate groups. This test does not execute a Sigma backend.
-- **KQL and ES|QL.** Static checks find 48 selected clauses across the four query files. Eight negative checks alter a time window, ordering operator or response status in memory. All edits were detected. These checks do not compile or execute native queries.
-
-## Rechecking closed intervals
-
-Run `python3 validation/ch04/availability.py` from the repository root to reproduce [the checkpoints](availability.json). For each qualifying interval, I took the earliest ingestion time at which at least one valid pair was complete. I compared that with the end of the **original** fixed UTC interval, then rechecked the same interval five and ten minutes later. I counted a group only once per checkpoint. The comparison includes records arriving exactly at the checkpoint.
-
-| Correlation | At close | Five minutes later | Ten minutes later |
-|---|---:|---:|---:|
-| Entra and Azure | 0/22 | 18/22 | 22/22 |
-| WAF and IIS | 2/2 | 2/2 | 2/2 |
-
-The exercise uses one identity per matching five-minute interval and one trace per matching two-minute interval. Negative delay in the web results means both records were already present when the interval closed. These checkpoints illustrate a historical replay. They do not establish an ideal production schedule or measure delivery by a live SIEM.
+[Web and executable replay](../../04-endpoint-detection/replay.py) · [Azure and guest replay](guest.py) · [Linux replay](linux.py) · [Native checks](native/README.md)

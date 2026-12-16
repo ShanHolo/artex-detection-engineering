@@ -1,0 +1,125 @@
+title: ARTEX COR 006 Certificate Process Evidence
+id: cffd460f-3f5b-5f79-8438-c4d556e3c799
+name: artex_cor_006_process
+status: experimental
+description: One normalized process event for a candidate. Use as a building block only.
+author: ShanHolo
+date: '2026-12-16'
+logsource:
+    product: artex
+    service: evidence
+detection:
+    selection:
+        Stream: 'certificate'
+        Stage: 'process'
+    condition: selection
+fields:
+    - Scope
+    - Device
+    - LinkId
+    - EventMs
+    - RecordId
+falsepositives:
+    - An approved service enrollment using a helper from a staging directory
+level: informational
+---
+title: ARTEX COR 006 Certificate Connect Evidence
+id: c0b8e06c-6423-5ed2-a1fa-24a87c0f405e
+name: artex_cor_006_connect
+status: experimental
+description: One normalized connect event for a candidate. Use as a building block only.
+author: ShanHolo
+date: '2026-12-16'
+logsource:
+    product: artex
+    service: evidence
+detection:
+    selection:
+        Stream: 'certificate'
+        Stage: 'connect'
+    condition: selection
+fields:
+    - Scope
+    - Device
+    - LinkId
+    - EventMs
+    - RecordId
+falsepositives:
+    - An approved service enrollment using a helper from a staging directory
+level: informational
+---
+title: ARTEX COR 006 Certificate Receipt Evidence
+id: a0a8f4e3-7574-5ea6-9e01-337a411380d3
+name: artex_cor_006_receipt
+status: experimental
+description: One normalized receipt event for a candidate. Use as a building block only.
+author: ShanHolo
+date: '2026-12-16'
+logsource:
+    product: artex
+    service: evidence
+detection:
+    selection:
+        Stream: 'certificate'
+        Stage: 'receipt'
+    condition: selection
+fields:
+    - Scope
+    - Device
+    - LinkId
+    - EventMs
+    - RecordId
+falsepositives:
+    - An approved service enrollment using a helper from a staging directory
+level: informational
+---
+title: ARTEX COR 006 Certificate Issued Evidence
+id: d338ace4-0b2b-5dfb-a1e9-6f24efec036e
+name: artex_cor_006_issued
+status: experimental
+description: One normalized issued event for a candidate. Use as a building block only.
+author: ShanHolo
+date: '2026-12-16'
+logsource:
+    product: artex
+    service: evidence
+detection:
+    selection:
+        Stream: 'certificate'
+        Stage: 'issued'
+    condition: selection
+fields:
+    - Scope
+    - Device
+    - LinkId
+    - EventMs
+    - RecordId
+falsepositives:
+    - An approved service enrollment using a helper from a staging directory
+level: informational
+---
+title: Endpoint Connection Before Certificate Receipt and Issuance
+id: b9fcb310-c352-5215-8e6a-8aa15fe9dffc
+status: experimental
+description: >-
+    A process under uploads connects to the issuing authority before a service account
+    request is received and issued. The endpoint lacks a certificate request ID. Apply
+    the strict event-time, completeness and deduplication checks in validation/review
+    before counting a match.
+author: ShanHolo
+date: '2026-12-16'
+correlation:
+    type: temporal_ordered
+    rules:
+        - artex_cor_006_process
+        - artex_cor_006_connect
+        - artex_cor_006_receipt
+        - artex_cor_006_issued
+    group-by:
+        - Scope
+        - Device
+        - LinkId
+    timespan: 1m
+falsepositives:
+    - An approved service enrollment using a helper from a staging directory
+level: medium

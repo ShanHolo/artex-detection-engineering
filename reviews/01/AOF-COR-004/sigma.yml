@@ -1,0 +1,99 @@
+title: ARTEX COR 004 Portal Write Evidence
+id: 63d97206-b16c-51b2-a6e6-e388a52e62c6
+name: artex_cor_004_write
+status: experimental
+description: One normalized write event for a candidate. Use as a building block only.
+author: ShanHolo
+date: '2026-12-16'
+logsource:
+    product: artex
+    service: evidence
+detection:
+    selection:
+        Stream: 'portal'
+        Stage: 'write'
+    condition: selection
+fields:
+    - Scope
+    - Device
+    - LinkId
+    - EventMs
+    - RecordId
+falsepositives:
+    - An approved diagnostic handler starting a support tool
+level: informational
+---
+title: ARTEX COR 004 Portal Post Evidence
+id: cd8d4157-7c71-5c51-a9e6-cf5ed8d3d51d
+name: artex_cor_004_post
+status: experimental
+description: One normalized post event for a candidate. Use as a building block only.
+author: ShanHolo
+date: '2026-12-16'
+logsource:
+    product: artex
+    service: evidence
+detection:
+    selection:
+        Stream: 'portal'
+        Stage: 'post'
+    condition: selection
+fields:
+    - Scope
+    - Device
+    - LinkId
+    - EventMs
+    - RecordId
+falsepositives:
+    - An approved diagnostic handler starting a support tool
+level: informational
+---
+title: ARTEX COR 004 Portal Shell Evidence
+id: 92d143d6-3ee6-5822-ac4f-c9b864bc40b0
+name: artex_cor_004_shell
+status: experimental
+description: One normalized shell event for a candidate. Use as a building block only.
+author: ShanHolo
+date: '2026-12-16'
+logsource:
+    product: artex
+    service: evidence
+detection:
+    selection:
+        Stream: 'portal'
+        Stage: 'shell'
+    condition: selection
+fields:
+    - Scope
+    - Device
+    - LinkId
+    - EventMs
+    - RecordId
+falsepositives:
+    - An approved diagnostic handler starting a support tool
+level: informational
+---
+title: IIS Upload Write and Handler POST Followed by a Worker Shell
+id: 1d9866e5-6394-5b7e-a048-de752f343510
+status: experimental
+description: >-
+    One IIS worker writes an ASP.NET file under uploads. The same site and path receive a
+    POST with status 200 before the worker starts a shell. The request has no shared
+    process identifier. Apply the strict event-time, completeness and deduplication
+    checks in validation/review before counting a match.
+author: ShanHolo
+date: '2026-12-16'
+correlation:
+    type: temporal_ordered
+    rules:
+        - artex_cor_004_write
+        - artex_cor_004_post
+        - artex_cor_004_shell
+    group-by:
+        - Scope
+        - Device
+        - LinkId
+    timespan: 5m
+falsepositives:
+    - An approved diagnostic handler starting a support tool
+level: medium

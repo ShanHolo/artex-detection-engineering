@@ -61,12 +61,12 @@
       "syntax_errors": 0
     },
     {
-      "path": "04-cross-domain-correlation/detections/AOF-COR-001/tuned/elastic.esql",
+      "path": "08-cross-domain-correlation/detections/AOF-COR-001/tuned/elastic.esql",
       "sha256": "bbd351f54ad014ee89c2b79632acef82e0d1171f5f86733427afef9e47cee51e",
       "syntax_errors": 0
     },
     {
-      "path": "04-cross-domain-correlation/detections/AOF-COR-002/tuned/elastic.esql",
+      "path": "08-cross-domain-correlation/detections/AOF-COR-002/tuned/elastic.esql",
       "sha256": "52f221fac9169d1ad5645ac27165bf7234a6a6dc622cd0b489783eddfb1a8df1",
       "syntax_errors": 0
     }

@@ -21,12 +21,12 @@
       "syntax_errors": 0
     },
     {
-      "path": "04-cross-domain-correlation/detections/AOF-COR-001/elastic.esql",
+      "path": "08-cross-domain-correlation/detections/AOF-COR-001/elastic.esql",
       "sha256": "c20a23461b52fbd8aeb95545819ce21075a930df56e01ffa35979dc9c02537cd",
       "syntax_errors": 0
     },
     {
-      "path": "04-cross-domain-correlation/detections/AOF-COR-002/elastic.esql",
+      "path": "08-cross-domain-correlation/detections/AOF-COR-002/elastic.esql",
       "sha256": "ff84e2a01de96fe796f16419e43808345255f745e7044b69836848c5ecfa7107",
       "syntax_errors": 0
     }

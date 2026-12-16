@@ -1,0 +1,205 @@
+{
+  "status": "Expected results only. No engines contacted.",
+  "cases_per_rule": [
+    "within",
+    "authorized",
+    "boundary",
+    "tie",
+    "reversed",
+    "missing",
+    "conflict",
+    "reused_record",
+    "split_scope",
+    "split_device",
+    "split_link",
+    "empty_record"
+  ],
+  "input_rows": 209,
+  "kql_table": "ArtexEvidence_CL",
+  "elastic_mapping": {
+    "dynamic": "strict",
+    "properties": {
+      "Scope": {
+        "type": "keyword"
+      },
+      "Stream": {
+        "type": "keyword"
+      },
+      "LinkId": {
+        "type": "keyword"
+      },
+      "Device": {
+        "type": "keyword"
+      },
+      "Stage": {
+        "type": "keyword"
+      },
+      "EventMs": {
+        "type": "long"
+      },
+      "RecordId": {
+        "type": "keyword"
+      }
+    }
+  },
+  "expected": {
+    "AOF-COR-003": [
+      {
+        "Scope": "synthetic",
+        "Device": "testvm",
+        "LinkId": "036ef774031d38e5a1519f51947bf846d4da3fc7c361edcf2599e12a6e49d40a",
+        "AcceptedMs": 1768478400000,
+        "ShellMs": 1768478400001,
+        "FailureMs": 1768489199999,
+        "TimeGenerated": 1768489199999,
+        "SourceRecords": [
+          "003-within-0",
+          "003-within-1",
+          "003-within-2"
+        ]
+      },
+      {
+        "Scope": "synthetic",
+        "Device": "testvm",
+        "LinkId": "4d5bb0ec5cd443c69688487787302e5ac60db006396d0525a6853137147419ca",
+        "AcceptedMs": 1768478400000,
+        "ShellMs": 1768478400001,
+        "FailureMs": 1768478400002,
+        "TimeGenerated": 1768478400002,
+        "SourceRecords": [
+          "003-authorized-0",
+          "003-authorized-1",
+          "003-authorized-2"
+        ]
+      }
+    ],
+    "AOF-COR-004": [
+      {
+        "Scope": "synthetic",
+        "Device": "testvm",
+        "LinkId": "bfb03d96b55509f0b239e5ee20cb1cf2abf935464f205ba308534e5c0feef905",
+        "WriteMs": 1768478400000,
+        "PostMs": 1768478400001,
+        "ShellMs": 1768478699999,
+        "TimeGenerated": 1768478699999,
+        "SourceRecords": [
+          "004-within-0",
+          "004-within-1",
+          "004-within-2"
+        ]
+      },
+      {
+        "Scope": "synthetic",
+        "Device": "testvm",
+        "LinkId": "2197316cfd7d1e96b30947ba89ac0d2b6fe1ab9c5b2394c1bc47bfa2a57c69e0",
+        "WriteMs": 1768478400000,
+        "PostMs": 1768478400001,
+        "ShellMs": 1768478400002,
+        "TimeGenerated": 1768478400002,
+        "SourceRecords": [
+          "004-authorized-0",
+          "004-authorized-1",
+          "004-authorized-2"
+        ]
+      }
+    ],
+    "AOF-COR-005": [
+      {
+        "Scope": "synthetic",
+        "Device": "testvm",
+        "LinkId": "908144d491b8bdabb322d61b363316848e4ed2cefcd8c52b9ede565ecbc27363",
+        "ProcessMs": 1768478400000,
+        "ConnectMs": 1768478400001,
+        "LogonMs": 1768478400002,
+        "DeniedMs": 1768478459999,
+        "TimeGenerated": 1768478459999,
+        "SourceRecords": [
+          "005-within-0",
+          "005-within-1",
+          "005-within-2",
+          "005-within-3"
+        ]
+      },
+      {
+        "Scope": "synthetic",
+        "Device": "testvm",
+        "LinkId": "7734aa140a5c306d6ce28a09cb6e4985ac7555e826972a9f3c0bc873e49eb217",
+        "ProcessMs": 1768478400000,
+        "ConnectMs": 1768478400001,
+        "LogonMs": 1768478400002,
+        "DeniedMs": 1768478400003,
+        "TimeGenerated": 1768478400003,
+        "SourceRecords": [
+          "005-authorized-0",
+          "005-authorized-1",
+          "005-authorized-2",
+          "005-authorized-3"
+        ]
+      }
+    ],
+    "AOF-COR-006": [
+      {
+        "Scope": "synthetic",
+        "Device": "testvm",
+        "LinkId": "e5f7c592f8ef0abdc194b87af616916fb27b877b8aa62142c152aad7a6267a88",
+        "ProcessMs": 1768478400000,
+        "ConnectMs": 1768478400001,
+        "ReceiptMs": 1768478400002,
+        "IssuedMs": 1768478459999,
+        "TimeGenerated": 1768478459999,
+        "SourceRecords": [
+          "006-within-0",
+          "006-within-1",
+          "006-within-2",
+          "006-within-3"
+        ]
+      },
+      {
+        "Scope": "synthetic",
+        "Device": "testvm",
+        "LinkId": "749f8e0888fda4433fa150067a2c89ec6bc40cd417ae3ceb15293e9d33b63937",
+        "ProcessMs": 1768478400000,
+        "ConnectMs": 1768478400001,
+        "ReceiptMs": 1768478400002,
+        "IssuedMs": 1768478400003,
+        "TimeGenerated": 1768478400003,
+        "SourceRecords": [
+          "006-authorized-0",
+          "006-authorized-1",
+          "006-authorized-2",
+          "006-authorized-3"
+        ]
+      }
+    ],
+    "AOF-COR-007": [
+      {
+        "Scope": "synthetic",
+        "Device": "testvm",
+        "LinkId": "ce09f383f800c27e1d2d767b6d2692d41d4bcea196b1b082b5a35dd1240d5c6b",
+        "SigninMs": 1768478400000,
+        "StartMs": 1768478400001,
+        "ShellMs": 1768478699999,
+        "TimeGenerated": 1768478699999,
+        "SourceRecords": [
+          "007-within-0",
+          "007-within-1",
+          "007-within-2"
+        ]
+      },
+      {
+        "Scope": "synthetic",
+        "Device": "testvm",
+        "LinkId": "c47509d1d00520a21deca2d14d05345615cf25fb52cd684cb2d832d1b52b7379",
+        "SigninMs": 1768478400000,
+        "StartMs": 1768478400001,
+        "ShellMs": 1768478400002,
+        "TimeGenerated": 1768478400002,
+        "SourceRecords": [
+          "007-authorized-0",
+          "007-authorized-1",
+          "007-authorized-2"
+        ]
+      }
+    ]
+  }
+}

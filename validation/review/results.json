@@ -1,0 +1,94 @@
+{
+  "correlations": {
+    "003": {
+      "candidate_keys": 346,
+      "devices": 2,
+      "matches": 2,
+      "max_span_ms": 10239650,
+      "min_span_ms": 5403453
+    },
+    "004": {
+      "candidate_keys": 9,
+      "devices": 1,
+      "matches": 9,
+      "max_span_ms": 265160,
+      "min_span_ms": 7434
+    },
+    "005": {
+      "candidate_keys": 1,
+      "devices": 1,
+      "matches": 1,
+      "max_span_ms": 109,
+      "min_span_ms": 109
+    },
+    "006": {
+      "candidate_keys": 1,
+      "devices": 1,
+      "matches": 1,
+      "max_span_ms": 1455,
+      "min_span_ms": 1455
+    },
+    "007": {
+      "candidate_keys": 344,
+      "devices": 11,
+      "matches": 183,
+      "max_span_ms": 298711,
+      "min_span_ms": 5346
+    }
+  },
+  "scope": "One lab exercise. Associations can overlap across detections.",
+  "sources": {
+    "cloud": {
+      "cloud_views_agree": true,
+      "cor001_fixed_operations": 134,
+      "cor001_only": 7,
+      "cor007_only": 56,
+      "operation_candidates": 346,
+      "same_operations": 127,
+      "shared_sysmon_exports": 1,
+      "signin_candidates": 344,
+      "strict_identity_operations": 183,
+      "strict_with_tied_signin_rows": 0,
+      "success_ingested_before_start": 150,
+      "successful_signin_rows": 130,
+      "terminal_failures_after_exercise": 1,
+      "verified_cloud_exports": 4
+    },
+    "directory": {
+      "certificate_additional_contacts": 0,
+      "certificate_ambiguous_anchor": 0,
+      "certificate_ambiguous_process": 0,
+      "certificate_candidates": 1,
+      "certificate_no_contact": 3,
+      "certificate_unique_receipt": 4,
+      "directory_additional_contacts": 1,
+      "directory_ambiguous_anchor": 0,
+      "directory_ambiguous_process": 0,
+      "directory_candidates": 1,
+      "directory_no_contact": 2,
+      "directory_unique_logon": 3,
+      "failed_checks": 3,
+      "issuance_records": 8,
+      "request_groups": 4,
+      "upload_process_starts": 40,
+      "verified_files": 5,
+      "windows_exports_agree": true
+    },
+    "portal": {
+      "defender_shells_paired": 22,
+      "iis_posts": 1415,
+      "posted_paths": 4,
+      "selected_distinct_posts": 7,
+      "selected_distinct_writes": 3,
+      "selected_shells_with_defender_pair": 2,
+      "shell_breakdown": {
+        "multiple_paths": 22,
+        "no_eligible_path": 95,
+        "selected": 9,
+        "time_tie": 64
+      },
+      "sysmon_shells": 190,
+      "sysmon_writes": 23
+    }
+  }
+}

@@ -1,0 +1,15 @@
+// AOF-COR-007. Use complete candidates and the validation/review field mapping.
+FROM artex-evidence-*
+| WHERE Stream == "identity" AND Stage IN ("signin", "start", "shell")
+| WHERE Scope != "" AND Device != "" AND LinkId != "" AND RecordId != "" AND EventMs > 0
+| STATS Copies = COUNT(*) BY Scope, Device, LinkId, Stage, EventMs, RecordId
+| STATS StageRows = COUNT(*), SourceRecords = VALUES(RecordId),
+        SigninMs = MIN(EventMs) WHERE Stage == "signin",
+        StartMs = MIN(EventMs) WHERE Stage == "start",
+        ShellMs = MIN(EventMs) WHERE Stage == "shell"
+    BY Scope, Device, LinkId
+| WHERE StageRows == 3 AND MV_COUNT(SourceRecords) == 3
+| WHERE SigninMs < StartMs AND StartMs < ShellMs AND ShellMs - SigninMs < 300000
+| EVAL TimeGenerated = TO_DATETIME(ShellMs)
+| KEEP TimeGenerated, Scope, Device, LinkId, SigninMs, StartMs, ShellMs, SourceRecords
+| LIMIT 10000

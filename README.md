@@ -4,7 +4,7 @@
 
 <picture>
   <source media="(max-width: 640px)" srcset="assets/artex-method-mobile.png">
-  <img src="assets/artex-method.png" width="100%" alt="Correlate Mizan Chain logs from IIS, Azure and Entra. Compare event and ingestion times and test detection rules in KQL, ES|QL and Sigma.">
+  <img src="assets/artex-method.png" width="100%" alt="Correlate Mizan Chain logs from IIS, Azure, Microsoft Entra ID, Windows and Linux. Compare event and ingestion times and test detection rules in KQL, ES|QL and Sigma.">
 </picture>
 
 After reading Renzon Cruz’s [Inside Mizan Chain: The Fintech I Built for ARTEX to Attack (Part 1)](https://agenticir.si/research/artex-vs-mizan-chain), I wondered how much of the simulated intrusion I could reconstruct from the logs alone. What would I have spotted? What would I have missed?
@@ -21,20 +21,39 @@ Chapter 01 starts with the customer portal that Cruz describes in [How it grew](
 
 | Chapter | Research area | Status |
 |---|---|---|
-| 01 | [Web Application Detection](01-web-application-detection/README.md) | [Lab results and Sigma adaptations](validation/ch01/RESULTS.md) |
-| 02 | [Azure & Microsoft Entra ID Detection Engineering](02-cloud-detection-engineering/README.md) | [Lab results and Sigma adaptations](validation/ch02/RESULTS.md) |
-| 03 | [Active Directory Detection](03-active-directory-detection/README.md) | [Lab results and Sigma adaptations](validation/ch03/README.md) |
-| 04 | [Cross-Domain Correlation](04-cross-domain-correlation/README.md) | [Lab results and Sigma adaptations](validation/ch04/README.md) |
-| 05 | [Endpoint Detection](05-endpoint-detection/README.md) | [Lab results and Sigma adaptations](validation/ch05/README.md) |
-| 06 | Kubernetes Detection | Planned |
-| 07 | Network Detection | Planned |
-| 08 | Malware & Forensic Research | Planned |
+| 01 | [Web Application Detection](01-web-application-detection/README.md) | [🟢 Published](validation/ch01/RESULTS.md) |
+| 02 | [Azure & Microsoft Entra ID Detection Engineering](02-cloud-detection-engineering/README.md) | [🟢 Published](validation/ch02/RESULTS.md) |
+| 03 | [Active Directory Detection](03-active-directory-detection/README.md) | [🟢 Published](validation/ch03/README.md) |
+| 04 | [Endpoint Detection](04-endpoint-detection/README.md) | [🟢 Published](validation/ch04/README.md) |
+| 05 | Kubernetes Detection | Planned |
+| 06 | Network Detection | Planned |
+| 07 | Malware & Forensic Research | Planned |
+| 08 | [Cross-Domain Correlation](08-cross-domain-correlation/README.md) | [🟢 Published](validation/ch08/README.md) |
 
-Each chapter distinguishes event time, ingestion time and alert time. I’ll also assess whether the available files or memory artifacts support a YARA rule.
+Select a chapter to read the investigation or its status to see the validation results. I moved Cross-Domain Correlation to the end of the series so readers can follow the evidence from each source first. The two original correlations are already available.
+
+## Cross-Chapter Detection Reviews
+
+When a new source changes how I read earlier evidence, I revisit the relevant rules. In [Review 01](reviews/01/README.md), I checked whether the VM process actually started after the sign-in. In 12 of 134 earlier matches, the process started before the first sign-in in the group or shared its timestamp.
+
+| Review | Research area | Status |
+|---|---|---|
+| 01 | [Endpoint, Web, Cloud & Active Directory](reviews/01/README.md) | [🟢 Published · 5 new rules](validation/review/README.md) |
+| 02 | Kubernetes & Previous Chapters | Planned |
+| 03 | Network & Previous Chapters | Planned |
+| 04 | Malware, Forensics & Previous Chapters | Planned |
+
+[How I review the evidence](reviews/README.md) · [Change history](CHANGELOG.md)
+
+## Detection Engineering Coverage
+
+**23 detection rules · 5/8 chapters · 1/4 reviews**
+
+The chapters contain 18 detections. Review 01 adds five experimental correlations that use a [normalized input stream](validation/review/README.md#input-contract). Each rule has KQL, ES|QL and Sigma files. I count each rule once across formats and versions.
 
 ## Validation
 
-The series now covers **18 detections**. All 26 original queries in chapters 01–04 passed lab tests on synthetic data. The 13 tuned versions and the five new endpoint detections passed offline checks. Native engine tests for these versions are pending.
+All 26 original queries in chapters 01–03 and 08 passed lab tests on synthetic data. The 13 tuned versions, five endpoint detections and five review correlations passed offline checks. Native engine tests for these versions and live alert delivery remain pending.
 
 [Check the results for each rule](validation/README.md) · [Compare original and tuned detections](validation/tuning/README.md)
 

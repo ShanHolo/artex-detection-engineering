@@ -10,14 +10,14 @@ import runpy
 
 from azure_events import START, END, RC, check, parse
 
-CH05 = Path(__file__).resolve().parents[2] / "ch05"
+ENDPOINT = Path(__file__).resolve().parents[2] / "ch04"
 
 
 def processes(root):
     # Reuse the exact END-004 filter and the host ID collision check.
     inputs = {}
-    _, rows = runpy.run_path(str(CH05 / "guest.py"))["read_sysmon"](root, inputs)
-    pinned = json.loads((CH05 / "guest-results.json").read_bytes())["inputs"]
+    _, rows = runpy.run_path(str(ENDPOINT / "guest.py"))["read_sysmon"](root, inputs)
+    pinned = json.loads((ENDPOINT / "guest-results.json").read_bytes())["inputs"]
     check(all(v == pinned[k] for k, v in inputs.items()), "Sysmon input mismatch")
     return [(host, when, entity, line) for host, _, _, when, line, entity, _ in rows]
 
@@ -30,7 +30,7 @@ def activity(root, elastic):
         digest = json.loads((folder / "manifest.json").read_bytes())["streams"][stream]["sha256"]
     else:
         path = root / "Azure Logs/law-mizan-soc/AzureActivity.jsonl.gz"
-        digest = json.loads((CH05 / "guest-results.json").read_bytes())["inputs"]["AzureActivity"]["sha256"]
+        digest = json.loads((ENDPOINT / "guest-results.json").read_bytes())["inputs"]["AzureActivity"]["sha256"]
     with path.open("rb") as f:
         check(hashlib.file_digest(f, "sha256").hexdigest() == digest.lower(), "Bad input hash")
     with gzip.open(path) as f:
@@ -68,7 +68,7 @@ def pair(activity_rows, launches):
         final = set(statuses) & {"success", "failure"}
         # Ambiguous or open intervals can also overlap other operations. Block attribution.
         starts = [r[0] for r in rows if r[2] == "start"]
-        # As in chapter 05, the cohort is defined by requests started inside the exercise.
+        # As in chapter 04, the cohort is defined by requests started inside the exercise.
         if not any(START <= t < END for t in starts):
             continue
         ends = [r[0] for r in rows if r[2] in final]

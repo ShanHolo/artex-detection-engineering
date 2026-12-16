@@ -1,0 +1,99 @@
+title: ARTEX COR 003 Guest Accepted Evidence
+id: 5ed6d15b-575e-5bd1-8900-c7756eba6c90
+name: artex_cor_003_accepted
+status: experimental
+description: One normalized accepted event for a candidate. Use as a building block only.
+author: ShanHolo
+date: '2026-12-16'
+logsource:
+    product: artex
+    service: evidence
+detection:
+    selection:
+        Stream: 'guest'
+        Stage: 'accepted'
+    condition: selection
+fields:
+    - Scope
+    - Device
+    - LinkId
+    - EventMs
+    - RecordId
+falsepositives:
+    - Approved maintenance with a timeout after process creation
+level: informational
+---
+title: ARTEX COR 003 Guest Shell Evidence
+id: 431d80b5-74cb-5a35-9d72-3f74f0a19807
+name: artex_cor_003_shell
+status: experimental
+description: One normalized shell event for a candidate. Use as a building block only.
+author: ShanHolo
+date: '2026-12-16'
+logsource:
+    product: artex
+    service: evidence
+detection:
+    selection:
+        Stream: 'guest'
+        Stage: 'shell'
+    condition: selection
+fields:
+    - Scope
+    - Device
+    - LinkId
+    - EventMs
+    - RecordId
+falsepositives:
+    - Approved maintenance with a timeout after process creation
+level: informational
+---
+title: ARTEX COR 003 Guest Failure Evidence
+id: e3a0b330-957b-5f46-b227-5ce97acbe601
+name: artex_cor_003_failure
+status: experimental
+description: One normalized failure event for a candidate. Use as a building block only.
+author: ShanHolo
+date: '2026-12-16'
+logsource:
+    product: artex
+    service: evidence
+detection:
+    selection:
+        Stream: 'guest'
+        Stage: 'failure'
+    condition: selection
+fields:
+    - Scope
+    - Device
+    - LinkId
+    - EventMs
+    - RecordId
+falsepositives:
+    - Approved maintenance with a timeout after process creation
+level: informational
+---
+title: Azure Run Command Failure After a Guest Shell Started
+id: 6f03f44b-b88e-5a1d-9cd4-c525b86f6f15
+status: experimental
+description: >-
+    One accepted operation, a unique guest shell and a later Azure failure. The operation
+    must have a consistent start and resource identity. The shell can start even when the
+    script never finishes. Apply the strict event-time, completeness and deduplication
+    checks in validation/review before counting a match.
+author: ShanHolo
+date: '2026-12-16'
+correlation:
+    type: temporal_ordered
+    rules:
+        - artex_cor_003_accepted
+        - artex_cor_003_shell
+        - artex_cor_003_failure
+    group-by:
+        - Scope
+        - Device
+        - LinkId
+    timespan: 3h
+falsepositives:
+    - Approved maintenance with a timeout after process creation
+level: medium

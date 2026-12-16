@@ -11,7 +11,7 @@ import sys
 sys.dont_write_bytecode = True
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[2]
-CHAPTERS = ("03-active-directory-detection", "04-cross-domain-correlation")
+CHAPTERS = ("03-active-directory-detection", "08-cross-domain-correlation")
 PINNED = json.loads((HERE / "queries.json").read_text())
 SCHEMAS = {
     "SecurityEvent": {
@@ -47,7 +47,7 @@ def stamp(text):
 
 def batch(engine):
     """Separate scenarios by 10 aligned minutes so keys and buckets cannot cross."""
-    ad, cor = load("ch03"), load("ch04")
+    ad, cor = load("ch03"), load("ch08")
     kql = engine == "kql"
     inputs = defaultdict(list)
     expected = {"AD-001": [], "AD-002": [], "AD-003": []}

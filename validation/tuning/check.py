@@ -9,7 +9,7 @@ import sys
 
 HERE = Path(__file__).resolve().parent
 PROJECT = HERE.parents[1]
-PARTS = ("ch01", "ch02-azure", "ch02-identity", "ch03", "ch04")
+PARTS = ("ch01", "ch02-azure", "ch02-identity", "ch03", "ch08")
 CHAPTERS = ("WEB", "CLD", "AD", "COR")
 EXPECTED = {f"AOF-{abbr}-{n:03}" for abbr, total in zip(CHAPTERS, (3, 5, 3, 2))
             for n in range(1, total + 1)}
@@ -33,7 +33,7 @@ def verify_reports():
     e = {Path(q["path"]).parents[1].name: q for q in load("esql-results.json")["queries"]}
     s = load("sigma-results.json")["files"]
     require(EXPECTED == set(k) == set(e) == set(s), "Incomplete reports")
-    dirs = sorted(PROJECT.glob("0[1-4]-*/detections/AOF-*/tuned"))
+    dirs = sorted(PROJECT.glob("0[1238]-*/detections/AOF-*/tuned"))
     require(len(dirs) == len(EXPECTED) and {d.parent.name for d in dirs} == EXPECTED,
             "Unexpected coverage")
     for d in dirs:

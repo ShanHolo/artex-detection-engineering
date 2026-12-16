@@ -5,8 +5,8 @@
   "03-active-directory-detection/detections/AOF-AD-002/sentinel.kql": "44fae93ed6062cb2c16e644a4f43152fb186b3b06e5da46d24b309451eb46545",
   "03-active-directory-detection/detections/AOF-AD-003/elastic.esql": "47246ff7ba6f26ebb4243bf992a15af3eb25764998a083b37e9dae484911dd54",
   "03-active-directory-detection/detections/AOF-AD-003/sentinel.kql": "827fb5e15e643dfb7fa5806f2bc16fb07ea97e9e003342544ed1df133538a1f2",
-  "04-cross-domain-correlation/detections/AOF-COR-001/elastic.esql": "c20a23461b52fbd8aeb95545819ce21075a930df56e01ffa35979dc9c02537cd",
-  "04-cross-domain-correlation/detections/AOF-COR-001/sentinel.kql": "a683ade8a75c472475b709100d3ccf2604d67843673e9db55325f1a25dfe59a7",
-  "04-cross-domain-correlation/detections/AOF-COR-002/elastic.esql": "ff84e2a01de96fe796f16419e43808345255f745e7044b69836848c5ecfa7107",
-  "04-cross-domain-correlation/detections/AOF-COR-002/sentinel.kql": "df50dae528d27b012f0f4614bde092c54341bd6dae1e6909fec87030b47e0219"
+  "08-cross-domain-correlation/detections/AOF-COR-001/elastic.esql": "c20a23461b52fbd8aeb95545819ce21075a930df56e01ffa35979dc9c02537cd",
+  "08-cross-domain-correlation/detections/AOF-COR-001/sentinel.kql": "a683ade8a75c472475b709100d3ccf2604d67843673e9db55325f1a25dfe59a7",
+  "08-cross-domain-correlation/detections/AOF-COR-002/elastic.esql": "ff84e2a01de96fe796f16419e43808345255f745e7044b69836848c5ecfa7107",
+  "08-cross-domain-correlation/detections/AOF-COR-002/sentinel.kql": "df50dae528d27b012f0f4614bde092c54341bd6dae1e6909fec87030b47e0219"
 }

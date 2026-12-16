@@ -1,6 +1,6 @@
 # Review checklist for the eight chapters
 
-Use this checklist for revisions and for new chapters. Chapter 05 includes [process identity and PID reuse controls](../ch05/README.md). Chapters 06–08 are planned.
+Use this checklist for revisions and for new chapters. Chapter 04 includes [process identity and PID reuse controls](../ch04/README.md). Chapters 05–07 are planned. Chapter 08 covers cross-domain correlation.
 
 1. State the observable behavior, required fields and query scope. Keep the ATT&CK rationale separate from the conclusion. Leave weak associations unmapped.
 2. Keep the original result, time bounds, source hashes and unit of measurement. Make the raw evidence traceable from a summary without redistributing sensitive values.

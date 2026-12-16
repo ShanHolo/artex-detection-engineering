@@ -1,0 +1,125 @@
+title: ARTEX COR 005 Directory Process Evidence
+id: 567e0165-46cd-5b75-8d62-5b19b778e012
+name: artex_cor_005_process
+status: experimental
+description: One normalized process event for a candidate. Use as a building block only.
+author: ShanHolo
+date: '2026-12-16'
+logsource:
+    product: artex
+    service: evidence
+detection:
+    selection:
+        Stream: 'directory'
+        Stage: 'process'
+    condition: selection
+fields:
+    - Scope
+    - Device
+    - LinkId
+    - EventMs
+    - RecordId
+falsepositives:
+    - An authorized directory permission test from a staging directory
+level: informational
+---
+title: ARTEX COR 005 Directory Connect Evidence
+id: 34cc8ae3-2d11-52e1-a52b-023ea5a01ef6
+name: artex_cor_005_connect
+status: experimental
+description: One normalized connect event for a candidate. Use as a building block only.
+author: ShanHolo
+date: '2026-12-16'
+logsource:
+    product: artex
+    service: evidence
+detection:
+    selection:
+        Stream: 'directory'
+        Stage: 'connect'
+    condition: selection
+fields:
+    - Scope
+    - Device
+    - LinkId
+    - EventMs
+    - RecordId
+falsepositives:
+    - An authorized directory permission test from a staging directory
+level: informational
+---
+title: ARTEX COR 005 Directory Logon Evidence
+id: c09d1b3d-9135-59a7-9acc-d39583714c3d
+name: artex_cor_005_logon
+status: experimental
+description: One normalized logon event for a candidate. Use as a building block only.
+author: ShanHolo
+date: '2026-12-16'
+logsource:
+    product: artex
+    service: evidence
+detection:
+    selection:
+        Stream: 'directory'
+        Stage: 'logon'
+    condition: selection
+fields:
+    - Scope
+    - Device
+    - LinkId
+    - EventMs
+    - RecordId
+falsepositives:
+    - An authorized directory permission test from a staging directory
+level: informational
+---
+title: ARTEX COR 005 Directory Denied Evidence
+id: 8dab09a0-b9bb-5de0-b71d-160d16ba3b71
+name: artex_cor_005_denied
+status: experimental
+description: One normalized denied event for a candidate. Use as a building block only.
+author: ShanHolo
+date: '2026-12-16'
+logsource:
+    product: artex
+    service: evidence
+detection:
+    selection:
+        Stream: 'directory'
+        Stage: 'denied'
+    condition: selection
+fields:
+    - Scope
+    - Device
+    - LinkId
+    - EventMs
+    - RecordId
+falsepositives:
+    - An authorized directory permission test from a staging directory
+level: informational
+---
+title: Endpoint Process and Network Logon Before a Failed Replication Right Check
+id: a1630bbb-6b91-513f-8397-2b129d07005e
+status: experimental
+description: >-
+    A process under uploads connects to a domain controller. The same source address
+    appears on a network logon associated with a failed replication right check. The
+    failed check does not establish replication. Apply the strict event-time,
+    completeness and deduplication checks in validation/review before counting a match.
+author: ShanHolo
+date: '2026-12-16'
+correlation:
+    type: temporal_ordered
+    rules:
+        - artex_cor_005_process
+        - artex_cor_005_connect
+        - artex_cor_005_logon
+        - artex_cor_005_denied
+    group-by:
+        - Scope
+        - Device
+        - LinkId
+    timespan: 1m
+falsepositives:
+    - An authorized directory permission test from a staging directory
+level: medium

@@ -1,4 +1,4 @@
-# ES|QL syntax checks for chapters 03 and 04
+# ES|QL syntax checks for chapters 03 and 08
 
 The five queries parsed without lexer or parser errors. The same checker rejected a query ending in an incomplete `WHERE event.code ==` condition. [Results](results.json) pin the tested queries by SHA-256.
 

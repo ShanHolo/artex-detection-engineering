@@ -37,7 +37,7 @@ def main():
     parser.add_argument("--java", default="java", help="Java 21 executable")
     parser.add_argument("--report", type=Path, help="Optional JSON output")
     args = parser.parse_args()
-    files = sorted(PROJECT.glob("0[1-4]-*/detections/AOF-*/tuned/elastic.esql"))
+    files = sorted(PROJECT.glob("0[1238]-*/detections/AOF-*/tuned/elastic.esql"))
     if len(files) != 13:
         raise ValueError(f"Expected 13 tuned queries, found {len(files)}")
     with TemporaryDirectory() as work:

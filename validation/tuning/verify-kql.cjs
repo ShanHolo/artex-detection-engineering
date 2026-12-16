@@ -32,7 +32,7 @@ for (const s of ["SecurityEvent | summarize Rows=count() by Computer",
  assert.notEqual(probe.timeGeneratedType,"datetime");
 }
 results.outputControls=["missing TimeGenerated rejected","string TimeGenerated rejected"];
-for(const chapter of ['01-web-application-detection', '02-cloud-detection-engineering', '03-active-directory-detection', '04-cross-domain-correlation']){
+for(const chapter of ['01-web-application-detection', '02-cloud-detection-engineering', '03-active-directory-detection', '08-cross-domain-correlation']){
  const dir=path.join(root,chapter,'detections');
  for(const id of fs.readdirSync(dir).filter(x=>x.startsWith('AOF-')).sort()){
    const q=fs.readFileSync(path.join(dir,id,'tuned','sentinel.kql'),'utf-8'),output=analyze(q);

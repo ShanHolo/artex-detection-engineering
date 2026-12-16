@@ -201,8 +201,8 @@ def context_checks():
 
 
 def evidence(root, summaries):
-    # Reuse the pinned source checks and END-001 selection from Chapter 05.
-    windows = runpy.run_path(str(CHAPTER.parent/'05-endpoint-detection'/'replay.py'))
+    # Reuse the pinned source checks and END-001 selection from Chapter 04.
+    windows = runpy.run_path(str(CHAPTER.parent/'04-endpoint-detection'/'replay.py'))
     selected = windows['read'](root)
     portal = 'web01.corp.mizanchain.com'
     uploads = [r for _,r in windows['lines'](root,'MizanUpload_CL') if

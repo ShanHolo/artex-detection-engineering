@@ -1,0 +1,16 @@
+// AOF-COR-003. Use the normalized evidence contract from validation/review.
+// Restrict input to complete candidates. Retain the last event time on output.
+ArtexEvidence_CL
+| where Stream == "guest" and Stage in ("accepted", "shell", "failure")
+| where isnotempty(Scope) and isnotempty(Device) and isnotempty(LinkId)
+    and isnotempty(RecordId) and EventMs > 0
+| distinct Scope, Device, LinkId, Stage, EventMs, RecordId
+| summarize StageRows = count(), SourceRecords = make_set(RecordId, 4),
+            AcceptedMs = minif(EventMs, Stage == "accepted"),
+            ShellMs = minif(EventMs, Stage == "shell"),
+            FailureMs = minif(EventMs, Stage == "failure")
+    by Scope, Device, LinkId
+| where StageRows == 3 and array_length(SourceRecords) == 3
+| where AcceptedMs < ShellMs and ShellMs < FailureMs and FailureMs - AcceptedMs < 10800000
+| project TimeGenerated = unixtime_milliseconds_todatetime(FailureMs),
+          Scope, Device, LinkId, AcceptedMs, ShellMs, FailureMs, SourceRecords

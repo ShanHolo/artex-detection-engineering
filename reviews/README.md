@@ -1,0 +1,25 @@
+# Cross-Chapter Detection Reviews
+
+[Series index](../README.md) · [Review 01](01/README.md) · [New review template](TEMPLATE.md) · [Change history](../CHANGELOG.md)
+
+After each of chapters 04 through 07, I revisit earlier detections and ask what the new evidence changes. A review can keep a rule as it stands, improve its context, propose a separate correlation or leave a question open. The four reviews sit alongside the eight chapters. [Chapter 08](../08-cross-domain-correlation/README.md) brings the evidence together.
+
+| Review | Trigger | Evidence to revisit | Status |
+|---|---|---|---|
+| 01 | Chapter 04 · Endpoint | IIS, Azure, Entra ID and AD against host activity | [🟢 Published · 5 new rules](01/README.md) |
+| 02 | Chapter 05 · Kubernetes | Compare workload and identity evidence with host and cloud records where available | Planned |
+| 03 | Chapter 06 · Network | Check which endpoint and directory associations have independent network support | Planned |
+| 04 | Chapter 07 · Malware and forensics | Revisit file versions, hashes and process identity. Assess YARA if suitable samples exist | Planned |
+
+## How I review a chapter
+
+| Step | What I record | Review point |
+|---|---|---|
+| Scope | Previous revision, rule IDs, exercise boundaries, source coverage and clock precision | Is there a specific gap or a question worth revisiting? |
+| Evidence | Verify source hashes. Separate stable identifiers from timing inferences. Check collisions, ties and gaps | Which links can I defend? |
+| Decision | Compare the same unit across old and proposed outputs. Record shared, added and lost matches | Keep, enrich, add or defer |
+| Tests | Run the [validation checklist](../validation/tuning/CHECKLIST.md), late and repeated arrivals, authorized cases and old regressions | List exactly which engines and controls ran |
+| Draft | Use the [template](TEMPLATE.md), include an evidence example, practical limits and a change summary | Present the draft and results to the project owner |
+| Release | After approval, update the affected chapter, series totals and change history. Verify the published revision | Record the link and remaining work |
+
+Use one status per open item. **Planned** means waiting for the chapter. **In review** means evidence or tests are still being checked. **Draft ready** means the material is ready for its owner. **Published** identifies an approved revision. **Deferred** keeps the evidence gap explicit. Rule maturity is tracked separately from publication.

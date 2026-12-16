@@ -1,0 +1,39 @@
+{
+  "adapters": {
+    "cloud": {
+      "passed": 18
+    },
+    "directory": {
+      "exclusion_controls": 21,
+      "passed": 24,
+      "positive_controls": 3
+    },
+    "portal": {
+      "linkage_controls": 17,
+      "passed": 25,
+      "selector_controls": 8
+    }
+  },
+  "contracts": {
+    "003": {
+      "matched_authorized": 1,
+      "passed": 30
+    },
+    "004": {
+      "matched_authorized": 1,
+      "passed": 30
+    },
+    "005": {
+      "matched_authorized": 1,
+      "passed": 32
+    },
+    "006": {
+      "matched_authorized": 1,
+      "passed": 32
+    },
+    "007": {
+      "matched_authorized": 1,
+      "passed": 30
+    }
+  }
+}

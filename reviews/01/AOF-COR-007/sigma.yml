@@ -1,0 +1,99 @@
+title: ARTEX COR 007 Identity Signin Evidence
+id: 7dd1e15d-94f5-56e2-968a-116d269fe7db
+name: artex_cor_007_signin
+status: experimental
+description: One normalized signin event for a candidate. Use as a building block only.
+author: ShanHolo
+date: '2026-12-16'
+logsource:
+    product: artex
+    service: evidence
+detection:
+    selection:
+        Stream: 'identity'
+        Stage: 'signin'
+    condition: selection
+fields:
+    - Scope
+    - Device
+    - LinkId
+    - EventMs
+    - RecordId
+falsepositives:
+    - An approved deployment using a service principal
+level: informational
+---
+title: ARTEX COR 007 Identity Start Evidence
+id: 27667912-27d3-5960-90cd-b322813ff0fc
+name: artex_cor_007_start
+status: experimental
+description: One normalized start event for a candidate. Use as a building block only.
+author: ShanHolo
+date: '2026-12-16'
+logsource:
+    product: artex
+    service: evidence
+detection:
+    selection:
+        Stream: 'identity'
+        Stage: 'start'
+    condition: selection
+fields:
+    - Scope
+    - Device
+    - LinkId
+    - EventMs
+    - RecordId
+falsepositives:
+    - An approved deployment using a service principal
+level: informational
+---
+title: ARTEX COR 007 Identity Shell Evidence
+id: 29f13dfd-b51c-58af-9c6d-31511525831e
+name: artex_cor_007_shell
+status: experimental
+description: One normalized shell event for a candidate. Use as a building block only.
+author: ShanHolo
+date: '2026-12-16'
+logsource:
+    product: artex
+    service: evidence
+detection:
+    selection:
+        Stream: 'identity'
+        Stage: 'shell'
+    condition: selection
+fields:
+    - Scope
+    - Device
+    - LinkId
+    - EventMs
+    - RecordId
+falsepositives:
+    - An approved deployment using a service principal
+level: informational
+---
+title: Entra Service Principal Sign-in Before Run Command Start and Guest Execution
+id: 908f8d9d-fb82-56e2-ac29-a0405fb95895
+status: experimental
+description: >-
+    The same tenant and principal appear in a successful sign-in and the start of a
+    successful VM operation. The guest process follows the start. The sign-in may be
+    unrelated to the authorization. Apply the strict event-time, completeness and
+    deduplication checks in validation/review before counting a match.
+author: ShanHolo
+date: '2026-12-16'
+correlation:
+    type: temporal_ordered
+    rules:
+        - artex_cor_007_signin
+        - artex_cor_007_start
+        - artex_cor_007_shell
+    group-by:
+        - Scope
+        - Device
+        - LinkId
+    timespan: 5m
+falsepositives:
+    - An approved deployment using a service principal
+level: medium

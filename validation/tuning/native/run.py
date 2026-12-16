@@ -174,7 +174,7 @@ def prepare(engine):
     pinned = json.loads((HERE / "queries.json").read_text())
     queries = {}
     filename = "sentinel.kql" if kql else "elastic.esql"
-    for path in sorted(ROOT.glob("0[1234]-*/detections/AOF-*/tuned/" + filename)):
+    for path in sorted(ROOT.glob("0[1238]-*/detections/AOF-*/tuned/" + filename)):
         rid = path.parent.parent.name.removeprefix("AOF-")
         raw = path.read_bytes()
         check(hashlib.sha256(raw).hexdigest() == pinned[path.relative_to(ROOT).as_posix()],

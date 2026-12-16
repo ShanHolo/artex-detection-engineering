@@ -21,7 +21,7 @@ def check(schemas):
         validators[kind]=Draft202012Validator(schema,format_checker=FormatChecker())
     ids=set()
     obj={'conversion_scope':'Stock pySigma converters without normalization pipelines. Successful conversion does not imply equivalent behavior. Native queries are maintained separately.','files':{}}
-    paths=sorted(Path('.').glob('0[1-4]-*/detections/*/tuned/sigma.yml'))
+    paths=sorted(Path('.').glob('0[1238]-*/detections/*/tuned/sigma.yml'))
     if len(paths)!=13: raise ValueError('Run from the root of the chapter package')
     for p in paths:
         s=p.read_text()

@@ -27,7 +27,7 @@ The live comparison checks exact row multiplicity and selected columns, includin
 
 WEB-003 must return separate groups for two IIS sites sharing a host, path and five-minute bucket. KQL checks `TimeGenerated` against the expected `LastEvent` for AD-001 and AD-003, `LastRun` for COR-001 and the later of `FirstWaf` and `LastIIS` for COR-002 in both event orders. For WEB-001 and AD-002, ES|QL must return the fixture index and exact bulk document ID in `_index` and `_id`.
 
-### Chapter 05 context in the existing rules
+### Chapter 04 context in the existing rules
 
 The fixtures check lowercase WEB-003 evidence keys and blank host/site keys when either identity is missing. CLD-001 and CLD-002 must retain the exact VM and correlation references. COR-001 must retain only the two operations after the sign-in, excluding an earlier operation and a tie.
 

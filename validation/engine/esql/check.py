@@ -37,7 +37,7 @@ def main():
     parser.add_argument("--java", default="java", help="Java 21 executable")
     parser.add_argument("--report", type=Path, help="Optional JSON output")
     args = parser.parse_args()
-    files = sorted(p for chapter in ("03-active-directory-detection", "04-cross-domain-correlation")
+    files = sorted(p for chapter in ("03-active-directory-detection", "08-cross-domain-correlation")
                    for p in (PROJECT / chapter / "detections").glob("AOF-*/elastic.esql"))
     if not files:
         raise FileNotFoundError("No chapter ES|QL queries")

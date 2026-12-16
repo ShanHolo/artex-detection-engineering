@@ -239,7 +239,7 @@ The counts below come from offline replay, including the documented post-process
 
 For CLD-001 I tested a [23-minute search every five minutes](detections/AOF-CLD-001/tuned/elastic-schedule.json). All 300 simulated schedules recovered the 344 operations even with 60 seconds of added delay. This is a lab setting. Measure local delays and deduplicate by source index and document ID.
 
-**What happened inside the VM?** The [optional process check](../validation/tuning/ch02-azure/README.md#optional-vm-context) matched a Run Command shell to each of the 344 successful operations. Two accepted requests on [web01 and dc01](../validation/ch05/guest.md) also had a shell start before Azure reported failure. Each failure minute contained only one VM. I kept these two review items separate from the nine groups. The check uses Sysmon and full operation histories, including one result after the exercise. A process start alone cannot establish script completion.
+**What happened inside the VM?** The [optional process check](../validation/tuning/ch02-azure/README.md#optional-vm-context) matched a Run Command shell to each of the 344 successful operations. Two accepted requests on [web01 and dc01](../validation/ch04/guest.md) also had a shell start before Azure reported failure. Each failure minute contained only one VM. I kept these two review items separate from the nine groups. The check uses Sysmon and full operation histories, including one result after the exercise. A process start alone cannot establish script completion.
 
 For CLD-004 the Elastic query returns candidates. Verify the structured role target before triage. The reference model reconciles unique pairs in a second step.
 

@@ -22,7 +22,7 @@ The [offline replay](results.json) uses event time from 2026-12-06 18:46:01 UTC 
 
 The KQL and ES|QL summaries keep the original grouping and add lowercased `EvidenceHost`, `EvidenceSite` and `EvidencePath` for lookups. Sigma users should derive the same keys from Computer, s-sitename and cs-uri-stem after grouping, with both identities blank if either is missing. Use the first event time as `FirstEvent` with an explicit UTC offset.
 
-[context.py](../../../01-web-application-detection/detections/AOF-WEB-003/tuned/context.py) reads one flat JSON object per line. Supply one verified site mapping, its own upload feed and [END-001](../../../05-endpoint-detection/detections/AOF-END-001/) results from the corresponding host. The example uses Azure field names. For the Elastic export change the host and endpoint to `web01` and site to `W3SVC2`. Keep the portal FQDN for MizanUpload_CL.
+[context.py](../../../01-web-application-detection/detections/AOF-WEB-003/tuned/context.py) reads one flat JSON object per line. Supply one verified site mapping, its own upload feed and [END-001](../../../04-endpoint-detection/detections/AOF-END-001/) results from the corresponding host. The example uses Azure field names. For the Elastic export change the host and endpoint to `web01` and site to `W3SVC2`. Keep the portal FQDN for MizanUpload_CL.
 
 ```sh
 python3 01-web-application-detection/detections/AOF-WEB-003/tuned/context.py \
@@ -37,7 +37,7 @@ For each export, all 25 summaries across four paths had an earlier IIS file crea
 
 ## Reproduce
 
-From the repository root with Python 3.11+ and PyYAML 6, run either command. The second reads both IIS exports and uses the [Chapter 05 replay](../../../05-endpoint-detection/replay.py) to verify Defender, Sysmon and portal input files.
+From the repository root with Python 3.11+ and PyYAML 6, run either command. The second reads both IIS exports and uses the [Chapter 04 replay](../../../04-endpoint-detection/replay.py) to verify Defender, Sysmon and portal input files.
 
 ```sh
 python3 validation/tuning/ch01/tests.py

@@ -1,4 +1,4 @@
-# Chapters 03 and 04 · Query checks
+# Chapters 03 and 08 · Query checks
 
 The five detections each have a native KQL query, an ES|QL query and a Sigma file. The two correlation files contain supporting selections and a correlation document. The offline checks below complement a [successful lab run](https://github.com/ShanHolo/artex-detection-engineering/actions/runs/49253101794) of all ten native queries on 14 December 2026.
 
@@ -6,13 +6,13 @@ The five detections each have a native KQL query, an ES|QL query and a Sigma fil
 |---|---|---|
 | Input files | 10 SHA-256 checks passed | Two Windows Security and eight cross-domain exports |
 | [Chapter 03](../ch03/README.md) | 52 synthetic cases passed | Event filters, source readers, malformed fields, mutations and controls |
-| [Chapter 04](../ch04/README.md) | 48 synthetic cases passed | Group keys, time boundaries, replay, Sigma model and static query checks |
+| [Chapter 08](../ch08/README.md) | 48 synthetic cases passed | Group keys, time boundaries, replay, Sigma model and static query checks |
 | [KQL](kql/observed.json) | 5/5 accepted | Microsoft Kusto language service with typed empty tables. Both broken queries were rejected. |
 | [ES\|QL](esql/README.md) | 5/5 parsed | Elasticsearch 9.6.0 grammar. An incomplete WHERE was rejected. |
 | [Sigma](sigma/observed.json) | 9/9 documents accepted | Detection and correlation schemas, unique IDs, references and pySigma parsing |
 | [Native engine results](native/README.md) | 10/10 queries passed | The Kusto emulator ran 97 synthetic scenarios and Elasticsearch 9.6.0 ran 100. Three array-shape cases apply only to Elastic. |
 
-The labelled synthetic controls are part of the 100 cases. Three of six authorized examples matched in chapter 03 and two of six in chapter 04. No representative, labelled benign baseline was available. These examples help focus review and do not estimate operational false-positive rates.
+The labelled synthetic controls are part of the 100 cases. Three of six authorized examples matched in chapter 03 and two of six in chapter 08. No representative, labelled benign baseline was available. These examples help focus review and do not estimate operational false-positive rates.
 
 ## Sigma portability
 
