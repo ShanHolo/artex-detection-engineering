@@ -1,0 +1,76 @@
+{
+  "scope": "Schema and pySigma parsing. Stock converter output requires local mapping and parity tests.",
+  "unique_documents": 5,
+  "files": {
+    "AOF-END-001": {
+      "documents": 1,
+      "schema": "pass",
+      "parse": "pass",
+      "sha256": "30f5df907ce3d039f5b20cba28d41fea090434bf1d932e702d7c10a4a43c6bf6",
+      "kusto": {
+        "result": "generated",
+        "count": 1
+      },
+      "esql": {
+        "result": "generated",
+        "count": 1
+      }
+    },
+    "AOF-END-002": {
+      "documents": 1,
+      "schema": "pass",
+      "parse": "pass",
+      "sha256": "a713829ccc12d7fca2d4f9cea57763c25c4a408f6e3e2685657a2cc937916757",
+      "kusto": {
+        "result": "generated",
+        "count": 1
+      },
+      "esql": {
+        "result": "generated",
+        "count": 1
+      }
+    },
+    "AOF-END-003": {
+      "documents": 1,
+      "schema": "pass",
+      "parse": "pass",
+      "sha256": "31dfabaef815ca3405369bb4b919418e3b72150b19087b14888af3c75c3338ec",
+      "kusto": {
+        "result": "generated",
+        "count": 1
+      },
+      "esql": {
+        "result": "generated",
+        "count": 1
+      }
+    },
+    "AOF-END-004": {
+      "documents": 1,
+      "schema": "pass",
+      "parse": "pass",
+      "sha256": "f8139563d9ef2952cc23613cdea0adfa33b4c8d46cb30e74ef23e976f9eb0624",
+      "kusto": {
+        "result": "generated",
+        "count": 1
+      },
+      "esql": {
+        "result": "generated",
+        "count": 1
+      }
+    },
+    "AOF-END-005": {
+      "documents": 1,
+      "schema": "pass",
+      "parse": "pass",
+      "sha256": "4e6e9411088f489705ebe600809238a359dc5db1c3a2e0acbb80410d0aafa36c",
+      "kusto": {
+        "result": "unsupported",
+        "reason": "Case-sensitive string matching is not supported by backend."
+      },
+      "esql": {
+        "result": "unsupported",
+        "reason": "Case-sensitive string matching is not supported by backend."
+      }
+    }
+  }
+}

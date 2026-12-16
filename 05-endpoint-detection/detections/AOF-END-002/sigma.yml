@@ -1,0 +1,26 @@
+title: IIS Worker Starts a Command Shell or PowerShell
+id: da9a7b13-4c60-40cf-9670-5ce0ebd64222
+status: experimental
+description: Identifies a direct interpreter child of an IIS worker. Check approved application workflows and the worker instance.
+references:
+    - https://agenticir.si/research/artex-vs-mizan-chain
+author: ShanHolo
+date: '2026-12-16'
+tags:
+    - attack.execution
+    - attack.t1059.003
+    - attack.t1059.001
+logsource:
+    category: process_creation
+    product: windows
+detection:
+    selection:
+        ParentImage|endswith: '\w3wp.exe'
+        Image|endswith:
+            - '\cmd.exe'
+            - '\powershell.exe'
+            - '\pwsh.exe'
+    condition: selection
+falsepositives:
+    - Documented applications that invoke a shell for scheduled processing
+level: high

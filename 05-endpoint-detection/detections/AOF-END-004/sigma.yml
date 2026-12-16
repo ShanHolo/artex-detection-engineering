@@ -1,0 +1,22 @@
+title: Azure Run Command Extension Starts the Windows Command Shell
+id: 8d396862-afa1-4821-a375-dcc6116f94a4
+status: experimental
+description: Records a command shell directly started by the VM extension. Reconcile with approved work and the Azure operation outcome.
+references:
+    - https://agenticir.si/research/artex-vs-mizan-chain
+author: ShanHolo
+date: '2026-12-16'
+tags:
+    - attack.execution
+    - attack.t1059.003
+logsource:
+    category: process_creation
+    product: windows
+detection:
+    selection:
+        ParentImage|endswith: '\RunCommandExtension.exe'
+        Image|endswith: '\cmd.exe'
+    condition: selection
+falsepositives:
+    - Approved Azure VM maintenance
+level: medium

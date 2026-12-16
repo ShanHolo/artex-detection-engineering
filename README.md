@@ -25,7 +25,7 @@ Chapter 01 starts with the customer portal that Cruz describes in [How it grew](
 | 02 | [Azure & Microsoft Entra ID Detection Engineering](02-cloud-detection-engineering/README.md) | [Lab results and Sigma adaptations](validation/ch02/RESULTS.md) |
 | 03 | [Active Directory Detection](03-active-directory-detection/README.md) | [Lab results and Sigma adaptations](validation/ch03/README.md) |
 | 04 | [Cross-Domain Correlation](04-cross-domain-correlation/README.md) | [Lab results and Sigma adaptations](validation/ch04/README.md) |
-| 05 | Endpoint Detection | Planned |
+| 05 | [Endpoint Detection](05-endpoint-detection/README.md) | [Lab results and Sigma adaptations](validation/ch05/README.md) |
 | 06 | Kubernetes Detection | Planned |
 | 07 | Network Detection | Planned |
 | 08 | Malware & Forensic Research | Planned |
@@ -34,7 +34,7 @@ Each chapter distinguishes event time, ingestion time and alert time. I’ll als
 
 ## Validation
 
-All 26 original queries passed lab tests on synthetic data. The 13 tuned detections passed offline checks. Native engine tests for those revisions are pending.
+The series now covers **18 detections**. All 26 original queries in chapters 01–04 passed lab tests on synthetic data. The 13 tuned versions and the five new endpoint detections passed offline checks. Native engine tests for these versions are pending.
 
 [Check the results for each rule](validation/README.md) · [Compare original and tuned detections](validation/tuning/README.md)
 

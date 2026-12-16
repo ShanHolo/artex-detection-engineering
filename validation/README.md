@@ -2,6 +2,10 @@
 
 [Series index](../README.md) · [Tuning results](tuning/README.md) · [Reproduce the checks](#reproduce-the-checks)
 
+There are **18 detections** across five chapters. [Chapter 05](#chapter-05--endpoint-detection) adds five endpoint detections with one experimental version each.
+
+## Chapters 01–04
+
 Each of the **13 detections** in chapters 01–04 has an original version and an experimental version in `tuned/`. Each version includes a KQL query, an ES|QL query and a Sigma file. Use the results for the version you plan to test.
 
 | Test | Original queries | Tuned queries |
@@ -13,7 +17,7 @@ Each of the **13 detections** in chapters 01–04 has an original version and an
 
 The original engine tests used **synthetic inputs**. See the runs for [chapter 01](ch01/RESULTS.md), [chapter 02](ch02/RESULTS.md) and [chapters 03–04](engine/native/README.md). The Python replay compares Azure and Elastic exports of the same exercise. Adding their counts would double-count the evidence.
 
-## Results by rule
+### Results by rule
 
 Select a rule to open its tuned files or a result to see how I checked it. All 13 tuned KQL queries passed [type checks](tuning/kql-results.json) and all 13 tuned ES|QL queries passed [syntax checks](tuning/esql-results.json).
 
@@ -35,6 +39,22 @@ Select a rule to open its tuned files or a result to see how I checked it. All 1
 
 ¹ All [20 tuned Sigma documents](tuning/sigma-results.json) passed schema and parsing checks. The stock converters generated output for 9 of 13 files in Kusto and 12 of 13 in ES|QL. “Neither” means the hand-written queries are available but the converters could not translate that rule. Check field mappings, grouping and enrichment before assuming equivalent results.
 
+## Chapter 05 · Endpoint Detection
+
+[Reproduce the endpoint checks](ch05/README.md) · [Mappings](../05-endpoint-detection/VALIDATION.md) · [Native lab plan](ch05/native/README.md)
+
+All five rules passed the [offline checks](ch05/engine/README.md). Live scheduling and native engine execution remain untested. The table shows matching rows from two views of the same exercise.
+
+| Rule | Signal | Defender | Elastic | Sigma conversion |
+|---|---|---:|---:|---|
+| [AOF-END-001](../05-endpoint-detection/detections/AOF-END-001/) | IIS file creation | 16 | 23 | Both |
+| [AOF-END-002](../05-endpoint-detection/detections/AOF-END-002/) | Shell started by IIS | 22 | 190 | Both |
+| [AOF-END-003](../05-endpoint-detection/detections/AOF-END-003/) | Executable under uploads | 40 | 40 | Both |
+| [AOF-END-004](../05-endpoint-detection/detections/AOF-END-004/) | [VM extension and command shell](ch05/guest.md) | 32 | 346 | Both |
+| [AOF-END-005](../05-endpoint-detection/detections/AOF-END-005/) | [Linux service account hunt](ch05/linux.md) | 7,796 | 9,495 | Neither |
+
+All five Sigma documents passed schema and parsing checks. The two stock converters rejected the case-sensitive comparisons for END-005.
+
 ## What can still go wrong?
 
 **Late events can change a result.** In the [COR-001 replay](tuning/ch04/README.md#when-did-each-group-become-complete), all 22 groups were visible ten minutes after their intervals closed. Only 10 had all their evidence.
@@ -52,10 +72,11 @@ I grouped records by event time and used Elastic ingestion time to model when th
 
 ## Reproduce the checks
 
-From the repository root, use Python 3.11+ with PyYAML 6. This offline command checks the 39 tuned files against the saved reports and runs the synthetic tests. It needs no dataset.
+From the repository root, use Python 3.11+ with PyYAML 6. The first command checks the 39 tuned files for chapters 01–04. The second checks the 15 endpoint files. Both run synthetic tests offline without the dataset.
 
 ```sh
 python3 -B validation/tuning/check.py
+python3 -B validation/ch05/check.py
 ```
 
 To repeat the replay, add `--dataset` followed by the path to the extracted [AIR-DS-2026-001 v1.0.0 dataset](../README.md#dataset-and-attribution) by Renzon Cruz. See the [full instructions](tuning/README.md#reproduce) and [native test plan](tuning/native/README.md).

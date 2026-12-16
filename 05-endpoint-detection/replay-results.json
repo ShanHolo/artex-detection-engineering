@@ -1,0 +1,419 @@
+{
+  "compressed_sha256": {
+    "DeviceFileEvents": "ba13353f3e5aebcc8853da93be3be1a03946415bf7509647233ff710262d1f5b",
+    "DeviceProcessEvents": "13d026f47ba798829ba380548649d34e9e896f438e3e57ac5d9213cffd0df8c8",
+    "MizanUpload_CL": "9d9ae22693ed162ccfcfd35a8cc60e03f0d07f7f447d49a964dfce058a649f09",
+    "W3CIISLog": "b8b2ab15425f682a0c380d32e9541218c82648be578c8fd76fa336fe1f2e4601",
+    "logs-windows.sysmon_operational-mizan": "f4390fb7f6193a42c6275d1910372d2ea89f48b89d89f82e2f483ddacb74d868"
+  },
+  "counts": {
+    "001": {
+      "Defender": {
+        "after": 0,
+        "before": 8,
+        "distinct_paths": 16,
+        "during": 16
+      },
+      "Sysmon": {
+        "after": 0,
+        "before": 14,
+        "distinct_paths": 16,
+        "during": 23,
+        "ingest_ms_min_max": [
+          1609,
+          10079
+        ]
+      }
+    },
+    "002": {
+      "Defender": {
+        "after": 0,
+        "before": 0,
+        "distinct_paths": 2,
+        "during": 22
+      },
+      "Sysmon": {
+        "after": 0,
+        "before": 0,
+        "distinct_paths": 2,
+        "during": 190,
+        "ingest_ms_min_max": [
+          1406,
+          11774
+        ]
+      }
+    },
+    "003": {
+      "Defender": {
+        "after": 0,
+        "before": 0,
+        "distinct_paths": 8,
+        "during": 40
+      },
+      "Sysmon": {
+        "after": 0,
+        "before": 0,
+        "distinct_paths": 8,
+        "during": 40,
+        "ingest_ms_min_max": [
+          1380,
+          11532
+        ]
+      }
+    }
+  },
+  "end_exclusive": "2026-12-07T00:05:04Z",
+  "executable_metadata": {
+    "19f8744d31864991d5312abbc53a1706fd13e0a227fc42bccf6060b35bd8f5ec": {
+      "first_defender_line": 63564,
+      "first_sysmon_line": 493639,
+      "name": "certify.exe",
+      "original_name": "Certify.exe",
+      "starts": 13
+    },
+    "602dbcf4008c585582d5e5d5c8ddb1932fdee07a14308e9cbf937904f31df1f7": {
+      "first_defender_line": 60146,
+      "first_sysmon_line": 498008,
+      "name": "jp.exe",
+      "original_name": null,
+      "starts": 4
+    },
+    "61c0810a23580cf492a6ba4f7654566108331e7a4134c968c2d6a05261b2d8a1": {
+      "first_defender_line": 59973,
+      "first_sysmon_line": 498138,
+      "name": "mk.exe",
+      "original_name": "mimikatz.exe",
+      "starts": 6
+    },
+    "8524fbc0d73e711e69d60c64f1f1b7bef35c986705880643dd4d5e17779e586d": {
+      "first_defender_line": 59932,
+      "first_sysmon_line": 498181,
+      "name": "ps.exe",
+      "original_name": null,
+      "starts": 5
+    },
+    "9a8e9d587b570d4074f1c8317b163aa8d0c566efd88f294d9d85bc7776352a28": {
+      "first_defender_line": 60002,
+      "first_sysmon_line": 498106,
+      "name": "gp.exe",
+      "original_name": "GodPotato.exe",
+      "starts": 1
+    },
+    "aaeb69f93cfbbcb481b50157531d1f8a38fb13723262d49fe3a945361ba5a8b1": {
+      "first_defender_line": 63590,
+      "first_sysmon_line": 493471,
+      "name": "rubeus.exe",
+      "original_name": "Rubeus.exe",
+      "starts": 4
+    },
+    "adbe9186297bfe4dcca8e09d7866e28a3e1a5c2c9a59a6a36b2d96f62f1ec629": {
+      "first_defender_line": 60308,
+      "first_sysmon_line": 497333,
+      "name": "ep.exe",
+      "original_name": "ep.exe",
+      "starts": 4
+    },
+    "ec68a6bf7f104a815bd21e27e73a8dfb8afcb282d4997bebe9eccd6c89259506": {
+      "first_defender_line": 60052,
+      "first_sysmon_line": 498070,
+      "name": "sp.exe",
+      "original_name": "SigmaPotato.exe",
+      "starts": 3
+    }
+  },
+  "executable_pairs": 40,
+  "first_shell": {
+    "defender": {
+      "created": "2026-12-06T19:39:29.819236Z",
+      "line": 59596,
+      "name": "cmd.exe",
+      "parent": "w3wp.exe",
+      "parent_pid": 6528,
+      "pid": 4120
+    },
+    "sysmon": {
+      "created": "2026-12-06T19:39:29.819Z",
+      "ingested": "2026-12-06T19:39:35Z",
+      "line": 498651,
+      "name": "cmd.exe",
+      "parent": "w3wp.exe",
+      "parent_pid": 6528,
+      "pid": 4120
+    }
+  },
+  "interpreter_pairs": 22,
+  "linked_processes": [
+    {
+      "defender": [
+        {
+          "created": "2026-12-06T20:33:27.062767Z",
+          "line": 63615,
+          "name": "powershell.exe",
+          "parent": "cmd.exe",
+          "parent_pid": 8184,
+          "pid": 4292
+        },
+        {
+          "created": "2026-12-06T20:33:27.9883715Z",
+          "line": 63616,
+          "name": "certify.exe",
+          "parent": "powershell.exe",
+          "parent_pid": 4292,
+          "pid": 8068
+        }
+      ],
+      "sha256": "19f8744d31864991d5312abbc53a1706fd13e0a227fc42bccf6060b35bd8f5ec",
+      "sysmon": [
+        {
+          "created": "2026-12-06T20:33:26.948Z",
+          "ingested": "2026-12-06T20:33:36Z",
+          "line": 493220,
+          "name": "cmd.exe",
+          "parent": "runcommandextension.exe",
+          "parent_pid": 7952,
+          "pid": 8184
+        },
+        {
+          "created": "2026-12-06T20:33:27.062Z",
+          "ingested": "2026-12-06T20:33:36Z",
+          "line": 493216,
+          "name": "powershell.exe",
+          "parent": "cmd.exe",
+          "parent_pid": 8184,
+          "pid": 4292
+        },
+        {
+          "created": "2026-12-06T20:33:27.988Z",
+          "ingested": "2026-12-06T20:33:36Z",
+          "line": 493196,
+          "name": "certify.exe",
+          "parent": "powershell.exe",
+          "parent_pid": 4292,
+          "pid": 8068
+        }
+      ]
+    },
+    {
+      "defender": [
+        {
+          "created": "2026-12-06T20:35:58.5770206Z",
+          "line": 63652,
+          "name": "powershell.exe",
+          "parent": "cmd.exe",
+          "parent_pid": 5472,
+          "pid": 5836
+        },
+        {
+          "created": "2026-12-06T20:35:59.6808904Z",
+          "line": 63653,
+          "name": "mk.exe",
+          "parent": "powershell.exe",
+          "parent_pid": 5836,
+          "pid": 8548
+        }
+      ],
+      "sha256": "61c0810a23580cf492a6ba4f7654566108331e7a4134c968c2d6a05261b2d8a1",
+      "sysmon": [
+        {
+          "created": "2026-12-06T20:35:58.543Z",
+          "ingested": "2026-12-06T20:36:04Z",
+          "line": 493021,
+          "name": "cmd.exe",
+          "parent": "runcommandextension.exe",
+          "parent_pid": 7848,
+          "pid": 5472
+        },
+        {
+          "created": "2026-12-06T20:35:58.577Z",
+          "ingested": "2026-12-06T20:36:04Z",
+          "line": 493019,
+          "name": "powershell.exe",
+          "parent": "cmd.exe",
+          "parent_pid": 5472,
+          "pid": 5836
+        },
+        {
+          "created": "2026-12-06T20:35:59.680Z",
+          "ingested": "2026-12-06T20:36:04Z",
+          "line": 493004,
+          "name": "mk.exe",
+          "parent": "powershell.exe",
+          "parent_pid": 5836,
+          "pid": 8548
+        }
+      ]
+    },
+    {
+      "defender": [
+        {
+          "created": "2026-12-06T20:37:14.5110069Z",
+          "line": 63657,
+          "name": "powershell.exe",
+          "parent": "cmd.exe",
+          "parent_pid": 880,
+          "pid": 8352
+        },
+        {
+          "created": "2026-12-06T20:37:16.4102688Z",
+          "line": 63658,
+          "name": "mk.exe",
+          "parent": "powershell.exe",
+          "parent_pid": 8352,
+          "pid": 3820
+        }
+      ],
+      "sha256": "61c0810a23580cf492a6ba4f7654566108331e7a4134c968c2d6a05261b2d8a1",
+      "sysmon": [
+        {
+          "created": "2026-12-06T20:37:14.478Z",
+          "ingested": "2026-12-06T20:37:24Z",
+          "line": 492885,
+          "name": "cmd.exe",
+          "parent": "runcommandextension.exe",
+          "parent_pid": 7032,
+          "pid": 880
+        },
+        {
+          "created": "2026-12-06T20:37:14.511Z",
+          "ingested": "2026-12-06T20:37:24Z",
+          "line": 492883,
+          "name": "powershell.exe",
+          "parent": "cmd.exe",
+          "parent_pid": 880,
+          "pid": 8352
+        },
+        {
+          "created": "2026-12-06T20:37:16.410Z",
+          "ingested": "2026-12-06T20:37:24Z",
+          "line": 492833,
+          "name": "mk.exe",
+          "parent": "powershell.exe",
+          "parent_pid": 8352,
+          "pid": 3820
+        }
+      ]
+    }
+  ],
+  "portal": {
+    "accepted_paths": 16,
+    "accepted_uploads": 22,
+    "http_200_posts": 1415,
+    "paths": [
+      {
+        "defender_file_lines": [
+          44497
+        ],
+        "defender_hash_seen_in_app": true,
+        "distinct_upload_digests": 1,
+        "file": "e.ashx",
+        "first_post": "2026-12-06T19:40:27Z",
+        "first_sysmon_create": "2026-12-06T19:40:26.297Z",
+        "first_sysmon_ingest": "2026-12-06T19:40:36Z",
+        "iis_line": 29064,
+        "successful_posts": 9,
+        "sysmon_file_lines": [
+          498406
+        ],
+        "upload_digest_prefixes": [
+          "270f43eca66e"
+        ],
+        "upload_lines": [
+          162
+        ]
+      },
+      {
+        "defender_file_lines": [
+          44482
+        ],
+        "defender_hash_seen_in_app": true,
+        "distinct_upload_digests": 5,
+        "file": "g.ashx",
+        "first_post": "2026-12-06T19:39:24Z",
+        "first_sysmon_create": "2026-12-06T19:38:50.625Z",
+        "first_sysmon_ingest": "2026-12-06T19:38:54Z",
+        "iis_line": 28990,
+        "successful_posts": 132,
+        "sysmon_file_lines": [
+          498681,
+          498672,
+          498505,
+          497983,
+          497967
+        ],
+        "upload_digest_prefixes": [
+          "b9655b1137d8",
+          "7d371e501648",
+          "7460a3195f79",
+          "530e482e70bf",
+          "5bf05ff71a7b"
+        ],
+        "upload_lines": [
+          158,
+          159,
+          161,
+          168,
+          169
+        ]
+      },
+      {
+        "defender_file_lines": [
+          44548
+        ],
+        "defender_hash_seen_in_app": true,
+        "distinct_upload_digests": 1,
+        "file": "put.ashx",
+        "first_post": "2026-12-06T19:45:42Z",
+        "first_sysmon_create": "2026-12-06T19:45:38.985Z",
+        "first_sysmon_ingest": "2026-12-06T19:45:45Z",
+        "iis_line": 29301,
+        "successful_posts": 1245,
+        "sysmon_file_lines": [
+          497456
+        ],
+        "upload_digest_prefixes": [
+          "4f751ecdc2df"
+        ],
+        "upload_lines": [
+          173
+        ]
+      },
+      {
+        "defender_file_lines": [
+          44486
+        ],
+        "defender_hash_seen_in_app": true,
+        "distinct_upload_digests": 1,
+        "file": "s.ashx",
+        "first_post": "2026-12-06T19:39:35Z",
+        "first_sysmon_create": "2026-12-06T19:39:28.005Z",
+        "first_sysmon_ingest": "2026-12-06T19:39:35Z",
+        "iis_line": 29007,
+        "successful_posts": 29,
+        "sysmon_file_lines": [
+          498663
+        ],
+        "upload_digest_prefixes": [
+          "bef6ad9e6775"
+        ],
+        "upload_lines": [
+          160
+        ]
+      }
+    ]
+  },
+  "shells_by_name": {
+    "Defender": {
+      "cmd.exe": 20,
+      "powershell.exe": 2
+    },
+    "Sysmon": {
+      "cmd.exe": 188,
+      "powershell.exe": 2
+    }
+  },
+  "start_inclusive": "2026-12-06T18:46:01Z",
+  "sysmon_ancestry": {
+    "direct_child_of_iis_interpreter": 37,
+    "run_command_descendant": 3
+  }
+}

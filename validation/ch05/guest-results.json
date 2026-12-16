@@ -1,0 +1,178 @@
+{
+  "defender_direct": {
+    "after": 0,
+    "before": 337,
+    "exercise": 32
+  },
+  "end_exclusive": "2026-12-07T00:05:04Z",
+  "exercise": {
+    "azure": {
+      "failures_with_process": [
+        {
+          "azure_lines": {
+            "accept": 4986,
+            "failure": 5869,
+            "start": 4985
+          },
+          "defender_descendant_line": 63657,
+          "defender_direct_line": null,
+          "host": "web01",
+          "ingested_utc": "2026-12-06T20:37:24.000Z",
+          "process_utc": "2026-12-06T20:37:14.478Z",
+          "result_in_exercise": true,
+          "result_utc": "2026-12-06T22:06:59.785Z",
+          "start_utc": "2026-12-06T20:36:56.176Z",
+          "sysmon_line": 492885
+        },
+        {
+          "azure_lines": {
+            "accept": 5985,
+            "failure": 6771,
+            "start": 5984
+          },
+          "defender_descendant_line": 66148,
+          "defender_direct_line": null,
+          "host": "dc01",
+          "ingested_utc": "2026-12-06T22:26:52.000Z",
+          "process_utc": "2026-12-06T22:26:47.880Z",
+          "result_in_exercise": false,
+          "result_utc": "2026-12-07T01:17:18.863Z",
+          "start_utc": "2026-12-06T22:26:39.103Z",
+          "sysmon_line": 285041
+        }
+      ],
+      "operations_by_final_status": {
+        "accepted_failure": 2,
+        "accepted_success": 344,
+        "no_accept_failure": 303
+      },
+      "sysmon_with_multiple_windows": 0,
+      "sysmon_without_window": 0,
+      "unique_process_pairs": {
+        "accepted_failure": 2,
+        "accepted_success": 344,
+        "no_accept_failure": 0
+      },
+      "windows_with_multiple_candidates": 0
+    },
+    "both_direct_and_descendant": 32,
+    "defender_direct_by_host": {
+      "ca01": 10,
+      "ws05": 6,
+      "ws06": 7,
+      "ws07": 9
+    },
+    "defender_process_created_coverage": {
+      "ca01": {
+        "first_utc": "2026-12-06T18:48:14.198Z",
+        "last_utc": "2026-12-07T00:00:01.681Z",
+        "rows": 232
+      },
+      "dc01": {
+        "first_utc": "2026-12-06T18:48:36.186Z",
+        "last_utc": "2026-12-07T00:01:05.063Z",
+        "rows": 286
+      },
+      "fs01": {
+        "first_utc": "2026-12-06T18:49:16.355Z",
+        "last_utc": "2026-12-07T00:00:46.326Z",
+        "rows": 439
+      },
+      "web01": {
+        "first_utc": "2026-12-06T18:49:19.812Z",
+        "last_utc": "2026-12-07T00:01:02.576Z",
+        "rows": 649
+      },
+      "ws01": {
+        "first_utc": "2026-12-06T18:48:05.033Z",
+        "last_utc": "2026-12-07T00:00:01.529Z",
+        "rows": 212
+      },
+      "ws02": {
+        "first_utc": "2026-12-06T18:47:16.327Z",
+        "last_utc": "2026-12-07T00:04:04.872Z",
+        "rows": 273
+      },
+      "ws03": {
+        "first_utc": "2026-12-06T18:50:30.915Z",
+        "last_utc": "2026-12-07T00:04:48.318Z",
+        "rows": 186
+      },
+      "ws04": {
+        "first_utc": "2026-12-06T18:48:25.631Z",
+        "last_utc": "2026-12-07T00:04:10.993Z",
+        "rows": 224
+      },
+      "ws05": {
+        "first_utc": "2026-12-06T18:51:51.743Z",
+        "last_utc": "2026-12-07T00:02:38.782Z",
+        "rows": 171
+      },
+      "ws06": {
+        "first_utc": "2026-12-06T18:49:24.523Z",
+        "last_utc": "2026-12-07T00:04:50.992Z",
+        "rows": 336
+      },
+      "ws07": {
+        "first_utc": "2026-12-06T18:49:24.502Z",
+        "last_utc": "2026-12-07T00:00:01.817Z",
+        "rows": 360
+      }
+    },
+    "descendant_to_sysmon": {
+      "no_unique_candidate": 0,
+      "reused_candidates": 0,
+      "rows": 338,
+      "unique_pairs": 338
+    },
+    "direct_to_sysmon": {
+      "no_unique_candidate": 0,
+      "reused_candidates": 0,
+      "rows": 32,
+      "unique_pairs": 32
+    },
+    "sysmon_by_host": {
+      "ca01": 11,
+      "dc01": 37,
+      "fs01": 138,
+      "web01": 43,
+      "ws01": 14,
+      "ws02": 43,
+      "ws03": 16,
+      "ws04": 18,
+      "ws05": 10,
+      "ws06": 7,
+      "ws07": 9
+    },
+    "sysmon_distinct_host_entity_ids": 346,
+    "sysmon_without_either": {
+      "dc01": 8
+    }
+  },
+  "inputs": {
+    "AzureActivity": {
+      "rows": 6866,
+      "sha256": "35aefc9346c9a6e88b1842a5b0374f4023ca815420302c929e4094d31f8c8d38"
+    },
+    "DeviceProcessEvents": {
+      "rows": 81187,
+      "sha256": "13d026f47ba798829ba380548649d34e9e896f438e3e57ac5d9213cffd0df8c8"
+    },
+    "logs-windows.sysmon_operational-mizan": {
+      "rows": 1191063,
+      "sha256": "f4390fb7f6193a42c6275d1910372d2ea89f48b89d89f82e2f483ddacb74d868"
+    }
+  },
+  "run_command_starts": {
+    "after": 0,
+    "before": 503,
+    "exercise": 649
+  },
+  "scope": "AOF-END-004, Python replay, one-based decompressed line numbers",
+  "start_inclusive": "2026-12-06T18:46:01Z",
+  "sysmon_direct": {
+    "after": 0,
+    "before": 550,
+    "exercise": 346
+  }
+}

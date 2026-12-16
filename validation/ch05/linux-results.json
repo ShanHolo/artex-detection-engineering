@@ -1,0 +1,139 @@
+{
+  "comparison": [
+    {
+      "auditd_ambiguous": 0,
+      "auditd_no_candidate": 9495,
+      "defender_ambiguous": 0,
+      "defender_no_candidate": 7796,
+      "mutually_unique_pairs": 0,
+      "tolerance_ms": 0
+    },
+    {
+      "auditd_ambiguous": 851,
+      "auditd_no_candidate": 7048,
+      "defender_ambiguous": 1702,
+      "defender_no_candidate": 4498,
+      "first_candidate": {
+        "auditd": {
+          "event_utc": "2026-12-06T19:11:22.429000Z",
+          "host": "lnx01",
+          "ingested_utc": "2026-12-06T19:11:36Z",
+          "line": 2728144,
+          "pid": 51045
+        },
+        "defender": {
+          "event_utc": "2026-12-06T19:11:21.595222Z",
+          "host": "lnx01",
+          "line": 52644,
+          "pid": 51045
+        }
+      },
+      "mutually_unique_pairs": 1596,
+      "tolerance_ms": 1000
+    },
+    {
+      "auditd_ambiguous": 851,
+      "auditd_no_candidate": 7048,
+      "defender_ambiguous": 1702,
+      "defender_no_candidate": 4498,
+      "mutually_unique_pairs": 1596,
+      "tolerance_ms": 5000
+    }
+  ],
+  "end_exclusive": "2026-12-07T00:05:04Z",
+  "reports": {
+    "auditd": {
+      "distinct_host_pid": 9495,
+      "distinct_source_keys_during": 9495,
+      "failed_execve_excluded": {
+        "after": 0,
+        "before": 0,
+        "during": 15
+      },
+      "first": {
+        "event_utc": "2026-12-06T19:11:22.429000Z",
+        "host": "lnx01",
+        "ingested_utc": "2026-12-06T19:11:36Z",
+        "line": 2728144,
+        "pid": 51045
+      },
+      "hosts": {
+        "lnx01": 9495
+      },
+      "last": {
+        "event_utc": "2026-12-07T00:00:44.505000Z",
+        "host": "lnx01",
+        "ingested_utc": "2026-12-07T00:00:50Z",
+        "line": 623357,
+        "pid": 575228
+      },
+      "matches": {
+        "after": 0,
+        "before": 41,
+        "during": 9495
+      },
+      "path": "ELK Logs/ELASTIC-LIVE-20261207/events/logs-auditd.log-mizan.ndjson.gz",
+      "per_minute": {
+        "active_minutes": 103,
+        "minutes_by_match_count": {
+          "0": 217,
+          "1-9": 29,
+          "10-49": 62,
+          "100+": 5,
+          "50-99": 7
+        },
+        "peak_minute_starts": [
+          "2026-12-06T19:24:00Z"
+        ],
+        "peak_rows": 3773,
+        "utc_minutes_intersecting_window": 320
+      },
+      "sha256": "2ff55bf09e248cfba16b51984bd06fbe8aae23b8798f523228088d68f9064951",
+      "source_lines": 4108682
+    },
+    "defender": {
+      "distinct_host_pid": 6945,
+      "distinct_source_keys_during": 7796,
+      "first": {
+        "event_utc": "2026-12-06T19:11:21.595222Z",
+        "host": "lnx01",
+        "line": 52644,
+        "pid": 51045
+      },
+      "hosts": {
+        "lnx01": 7796
+      },
+      "last": {
+        "event_utc": "2026-12-07T00:00:43.672784Z",
+        "host": "lnx01",
+        "line": 72155,
+        "pid": 575231
+      },
+      "matches": {
+        "after": 0,
+        "before": 16,
+        "during": 7796
+      },
+      "path": "Azure Logs/defender-xdr/hunting/DeviceProcessEvents.jsonl.gz",
+      "per_minute": {
+        "active_minutes": 99,
+        "minutes_by_match_count": {
+          "0": 221,
+          "1-9": 14,
+          "10-49": 25,
+          "100+": 27,
+          "50-99": 33
+        },
+        "peak_minute_starts": [
+          "2026-12-06T19:13:00Z"
+        ],
+        "peak_rows": 429,
+        "utc_minutes_intersecting_window": 320
+      },
+      "sha256": "13d026f47ba798829ba380548649d34e9e896f438e3e57ac5d9213cffd0df8c8",
+      "source_lines": 81187
+    }
+  },
+  "rule": "AOF-END-005",
+  "start_inclusive": "2026-12-06T18:46:01Z"
+}

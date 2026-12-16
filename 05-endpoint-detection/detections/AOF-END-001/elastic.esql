@@ -1,0 +1,7 @@
+FROM logs-windows.sysmon_operational-* METADATA _index, _id
+| WHERE event.provider == "Microsoft-Windows-Sysmon" AND event.code == "11"
+| WHERE TO_LOWER(process.name) == "w3wp.exe"
+| WHERE LOCATE(TO_LOWER(file.path), "\\uploads\\") > 0
+| WHERE TO_LOWER(file.path) LIKE "*.aspx" OR TO_LOWER(file.path) LIKE "*.ashx"
+| KEEP @timestamp, event.ingested, _index, _id, host.name, process.name, process.pid, process.entity_id, file.path
+| LIMIT 10000

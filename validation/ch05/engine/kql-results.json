@@ -1,0 +1,51 @@
+{
+  "engine": "@kusto/language-service-next 12.4.1",
+  "scope": "Static analysis with typed empty XDR tables. No workspace execution.",
+  "schemas": [
+    "Timestamp with unique process IDs",
+    "TimeGenerated without unique process IDs"
+  ],
+  "rejected": [
+    "unknown field",
+    "incomplete filter",
+    "missing TimeGenerated",
+    "string TimeGenerated"
+  ],
+  "queries": {
+    "AOF-END-001": {
+      "sha256": "86ca5454ff315b85035e9793157f76c7a2c95e9dddcfd45205deca25bae2ef1f",
+      "diagnostics": [],
+      "timeGeneratedType": "datetime",
+      "fallbackDiagnostics": [],
+      "matchingOutputTypes": true
+    },
+    "AOF-END-002": {
+      "sha256": "763d8c86a0ee55a0930db5cbb05b2c297f40048d3dcc1caec48159d95053c9c5",
+      "diagnostics": [],
+      "timeGeneratedType": "datetime",
+      "fallbackDiagnostics": [],
+      "matchingOutputTypes": true
+    },
+    "AOF-END-003": {
+      "sha256": "a8d18a5d3658bba390f985cb1f7b2f898404b98658a09200d945bf09675fe1ad",
+      "diagnostics": [],
+      "timeGeneratedType": "datetime",
+      "fallbackDiagnostics": [],
+      "matchingOutputTypes": true
+    },
+    "AOF-END-004": {
+      "sha256": "27eca83a50e3f53a1f1a04f68befa7837a88c0601d9f6d16e76023ee676fe7d2",
+      "diagnostics": [],
+      "timeGeneratedType": "datetime",
+      "fallbackDiagnostics": [],
+      "matchingOutputTypes": true
+    },
+    "AOF-END-005": {
+      "sha256": "9181727071e95cab7e6989e754ec9048fc3da116cc55ea7575d1702ec241f37a",
+      "diagnostics": [],
+      "timeGeneratedType": "datetime",
+      "fallbackDiagnostics": [],
+      "matchingOutputTypes": true
+    }
+  }
+}

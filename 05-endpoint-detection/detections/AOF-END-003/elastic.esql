@@ -1,0 +1,7 @@
+FROM logs-windows.sysmon_operational-* METADATA _index, _id
+| WHERE event.provider == "Microsoft-Windows-Sysmon" AND event.code == "1"
+| WHERE LOCATE(TO_LOWER(process.executable), "\\uploads\\") > 0
+| WHERE TO_LOWER(process.executable) LIKE "*.exe"
+| KEEP @timestamp, event.ingested, _index, _id, host.name, process.name, process.pid, process.entity_id,
+       process.parent.name, process.parent.pid, process.executable, process.hash.sha256
+| LIMIT 10000

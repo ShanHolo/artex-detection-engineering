@@ -1,0 +1,25 @@
+title: IIS Worker Creates an ASP.NET File in an Uploads Directory
+id: 5ccc8f2f-a071-4aa6-8863-5850647761ed
+status: experimental
+description: Flags IIS file creation events for ASP.NET pages or handlers in an uploads directory. Scope the input to file creation and verify the site configuration.
+references:
+    - https://agenticir.si/research/artex-vs-mizan-chain
+author: ShanHolo
+date: '2026-12-16'
+tags:
+    - attack.persistence
+    - attack.t1505.003
+logsource:
+    category: file_event
+    product: windows
+detection:
+    selection:
+        Image|endswith: '\w3wp.exe'
+        TargetFilename|contains: '\uploads\'
+        TargetFilename|endswith:
+            - '.aspx'
+            - '.ashx'
+    condition: selection
+falsepositives:
+    - Approved application deployments and upload tests
+level: high

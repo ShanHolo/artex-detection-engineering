@@ -1,0 +1,193 @@
+{
+  "status": "expected outputs only, no engines contacted",
+  "plans": [
+    {
+      "engine": "kql",
+      "input_rows": {
+        "DeviceFileEvents": 8,
+        "DeviceProcessEvents": 27
+      },
+      "expected": {
+        "AOF-END-001": {
+          "rows": 3,
+          "checked_columns": [
+            "TimeGenerated",
+            "DeviceName",
+            "DeviceId",
+            "ReportId",
+            "FileName",
+            "FolderPath",
+            "InitiatingProcessFileName",
+            "InitiatingProcessId",
+            "InitiatingProcessUniqueId",
+            "SHA256"
+          ]
+        },
+        "AOF-END-002": {
+          "rows": 5,
+          "checked_columns": [
+            "TimeGenerated",
+            "DeviceName",
+            "DeviceId",
+            "ReportId",
+            "FileName",
+            "FolderPath",
+            "InitiatingProcessFileName",
+            "InitiatingProcessId",
+            "InitiatingProcessUniqueId",
+            "SHA256",
+            "ProcessCreationTime",
+            "ProcessId",
+            "ProcessUniqueId",
+            "AccountName"
+          ]
+        },
+        "AOF-END-003": {
+          "rows": 3,
+          "checked_columns": [
+            "TimeGenerated",
+            "DeviceName",
+            "DeviceId",
+            "ReportId",
+            "FileName",
+            "FolderPath",
+            "InitiatingProcessFileName",
+            "InitiatingProcessId",
+            "InitiatingProcessUniqueId",
+            "SHA256",
+            "ProcessCreationTime",
+            "ProcessId",
+            "ProcessUniqueId",
+            "AccountName"
+          ]
+        },
+        "AOF-END-004": {
+          "rows": 2,
+          "checked_columns": [
+            "TimeGenerated",
+            "DeviceName",
+            "DeviceId",
+            "ReportId",
+            "FileName",
+            "FolderPath",
+            "InitiatingProcessFileName",
+            "InitiatingProcessId",
+            "InitiatingProcessUniqueId",
+            "SHA256",
+            "ProcessCreationTime",
+            "ProcessId",
+            "ProcessUniqueId",
+            "AccountName"
+          ]
+        },
+        "AOF-END-005": {
+          "rows": 3,
+          "checked_columns": [
+            "TimeGenerated",
+            "DeviceName",
+            "DeviceId",
+            "ReportId",
+            "FileName",
+            "FolderPath",
+            "InitiatingProcessFileName",
+            "InitiatingProcessId",
+            "InitiatingProcessUniqueId",
+            "SHA256",
+            "ProcessCreationTime",
+            "ProcessId",
+            "ProcessUniqueId",
+            "AccountName"
+          ]
+        }
+      }
+    },
+    {
+      "engine": "esql",
+      "input_rows": {
+        "windows.sysmon_operational": 31,
+        "auditd.log": 9
+      },
+      "expected": {
+        "AOF-END-001": {
+          "rows": 3,
+          "checked_columns": [
+            "@timestamp",
+            "event.ingested",
+            "host.name",
+            "_index",
+            "_id",
+            "process.name",
+            "process.pid",
+            "process.entity_id",
+            "file.path"
+          ]
+        },
+        "AOF-END-002": {
+          "rows": 5,
+          "checked_columns": [
+            "@timestamp",
+            "event.ingested",
+            "host.name",
+            "_index",
+            "_id",
+            "process.name",
+            "process.pid",
+            "process.entity_id",
+            "process.executable",
+            "process.parent.name",
+            "process.parent.pid",
+            "process.hash.sha256"
+          ]
+        },
+        "AOF-END-003": {
+          "rows": 3,
+          "checked_columns": [
+            "@timestamp",
+            "event.ingested",
+            "host.name",
+            "_index",
+            "_id",
+            "process.name",
+            "process.pid",
+            "process.entity_id",
+            "process.executable",
+            "process.parent.name",
+            "process.parent.pid",
+            "process.hash.sha256"
+          ]
+        },
+        "AOF-END-004": {
+          "rows": 2,
+          "checked_columns": [
+            "@timestamp",
+            "event.ingested",
+            "host.name",
+            "_index",
+            "_id",
+            "process.name",
+            "process.pid",
+            "process.entity_id",
+            "process.executable",
+            "process.parent.name",
+            "process.parent.pid",
+            "process.hash.sha256"
+          ]
+        },
+        "AOF-END-005": {
+          "rows": 2,
+          "checked_columns": [
+            "@timestamp",
+            "event.ingested",
+            "host.name",
+            "_index",
+            "_id",
+            "process.pid",
+            "process.parent.pid",
+            "process.executable",
+            "user.effective.name"
+          ]
+        }
+      }
+    }
+  ]
+}

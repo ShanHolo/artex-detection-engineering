@@ -1,6 +1,6 @@
 # Review checklist for the eight chapters
 
-Use this checklist for revisions and for new chapters. Chapters 05–08 are planned. No evidence or rules have been added for them.
+Use this checklist for revisions and for new chapters. Chapter 05 includes [process identity and PID reuse controls](../ch05/README.md). Chapters 06–08 are planned.
 
 1. State the observable behavior, required fields and query scope. Keep the ATT&CK rationale separate from the conclusion. Leave weak associations unmapped.
 2. Keep the original result, time bounds, source hashes and unit of measurement. Make the raw evidence traceable from a summary without redistributing sensitive values.
@@ -19,7 +19,6 @@ Use this checklist for revisions and for new chapters. Chapters 05–08 are plan
 
 | Planned chapter | First test to define when work begins |
 |---|---|
-| 05 · Endpoint | Same host and process across repeated events. Check process ID reuse. |
 | 06 · Kubernetes | Distinguish workload identity, namespace and cluster across rescheduling. |
 | 07 · Network | Check sensor overlap, direction and capture time before counting sessions. |
 | 08 · Malware and forensic research | Establish artifact provenance and a benign comparison set before deciding whether YARA is appropriate. |

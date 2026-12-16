@@ -1,0 +1,22 @@
+title: Dash Process Running under the Postgres Account
+id: 9ba5a1f5-36ca-4a78-925d-451a5267c6dd
+status: experimental
+description: Hunt for successful process starts using the exact effective user and executable path. Verify that the pipeline supplies a case-sensitive effective user.
+references:
+    - https://agenticir.si/research/artex-vs-mizan-chain
+author: ShanHolo
+date: '2026-12-16'
+tags:
+    - attack.execution
+    - attack.t1059.004
+logsource:
+    category: process_creation
+    product: linux
+detection:
+    selection:
+        User|cased: 'postgres'
+        Image|cased: '/usr/bin/dash'
+    condition: selection
+falsepositives:
+    - Approved database jobs and maintenance scripts
+level: low

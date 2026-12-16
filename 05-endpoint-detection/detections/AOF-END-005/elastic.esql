@@ -1,0 +1,6 @@
+FROM logs-auditd.log-* METADATA _index, _id
+| WHERE auditd.log.record_type == "SYSCALL" AND auditd.log.SYSCALL == "execve"
+| WHERE auditd.log.success == true AND user.effective.name == "postgres"
+| WHERE process.executable == "/usr/bin/dash"
+| KEEP @timestamp, event.ingested, _index, _id, host.name, user.effective.name, process.pid, process.parent.pid, process.executable
+| LIMIT 10000

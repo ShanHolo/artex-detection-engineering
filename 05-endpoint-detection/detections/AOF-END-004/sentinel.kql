@@ -1,0 +1,8 @@
+DeviceProcessEvents
+| where ActionType == "ProcessCreated"
+| where InitiatingProcessFileName =~ "RunCommandExtension.exe"
+| where FileName =~ "cmd.exe"
+| extend TimeGenerated = coalesce(column_ifexists("Timestamp", datetime(null)), column_ifexists("TimeGenerated", datetime(null)))
+| project TimeGenerated, DeviceName, DeviceId, ReportId, FileName, FolderPath, SHA256,
+          InitiatingProcessFileName, InitiatingProcessId, InitiatingProcessUniqueId = column_ifexists("InitiatingProcessUniqueId", ""),
+          ProcessCreationTime, ProcessId, ProcessUniqueId = column_ifexists("ProcessUniqueId", ""), AccountName
