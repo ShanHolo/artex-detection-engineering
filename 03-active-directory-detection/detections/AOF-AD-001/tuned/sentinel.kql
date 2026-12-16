@@ -1,3 +1,9 @@
+// Scope SecurityEvent to one environment. Multiple receipts leave the issuance visible.
+let receipts = SecurityEvent
+| where EventID == 4886 and Requester contains @"\svc_"
+| extend Authority = tolower(trim(@"\s+", Computer)), RequestKey = trim(@"\s+", tostring(RequestId)), Principal = tolower(trim(@"\s+", Requester))
+| where isnotempty(Authority) and isnotempty(RequestKey) and isnotempty(Principal)
+| summarize ReceiptRows=count(), ReceivedAt=min(TimeGenerated) by Authority, RequestKey, Principal;
 SecurityEvent
 | where EventID == 4887
 | where Requester contains @"\svc_"
@@ -7,4 +13,10 @@ SecurityEvent
 | extend SingleRow = iff(isempty(Authority) or isempty(RequestKey) or isempty(Principal) or isempty(SerialKey) or isempty(AuditId), RowOrdinal, long(0))
 | summarize AuditRows=count(), FirstEvent=min(TimeGenerated), LastEvent=max(TimeGenerated), EventRecordIds=make_set(AuditId) by Authority, RequestKey, Principal, SerialKey, SingleRow
 | extend KeyState = iff(SingleRow == 0, "complete", "incomplete")
-| project Authority, RequestKey, Principal, FirstEvent, LastEvent, TimeGenerated=LastEvent, AuditRows, EventRecordIds, KeyState
+| join kind=leftouter (receipts) on Authority, RequestKey, Principal
+| extend ContextState = iff(KeyState == "complete", "check_4886", "insufficient_keys"),
+         ReceiptState = case(KeyState != "complete", "insufficient_keys", isnull(ReceiptRows), "unseen",
+                             ReceiptRows > 1, "ambiguous", ReceivedAt > FirstEvent or ReceivedAt < FirstEvent - 5m, "outside_window", "unique_receipt")
+| extend ReceiptTime = iff(ReceiptState == "unique_receipt", ReceivedAt, datetime(null))
+| project Authority, RequestKey, Principal, FirstEvent, LastEvent, TimeGenerated=LastEvent, AuditRows, EventRecordIds, KeyState,
+          ContextState, ReceiptState, ReceiptTime, NetworkReviewFrom=ReceiptTime - 5s

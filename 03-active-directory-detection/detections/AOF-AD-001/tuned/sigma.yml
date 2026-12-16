@@ -4,9 +4,10 @@ related:
     - id: bfb28c66-d453-4f66-87e4-159beee5cfeb
       type: derived
 status: experimental
-description: Select individual audit records. Group only complete matching CA, request ID, requester and serial keys downstream. Keep distinct record IDs and withhold serials from reports.
+description: Group complete issuance records by CA, request, requester and serial. Keep serials internal. Use a unique preceding 4886 receipt to check for nearby process connections to the CA. A connection alone cannot identify the requester.
 author: ShanHolo
 date: '2026-12-14'
+modified: '2026-12-16'
 logsource:
     product: windows
     service: security
@@ -16,6 +17,7 @@ detection:
         Requester|contains: '\svc_'
     condition: selection
 fields:
+    - SystemTime
     - Computer
     - EventRecordID
     - RequestId

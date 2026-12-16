@@ -113,7 +113,9 @@ The counts below come from offline replay, including the documented post-process
 |---|---:|---|---|
 | AOF-WEB-001 | 2 responses | Separate full and partial status codes and include the server, site, source and response bytes. | [KQL](detections/AOF-WEB-001/tuned/sentinel.kql) · [ES\|QL](detections/AOF-WEB-001/tuned/elastic.esql) · [Sigma](detections/AOF-WEB-001/tuned/sigma.yml) |
 | AOF-WEB-002 | 6 server-minutes | Keep the threshold per server. Show time bounds and examples of paths and sources. | [KQL](detections/AOF-WEB-002/tuned/sentinel.kql) · [ES\|QL](detections/AOF-WEB-002/tuned/elastic.esql) · [Sigma](detections/AOF-WEB-002/tuned/sigma.yml) |
-| AOF-WEB-003 | 25 summaries | Group all 1,415 matches by server, source-local IIS site, exact path and five-minute UTC interval. | [KQL](detections/AOF-WEB-003/tuned/sentinel.kql) · [ES\|QL](detections/AOF-WEB-003/tuned/elastic.esql) · [Sigma](detections/AOF-WEB-003/tuned/sigma.yml) |
+| AOF-WEB-003 | 25 summaries | Keep all 1,415 requests. Check each group for prior IIS file writes and accepted upload hashes by server, site and full path. | [KQL](detections/AOF-WEB-003/tuned/sentinel.kql) · [ES\|QL](detections/AOF-WEB-003/tuned/elastic.esql) · [Sigma](detections/AOF-WEB-003/tuned/sigma.yml) |
+
+**Which version handled the POST?** All four paths had earlier file creation events. The portal accepted five different SHA-256 values for `g.ashx` during the exercise. The [optional evidence step](../validation/tuning/ch01/README.md#prior-file-evidence) checks only records earlier than each group's first POST. A path match cannot tell us which version ran or link an individual request to a shell. [Chapter 05 evidence](../05-endpoint-detection/README.md#log-evidence-02--five-hashes-behind-one-path)
 
 [IIS tests and limits](../validation/tuning/ch01/README.md) · [Validation overview](../validation/tuning/README.md)
 

@@ -9,11 +9,18 @@ let runs = AzureActivity
 | where OperationNameValue =~ "microsoft.compute/virtualmachines/runcommand/action"
 | where ActivityStatusValue in~ ("success", "succeeded")
 | extend ClaimsBag = parse_json(tostring(Claims_d))
-| project TenantKey = tolower(tostring(ClaimsBag["http://schemas.microsoft.com/identity/claims/tenantid"])), PrincipalKey = tolower(tostring(ClaimsBag["http://schemas.microsoft.com/identity/claims/objectidentifier"])), EventUTC = bin(TimeGenerated, 1ms)
+| project ResourceKey = tolower(trim(" +", _ResourceId)), CorrelationKey = tolower(trim(" +", CorrelationId)),
+          TenantKey = tolower(tostring(ClaimsBag["http://schemas.microsoft.com/identity/claims/tenantid"])), PrincipalKey = tolower(tostring(ClaimsBag["http://schemas.microsoft.com/identity/claims/objectidentifier"])), EventUTC = bin(TimeGenerated, 1ms)
 | where isnotempty(TenantKey) and isnotempty(PrincipalKey)
 | extend Bucket5m = bin(EventUTC, 5m);
 first_signins
 | join kind=inner (runs) on TenantKey, PrincipalKey, Bucket5m
-| summarize RunRows = count(), RunsAfterSignIn = countif(EventUTC > FirstSignIn), FirstRunAfterSignIn = minif(EventUTC, EventUTC > FirstSignIn), LastRun = max(EventUTC) by TenantKey, PrincipalKey, Bucket5m, FirstSignIn, SignInRows
+| extend Linkable = EventUTC > FirstSignIn and isnotempty(ResourceKey) and isnotempty(CorrelationKey)
+                    and ResourceKey !contains "|" and CorrelationKey !contains "|"
+| summarize RunRows = count(), RunsAfterSignIn = countif(EventUTC > FirstSignIn),
+            FirstRunAfterSignIn = minif(EventUTC, EventUTC > FirstSignIn), LastRun = max(EventUTC),
+            LinkableRows = countif(Linkable),
+            OperationRefs = make_set_if(strcat(ResourceKey, "|", CorrelationKey), Linkable)
+    by TenantKey, PrincipalKey, Bucket5m, FirstSignIn, SignInRows
 | where RunsAfterSignIn > 0
-| project TimeGenerated = LastRun, TenantKey, PrincipalKey, Bucket5m, FirstSignIn, FirstRunAfterSignIn, LastRun, SignInRows, RunRows, RunsAfterSignIn
+| project TimeGenerated = LastRun, TenantKey, PrincipalKey, Bucket5m, FirstSignIn, FirstRunAfterSignIn, LastRun, SignInRows, RunRows, RunsAfterSignIn, LinkableRows, OperationRefs

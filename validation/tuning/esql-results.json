@@ -17,17 +17,17 @@
     },
     {
       "path": "01-web-application-detection/detections/AOF-WEB-003/tuned/elastic.esql",
-      "sha256": "f3797be46726a2a1f0d0d3a6122fd79d7d601b55219a14ec212cfc99da8ccb14",
+      "sha256": "b0d5c3ac847640fa18964ae21582161aea0c25ab12d09a61e0e6b336584510de",
       "syntax_errors": 0
     },
     {
       "path": "02-cloud-detection-engineering/detections/AOF-CLD-001/tuned/elastic.esql",
-      "sha256": "60f74bbb10d90a13fd0d5f73a23f7f3ae2d7825fd1fc42f945c579e44c840aaf",
+      "sha256": "345f25e87307a7330b7c14686a805d047a86dd8451a3d5ba2c15817cf6b1c7fc",
       "syntax_errors": 0
     },
     {
       "path": "02-cloud-detection-engineering/detections/AOF-CLD-002/tuned/elastic.esql",
-      "sha256": "3202507762b1c5c1ee52c042aad7ab279de4b86aa97d88ddc492913dcf4099aa",
+      "sha256": "36574396a10d8b524b1ac67b1bd3d2c7f586ec4dcaaea7542184b7ebe6b3a875",
       "syntax_errors": 0
     },
     {
@@ -47,7 +47,7 @@
     },
     {
       "path": "03-active-directory-detection/detections/AOF-AD-001/tuned/elastic.esql",
-      "sha256": "a069d952acb42870b9c8514a7fb47790fb517b898843da966c5925bc35b46faf",
+      "sha256": "d9ec10e61446b0043217e306683b083093966e85f089fd1c31b171c83d28d1aa",
       "syntax_errors": 0
     },
     {
@@ -57,12 +57,12 @@
     },
     {
       "path": "03-active-directory-detection/detections/AOF-AD-003/tuned/elastic.esql",
-      "sha256": "de231d571ff68fd14d0638b16b343766630476d07e7479a48fd168780dfd73ce",
+      "sha256": "3021ec42050e3559ca00fa04c9b1ec7442e9fbefc14f814ba7ac9e2dbf039be0",
       "syntax_errors": 0
     },
     {
       "path": "04-cross-domain-correlation/detections/AOF-COR-001/tuned/elastic.esql",
-      "sha256": "531e4a25512debd0c06ea46117286971418e51d7a847379f30ac735190667f3c",
+      "sha256": "bbd351f54ad014ee89c2b79632acef82e0d1171f5f86733427afef9e47cee51e",
       "syntax_errors": 0
     },
     {

@@ -5,8 +5,11 @@ FROM logs-azure.activitylogs-*
 | WHERE SubKey IS NOT NULL AND SubKey != "" AND VMKey IS NOT NULL AND VMKey != ""
 | EVAL TenantKey = TO_LOWER(azure.tenant_id), CallerObjectKey = TO_LOWER(`azure.activitylogs.identity.claims.http://schemas_microsoft_com/identity/claims/objectidentifier`)
 | EVAL CallerKey = CASE(COALESCE(TenantKey, "") != "" AND COALESCE(CallerObjectKey, "") != "", CONCAT(TenantKey, "/", CallerObjectKey), null)
-| STATS RowsPerVM = COUNT(*), KnownPerVM = COUNT(CallerKey), CallerSet = VALUES(CallerKey) BY SubKey, MinuteUTC = DATE_TRUNC(1 minute, @timestamp), VMKey
+| EVAL CorrelationKey = TO_LOWER(TRIM(azure.correlation_id))
+| EVAL GuestKey = CASE(COALESCE(CorrelationKey, "") != ""
+      AND NOT (VMKey LIKE "*|*") AND NOT (CorrelationKey LIKE "*|*"), CONCAT(VMKey, "|", CorrelationKey), null)
+| STATS KeyedPerVM = COUNT(GuestKey), KeysPerVM = VALUES(GuestKey), RowsPerVM = COUNT(*), KnownPerVM = COUNT(CallerKey), CallerSet = VALUES(CallerKey) BY SubKey, MinuteUTC = DATE_TRUNC(1 minute, @timestamp), VMKey
 | EVAL CallerSample = MV_FIRST(CallerSet)
-| STATS VMCount = COUNT(*), FailureRows = SUM(RowsPerVM), KnownCallerRows = SUM(KnownPerVM), CallerExamples = VALUES(CallerSample) BY SubKey, MinuteUTC
+| STATS KeyedFailureRows = SUM(KeyedPerVM), GuestKeys = VALUES(KeysPerVM), VMCount = COUNT(*), FailureRows = SUM(RowsPerVM), KnownCallerRows = SUM(KnownPerVM), CallerExamples = VALUES(CallerSample) BY SubKey, MinuteUTC
 | WHERE VMCount >= 2
 | LIMIT 10000

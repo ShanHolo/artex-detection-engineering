@@ -6,7 +6,7 @@ const root=path.resolve(__dirname,'../..');
 const schema={
  W3CIISLog:"TimeGenerated:datetime,Computer:string,csMethod:string,csUriStem:string,scStatus:string,cIP:string,sSiteName:string,scBytes:long",
  AuditLogs:"TimeGenerated:datetime,Id:string,CorrelationId:string,OperationName:string,Result:string,TargetResources:dynamic,AADTenantId:string,InitiatedBy:dynamic,Category:string,ActivityDisplayName:string",
- SecurityEvent:"TimeGenerated:datetime,Computer:string,EventID:int,EventRecordId:string,Requester:string,RequestId:string,EventData:string,SubjectDomainName:string,SubjectUserSid:string,TargetDomainName:string,SubjectUserName:string,TargetUserName:string,TargetSid:string,Keywords:string,ObjectServer:string,AccessMask:string,Properties:string",
+ SecurityEvent:"TimeGenerated:datetime,Computer:string,EventID:int,EventRecordId:string,Requester:string,RequestId:string,EventData:string,SubjectDomainName:string,SubjectUserSid:string,SubjectLogonId:string,TargetLogonId:string,TargetUserSid:string,LogonType:int,IpAddress:string,TargetDomainName:string,SubjectUserName:string,TargetUserName:string,TargetSid:string,Keywords:string,ObjectServer:string,AccessMask:string,Properties:string",
  AADServicePrincipalSignInLogs:"TimeGenerated:datetime,AADTenantId:string,ResultType:string,ServicePrincipalId:string",
  AzureActivity:"TimeGenerated:datetime,OperationNameValue:string,ActivityStatusValue:string,Claims_d:dynamic,SubscriptionId:string,EventDataId:string,_ResourceId:string,Caller:string,CorrelationId:string",
  AGWFirewallLogs:"TimeGenerated:datetime,Action:string,TransactionId:string",

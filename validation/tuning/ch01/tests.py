@@ -12,6 +12,7 @@ import gzip
 import json
 from pathlib import Path
 import re
+import runpy
 from uuid import UUID
 
 import yaml
@@ -19,6 +20,8 @@ import yaml
 
 CHAPTER = Path(__file__).resolve().parents[3] / "01-web-application-detection"
 RULES = CHAPTER / "detections"
+CONTEXT = RULES / "AOF-WEB-003/tuned/context.py"
+enrich = runpy.run_path(str(CONTEXT))["enrich"]
 START = datetime.fromisoformat("2026-12-06T18:46:01Z")
 END = datetime.fromisoformat("2026-12-07T00:05:04Z")
 
@@ -80,9 +83,12 @@ def contracts():
                 required += [sel['cs-uri-stem|contains'], *sel['cs-uri-stem|endswith']]
             if number != 1:
                 required += ['FirstEvent', 'LastEvent']
+            if number == 3:
+                required += ['EvidenceHost', 'EvidenceSite', 'EvidencePath']
             require(all(fragment in text for fragment in required), f"query contracts {base.name}/{f}")
         for f in ('sentinel.kql','elastic.esql','sigma.yml'):
             signatures[base.name+'/'+f] = hashlib.sha256((src / f).read_bytes()).hexdigest()
+    signatures["AOF-WEB-003/context.py"] = hashlib.sha256(CONTEXT.read_bytes()).hexdigest()
     return selections, signatures
 
 
@@ -166,6 +172,62 @@ def compare(result):
     )
 
 
+def context_checks():
+    config = dict(host='web', site='main', endpoint='web.local', portal='web.local', root='C:/site')
+    first = '2026-01-02T03:00:00Z'
+    prior = '2026-01-02T02:59:58Z'
+    path = '/uploads/test.ashx'
+    row = dict(EvidenceHost='web', EvidenceSite='main', EvidencePath=path, FirstEvent=first)
+    upload = dict(Computer='web.local', SavedPath=path, TimeGenerated=prior, Decision='accepted', Sha256='a'*64)
+    write = dict(DeviceName='web.local', FolderPath='C:/site/UPLOADS', FileName='test.ASHX', TimeGenerated=prior)
+    def check(label, expected, rows=(row,), writes=(write,), uploads=(upload,)):
+        result = list(enrich(rows, writes=writes, uploads=uploads, **config))
+        require(len(result)==len(rows) and all(original.items() <= new.items() for original,new in zip(rows,result)), label)
+        for r in result:
+            require((r['PriorIISWrite'], r['PriorUploadSHA256']) == expected, label)
+    check('optional feeds', (None,None), writes=None, uploads=None)
+    check('site, host or path unmapped', (None,None), rows=[row | change for change in
+          (dict(EvidenceHost=''),dict(EvidenceSite='other'),dict(EvidenceHost='web2'),
+           dict(EvidencePath='/other/../uploads/test.ashx'),dict(EvidencePath='/uploads/test%2eashx'))])
+    check('unrelated or later evidence', (False,[]),
+          writes=[write | change for change in (dict(DeviceName='other'),dict(FolderPath='C:/other/uploads'),
+                  dict(TimeGenerated=first),dict(TimeGenerated='2026-01-02T03:00:01Z'))],
+          uploads=[upload | change for change in (dict(Decision='denied'),dict(Computer='other'),
+                   dict(SavedPath='/another/uploads/test.ashx'),dict(Sha256='invalid'),dict(TimeGenerated=first))])
+    check('versions and repeated hashes', (True,['a'*64,'b'*64]), uploads=[upload,dict(upload,Sha256='B'*64),upload])
+    check('flat ES fields', (True,None), writes=[{'host.name':'web.local','file.path':'C:/SITE'+path,
+          '@timestamp':prior}], uploads=None)
+    return 5
+
+
+def evidence(root, summaries):
+    # Reuse the pinned source checks and END-001 selection from Chapter 05.
+    windows = runpy.run_path(str(CHAPTER.parent/'05-endpoint-detection'/'replay.py'))
+    selected = windows['read'](root)
+    portal = 'web01.corp.mizanchain.com'
+    uploads = [r for _,r in windows['lines'](root,'MizanUpload_CL') if
+               period(datetime.fromisoformat(r['TimeGenerated'])) == 'exercise']
+    report = {}
+    for stream,host,site,sensor in [('W3CIISLog',portal,'mizanpay','Defender'),
+                                    ('iis.access','web01','w3svc2','Sysmon')]:
+        files = selected[sensor,'001','during']
+        writes = [dict(DeviceName=f['host'], FolderPath=f['path'], TimeGenerated=f['time'])
+                  if sensor=='Defender' else {'host.name':f['host'],'file.path':f['path'],'@timestamp':f['time']}
+                  for f in files]
+        grouped = [dict(EvidenceHost=(h or '').lower(), EvidenceSite=(s or '').lower(),
+                        EvidencePath=path.lower(), FirstEvent=min(times).isoformat(), Requests=len(times))
+                   for (h,s,path,_,_),times in summaries[stream].items()]
+        results = list(enrich(grouped,host=host,site=site,root=windows['BASE'],endpoint=host,
+                              portal=portal,writes=writes,uploads=uploads))
+        require(len(results)==25 and sum(r['Requests'] for r in results)==1415,'WEB-003 coverage')
+        require(all(r['SiteMapped'] for r in results),'Review the host and site mapping')
+        report[stream] = dict(groups_with_prior_write=sum(r['PriorIISWrite'] for r in results),
+                              paths_with_prior_write=len({r['EvidencePath'] for r in results if r['PriorIISWrite']}),
+                              groups_by_prior_hash_count=dict(sorted(Counter(
+                                  str(len(r['PriorUploadSHA256'])) for r in results).items())))
+    return report
+
+
 def replay(root, selections):
     az = root / 'Azure Logs'
     elk = root / 'ELK Logs' / 'ELASTIC-LIVE-20261207'
@@ -176,7 +238,7 @@ def replay(root, selections):
     md = json.loads((elk/'manifest.json').read_text())['streams']
     files = [(az/rel,sums[rel]),(elk/'events'/(stream+'.ndjson.gz'),md[stream]['sha256'])]
     report = {'start_inclusive_utc':START.isoformat(),'end_exclusive_utc':END.isoformat()}
-    data = {}
+    data, summaries = {}, {}
     previous = json.loads((CHAPTER/'replay-results.json').read_text())
     for i,(name,(path,digest)) in enumerate(zip(['W3CIISLog','iis.access'],files)):
         with path.open('rb') as f:
@@ -194,6 +256,7 @@ def replay(root, selections):
             s[label] = {'baseline_counts':baseline,**metrics}
             if label=='exercise':
                 data[name]=compare(parsed)
+                summaries[name]=parsed[2]
         report[name] = s
     left, right = data.values()
     require(left[:2] == right[:2], 'WEB-001 events or WEB-002 groups differed')
@@ -202,6 +265,7 @@ def replay(root, selections):
             'WEB-003 key or count mismatch')
     shifts = [[abs((x-y).total_seconds()) for x,y in zip(a[k],b[k])] for k in a]
     report['digests_verified'] = 2
+    report['003_context'] = evidence(root,summaries)
     report['comparison'] = {
         '001_time_host_path_status_equal':True,
         '002_host_minute_count_first_last_equal':True,
@@ -274,7 +338,7 @@ if __name__=='__main__':
     opt=args.parse_args()
     sel,files=contracts()
     result={'scope':'Offline Sigma selection model and static native query contracts. No SIEM execution.',
-            'sha256':files,'synthetic':cases(sel)}
+            'sha256':files,'synthetic':cases(sel),'context_checks':context_checks()}
     if opt.dataset:
         result['dataset']=replay(opt.dataset,sel)
     print(json.dumps(result,indent=2,sort_keys=True))

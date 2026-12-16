@@ -1,68 +1,16 @@
 """Model AOF-CLD-001 to 003 with synthetic defaults and optional offline replay."""
 import argparse
 from collections import Counter, defaultdict
-from datetime import datetime, timezone
+from datetime import timedelta
 from pathlib import Path
 import gzip
 import hashlib
 import json
 
+from guest_context import activity, pair, processes
+from azure_events import AZ_CLAIM, END, ES_CLAIM, OPS, RC, RULES, START, check, parse
+
 CHAPTER = Path(__file__).resolve().parents[3] / "02-cloud-detection-engineering"
-START = datetime.fromisoformat("2026-12-06T18:46:01Z")
-END = datetime.fromisoformat("2026-12-07T00:05:04Z")
-RC = "microsoft.compute/virtualmachines/runcommand/action"
-OPS = {"microsoft.storage/storageaccounts/" + name.lower() + "/action": name
-       for name in ("listAccountSas", "listServiceSas", "listKeys")}
-AZ_CLAIM = "http://schemas.microsoft.com/identity/claims/"
-ES_CLAIM = "http://schemas_microsoft_com/identity/claims/"
-RULES = ("AOF-CLD-001", "AOF-CLD-002", "AOF-CLD-003")
-
-
-def check(ok, label):
-    if not ok:
-        raise ValueError(label)
-
-
-def low(v):
-    return str(v or "").lower()
-
-
-def key(v):
-    return low(v).strip(" ")
-
-
-def parse(obj, elastic):
-    row = obj.get("_source", obj)
-    if elastic:
-        az = row.get("azure", {})
-        event = row.get("event", {})
-        ts, op, result = row["@timestamp"], event.get("action"), event.get("outcome")
-        sub, resource = az.get("subscription_id"), (az.get("resource") or {}).get("id")
-        cid, tenant = az.get("correlation_id"), az.get("tenant_id")
-        identity = (az.get("activitylogs") or {}).get("identity") or {}
-        caller = (identity.get("claims") or {}).get(ES_CLAIM + "objectidentifier")
-        local = (obj.get("_index"), obj.get("_id"))
-        if not all(local):
-            local = None
-    else:
-        ts, op, result = row["TimeGenerated"], row.get("OperationNameValue"), row.get("ActivityStatusValue")
-        sub, resource = row.get("SubscriptionId"), row.get("_ResourceId")
-        cid, local = row.get("CorrelationId"), key(row.get("EventDataId"))
-        bag = row.get("Claims_d") or {}
-        if isinstance(bag, str):
-            try:
-                bag = json.loads(bag)
-            except ValueError:
-                bag = {}
-        if not isinstance(bag, dict):
-            bag = {}
-        tenant, caller = bag.get(AZ_CLAIM + "tenantid"), bag.get(AZ_CLAIM + "objectidentifier")
-    t = datetime.fromisoformat(ts)
-    check(t.tzinfo is not None, "Missing offset")
-    t = t.astimezone(timezone.utc)
-    t = t.replace(microsecond=t.microsecond // 1000 * 1000)
-    outcome = {"succeeded": "success", "failed": "failure"}.get(low(result), low(result))
-    return t, low(op), outcome, key(sub), key(resource), key(cid), low(tenant), low(caller), local
 
 
 def evaluate(records):
@@ -174,6 +122,63 @@ def synthetic():
             "labels": [x[0] for x in tests], "elastic_index_scoping": "passed"}
 
 
+def guest_cases():
+    vm = "/subscriptions/lab/resourcegroups/g/providers/microsoft.compute/virtualmachines/vm1"
+    start = START + timedelta(seconds=1)
+
+    def event(offset, state, **changes):
+        args = dict(vm=vm, result=state, t=(start + timedelta(seconds=offset)).isoformat(), eid=state)
+        return parse(fixture(False, **{**args, **changes}), False)
+
+    a, b, c = event(0, "Start"), event(1, "Accept"), event(3, "Success")
+    failure = event(3, "Failure")
+    p = ("vm1", start + timedelta(seconds=2), "p1", 1)
+    other = [event(i, s, cid="other") for i, s in enumerate(("Start", "Accept", "Success"))]
+    checks = [
+        ("reversed_delivery", [c,b,a], [p], "success"),
+        ("single_accepted_failure", [a,b,failure], [p], "failure"),
+        ("no_accept", [a,failure], [p], None),
+        ("missing_process", [a,b,c], [], None),
+        ("overlap", [a,b,c,*other], [p], None),
+        ("repeat_delivery", [a,a,b,c,c], [p], "success"),
+        ("multiple_candidates", [a,b,c], [p, (*p[:2], "p2", 2)], None),
+        ("same_entity_reused", [a,b,c], [p, ("vm1", START, "p1", 2)], None),
+        ("host_collision", [a,b,c,event(0, "Start", vm=vm.replace("/g/", "/h/"))], [p], None),
+        ("caller_change", [a,b,event(3, "Failure", caller="other")], [p], None),
+        ("tenant_change", [a,b,event(3, "Success", tenant="other")], [p], None),
+        ("no_operation_id", [a,b,event(3, "Success", cid="")], [p], None),
+        ("invalid_key", [event(i, s, cid="op|2") for i, s in enumerate(("Start","Accept","Success"))], [p], None),
+        ("conflicting_results", [a,b,c,failure], [p], None),
+        ("before_accept", [a,b,c], [("vm1", start, "p", 3)], None),
+        ("after_close", [a,b,c], [("vm1", END, "p", 4)], None),
+        ("after_exercise_close", [a,b,event(36000,"Failure")], [p], "failure"),
+    ]
+    for name, rows, launches, expected in checks:
+        got = pair(rows, launches)
+        check([r["outcome"] for r in got.values()] == ([] if expected is None else [expected]), name)
+    check(evaluate([a,b,failure])[0]["counts"] == [0,0,0], "single-VM threshold")
+    return [case[0] for case in checks]
+
+
+def guest_replay(root):
+    launches = processes(root)
+    azure, elastic = (pair(activity(root, source), launches) for source in (False, True))
+    check(azure == elastic, "VM context source parity")
+    check(len({row["sysmon_line"] for row in azure.values()}) == len(azure), "Process reuse")
+    failure_minutes = defaultdict(set)
+    for t, _, result, sub, vm, *_ in activity(root, False):
+        if result == "failure" and sub and vm:
+            failure_minutes[sub, t.replace(second=0, microsecond=0)].add(vm)
+    failures = [r for r in azure.values() if r["outcome"] == "failure"]
+    outside = sum(len(failure_minutes[key[0].split("/")[2], r["end_utc"].replace(second=0, microsecond=0)]) == 1
+                  for key, r in azure.items() if r["outcome"] == "failure")
+    check((len(azure), len(failures), outside) == (346, 2, 2), "Expected lab associations")
+    return {"unique_successes_with_process": len(azure) - len(failures),
+            "accepted_failures_with_process": len(failures),
+            "failure_outcomes_after_exercise": sum(r["end_utc"] >= END for r in failures),
+            "outside_multi_vm_threshold": outside, "both_cloud_exports_agree": True}
+
+
 def replay(root):
     az, es = root / "Azure Logs", root / "ELK Logs/ELASTIC-LIVE-20261207"
     name, stream = "law-mizan-soc/AzureActivity.jsonl.gz", "logs-azure.activitylogs-mizan"
@@ -206,6 +211,7 @@ def replay(root):
     out["matched_rows_with_normalized_context_equal"] = {
         RULES[i-1]: parity[0][i] == parity[1][i] for i in [1,2,3]}
     check(all(out["matched_rows_with_normalized_context_equal"].values()), "Azure/Elastic context mismatch")
+    out["vm_context"] = guest_replay(root)
     return out
 
 
@@ -214,6 +220,7 @@ if __name__ == "__main__":
     cli.add_argument("--dataset", type=Path)
     args = cli.parse_args()
     result = {"scope": "Offline predicate simulation only", "synthetic": synthetic()}
+    result["synthetic"]["vm_context_checks"] = guest_cases()
     if args.dataset:
         result["replay"] = replay(args.dataset)
     print(json.dumps(result, indent=2, sort_keys=True))

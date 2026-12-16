@@ -86,8 +86,10 @@ The counts below come from offline replay, including the documented post-process
 
 | Rule | Review output | Change | Tuned queries |
 |---|---:|---|---|
-| AOF-COR-001 | 22 groups | The fixed rule counts 134 later operations. A separate rolling comparison adds 48 associations for review. | [KQL](detections/AOF-COR-001/tuned/sentinel.kql) · [ES\|QL](detections/AOF-COR-001/tuned/elastic.esql) · [Sigma](detections/AOF-COR-001/tuned/sigma.yml) |
+| AOF-COR-001 | 22 groups | Keep the VM and correlation ID for each of the 134 later success records. Compare process start times with the first sign-in. | [KQL](detections/AOF-COR-001/tuned/sentinel.kql) · [ES\|QL](detections/AOF-COR-001/tuned/elastic.esql) · [Sigma](detections/AOF-COR-001/tuned/sigma.yml) |
 | AOF-COR-002 | 2 trace groups | Keep both orders of WAF and IIS events and count distinct WAF trace-seconds alongside raw rows. | [KQL](detections/AOF-COR-002/tuned/sentinel.kql) · [ES\|QL](detections/AOF-COR-002/tuned/elastic.esql) · [Sigma](detections/AOF-COR-002/tuned/sigma.yml) |
+
+**When did the process start?** Of 134 Azure success records that followed a sign-in, 122 had a process start after that sign-in. In the other 12, the process had already started or shared the same timestamp. The sign-in alone cannot establish what authorized the command. The [optional VM check](../validation/tuning/ch04/README.md#vm-process-timing) keeps all 22 groups.
 
 [Correlation tests and arrival times](../validation/tuning/ch04/README.md) · [Validation overview](../validation/tuning/README.md)
 
@@ -104,7 +106,7 @@ The counts below come from offline replay, including the documented post-process
 
 **Noise.** Earlier logs contained no matching identity intervals. The web rule matched once in Azure and twice in the longer Elastic export. Two of six synthetic authorized scenarios matched, an approved deployment and a legitimate file transfer. The earlier traffic lacks benign labels.
 
-**Tests.** All 48 offline cases passed. The KQL analyzer, ES|QL grammar and Sigma schemas accepted the files. The Sigma converters have different correlation limits and require the documented normalization and post-processing pipeline. Both native queries returned the expected groups across [48 synthetic scenarios in each engine](../validation/engine/native/README.md). The tuned Python replay adds ten controls for the optional strict rolling comparison and reproduces 134 fixed-bucket versus 182 rolling-window operations in both exports. Scheduled alert delivery remains untested. A YARA rule would not express these relationships across log sources.
+**Tests.** All 48 offline cases passed. The KQL analyzer, ES|QL grammar and Sigma schemas accepted the files. The Sigma converters have different correlation limits and require the documented normalization and post-processing pipeline. The original queries returned the expected groups across [48 synthetic scenarios in each engine](../validation/engine/native/README.md). The tuned Python replay adds ten controls for the optional strict rolling comparison and reproduces 134 fixed-bucket versus 182 rolling-window operations in both exports. Scheduled alert delivery remains untested. A YARA rule would not express these relationships across log sources.
 
 [Lab results](../validation/ch04/README.md) · [Timing replay](../validation/ch04/availability.json) · [Query checks and Sigma conversions](../validation/engine/README.md) · [Field mappings and replay](VALIDATION.md)
 

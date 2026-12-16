@@ -18,15 +18,32 @@ The [offline replay](results.json) uses event time from 2026-12-06 18:46:01 UTC 
 - **Scheduling** should update each keyed summary once per rule, portal, server, bucket and, for WEB-003, site and path. Recompute complete buckets after late arrivals and check engine output limits. Flag missing host or site names for data-quality review. Do not combine both exports as independent alerts.
 - **Sigma** needs native field mappings and a full UTC minute timestamp derived before WEB-002 correlation. Exclude empty host names before counting, use a fixed UTC-minute key and alert only on the correlation. Keep each search scoped to one portal. For WEB-003, apply grouping by host, site, path and fixed five-minute UTC start after Sigma selection. Preserve incomplete identities as separate rows. Verify the resulting summaries in the target backend.
 
+## Prior file evidence
+
+The KQL and ES|QL summaries keep the original grouping and add lowercased `EvidenceHost`, `EvidenceSite` and `EvidencePath` for lookups. Sigma users should derive the same keys from Computer, s-sitename and cs-uri-stem after grouping, with both identities blank if either is missing. Use the first event time as `FirstEvent` with an explicit UTC offset.
+
+[context.py](../../../01-web-application-detection/detections/AOF-WEB-003/tuned/context.py) reads one flat JSON object per line. Supply one verified site mapping, its own upload feed and [END-001](../../../05-endpoint-detection/detections/AOF-END-001/) results from the corresponding host. The example uses Azure field names. For the Elastic export change the host and endpoint to `web01` and site to `W3SVC2`. Keep the portal FQDN for MizanUpload_CL.
+
+```sh
+python3 01-web-application-detection/detections/AOF-WEB-003/tuned/context.py \
+  --host web01.corp.mizanchain.com --site MizanPay --root C:/inetpub/mizanpay \
+  --endpoint web01.corp.mizanchain.com --portal web01.corp.mizanchain.com \
+  --writes end-001.jsonl --uploads MizanUpload_CL.jsonl < web-003.jsonl
+```
+
+The helper compares full paths under the site root and keeps each summary once. It checks for a write and collects distinct valid hashes from accepted uploads **strictly before the first POST**. Later writes may change the file during the interval. Use individual requests for finer review. An unmapped site, ambiguous path or omitted input produces null context for the affected fields. False or an empty list means no earlier evidence in the supplied export. Limit inputs to a trusted observation window and recheck late arrivals. Never use a basename or shortened host to join different sites.
+
+For each export, all 25 summaries across four paths had an earlier IIS file creation. Before the first POST in each interval, 22 summaries had a single known accepted hash. The other three had two, three and five respectively. A hash seen earlier is a candidate for review. The logs do not establish which version served the request.
+
 ## Reproduce
 
-From the repository root with Python 3.11+ and PyYAML 6, run either command. The second also reads the two local exports.
+From the repository root with Python 3.11+ and PyYAML 6, run either command. The second reads both IIS exports and uses the [Chapter 05 replay](../../../05-endpoint-detection/replay.py) to verify Defender, Sysmon and portal input files.
 
 ```sh
 python3 validation/tuning/ch01/tests.py
 python3 validation/tuning/ch01/tests.py --dataset "$DATASET"
 ```
 
-All 30 synthetic scenarios passed, including threshold and UTC time boundaries, two IIS sites on one host with the same path and bucket, incomplete host or site identities and out-of-order input. Four of seven deliberately benign controls matched as expected. Check scheduled restores, partial transfers, load tests and approved application handlers against change records. Test any narrow, expiring exception against a separate set of routine traffic and known positives before enabling it.
+Five additional checks cover absent feeds, unrelated or ambiguous sites and paths, event order, repeated hashes and flat ES|QL fields. All 30 original synthetic scenarios passed, including threshold and UTC time boundaries, two IIS sites on one host with the same path and bucket, incomplete host or site identities and out-of-order input. Four of seven deliberately benign controls matched as expected. Check scheduled restores, partial transfers, load tests and approved application handlers against change records. Test any narrow, expiring exception against a separate set of routine traffic and known positives before enabling it.
 
 The Python model reads Sigma selections and checks selected KQL and ES|QL clauses statically. It does not execute the queries in a SIEM. The reduction in rows does not establish a false-positive rate or production precision.

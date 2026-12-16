@@ -16,6 +16,16 @@ def reject(rule, rows, expectation, error):
     raise RuntimeError(f"Undetected {error}: {rule}")
 
 
+def projected_value(engine, column, value):
+    if column in run.TIME_FIELDS:
+        return iso(value)
+    if column in run.SET_FIELDS:
+        # The order of values in aggregate sets is not guaranteed.
+        shuffled = list(reversed(value))
+        return json.dumps(shuffled) if engine == "kql" else shuffled
+    return value
+
+
 def test(engine):
     plan, tables, queries, labels = run.prepare(engine)
     dry = json.loads((run.HERE / "plan.json").read_text())
@@ -33,7 +43,7 @@ def test(engine):
         for query in queries.values():
             run.check(query.startswith("let ") and " = datatable(" in query, "Missing input")
     for rule, (cols, expected) in labels.items():
-        rows = [{c: iso(v) if c in run.TIME_FIELDS else v
+        rows = [{c: projected_value(engine, c, v)
                  for c, v in zip(cols.split(), vals, strict=True)} for vals in expected]
         if rule == "WEB-002":
             rows[0].update(SourceExamples=list(range(8)), PathExamples=list(range(8)))
@@ -43,12 +53,17 @@ def test(engine):
             merged = [dict(rows[0], Requests=4), *rows[2:]]
             reject(rule, merged, labels[rule], "merged IIS sites")
             reject(rule, [rows[0], rows[0], *rows[2:]], labels[rule], "duplicate IIS site")
-        for field in ("TimeGenerated", "_index", "_id"):
-            if field in rows[0]:
-                wrong = iso(9999) if field == "TimeGenerated" else "unexpected"
-                reject(rule, [rows[0] | {field: wrong}, *rows[1:]], labels[rule], f"wrong {field}")
-                missing = {k: v for k, v in rows[0].items() if k != field}
-                reject(rule, [missing, *rows[1:]], labels[rule], f"missing {field}")
+        for field in cols.split():
+            value = rows[0][field]
+            if field in run.SET_FIELDS:
+                wrong = ["unexpected", "unexpected"]
+            elif field in run.TIME_FIELDS:
+                wrong = iso(9999)
+            else:
+                wrong = value + 1 if isinstance(value, int) else "unexpected"
+            reject(rule, [rows[0] | {field: wrong}, *rows[1:]], labels[rule], f"wrong {field}")
+            missing = {k: v for k, v in rows[0].items() if k != field}
+            reject(rule, [missing, *rows[1:]], labels[rule], f"missing {field}")
     return len(queries)
 
 

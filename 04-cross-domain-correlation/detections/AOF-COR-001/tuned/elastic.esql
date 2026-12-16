@@ -7,7 +7,13 @@ FROM logs-azure.signinlogs-*, logs-azure.activitylogs-*
 | EVAL EventUTC = DATE_TRUNC(1 millisecond, @timestamp)
 | INLINE STATS FirstSignIn = MIN(EventUTC) WHERE is_signin == true, SignInRows = COUNT(*) WHERE is_signin == true BY TenantKey, PrincipalKey, Bucket5m
 | WHERE is_signin == false AND FirstSignIn IS NOT NULL
-| STATS RunRows = COUNT(*), RunsAfterSignIn = COUNT(*) WHERE EventUTC > FirstSignIn, FirstRunAfterSignIn = MIN(EventUTC) WHERE EventUTC > FirstSignIn, LastRun = MAX(EventUTC) BY TenantKey, PrincipalKey, Bucket5m, FirstSignIn, SignInRows
+| EVAL ResourceKey = TO_LOWER(TRIM(azure.resource.id)), CorrelationKey = TO_LOWER(TRIM(azure.correlation_id))
+| EVAL OperationRef = CASE(EventUTC > FirstSignIn AND ResourceKey != "" AND CorrelationKey != ""
+        AND NOT (ResourceKey LIKE "*|*") AND NOT (CorrelationKey LIKE "*|*"), CONCAT(ResourceKey, "|", CorrelationKey))
+| STATS RunRows = COUNT(*), RunsAfterSignIn = COUNT(*) WHERE EventUTC > FirstSignIn,
+        FirstRunAfterSignIn = MIN(EventUTC) WHERE EventUTC > FirstSignIn, LastRun = MAX(EventUTC),
+        LinkableRows = COUNT(OperationRef), OperationRefs = VALUES(OperationRef)
+    BY TenantKey, PrincipalKey, Bucket5m, FirstSignIn, SignInRows
 | WHERE RunsAfterSignIn > 0
-| KEEP TenantKey, PrincipalKey, Bucket5m, FirstSignIn, FirstRunAfterSignIn, LastRun, SignInRows, RunRows, RunsAfterSignIn
+| KEEP TenantKey, PrincipalKey, Bucket5m, FirstSignIn, FirstRunAfterSignIn, LastRun, SignInRows, RunRows, RunsAfterSignIn, LinkableRows, OperationRefs
 | LIMIT 10000

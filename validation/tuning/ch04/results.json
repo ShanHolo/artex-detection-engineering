@@ -30,6 +30,7 @@
       ]
     },
     "rolling_window_controls": 10,
+    "guest_context_controls": 15,
     "extra_late_arrival_control": "Passed. One valid key still missing at +10 minutes."
   },
   "dataset": {
@@ -43,6 +44,13 @@
         "run_rows_in_groups": 174,
         "runs_after_signin": 134,
         "excluded_at_or_before_signin": 40,
+        "vm_context": {
+          "linkable_rows": 134,
+          "unique_operations": 134,
+          "groups_with_vm_evidence": 22,
+          "process_after_first_signin": 122,
+          "process_at_or_before_first_signin": 12
+        },
         "strict_rolling_runs": 182,
         "additional_vs_fixed_bucket_runs": 48,
         "after_groups": 0
@@ -53,6 +61,13 @@
         "run_rows_in_groups": 174,
         "runs_after_signin": 134,
         "excluded_at_or_before_signin": 40,
+        "vm_context": {
+          "linkable_rows": 134,
+          "unique_operations": 134,
+          "groups_with_vm_evidence": 22,
+          "process_after_first_signin": 122,
+          "process_at_or_before_first_signin": 12
+        },
         "strict_rolling_runs": 182,
         "additional_vs_fixed_bucket_runs": 48,
         "snapshots": [

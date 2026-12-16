@@ -5,7 +5,10 @@ FROM logs-system.security-* METADATA _index, _id
 | WHERE TO_LOWER(winlog.event_data.Properties) LIKE "*1131f6aa-9c07-11d1-f79f-00c04fc2dcd2*"
 | EVAL dc = TO_LOWER(TRIM(winlog.computer_name)), actor_domain = TO_LOWER(TRIM(winlog.event_data.SubjectDomainName)), actor_name = TO_LOWER(TRIM(winlog.event_data.SubjectUserName)), actor_sid = TO_LOWER(TRIM(winlog.event_data.SubjectUserSid)), audit_id = TRIM(TO_STRING(winlog.record_id))
 | EVAL single_row = CASE(COALESCE(dc, "") == "" OR COALESCE(actor_domain, "") == "" OR COALESCE(actor_name, "") == "" OR COALESCE(actor_sid, "") == "" OR COALESCE(audit_id, "") == "", CONCAT(_index, "/", _id), "")
-| STATS failure_rows = COUNT(*), first_event = MIN(@timestamp), last_event = MAX(@timestamp), event_record_ids = VALUES(audit_id) BY dc, actor_domain, actor_name, actor_sid, single_row
+// Preserve each record/session pair for the optional 4624 lookup on this DC.
+| EVAL session_id = TO_LOWER(TRIM(TO_STRING(winlog.event_data.SubjectLogonId)))
+| EVAL review_session = CASE(single_row == "" AND COALESCE(session_id, "") NOT IN ("", "0", "0x0", "-"), CONCAT(audit_id, "/", session_id))
+| STATS failure_rows = COUNT(*), first_event = MIN(@timestamp), last_event = MAX(@timestamp), event_record_ids = VALUES(audit_id), known_session_rows = COUNT(review_session), review_sessions = VALUES(review_session) BY dc, actor_domain, actor_name, actor_sid, single_row
 | EVAL name_pattern = CASE(COALESCE(actor_name, "") == "", "unknown", actor_name LIKE "*$", "dollar_suffix", "other"), key_state = CASE(single_row == "", "complete", "incomplete")
-| KEEP dc, actor_domain, actor_name, actor_sid, name_pattern, first_event, last_event, failure_rows, event_record_ids, key_state
+| KEEP dc, actor_domain, actor_name, actor_sid, name_pattern, first_event, last_event, failure_rows, event_record_ids, key_state, known_session_rows, review_sessions
 | LIMIT 10000

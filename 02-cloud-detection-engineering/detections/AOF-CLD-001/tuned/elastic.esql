@@ -4,6 +4,8 @@ FROM logs-azure.activitylogs-* METADATA _index, _id
 | EVAL TenantKey = TO_LOWER(azure.tenant_id), CallerObjectKey = TO_LOWER(`azure.activitylogs.identity.claims.http://schemas_microsoft_com/identity/claims/objectidentifier`)
 | EVAL SubKey = TO_LOWER(TRIM(azure.subscription_id)), ResourceKey = TO_LOWER(TRIM(azure.resource.id)), OperationKey = TO_LOWER(event.action), CorrelationKey = TO_LOWER(TRIM(azure.correlation_id))
 | EVAL EventUTC = DATE_TRUNC(1 millisecond, @timestamp), ReviewKey = CONCAT(_index, "/", _id)
+| EVAL GuestKey = CASE(COALESCE(ResourceKey, "") != "" AND COALESCE(CorrelationKey, "") != ""
+      AND NOT (ResourceKey LIKE "*|*") AND NOT (CorrelationKey LIKE "*|*"), CONCAT(ResourceKey, "|", CorrelationKey), "")
 | KEEP _index, _id, @timestamp, event.ingested, event.action, event.outcome, azure.correlation_id, azure.subscription_id, azure.resource.id,
-       EventUTC, ReviewKey, TenantKey, CallerObjectKey, SubKey, ResourceKey, OperationKey, CorrelationKey
+       EventUTC, ReviewKey, TenantKey, CallerObjectKey, SubKey, ResourceKey, OperationKey, CorrelationKey, GuestKey
 | LIMIT 10000

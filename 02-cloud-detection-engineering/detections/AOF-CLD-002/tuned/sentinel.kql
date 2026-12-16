@@ -7,10 +7,16 @@ AzureActivity
 | extend TenantKey = tolower(tostring(ClaimsBag["http://schemas.microsoft.com/identity/claims/tenantid"])),
          CallerObjectKey = tolower(tostring(ClaimsBag["http://schemas.microsoft.com/identity/claims/objectidentifier"]))
 | extend CallerKey = iff(isnotempty(TenantKey) and isnotempty(CallerObjectKey), strcat(TenantKey, "/", CallerObjectKey), "")
-| summarize RowsPerVM = count(), KnownPerVM = countif(isnotempty(CallerKey)), CallerSample = take_anyif(CallerKey, isnotempty(CallerKey))
+// Preserve operation references before grouping. Guest context is optional.
+| extend CorrelationKey = tolower(trim(" +", CorrelationId))
+| extend GuestKey = iff(isnotempty(CorrelationKey)
+                        and VMKey !contains "|" and CorrelationKey !contains "|", strcat(VMKey, "|", CorrelationKey), "")
+| summarize KeyedPerVM = countif(isnotempty(GuestKey)), KeysPerVM = make_set_if(GuestKey, isnotempty(GuestKey)),
+            RowsPerVM = count(), KnownPerVM = countif(isnotempty(CallerKey)), CallerSample = take_anyif(CallerKey, isnotempty(CallerKey))
     by SubKey, MinuteUTC = bin(TimeGenerated, 1m), VMKey
-| summarize VMCount = count(), FailureRows = sum(RowsPerVM), KnownCallerRows = sum(KnownPerVM),
+| summarize KeyedFailureRows = sum(KeyedPerVM), GuestKeys = make_set(KeysPerVM),
+            VMCount = count(), FailureRows = sum(RowsPerVM), KnownCallerRows = sum(KnownPerVM),
             CallerExamples = make_set_if(CallerSample, isnotempty(CallerSample))
     by SubKey, MinuteUTC
 | where VMCount >= 2
-| project TimeGenerated = MinuteUTC, SubKey, VMCount, FailureRows, KnownCallerRows, CallerExamples
+| project TimeGenerated = MinuteUTC, SubKey, VMCount, FailureRows, KnownCallerRows, CallerExamples, KeyedFailureRows, GuestKeys

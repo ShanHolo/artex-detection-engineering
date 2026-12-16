@@ -1,3 +1,10 @@
+// One lookup row per key. A missing or ambiguous network logon never suppresses a failed check.
+let network_logons = SecurityEvent
+| where EventID == 4624 and tostring(LogonType) == "3"
+| extend DC=tolower(trim(@"\s+", Computer)), ActorSid=tolower(trim(@"\s+", TargetUserSid)),
+         SessionId=tolower(trim(@"\s+", tostring(TargetLogonId))), SourceIP=trim(@"\s+", IpAddress)
+| where isnotempty(DC) and isnotempty(ActorSid) and SessionId !in ("", "0", "0x0", "-")
+| summarize SessionRows=count(), LoggedAt=min(TimeGenerated), SourceIP=take_any(SourceIP) by DC, ActorSid, SessionId;
 SecurityEvent
 | where EventID == 4662
 | where Keywords =~ "0x8010000000000000"
@@ -6,6 +13,15 @@ SecurityEvent
 | extend DC = tolower(trim(@"\s+", Computer)), ActorDomain = tolower(trim(@"\s+", SubjectDomainName)), ActorName = tolower(trim(@"\s+", SubjectUserName)), ActorSid = tolower(trim(@"\s+", SubjectUserSid)), AuditId = trim(@"\s+", tostring(EventRecordId))
 | serialize RowOrdinal = row_number()
 | extend SingleRow = iff(isempty(DC) or isempty(ActorDomain) or isempty(ActorName) or isempty(ActorSid) or isempty(AuditId), RowOrdinal, long(0))
-| summarize FailureRows=count(), FirstEvent=min(TimeGenerated), LastEvent=max(TimeGenerated), EventRecordIds=make_set(AuditId) by DC, ActorDomain, ActorName, ActorSid, SingleRow
+| extend SessionId=tolower(trim(@"\s+", tostring(SubjectLogonId)))
+| join kind=leftouter (network_logons) on DC, ActorSid, SessionId
+| extend KnownSession = SingleRow == 0 and SessionId !in ("", "0", "0x0", "-")
+| extend Matched = KnownSession and SessionRows == 1 and LoggedAt between (TimeGenerated - 5m .. TimeGenerated)
+                   and isnotempty(SourceIP) and SourceIP != "-"
+| summarize FailureRows=count(), FirstEvent=min(TimeGenerated), LastEvent=max(TimeGenerated), EventRecordIds=make_set(AuditId),
+            KnownSessionRows=countif(KnownSession), ReviewSessions=make_set_if(strcat(AuditId, "/", SessionId), KnownSession),
+            MatchedSourceRows=countif(Matched), ReviewSources=make_set_if(strcat(AuditId, "/", SourceIP), Matched)
+            by DC, ActorDomain, ActorName, ActorSid, SingleRow
 | extend NamePattern = case(isempty(ActorName), "unknown", ActorName endswith "$", "dollar_suffix", "other"), KeyState = iff(SingleRow == 0, "complete", "incomplete")
-| project DC, ActorDomain, ActorName, ActorSid, NamePattern, FirstEvent, LastEvent, TimeGenerated=LastEvent, FailureRows, EventRecordIds, KeyState
+| project DC, ActorDomain, ActorName, ActorSid, NamePattern, FirstEvent, LastEvent, TimeGenerated=LastEvent, FailureRows, EventRecordIds, KeyState,
+          KnownSessionRows, ReviewSessions, MatchedSourceRows, ReviewSources

@@ -7,5 +7,9 @@ AzureActivity
          SubKey = tolower(trim(" +", SubscriptionId)), ResourceKey = tolower(trim(" +", _ResourceId)),
          OperationKey = tolower(OperationNameValue), CorrelationKey = tolower(trim(" +", CorrelationId)),
          EventUTC = bin(TimeGenerated, 1ms), ReviewKey = tolower(trim(" +", tostring(EventDataId)))
+// Only populate the lookup key when both operation identifiers are present.
+| extend GuestKey = iff(isnotempty(ResourceKey) and isnotempty(CorrelationKey)
+                        and ResourceKey !contains "|" and CorrelationKey !contains "|",
+                        strcat(ResourceKey, "|", CorrelationKey), "")
 | project TimeGenerated, EventDataId, CorrelationId, SubscriptionId, _ResourceId, OperationNameValue, ActivityStatusValue,
-          EventUTC, ReviewKey, TenantKey, CallerObjectKey, SubKey, ResourceKey, OperationKey, CorrelationKey
+          EventUTC, ReviewKey, TenantKey, CallerObjectKey, SubKey, ResourceKey, OperationKey, CorrelationKey, GuestKey

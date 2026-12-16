@@ -229,8 +229,8 @@ The counts below come from offline replay, including the documented post-process
 
 | Rule | Review output | Change | Tuned queries |
 |---|---:|---|---|
-| AOF-CLD-001 | 344 operations | Identify the caller and resource. Use the source event key to recognize repeated reads. | [KQL](detections/AOF-CLD-001/tuned/sentinel.kql) · [ES\|QL](detections/AOF-CLD-001/tuned/elastic.esql) · [Sigma](detections/AOF-CLD-001/tuned/sigma.yml) |
-| AOF-CLD-002 | 9 groups | Count distinct VMs in a subscription-minute. Include failure volume and caller coverage. | [KQL](detections/AOF-CLD-002/tuned/sentinel.kql) · [ES\|QL](detections/AOF-CLD-002/tuned/elastic.esql) · [Sigma](detections/AOF-CLD-002/tuned/sigma.yml) |
+| AOF-CLD-001 | 344 operations | Retain the source event ID for deduplication and a separate operation key for VM evidence. | [KQL](detections/AOF-CLD-001/tuned/sentinel.kql) · [ES\|QL](detections/AOF-CLD-001/tuned/elastic.esql) · [Sigma](detections/AOF-CLD-001/tuned/sigma.yml) |
+| AOF-CLD-002 | 9 groups | Preserve the two-VM threshold, caller coverage and operation references. Review single-VM exceptions separately. | [KQL](detections/AOF-CLD-002/tuned/sentinel.kql) · [ES\|QL](detections/AOF-CLD-002/tuned/elastic.esql) · [Sigma](detections/AOF-CLD-002/tuned/sigma.yml) |
 | AOF-CLD-003 | 28 events | Distinguish account SAS, service SAS and key listing activity. Keep caller and resource context. | [KQL](detections/AOF-CLD-003/tuned/sentinel.kql) · [ES\|QL](detections/AOF-CLD-003/tuned/elastic.esql) · [Sigma](detections/AOF-CLD-003/tuned/sigma.yml) |
 | AOF-CLD-004 | 2 review items | Keep both notices. Link two provisional grants only after checking structured role and user data. | [KQL](detections/AOF-CLD-004/tuned/sentinel.kql) · [ES\|QL](detections/AOF-CLD-004/tuned/elastic.esql) · [Sigma](detections/AOF-CLD-004/tuned/sigma.yml) |
 | AOF-CLD-005 | 3 changes | Normalize outer whitespace. Identify the directory application object where unambiguous. | [KQL](detections/AOF-CLD-005/tuned/sentinel.kql) · [ES\|QL](detections/AOF-CLD-005/tuned/elastic.esql) · [Sigma](detections/AOF-CLD-005/tuned/sigma.yml) |
@@ -238,6 +238,8 @@ The counts below come from offline replay, including the documented post-process
 [Azure tests](../validation/tuning/ch02-azure/README.md) · [Entra tests](../validation/tuning/ch02-identity/README.md) · [Schedule simulation](../validation/tuning/README.md#late-arrivals) · [Validation overview](../validation/tuning/README.md)
 
 For CLD-001 I tested a [23-minute search every five minutes](detections/AOF-CLD-001/tuned/elastic-schedule.json). All 300 simulated schedules recovered the 344 operations even with 60 seconds of added delay. This is a lab setting. Measure local delays and deduplicate by source index and document ID.
+
+**What happened inside the VM?** The [optional process check](../validation/tuning/ch02-azure/README.md#optional-vm-context) matched a Run Command shell to each of the 344 successful operations. Two accepted requests on [web01 and dc01](../validation/ch05/guest.md) also had a shell start before Azure reported failure. Each failure minute contained only one VM. I kept these two review items separate from the nine groups. The check uses Sysmon and full operation histories, including one result after the exercise. A process start alone cannot establish script completion.
 
 For CLD-004 the Elastic query returns candidates. Verify the structured role target before triage. The reference model reconciles unique pairs in a second step.
 

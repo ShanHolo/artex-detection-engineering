@@ -10,7 +10,7 @@ python3 validation/tuning/native/check.py
 python3 validation/engine/native/check_guards.py
 ```
 
-The runner verifies [query hashes](queries.json) and prepares a shared [synthetic batch](fixtures.py) for each engine. The offline self-test checks the fixture builders and rejects a simulated missing result in each of 26 comparisons. It also rejects merged IIS sites, incorrect timestamps and altered document metadata. These checks do not execute the queries.
+The runner verifies [query hashes](queries.json) and prepares a shared [synthetic batch](fixtures.py) for each engine. The offline self-test checks the fixture builders and rejects a simulated missing result in each of 26 comparisons. It also rejects merged IIS sites and a missing or incorrect value for each checked column in the first projected row. Set comparisons ignore order and reject duplicate or unexpected references. These checks do not execute the queries.
 
 ## Optional engine execution
 
@@ -26,3 +26,11 @@ Kusto receives in-memory tables. Elastic receives synthetic documents in six new
 The live comparison checks exact row multiplicity and selected columns, including the 999/1,000 POST boundary, eight-example caps, incomplete grouping keys, caller and role context, strict time order and WAF counts by second. For CLD-004, Elastic should return one additional direct-grant candidate for downstream template verification. The tests do not cover every output column, downstream reconciliation, Sigma translations or alert scheduling.
 
 WEB-003 must return separate groups for two IIS sites sharing a host, path and five-minute bucket. KQL checks `TimeGenerated` against the expected `LastEvent` for AD-001 and AD-003, `LastRun` for COR-001 and the later of `FirstWaf` and `LastIIS` for COR-002 in both event orders. For WEB-001 and AD-002, ES|QL must return the fixture index and exact bulk document ID in `_index` and `_id`.
+
+### Chapter 05 context in the existing rules
+
+The fixtures check lowercase WEB-003 evidence keys and blank host/site keys when either identity is missing. CLD-001 and CLD-002 must retain the exact VM and correlation references. COR-001 must retain only the two operations after the sign-in, excluding an earlier operation and a tie.
+
+For AD-001, the batch includes a receipt for a different request alongside the matching receipt. KQL checks the receipt state and ES|QL checks the lower time bound. For AD-003, three type 3 logons share the same controller. Only one matches both the SID and session ID. KQL must return its source address for exactly two failed checks. Both engines must keep rows with incomplete identities and count zero usable session keys for those rows.
+
+The plan covers the query outputs used for enrichment. The separate chapter replays check the optional endpoint lookups.

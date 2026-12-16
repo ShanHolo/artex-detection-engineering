@@ -8,6 +8,7 @@ status: experimental
 description: Normalize tenant and principal object IDs and derive Bucket5m before correlation. Discard missing keys.
 author: ShanHolo
 date: '2026-12-14'
+modified: '2026-12-16'
 logsource:
     product: azure
     service: signinlogs
@@ -27,9 +28,10 @@ related:
       type: derived
 name: aof_cor_001_tuned_run
 status: experimental
-description: Map caller tenant and object identifier to the same fields as the Entra sign-in. Derive Bucket5m before correlation.
+description: Normalize tenant and principal as for sign-ins. Keep resource and correlation IDs for optional VM evidence. Derive Bucket5m before correlation.
 author: ShanHolo
 date: '2026-12-14'
+modified: '2026-12-16'
 tags:
     - attack.t1651
 logsource:
@@ -42,6 +44,11 @@ detection:
             - success
             - succeeded
     condition: selection
+fields:
+    - TimeGenerated
+    - _ResourceId
+    - CorrelationId
+    - EventDataId
 falsepositives:
     - Approved VM maintenance
 level: informational
@@ -52,9 +59,10 @@ related:
     - id: 98a0a9ce-3d51-49bd-a046-25c4164be4d9
       type: derived
 status: experimental
-description: Require a strictly earlier sign-in in the same fixed UTC bucket. Upsert by the three keys. Count only later run rows in a downstream aggregation and replay late inputs.
+description: Require a strictly earlier sign-in in the same fixed UTC bucket. Upsert by the three keys. Downstream, count only later runs and retain their distinct resource and correlation ID pairs for optional process review. Missing pairs must leave the match intact.
 author: ShanHolo
 date: '2026-12-14'
+modified: '2026-12-16'
 tags:
     - attack.t1651
 correlation:

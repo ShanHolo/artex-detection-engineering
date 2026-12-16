@@ -5,9 +5,12 @@ related:
   type: derived
 status: experimental
 description: Select each successful control-plane event. Retain the source event ID for overlap checks. Map
-  tenant and caller object IDs as optional review fields. The operation alone does not establish guest behavior.
+  tenant and caller IDs from claims. For optional VM context derive GuestKey from normalized resource
+  and correlation IDs. Check tenant, caller and end time before attaching a unique process observation.
+  Keep successes even when a guest match is unavailable.
 author: ShanHolo
 date: '2026-12-14'
+modified: '2026-12-16'
 references:
 - https://learn.microsoft.com/en-us/azure/azure-monitor/reference/tables/azureactivity
 tags:
@@ -30,6 +33,9 @@ fields:
 - CorrelationId
 - OperationNameValue
 - ActivityStatusValue
+- TenantKey
+- CallerObjectKey
+- GuestKey
 falsepositives:
 - Approved administrative automation
 level: medium

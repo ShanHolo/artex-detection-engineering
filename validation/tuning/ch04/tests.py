@@ -7,6 +7,7 @@ import importlib.util
 import json
 from pathlib import Path
 import sys
+import runpy
 import tempfile
 
 sys.dont_write_bytecode = True
@@ -16,6 +17,11 @@ fixtures = importlib.util.module_from_spec(SPEC)
 sys.modules[SPEC.name] = fixtures
 SPEC.loader.exec_module(fixtures)
 base = fixtures.replay
+sys.path.insert(0, str(ROOT / 'validation/tuning/ch02-azure'))
+from azure_events import parse as parse_operation
+context = runpy.run_path(str(ROOT / '04-cross-domain-correlation/detections/AOF-COR-001/tuned/context.py'))
+contextualize = context['contextualize']
+
 WIDTH = {'001': 300_000, '002': 120_000}
 
 
@@ -129,6 +135,77 @@ def cases(rid):
     return fixtures.cases(int(rid)) + extra
 
 
+
+def references(groups, operations):
+    """Model the two additional query columns without changing the existing groups."""
+    result = {k: dict(v, TenantKey=k[1], PrincipalKey=k[2], Bucket5m=k[0],
+                      OperationRefs=set(), LinkableRows=0) for k, v in groups.items()}
+    for t, _, _, _, resource, correlation, tenant, caller, _ in operations:
+        ms = base.ms(t.isoformat())
+        group = result.get((ms // WIDTH['001'] * WIDTH['001'], tenant, caller))
+        if (group and ms > group['FirstSignIn'] and resource and correlation
+                and '|' not in resource and '|' not in correlation):
+            group['LinkableRows'] += 1
+            group['OperationRefs'].add(resource + '|' + correlation)
+    return result
+
+
+def guest_controls():
+    group = dict(Bucket5m=0, FirstSignIn=10, FirstRunAfterSignIn=20, LastRun=30,
+                 TenantKey='t', PrincipalKey='p', OperationRefs=['vm|op', 'vm|op'])
+    row = dict(outcome='success', start_utc=5, process_utc=12, end_utc=20,
+               tenant='t', caller='p', sysmon_line=1)
+
+    def check(refs, after, earlier, **overrides):
+        source = dict(group, OperationRefs=refs)
+        result = contextualize(source, {('vm','op'): dict(row, **overrides)})
+        require(all(result[k] == v for k,v in source.items()), 'Original group changed')
+        require((result['ProcessesAfterSignIn'], result['ProcessesAtOrBeforeSignIn'])
+                == (after, earlier), 'Guest evidence incorrectly attached')
+
+    check(group['OperationRefs'], 1, 0)
+    check('vm|op', 0, 1, process_utc=10)
+    check('vm|op', 0, 1, process_utc=9)
+    check(None, 0, 0)
+    check(['vm|', '|op', 'other|op', 'vm|op|other'], 0, 0)
+    for edits in [dict(tenant='other'), dict(caller='other'), dict(outcome='failure'),
+                  dict(process_utc=4), dict(process_utc=21), dict(end_utc=19), dict(end_utc=300000)]:
+        check('vm|op', 0, 0, **edits)
+    def operation(t, vm='vm', cid='op'):
+        from datetime import datetime, timezone
+        return (datetime.fromtimestamp(t/1000, timezone.utc), '', '', '', vm, cid, 't', 'p', '')
+    g = (0,'t','p')
+    enriched = references({g:group}, [operation(10,'tied'), operation(9,'early'), operation(20),
+         operation(20), operation(21,'missing',''), operation(22,'invalid|vm')])[g]
+    require(enriched['OperationRefs'] == {'vm|op'} and enriched['LinkableRows'] == 2,
+            'Time, invalid key or duplicate handling')
+    serialized = dict(group, OperationRefs=json.dumps(['vm|op']))
+    entry = dict(row, GuestKey='vm|op')
+    for records, expected in [([entry], 1), ([entry, entry], 0)]:
+        result = contextualize(serialized, context['index_rows'](records))
+        require(len(result['ProcessEvidence']) == expected, 'Serialized or duplicate keys')
+    return 15
+
+
+def guest_replay(filename, provider, runs, groups, observed):
+    # Reuse the exact rows already selected for the primary rule.
+    numbers = {row[2] for row in runs}
+    with gzip.open(filename, 'rb') as f:
+        operations = [parse_operation(json.loads(raw), provider == 'Elastic')
+                      for i,raw in enumerate(f, 1) if i in numbers]
+    require(len(operations) == len(numbers), 'Missing operation')
+    inputs = references(groups, operations)
+    output = [contextualize(g, observed) for g in inputs.values()]
+    evidence = [e for g in output for e in g['ProcessEvidence']]
+    require(len({e['operation'] for e in evidence}) == len(evidence), 'Operation used twice')
+    totals = dict(linkable_rows=sum(g['LinkableRows'] for g in output),
+                  unique_operations=sum(len(g['OperationRefs']) for g in output),
+                  groups_with_vm_evidence=sum(bool(g['ProcessEvidence']) for g in output),
+                  process_after_first_signin=sum(g['ProcessesAfterSignIn'] for g in output),
+                  process_at_or_before_first_signin=sum(g['ProcessesAtOrBeforeSignIn'] for g in output))
+    return totals, inputs
+
+
 def synthetic():
     summary = {}
     expected = {
@@ -172,11 +249,15 @@ def synthetic():
     require([(r['keys'], r['complete_keys']) for r in rows] == [(0, 0), (1, 0), (1, 1), (2, 2)],
             'Ingestion cutoff boundaries')
     summary['rolling_window_controls'] = rolling_controls()
+    summary['guest_context_controls'] = guest_controls()
     summary['extra_late_arrival_control'] = 'Passed. One valid key still missing at +10 minutes.'
     return summary
 
 
 def replay(root):
+    from guest_context import observed
+    observed_guests = observed(root)
+    guest_inputs = {}
     az = {s.split()[-1].lstrip('*'): s.split()[0].lower() for s in
           (root / base.ROOT.parent / 'SHA256SUMS').read_text().splitlines() if s.strip()}
     el = json.loads((root / base.EVENTS / 'manifest.json').read_text())['streams']
@@ -205,6 +286,8 @@ def replay(root):
                     data['run_rows_in_groups'] = sum(v['RunRows'] for v in groups.values())
                     data['runs_after_signin'] = sum(v['RunsAfterSignIn'] for v in groups.values())
                     data['excluded_at_or_before_signin'] = data['run_rows_in_groups'] - data['runs_after_signin']
+                    data['vm_context'], guest_inputs[provider] = guest_replay(
+                        filename, provider, right, groups, observed_guests)
                     rolling = strict_rolling_runs(left, right)
                     data['strict_rolling_runs'] = len(rolling)
                     data['additional_vs_fixed_bucket_runs'] = len(rolling) - data['runs_after_signin']
@@ -228,6 +311,9 @@ def replay(root):
                     data['groups_with_inputs_after_exercise'] = sum(t >= base.END for t in complete.values())
         require(exercise['Azure'] == exercise['Elastic'], rid + ' aggregate mismatch')
         if rid == '001':
+            require(guest_inputs['Azure'] == guest_inputs['Elastic'], 'Operation reference mismatch')
+            require(out[rid]['Azure']['vm_context'] == out[rid]['Elastic']['vm_context'],
+                    'Guest evidence mismatch')
             require(rolling_exercise['Azure'] == rolling_exercise['Elastic'],
                     rid + ' rolling-window export mismatch')
         out[rid]['same_exercise_keys_counts_and_times'] = True

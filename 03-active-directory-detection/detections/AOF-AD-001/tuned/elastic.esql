@@ -6,5 +6,7 @@ FROM logs-system.security-* METADATA _index, _id
 | EVAL single_row = CASE(COALESCE(authority, "") == "" OR COALESCE(request_key, "") == "" OR COALESCE(principal, "") == "" OR COALESCE(serial_key, "") == "" OR COALESCE(audit_id, "") == "", CONCAT(_index, "/", _id), "")
 | STATS audit_rows = COUNT(*), first_event = MIN(@timestamp), last_event = MAX(@timestamp), event_record_ids = VALUES(audit_id) BY authority, request_key, principal, serial_key, single_row
 | EVAL key_state = CASE(single_row == "", "complete", "incomplete")
-| KEEP authority, request_key, principal, first_event, last_event, audit_rows, event_record_ids, key_state
+// Resolve a unique 4886 in these bounds before looking for activity at the CA.
+| EVAL context_state = CASE(key_state == "complete", "check_4886", "insufficient_keys"), receipt_review_from = first_event - 5 minutes
+| KEEP authority, request_key, principal, first_event, last_event, audit_rows, event_record_ids, key_state, context_state, receipt_review_from
 | LIMIT 10000

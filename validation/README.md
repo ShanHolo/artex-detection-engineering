@@ -25,16 +25,16 @@ Select a rule to open its tuned files or a result to see how I checked it. All 1
 |---|---|---|
 | [AOF-WEB-001](../01-web-application-detection/detections/AOF-WEB-001/tuned/) | [2 HTTP 200 responses for backup requests](tuning/ch01/README.md) | Both |
 | [AOF-WEB-002](../01-web-application-detection/detections/AOF-WEB-002/tuned/) | [21,018 POST requests across 6 server-minutes](tuning/ch01/README.md) | ES\|QL only |
-| [AOF-WEB-003](../01-web-application-detection/detections/AOF-WEB-003/tuned/) | [1,415 handler requests grouped into 25 summaries](tuning/ch01/README.md) | Both |
-| [AOF-CLD-001](../02-cloud-detection-engineering/detections/AOF-CLD-001/tuned/) | [344 successful operations across 11 VMs](tuning/ch02-azure/README.md) | Both |
-| [AOF-CLD-002](../02-cloud-detection-engineering/detections/AOF-CLD-002/tuned/) | [63 failed VM operations in 9 subscription-minute groups](tuning/ch02-azure/README.md) | ES\|QL only |
+| [AOF-WEB-003](../01-web-application-detection/detections/AOF-WEB-003/tuned/) | [1,415 requests in 25 summaries with earlier file writes](tuning/ch01/README.md) | Both |
+| [AOF-CLD-001](../02-cloud-detection-engineering/detections/AOF-CLD-001/tuned/) | [344 successful operations across 11 VMs with process context](tuning/ch02-azure/README.md) | Both |
+| [AOF-CLD-002](../02-cloud-detection-engineering/detections/AOF-CLD-002/tuned/) | [63 failures in 9 groups, plus 2 separate VM reviews](tuning/ch02-azure/README.md) | ES\|QL only |
 | [AOF-CLD-003](../02-cloud-detection-engineering/detections/AOF-CLD-003/tuned/) | [28 operations across 3 storage resources](tuning/ch02-azure/README.md) | Both |
 | [AOF-CLD-004](../02-cloud-detection-engineering/detections/AOF-CLD-004/tuned/) | [2 provisional grants paired with 2 notices after enrichment](tuning/ch02-identity/README.md) | Both |
 | [AOF-CLD-005](../02-cloud-detection-engineering/detections/AOF-CLD-005/tuned/) | [3 changes across 2 application objects](tuning/ch02-identity/README.md) | Both |
-| [AOF-AD-001](../03-active-directory-detection/detections/AOF-AD-001/tuned/) | [8 certificate issuance records for 4 requests](tuning/ch03/README.md) | Both |
+| [AOF-AD-001](../03-active-directory-detection/detections/AOF-AD-001/tuned/) | [8 issuance records, 4 requests and 1 candidate connection](tuning/ch03/README.md) | Both |
 | [AOF-AD-002](../03-active-directory-detection/detections/AOF-AD-002/tuned/) | [1 password reset attempt](tuning/ch03/README.md) | Both |
-| [AOF-AD-003](../03-active-directory-detection/detections/AOF-AD-003/tuned/) | [3 failed access checks involving 2 subjects](tuning/ch03/README.md) | Both |
-| [AOF-COR-001](../04-cross-domain-correlation/detections/AOF-COR-001/tuned/) | [134 VM operations after sign-in across 22 intervals](tuning/ch04/README.md) | Neither |
+| [AOF-AD-003](../03-active-directory-detection/detections/AOF-AD-003/tuned/) | [3 failed checks across 2 subjects with a known logon source](tuning/ch03/README.md) | Both |
+| [AOF-COR-001](../04-cross-domain-correlation/detections/AOF-COR-001/tuned/) | [134 later successes across 22 intervals, 122 later process starts](tuning/ch04/README.md) | Neither |
 | [AOF-COR-002](../04-cross-domain-correlation/detections/AOF-COR-002/tuned/) | [2 matching WAF and IIS trace groups](tuning/ch04/README.md) | ES\|QL only |
 
 ¹ All [20 tuned Sigma documents](tuning/sigma-results.json) passed schema and parsing checks. The stock converters generated output for 9 of 13 files in Kusto and 12 of 13 in ES|QL. “Neither” means the hand-written queries are available but the converters could not translate that rule. Check field mappings, grouping and enrichment before assuming equivalent results.

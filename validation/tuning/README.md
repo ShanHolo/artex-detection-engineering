@@ -4,15 +4,30 @@
 
 I kept each of the 13 original detections as a reference and added an experimental version in its `tuned/` folder. Choose one version per signal. Running both as alerts would count the same evidence twice.
 
+## Endpoint evidence for six existing detections
+
+Six existing rules now retain the context needed to review file versions, VM execution and Windows sessions. The original detections remain available. The project still covers 18 rules.
+
+| Rule | Optional review in the lab |
+|---|---|
+| [WEB-003](ch01/README.md#prior-file-evidence) | All 25 groups had earlier file writes. Three had more than one candidate file hash. |
+| [CLD-001](ch02-azure/README.md#optional-vm-context) | All 344 successful operations had one matching process start in the VM’s time interval. |
+| [CLD-002](ch02-azure/README.md#optional-vm-context) | The nine alert groups remain unchanged. A separate check on the full activity stream found two accepted, failed operations with a process start. |
+| [AD-001](ch03/README.md#optional-evidence) | All four requests had one receipt. One had a nearby connection to the CA. |
+| [AD-003](ch03/README.md#optional-evidence) | All three failed checks matched network logons from the same source address. |
+| [COR-001](ch04/README.md#vm-process-timing) | Of the 134 later successes, 122 processes started after the first sign-in. The other 12 started at or before it. |
+
+The primary queries still work without endpoint feeds. Each chapter explains which review fields the queries return directly and which require local processing. These checks use the same lab data as chapter 05. They do not measure production alert delivery.
+
 ## What changed
 
 | Chapter | Reference results | Tuned review output | Validation |
 |---|---|---|---|
-| [01 · IIS](../../01-web-application-detection/README.md#4-detection-rules) | 2 backup responses, 6 busy minutes and 1,415 handler requests | The responses and busy minutes remain visible. The 1,415 requests form 25 summaries keyed by server, site, path and UTC interval. | [30 scenarios](ch01/README.md) |
-| [02 · Azure](../../02-cloud-detection-engineering/README.md#4-detection-rules) | 344 VM operations, 9 failure groups, 28 storage events | Stable source keys, exact VM counts, caller context and three storage operation classes | [26 scenarios](ch02-azure/README.md) |
+| [01 · IIS](../../01-web-application-detection/README.md#4-detection-rules) | 2 backup responses, 6 busy minutes and 1,415 handler requests | The responses and busy minutes remain visible. The 1,415 requests form 25 summaries keyed by server, site, path and UTC interval. | [30 scenarios and 5 context checks](ch01/README.md) |
+| [02 · Azure](../../02-cloud-detection-engineering/README.md#4-detection-rules) | 344 VM operations, 9 failure groups, 28 storage events | Stable source keys, exact VM counts, caller context and three storage operation classes | [26 scenarios and 17 context checks](ch02-azure/README.md) |
 | [02 · Entra ID](../../02-cloud-detection-engineering/README.md#4-detection-rules) | 2 permanent role notices and 3 application changes | 2 provisional grants matched to 2 notices in the reference model. 3 changes across 2 application objects. | [19 event cases and 16 pairing cases](ch02-identity/README.md) |
-| [03 · Active Directory](../../03-active-directory-detection/README.md#4-detection-rules) | 8 issuance records, 1 reset attempt, 3 failed directory checks | 4 requests, 1 attempt, 2 subject groups. All 12 audit records accounted for. | [34 scenarios](ch03/README.md) |
-| [04 · Correlation](../../04-cross-domain-correlation/README.md#4-detection-rules) | 22 identity intervals and 2 WAF/IIS traces | 134 of 174 VM operations strictly followed the first sign-in within the same interval. A separate five-minute rolling comparison found 48 more associations. Both trace groups remain visible. | [54 scenarios, 10 rolling controls and a late-arrival check](ch04/README.md) |
+| [03 · Active Directory](../../03-active-directory-detection/README.md#4-detection-rules) | 8 issuance records, 1 reset attempt, 3 failed directory checks | 4 requests, 1 attempt, 2 subject groups. All 12 audit records accounted for. | [56 scenarios](ch03/README.md) |
+| [04 · Correlation](../../04-cross-domain-correlation/README.md#4-detection-rules) | 22 identity intervals and 2 WAF/IIS traces | 134 of 174 VM operations strictly followed the first sign-in within the same interval. A separate five-minute rolling comparison found 48 more associations. Both trace groups remain visible. | [54 scenarios, 15 context checks, 10 rolling controls and a late-arrival check](ch04/README.md) |
 
 These figures come from Python models of the rules on Azure and Elastic exports of the same exercise. I counted each source separately. The interval starts at 18:46:01 UTC on 6 December 2026 and ends just before 00:05:04 UTC on 7 December. The models verify input hashes and retain aggregate measurements only.
 

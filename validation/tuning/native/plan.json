@@ -7,7 +7,7 @@
         "W3CIISLog": 2014,
         "MizanIIS_CL": 3,
         "AGWFirewallLogs": 6,
-        "SecurityEvent": 14,
+        "SecurityEvent": 19,
         "AADServicePrincipalSignInLogs": 3,
         "AzureActivity": 13,
         "AuditLogs": 8
@@ -32,7 +32,10 @@
             "sSiteName",
             "csUriStem",
             "TimeGenerated",
-            "Requests"
+            "Requests",
+            "EvidenceHost",
+            "EvidenceSite",
+            "EvidencePath"
           ]
         },
         "AD-001": {
@@ -40,6 +43,8 @@
           "checked_columns": [
             "KeyState",
             "AuditRows",
+            "ContextState",
+            "ReceiptState",
             "LastEvent",
             "TimeGenerated"
           ]
@@ -57,6 +62,9 @@
             "KeyState",
             "FailureRows",
             "NamePattern",
+            "KnownSessionRows",
+            "MatchedSourceRows",
+            "ReviewSources",
             "LastEvent",
             "TimeGenerated"
           ]
@@ -66,7 +74,8 @@
           "checked_columns": [
             "TenantKey",
             "CallerObjectKey",
-            "CorrelationKey"
+            "CorrelationKey",
+            "GuestKey"
           ]
         },
         "CLD-002": {
@@ -75,7 +84,9 @@
             "SubKey",
             "VMCount",
             "FailureRows",
-            "KnownCallerRows"
+            "KnownCallerRows",
+            "KeyedFailureRows",
+            "GuestKeys"
           ]
         },
         "CLD-003": {
@@ -107,6 +118,8 @@
             "RunRows",
             "RunsAfterSignIn",
             "FirstRunAfterSignIn",
+            "LinkableRows",
+            "OperationRefs",
             "LastRun",
             "TimeGenerated"
           ]
@@ -130,7 +143,7 @@
       "input_rows": {
         "iis.access": 2014,
         "azure.application_gateway": 6,
-        "system.security": 14,
+        "system.security": 19,
         "azure.signinlogs": 3,
         "azure.activitylogs": 13,
         "azure.auditlogs": 8
@@ -157,14 +170,19 @@
             "iis.access.site_name",
             "url.path",
             "Bucket5m",
-            "Requests"
+            "Requests",
+            "EvidenceHost",
+            "EvidenceSite",
+            "EvidencePath"
           ]
         },
         "AD-001": {
           "rows": 3,
           "checked_columns": [
             "KeyState",
-            "AuditRows"
+            "AuditRows",
+            "ContextState",
+            "ReceiptReviewFrom"
           ]
         },
         "AD-002": {
@@ -181,7 +199,8 @@
           "checked_columns": [
             "KeyState",
             "FailureRows",
-            "NamePattern"
+            "NamePattern",
+            "KnownSessionRows"
           ]
         },
         "CLD-001": {
@@ -189,7 +208,8 @@
           "checked_columns": [
             "TenantKey",
             "CallerObjectKey",
-            "CorrelationKey"
+            "CorrelationKey",
+            "GuestKey"
           ]
         },
         "CLD-002": {
@@ -198,7 +218,9 @@
             "SubKey",
             "VMCount",
             "FailureRows",
-            "KnownCallerRows"
+            "KnownCallerRows",
+            "KeyedFailureRows",
+            "GuestKeys"
           ]
         },
         "CLD-003": {
@@ -229,7 +251,9 @@
             "SignInRows",
             "RunRows",
             "RunsAfterSignIn",
-            "FirstRunAfterSignIn"
+            "FirstRunAfterSignIn",
+            "LinkableRows",
+            "OperationRefs"
           ]
         },
         "COR-002": {

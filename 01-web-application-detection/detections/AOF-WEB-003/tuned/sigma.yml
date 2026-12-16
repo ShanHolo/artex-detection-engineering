@@ -4,9 +4,14 @@ related:
     - id: 86bcbf69-88a5-43d2-8b10-a742738ba5d6
       type: derived
 status: experimental
-description: Preserve all matching events. After selection group by exact host, IIS site, exact path and UTC five-minute start. Keep rows with an incomplete host or site identity separate. Preserve the count and time span.
+description: >
+    Group by exact host, site, full path and five-minute UTC start. Preserve count,
+    first and last event times. Keep incomplete identities separate. After grouping,
+    lowercase the three keys for optional prior IIS writes and accepted upload hashes
+    using context.py. A matching path does not identify which version handled a POST.
 author: ShanHolo
 date: '2026-12-14'
+modified: '2026-12-16'
 references:
     - https://www.agenticir.si/research/artex-vs-mizan-chain
 tags:
@@ -16,6 +21,8 @@ logsource:
     category: webserver
     product: iis
 fields:
+    - date
+    - time
     - Computer
     - s-sitename
     - cs-uri-stem

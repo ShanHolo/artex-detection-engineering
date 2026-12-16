@@ -12,6 +12,7 @@ import re
 import sys
 
 sys.dont_write_bytecode = True
+import context
 ROOT = Path(__file__).resolve().parents[3]
 CH = ROOT / '03-active-directory-detection'
 spec = importlib.util.spec_from_file_location('base_ad', CH / 'replay.py')
@@ -59,7 +60,7 @@ def project(row, elastic):
     if rule == 3:
         key = (dc, norm(data.get('SubjectDomainName')), actor, sid)
     return dict(rule=rule, context=correlation, when=datetime.fromisoformat(ts),
-                computer=dc, record=str(audit or '').strip(), actor=actor, key=key,
+                session=norm(data.get('SubjectLogonId')), computer=dc, record=str(audit or '').strip(), actor=actor, key=key,
                 outcome=outcome if outcome in ('success', 'failure') else 'unknown',
                 source_index=r.get('_index') if elastic else None,
                 source_id=r.get('_id') if elastic else None)
@@ -110,34 +111,48 @@ def model(records):
 
 def scan(path, elastic):
     # The prefilter only accelerates these checksum-pinned exports.
-    tag = re.compile(rb'"code":"(4887|4724|4738|4662)"' if elastic else
-                     rb'"EventID":(4887|4724|4738|4662)[,}]')
+    tag = re.compile(rb'"code":"(4886|4887|4724|4738|4662|4624)"' if elastic else
+                     rb'"EventID":(4886|4887|4724|4738|4662|4624)[,}]')
+    evidence = []
     periods = {'before': [], 'exercise': [], 'after': []}
     with gzip.open(path) as raw:
         for line in raw:
             if not tag.search(line):
                 continue
-            e = project(json.loads(line), elastic)
+            row = json.loads(line)
+            code, data, _ = base.unpack(row, elastic)
+            if code in ('4886', '4624'):
+                obj = row.get('_source', row)
+                when = datetime.fromisoformat(obj['@timestamp' if elastic else 'TimeGenerated'])
+                if START <= when < END:
+                    host = obj['winlog'].get('computer_name') if elastic else obj.get('Computer')
+                    item = context.context_row(code, obj, data, norm(host), when, elastic)
+                    if item:
+                        evidence.append(item)
+                continue
+            e = project(row, elastic)
             if e is None:
                 continue
             period = 'before' if e['when'] < START else 'exercise' if e['when'] < END else 'after'
             periods[period].append(e)
-    return periods
+    return periods, evidence
 
 
 def dataset(root):
     stored = json.loads((CH / 'replay-results.json').read_text(encoding='utf-8'))
-    result = {'verified_sha256_files': 2}
+    result = {'verified_sha256_files': 5}
+    endpoints = context.endpoint_data(root, START, END)
     selected = []
     for elastic, path in enumerate(base.sources(root)):
         label = 'Elastic' if elastic else 'Azure'
-        periods = scan(path, bool(elastic))
+        periods, evidence = scan(path, bool(elastic))
         result[label] = {}
         for period, events in periods.items():
             report = model(events)
             counts = [v['base_rows'] for v in report.values()]
             check(counts == stored[label]['matches'][period], label + ' ' + period + ' base counts')
             result[label][period] = report
+        result[label]['exercise']['context'] = context.report(periods['exercise'], evidence, endpoints)
         selected.append(Counter((e['rule'],e['computer'],e['record'],e['key'])
                                 for e in periods['exercise'] if e['rule']))
     check(selected[0] == selected[1], 'event IDs and grouping values agree across exports')
@@ -152,7 +167,8 @@ def synthetic():
         attrs = dict(dc='dc.test', record=rid, actor='operator', sid='actor-A', domain='LAB',
                      target='adm.test', target_sid='target-A', requester='LAB\\svc_renew',
                      request='123', serial='test-A', outcome='failure', right=base.RIGHT,
-                     mask='0x100', server='DS', eid=eid, offset=dt)
+                     mask='0x100', server='DS', eid=eid, offset=dt, logon='0xabc',
+                     logon_type=3, ip='192.0.2.1')
         return {**attrs, **patch}
 
     def wire(x, el):
@@ -160,18 +176,19 @@ def synthetic():
         d = dict(Requester=x['requester'], RequestId=x['request'], TargetUserName=x['target'],
                  TargetSid=x['target_sid'], SubjectUserName=x['actor'], SubjectUserSid=x['sid'],
                  SubjectDomainName=x['domain'], ObjectServer=x['server'], Properties=x['right'],
-                 AccessMask=x['mask'])
+                 AccessMask=x['mask'], LogonType=x['logon_type'], TargetUserSid=x['sid'],
+                 TargetLogonId=x['logon'], SubjectLogonId=x['logon'])
         if el:
             d['SerialNumber'] = x['serial']
             if d['AccessMask'] and not isinstance(d['AccessMask'], list):
                 d['AccessMask'] = [d['AccessMask']]
             return {'_index': 'logs-system.security-test', '_id': 'doc-' + str(x['record']),
-                    '@timestamp': ts, 'winlog': {'computer_name': x['dc'], 'record_id': x['record'],
+                    '@timestamp': ts, 'source': {'ip': x['ip']}, 'winlog': {'computer_name': x['dc'], 'record_id': x['record'],
                      'event_data': d}, 'event': {'code': str(x['eid']), 'outcome': x['outcome']}}
         d['EventData'] = ('<EventData><Data Name="SerialNumber">' + x['serial']
                           + '</Data></EventData>') if x['serial'] else '<EventData/>'
         d['Keywords'] = {'failure': base.FAILURE, 'success': SUCCESS}.get(x['outcome'])
-        return dict(TimeGenerated=ts, Computer=x['dc'], EventRecordId=x['record'], EventID=x['eid'], **d)
+        return dict(TimeGenerated=ts, IpAddress=x['ip'], Computer=x['dc'], EventRecordId=x['record'], EventID=x['eid'], **d)
 
     cases = []
     def add(name, rule, rows, before, after, **other):
@@ -227,9 +244,49 @@ def synthetic():
             got = report[f'AOF-AD-{rule:03d}']
             check(all(got[k] == v for k,v in expected.items()), name + (' Elastic' if el else ' Azure'))
         counts[f'AOF-AD-{rule:03d}'] += 1
-    return dict(passed_cases=len(cases), evaluations=2*len(cases), by_rule=dict(counts),
+    extra = []
+    for rule, item, source in [(1, issue(1), 4886), (3, fail(1), 4624)]:
+        for label, attr, valid in [
+            ('unique match', {}, True), ('missing evidence', None, False),
+            ('duplicate evidence', {}, False), ('other computer', {'dc': 'other.test'}, False),
+            ('future', {'dt': 1}, False), ('boundary', {'dt': -300000}, True),
+            ('too early', {'dt': -300001}, False),
+            *([('other request', {'request': '999'}, False),
+               ('other requester', {'requester': 'LAB\\svc_other'}, False),
+               ('network outside window', {}, True)] if rule == 1 else [
+               ('other SID', {'sid': 'other'}, False), ('other session', {'logon': '0x1234'}, False),
+               ('zero session', {'logon': '0x0'}, False), ('local logon', {'logon_type': 2}, False),
+               ('no address', {'ip': '-'}, False)])]:
+            name = f'{source} {label}'
+            evidence = [] if attr is None else [row(source, 2, **attr)]
+            if label == 'duplicate evidence':
+                evidence.append(row(source, 3))
+            for el in (False, True):
+                selected = project(wire(item, el), el)
+                context_rows = []
+                for x in evidence:
+                    obj = wire(x, el)
+                    code, data, _ = base.unpack(obj, el)
+                    t = START + timedelta(milliseconds=x['offset'])
+                    ctx = context.context_row(code, obj, data, x['dc'], t, el)
+                    if ctx:
+                        context_rows.append(ctx)
+                at = START + timedelta(milliseconds=(attr or {}).get('dt', 0))
+                delta = 5001 if label == 'network outside window' else 5000
+                candidate = (at - timedelta(milliseconds=delta), 'workstation', 'client.exe')
+                src, contacts = context.enrich([selected], context_rows, ({}, {'dc.test': [candidate]}))
+                check(bool(src if rule == 3 else contacts) == valid, name)
+                if valid and rule == 1:
+                    check(bool(contacts[selected['key']]) == (delta <= 5000), name + ' connection')
+                if valid and rule == 3:
+                    check(src['dc.test', '1'] == '192.0.2.1', name + ' IP')
+                check(model([selected])[f'AOF-AD-{rule:03d}']['output_rows'] == 1, name + ' retention')
+            extra.append(name)
+            counts[f'AOF-AD-{rule:03d}'] += 1
+    total = len(cases) + len(extra)
+    return dict(passed_cases=total, evaluations=2*total, by_rule=dict(counts),
                 input_schemas=['Azure SecurityEvent','Elastic system.security'],
-                checks=[case[0] for case in cases])
+                checks=[case[0] for case in cases] + extra)
 
 
 if __name__ == '__main__':

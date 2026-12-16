@@ -50,9 +50,9 @@ def fixtures():
     # Same trace in another bucket, with IIS later than the first WAF event.
     web(122000, "GET", 200, "/backups/example.sql", trace=TRACE)
     for ms, host in [(0, "w1"), (1, "w1"), (10, ""), (11, ""), (300000, "w1")]:
-        web(ms, "POST", 200, "/uploads/example.ashx", host)
-    for ms, site in [(2, "second"), (3, "second"), (12, ""), (13, "")]:
-        web(ms, "POST", 200, "/uploads/example.ashx", site=site)
+        web(ms, "POST", 200, "/Uploads/Example.ashx", host)
+    for ms, site in [(2, "Second"), (3, "Second"), (12, ""), (13, "")]:
+        web(ms, "POST", 200, "/Uploads/Example.ashx", site=site)
     web(15, "POST", 403, "/uploads/ignore.aspx")
     for host, count in (("hit", 1000), ("below", 999)):
         for i in range(count):
@@ -64,11 +64,12 @@ def fixtures():
         put("AGWFirewallLogs", "azure.application_gateway", ms, dict(Action=action, TransactionId=trace),
             {"event.action": action, "mizan.trace_id": trace.replace("-", "").upper()})
 
-    def sec(event, seq, outcome="success", **fields):
+    def sec(event, seq, outcome="success", *, ms=None, **fields):
         data = dict(Requester=r"LAB\svc_cert", RequestId="21", TargetUserName="adm.user",
                     TargetDomainName="LAB", SubjectDomainName="LAB", SubjectUserName="HOST$",
                     SubjectUserSid="s1", TargetSid="t1", ObjectServer="DS", AccessMask="0x100",
-                    Properties=RIGHT, SerialNumber="ser12")
+                    Properties=RIGHT, SerialNumber="ser12", SubjectLogonId="0x12",
+                    TargetLogonId="", TargetUserSid="", IpAddress="", LogonType="")
         data.update(fields)
         kw = {"failure": "0x8010000000000000", "success": "0x8020000000000000"}.get(outcome, "")
         a = dict(Computer="DC1", EventID=event, EventRecordId=str(seq), Keywords=kw,
@@ -77,7 +78,7 @@ def fixtures():
         e = {"event.code": str(event), "event.outcome": outcome, "winlog.record_id": seq,
              "winlog.computer_name": "DC1",
              **{"winlog.event_data." + k: v for k, v in data.items()}}
-        put("SecurityEvent", "system.security", seq, a, e)
+        put("SecurityEvent", "system.security", seq if ms is None else ms, a, e)
 
     sec(4887, 1)
     sec(4887, 2)
@@ -93,6 +94,13 @@ def fixtures():
     sec(4662, 12, "failure", SubjectUserSid="")
     sec(4662, 13, "failure", SubjectUserSid="")
     sec(4662, 14, "success")
+
+    # Append earlier context to keep AD-002 bulk IDs stable and test event-time matching.
+    sec(4886, 15, ms=0)
+    sec(4886, 16, ms=0, RequestId="22")
+    for seq, sid, logon in [(17, "s1", "0x12"), (18, "s2", "0x12"), (19, "s1", "0x13")]:
+        sec(4624, seq, ms=0, TargetUserName="HOST$", TargetUserSid=sid, TargetLogonId=logon,
+            LogonType="3", IpAddress=f"192.0.2.{seq - 14}")
 
     for ms, actor in [(1000, ACTOR), (1100, ACTOR), (300000, OTHER)]:
         put("AADServicePrincipalSignInLogs", "azure.signinlogs", ms,

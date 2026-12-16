@@ -1,5 +1,28 @@
 {
+  "context_checks": 5,
   "dataset": {
+    "003_context": {
+      "W3CIISLog": {
+        "groups_by_prior_hash_count": {
+          "1": 22,
+          "2": 1,
+          "3": 1,
+          "5": 1
+        },
+        "groups_with_prior_write": 25,
+        "paths_with_prior_write": 4
+      },
+      "iis.access": {
+        "groups_by_prior_hash_count": {
+          "1": 22,
+          "2": 1,
+          "3": 1,
+          "5": 1
+        },
+        "groups_with_prior_write": 25,
+        "paths_with_prior_write": 4
+      }
+    },
     "W3CIISLog": {
       "after": {
         "001_http": {},
@@ -253,9 +276,10 @@
     "AOF-WEB-002/elastic.esql": "ae6e6a0c876b5fa59f52e8e3a712d6fa46f994ef6a450110949bf1973b2b7d28",
     "AOF-WEB-002/sentinel.kql": "e25058e0abfc6b6090fe82590402c4c6127716ebd4e527dda4c76034f38cd867",
     "AOF-WEB-002/sigma.yml": "4259b12fb93ad3f0e1a2bb7cad31a5c156d2ee0e4315900c9f22a8767704912b",
-    "AOF-WEB-003/elastic.esql": "f3797be46726a2a1f0d0d3a6122fd79d7d601b55219a14ec212cfc99da8ccb14",
-    "AOF-WEB-003/sentinel.kql": "0408b558484005f9ea43ce0f232193105fe58a95668a4e66075ee64b41b9f947",
-    "AOF-WEB-003/sigma.yml": "19066cab17f80b8459bf2135512c29d855b8a5e3a72c55165f7e4c90c941e8db"
+    "AOF-WEB-003/context.py": "78c88a3d90b715d620143bc6408042e5db71579c949686aefd38ad2ff309ae8b",
+    "AOF-WEB-003/elastic.esql": "b0d5c3ac847640fa18964ae21582161aea0c25ab12d09a61e0e6b336584510de",
+    "AOF-WEB-003/sentinel.kql": "08a501c01b7802a1445d047ff103dea8dd20f3d97c756880b740ffb15f1513de",
+    "AOF-WEB-003/sigma.yml": "cc71361aeb8d6f3e9a9aab016263c31a722c8d02aff3491634745ccc672a05e1"
   },
   "synthetic": {
     "authorized_controls": [

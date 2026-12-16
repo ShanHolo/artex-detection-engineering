@@ -231,7 +231,14 @@
       "AOF-CLD-003"
     ],
     "sha256_verified": 2,
-    "start_inclusive": "2026-12-06T18:46:01+00:00"
+    "start_inclusive": "2026-12-06T18:46:01+00:00",
+    "vm_context": {
+      "accepted_failures_with_process": 2,
+      "both_cloud_exports_agree": true,
+      "failure_outcomes_after_exercise": 1,
+      "outside_multi_vm_threshold": 2,
+      "unique_successes_with_process": 344
+    }
   },
   "scope": "Offline predicate simulation only",
   "synthetic": {
@@ -271,6 +278,25 @@
       "operation_suffix",
       "adjacent_write"
     ],
-    "scenarios_per_export": 26
+    "scenarios_per_export": 26,
+    "vm_context_checks": [
+      "reversed_delivery",
+      "single_accepted_failure",
+      "no_accept",
+      "missing_process",
+      "overlap",
+      "repeat_delivery",
+      "multiple_candidates",
+      "same_entity_reused",
+      "host_collision",
+      "caller_change",
+      "tenant_change",
+      "no_operation_id",
+      "invalid_key",
+      "conflicting_results",
+      "before_accept",
+      "after_close",
+      "after_exercise_close"
+    ]
   }
 }

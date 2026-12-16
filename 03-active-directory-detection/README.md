@@ -185,13 +185,15 @@ The counts below come from offline replay, including the documented post-process
 
 | Rule | Review output | Change | Tuned queries |
 |---|---:|---|---|
-| AOF-AD-001 | 4 requests | Group eight audit records and keep record IDs. Sentinel uses the last event time. | [KQL](detections/AOF-AD-001/tuned/sentinel.kql) · [ES\|QL](detections/AOF-AD-001/tuned/elastic.esql) · [Sigma](detections/AOF-AD-001/tuned/sigma.yml) |
+| AOF-AD-001 | 4 requests | Keep all eight record IDs. Use the request receipt to review nearby connections to the CA. | [KQL](detections/AOF-AD-001/tuned/sentinel.kql) · [ES\|QL](detections/AOF-AD-001/tuned/elastic.esql) · [Sigma](detections/AOF-AD-001/tuned/sigma.yml) |
 | AOF-AD-002 | 1 attempt | Keep each 4724 and its outcome. Elastic retains source identifiers for deduplication. | [KQL](detections/AOF-AD-002/tuned/sentinel.kql) · [ES\|QL](detections/AOF-AD-002/tuned/elastic.esql) · [Sigma](detections/AOF-AD-002/tuned/sigma.yml) |
-| AOF-AD-003 | 2 subjects | Group failed checks and preserve the `$` account. Sentinel uses the last event time. | [KQL](detections/AOF-AD-003/tuned/sentinel.kql) · [ES\|QL](detections/AOF-AD-003/tuned/elastic.esql) · [Sigma](detections/AOF-AD-003/tuned/sigma.yml) |
+| AOF-AD-003 | 2 subjects | Keep each failure and session ID together. Review the network logon source, including for the `$` account. | [KQL](detections/AOF-AD-003/tuned/sentinel.kql) · [ES\|QL](detections/AOF-AD-003/tuned/elastic.esql) · [Sigma](detections/AOF-AD-003/tuned/sigma.yml) |
 
 [Active Directory tests and limits](../validation/tuning/ch03/README.md) · [Validation overview](../validation/tuning/README.md)
 
-The 4738 context check runs separately. The queries keep each reset attempt even without a match.
+**Where did the activity come from?** I linked all three failed checks to type 3 network logons from the address of `web01`. For certificate request 9, Defender linked a process on `web01` to a connection to CA01 about 167 ms before receipt. No request ID links that process to the certificate.
+
+Sentinel looks up receipts and network logons. For ES|QL and Sigma I run the [optional context checks](../validation/tuning/ch03/README.md#optional-evidence) separately. Endpoint connections and the 4738 check use offline processing for all three formats. Missing evidence leaves the original signals visible.
 
 ### Original queries · Lab reference
 

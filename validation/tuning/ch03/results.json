@@ -1,11 +1,11 @@
 {
   "synthetic": {
-    "passed_cases": 34,
-    "evaluations": 68,
+    "passed_cases": 56,
+    "evaluations": 112,
     "by_rule": {
-      "AOF-AD-001": 13,
+      "AOF-AD-001": 23,
       "AOF-AD-002": 10,
-      "AOF-AD-003": 11
+      "AOF-AD-003": 23
     },
     "input_schemas": [
       "Azure SecurityEvent",
@@ -45,11 +45,33 @@
       "nonmatching outcome",
       "nonmatching mask",
       "nonmatching server",
-      "nonmatching right"
+      "nonmatching right",
+      "4886 unique match",
+      "4886 missing evidence",
+      "4886 duplicate evidence",
+      "4886 other computer",
+      "4886 future",
+      "4886 boundary",
+      "4886 too early",
+      "4886 other request",
+      "4886 other requester",
+      "4886 network outside window",
+      "4624 unique match",
+      "4624 missing evidence",
+      "4624 duplicate evidence",
+      "4624 other computer",
+      "4624 future",
+      "4624 boundary",
+      "4624 too early",
+      "4624 other SID",
+      "4624 other session",
+      "4624 zero session",
+      "4624 local logon",
+      "4624 no address"
     ]
   },
   "dataset": {
-    "verified_sha256_files": 2,
+    "verified_sha256_files": 5,
     "Azure": {
       "before": {
         "AOF-AD-001": {
@@ -100,6 +122,16 @@
             "other": 1
           },
           "dollar_suffix_rows": 1
+        },
+        "context": {
+          "unique_receipts": 4,
+          "requests_by_candidate_count": {
+            "0": 3,
+            "1": 1
+          },
+          "failures_with_source": 3,
+          "distinct_source_ips": 1,
+          "failures_with_unique_device": 3
         }
       },
       "after": {
@@ -180,6 +212,16 @@
             "other": 1
           },
           "dollar_suffix_rows": 1
+        },
+        "context": {
+          "unique_receipts": 4,
+          "requests_by_candidate_count": {
+            "0": 3,
+            "1": 1
+          },
+          "failures_with_source": 3,
+          "distinct_source_ips": 1,
+          "failures_with_unique_device": 3
         }
       },
       "after": {
