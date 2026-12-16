@@ -44,7 +44,7 @@ Both sources describe the same 17 selected records. I compared the fully qualifi
 | Directory fields | `ObjectServer`, `AccessMask`, `Properties` | Same names under `winlog.event_data` |
 | Audit failure for 003 | `Keywords` equals `0x8010000000000000` | `event.outcome` equals `failure` |
 
-The Sigma rules assume Windows Security field names and a hexadecimal `Keywords` string. An Elastic conversion needs a value translation for 003 in addition to field renaming. The exported mask is a singleton array in Elastic. The native query requires exactly one value. Normalize fields to comparable keyword strings before deployment and check that long `Properties` values are indexed. The two naming conventions are lab-specific.
+The Sigma rules assume Windows Security field names and a hexadecimal `Keywords` string. An Elastic conversion needs a value translation for 003 in addition to field renaming. The exported mask is a singleton array in Elastic. The native query requires exactly one value. Reject ambiguous arrays before evaluating the Sigma selector. Matching any element would admit a multi-value mask containing the required value. Normalize fields to comparable keyword strings before deployment and check that long `Properties` values are indexed. The two naming conventions are lab-specific.
 
 Set the event-time range externally. The ES|QL queries cap output at 10,000 rows. The Python replay scans every candidate and models the predicates without running either SIEM. Query tests and Sigma conversions require separate checks.
 

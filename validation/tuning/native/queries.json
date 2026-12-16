@@ -23,6 +23,6 @@
   "03-active-directory-detection/detections/AOF-AD-003/tuned/sentinel.kql": "c371ad11117106503480e8c8316d29a4a6381738702490367f0da7afb3ad6125",
   "08-cross-domain-correlation/detections/AOF-COR-001/tuned/elastic.esql": "bbd351f54ad014ee89c2b79632acef82e0d1171f5f86733427afef9e47cee51e",
   "08-cross-domain-correlation/detections/AOF-COR-001/tuned/sentinel.kql": "acb27fce2465863c9316157bc41f522cfc3e4b4f0d1b193215953ed7a73049c3",
-  "08-cross-domain-correlation/detections/AOF-COR-002/tuned/elastic.esql": "52f221fac9169d1ad5645ac27165bf7234a6a6dc622cd0b489783eddfb1a8df1",
+  "08-cross-domain-correlation/detections/AOF-COR-002/tuned/elastic.esql": "32f8fb7e7e6f3b3268c27b221c0cf6066d6dacea793246170403426fe031e643",
   "08-cross-domain-correlation/detections/AOF-COR-002/tuned/sentinel.kql": "a7eadd30d076bd3c8b70f0134dc3690c5ae3d127adb677e8b04be820e4e4b080"
 }

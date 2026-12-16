@@ -1,6 +1,6 @@
 # Chapter 03 · Offline validation
 
-[Native engine results](../engine/native/README.md) · [Sigma conversion limits](../engine/README.md)
+[Original queries](../engine/native/README.md) · [Tuned queries](../2026-12-16/README.md) · [Sigma conversion limits](../engine/README.md)
 
 [Chapter](../../03-active-directory-detection/README.md) · [Evidence and mappings](../../03-active-directory-detection/VALIDATION.md) · [Recorded results](tests-results.json)
 

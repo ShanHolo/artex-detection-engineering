@@ -53,7 +53,11 @@ The chapters contain 18 detections. Review 01 adds five experimental correlation
 
 ## Validation
 
-All 26 original queries in chapters 01–03 and 08 passed lab tests on synthetic data. The 13 tuned versions, five endpoint detections and five review correlations passed offline checks. Native engine tests for these versions and live alert delivery remain pending.
+**16 December 2026 · [Detection Engineering Update — Rule Validation & Improvements](validation/2026-12-16/README.md)**
+
+I tested the current 23 KQL and 23 ES|QL queries with synthetic events. One Elastic correlation linked a WAF detection to an HTTP 206 response for a ZIP file. I changed [COR-002](08-cross-domain-correlation/detections/AOF-COR-002/tuned/elastic.esql) to classify each event before grouping. On 23 additional cases, the revised query kept all seven expected groups and removed eight extras.
+
+All **46 native queries** now have passing lab results. The [Sigma tests](validation/2026-12-16/README.md#sigma-portability) explain which mappings and checks are needed. A representative benign baseline and live alert delivery still need testing.
 
 [Check the results for each rule](validation/README.md) · [Compare original and tuned detections](validation/tuning/README.md)
 

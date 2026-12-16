@@ -225,7 +225,7 @@ The figure uses `TimeGenerated`. I parsed `TargetResources`, matched `AADTenantI
 
 ### Tuned rules · Experimental
 
-The counts below come from offline replay, including the documented post-processing. The tuned queries passed static checks. Native engine results in section 5 apply to the original queries only.
+The counts below come from the offline replay and its post-processing. All 10 tuned queries returned the expected results in the [synthetic lab tests](../validation/2026-12-16/README.md). Section 5 reports the original query tests.
 
 | Rule | Review output | Change | Tuned queries |
 |---|---:|---|---|
@@ -241,7 +241,7 @@ For CLD-001 I tested a [23-minute search every five minutes](detections/AOF-CLD-
 
 **What happened inside the VM?** The [optional process check](../validation/tuning/ch02-azure/README.md#optional-vm-context) matched a Run Command shell to each of the 344 successful operations. Two accepted requests on [web01 and dc01](../validation/ch04/guest.md) also had a shell start before Azure reported failure. Each failure minute contained only one VM. I kept these two review items separate from the nine groups. The check uses Sysmon and full operation histories, including one result after the exercise. A process start alone cannot establish script completion.
 
-For CLD-004 the Elastic query returns candidates. Verify the structured role target before triage. The reference model reconciles unique pairs in a second step.
+For CLD-004, ES|QL returned three synthetic candidates. The strict Sigma selector retained only the notice on the flat records. After I linked the structured targets by tenant, audit ID and correlation ID, the model matched KQL’s two results, one notice and one provisional grant. Verify the role template on the user target before pairing grants and notices.
 
 ### Original queries · Lab reference
 

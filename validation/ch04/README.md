@@ -24,11 +24,13 @@ Each source has its own counts. **Before / during / after** refer to the exercis
 | [KQL](engine/kql-results.json) | 5/5 | Static output types verified on two table schemas, including datetime `TimeGenerated`. |
 | [ES\|QL](engine/esql-results.json) | 5/5 | Elasticsearch 9.6.0 grammar and document identifiers. A live cluster must verify field types. |
 | [Sigma](engine/sigma-results.json) | 5/5 | Schema and parsing. Both stock converters emitted output for 4 of 5 rules. |
-| [Native lab plan](native/README.md) | 10 queries prepared | The offline checks rejected missing, duplicate and altered outputs. Kusto emulator and Elasticsearch execution are pending. |
+| [Native lab](native/README.md) | 10/10 passed | The Kusto emulator and Elasticsearch 9.6.0 returned all expected rows and projected fields. |
 
 The [offline models](tests.py) cover the scalar predicates and normalized Sigma selections in these files. They assume the correct input stream and do not implement a full query engine. The replay uses separate Python implementations. No live alert was delivered or timed.
 
 ## Sigma adaptations
+
+On the [synthetic inputs](../2026-12-16/README.md), renaming fields alone recovered 3 of 16 expected XDR matches and 5 of 15 Elastic matches. With source-specific path and identity mapping, the local Sigma model recovered all 16 and 15 with no extras.
 
 Map full Windows paths before applying suffix tests. Route Sysmon 11 to file creation and Sysmon 1 to process creation. Preserve uploader and child process identities. Check case handling in the destination. For END-005 both tested converters rejected `|cased`. Use the hand-written KQL or ES|QL query until a pipeline preserves exact case, successful execution and the effective account. [Engine checks and reproduction](engine/README.md)
 

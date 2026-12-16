@@ -1,0 +1,949 @@
+{
+  "index_to_fixture_stream": {
+    "artex-fixture-bb987403fdfb44329a292d21636078d2": "iis.access",
+    "artex-fixture-1eb9b23a5ca74778b1efc23b2392d61e": "system.security",
+    "artex-fixture-01e58cc561104ac4b47397294486375e": "windows.sysmon_operational",
+    "artex-fixture-0aeeecf58eb042a8a47d290b4a5a6fa4": "auditd.log"
+  },
+  "results": {
+    "WEB-001": [
+      {
+        "_index": "artex-fixture-bb987403fdfb44329a292d21636078d2",
+        "_id": "0",
+        "@timestamp": "2026-01-15T12:00:01.000Z",
+        "host.name": "w1",
+        "iis.access.site_name": "example",
+        "source.ip": "192.0.2.1",
+        "http.request.method": "GET",
+        "url.path": "/backups/example.sql",
+        "http.response.status_code": 200,
+        "ResponseKind": "OK",
+        "http.response.body.bytes": 300
+      },
+      {
+        "_index": "artex-fixture-bb987403fdfb44329a292d21636078d2",
+        "_id": "1",
+        "@timestamp": "2026-01-15T12:00:02.000Z",
+        "host.name": "w1",
+        "iis.access.site_name": "example",
+        "source.ip": "192.0.2.1",
+        "http.request.method": "GET",
+        "url.path": "/BACKUPS/snapshot.SQL.ZIP",
+        "http.response.status_code": 206,
+        "ResponseKind": "Partial Content",
+        "http.response.body.bytes": 300
+      },
+      {
+        "_index": "artex-fixture-bb987403fdfb44329a292d21636078d2",
+        "_id": "4",
+        "@timestamp": "2026-01-15T12:02:02.000Z",
+        "host.name": "w1",
+        "iis.access.site_name": "example",
+        "source.ip": "192.0.2.1",
+        "http.request.method": "GET",
+        "url.path": "/backups/example.sql",
+        "http.response.status_code": 200,
+        "ResponseKind": "OK",
+        "http.response.body.bytes": 300
+      }
+    ],
+    "WEB-002": [
+      {
+        "MinuteUTC": "2026-01-15T12:01:00.000Z",
+        "host.name": "hit",
+        "Requests": 1000,
+        "FirstEvent": "2026-01-15T12:01:00.000Z",
+        "LastEvent": "2026-01-15T12:01:00.999Z",
+        "PathExamples": [
+          "/p/0",
+          "/p/1",
+          "/p/2",
+          "/p/3",
+          "/p/4",
+          "/p/5",
+          "/p/6",
+          "/p/7"
+        ],
+        "SourceExamples": [
+          "192.0.2.1",
+          "192.0.2.2",
+          "192.0.2.3",
+          "192.0.2.4",
+          "192.0.2.5",
+          "192.0.2.6",
+          "192.0.2.7",
+          "192.0.2.8"
+        ]
+      }
+    ],
+    "WEB-003": [
+      {
+        "host.name": "w1",
+        "iis.access.site_name": "example",
+        "url.path": "/Uploads/Example.ashx",
+        "Bucket5m": "2026-01-15T12:00:00.000Z",
+        "MissingIdentityRow": "",
+        "Requests": 2,
+        "FirstEvent": "2026-01-15T12:00:00.000Z",
+        "LastEvent": "2026-01-15T12:00:00.001Z",
+        "EvidenceHost": "w1",
+        "EvidenceSite": "example",
+        "EvidencePath": "/uploads/example.ashx"
+      },
+      {
+        "host.name": "",
+        "iis.access.site_name": "example",
+        "url.path": "/Uploads/Example.ashx",
+        "Bucket5m": "2026-01-15T12:00:00.000Z",
+        "MissingIdentityRow": "artex-fixture-bb987403fdfb44329a292d21636078d2/7",
+        "Requests": 1,
+        "FirstEvent": "2026-01-15T12:00:00.010Z",
+        "LastEvent": "2026-01-15T12:00:00.010Z",
+        "EvidenceHost": "",
+        "EvidenceSite": "",
+        "EvidencePath": "/uploads/example.ashx"
+      },
+      {
+        "host.name": "",
+        "iis.access.site_name": "example",
+        "url.path": "/Uploads/Example.ashx",
+        "Bucket5m": "2026-01-15T12:00:00.000Z",
+        "MissingIdentityRow": "artex-fixture-bb987403fdfb44329a292d21636078d2/8",
+        "Requests": 1,
+        "FirstEvent": "2026-01-15T12:00:00.011Z",
+        "LastEvent": "2026-01-15T12:00:00.011Z",
+        "EvidenceHost": "",
+        "EvidenceSite": "",
+        "EvidencePath": "/uploads/example.ashx"
+      },
+      {
+        "host.name": "w1",
+        "iis.access.site_name": "example",
+        "url.path": "/Uploads/Example.ashx",
+        "Bucket5m": "2026-01-15T12:05:00.000Z",
+        "MissingIdentityRow": "",
+        "Requests": 1,
+        "FirstEvent": "2026-01-15T12:05:00.000Z",
+        "LastEvent": "2026-01-15T12:05:00.000Z",
+        "EvidenceHost": "w1",
+        "EvidenceSite": "example",
+        "EvidencePath": "/uploads/example.ashx"
+      },
+      {
+        "host.name": "w1",
+        "iis.access.site_name": "Second",
+        "url.path": "/Uploads/Example.ashx",
+        "Bucket5m": "2026-01-15T12:00:00.000Z",
+        "MissingIdentityRow": "",
+        "Requests": 2,
+        "FirstEvent": "2026-01-15T12:00:00.002Z",
+        "LastEvent": "2026-01-15T12:00:00.003Z",
+        "EvidenceHost": "w1",
+        "EvidenceSite": "second",
+        "EvidencePath": "/uploads/example.ashx"
+      },
+      {
+        "host.name": "w1",
+        "iis.access.site_name": "",
+        "url.path": "/Uploads/Example.ashx",
+        "Bucket5m": "2026-01-15T12:00:00.000Z",
+        "MissingIdentityRow": "artex-fixture-bb987403fdfb44329a292d21636078d2/12",
+        "Requests": 1,
+        "FirstEvent": "2026-01-15T12:00:00.012Z",
+        "LastEvent": "2026-01-15T12:00:00.012Z",
+        "EvidenceHost": "",
+        "EvidenceSite": "",
+        "EvidencePath": "/uploads/example.ashx"
+      },
+      {
+        "host.name": "w1",
+        "iis.access.site_name": "",
+        "url.path": "/Uploads/Example.ashx",
+        "Bucket5m": "2026-01-15T12:00:00.000Z",
+        "MissingIdentityRow": "artex-fixture-bb987403fdfb44329a292d21636078d2/13",
+        "Requests": 1,
+        "FirstEvent": "2026-01-15T12:00:00.013Z",
+        "LastEvent": "2026-01-15T12:00:00.013Z",
+        "EvidenceHost": "",
+        "EvidenceSite": "",
+        "EvidencePath": "/uploads/example.ashx"
+      }
+    ],
+    "CLD-001": [
+      {
+        "_index": "artex-fixture-b944e50aa2b64effa87be11c5790be0b",
+        "_id": "0",
+        "@timestamp": "2026-01-15T12:00:00.999Z",
+        "event.ingested": "2026-01-15T12:01:00.999Z",
+        "event.action": "Microsoft.Compute/virtualMachines/runCommand/action",
+        "event.outcome": "success",
+        "azure.correlation_id": "row999",
+        "azure.subscription_id": "synth-sub",
+        "azure.resource.id": "/synthetic/vm1",
+        "EventUTC": "2026-01-15T12:00:00.999Z",
+        "ReviewKey": "artex-fixture-b944e50aa2b64effa87be11c5790be0b/0",
+        "TenantKey": "aa000000-0000-4000-8000-000000000001",
+        "CallerObjectKey": "bb000000-0000-4000-8000-000000000002",
+        "SubKey": "synth-sub",
+        "ResourceKey": "/synthetic/vm1",
+        "OperationKey": "microsoft.compute/virtualmachines/runcommand/action",
+        "CorrelationKey": "row999",
+        "GuestKey": "/synthetic/vm1|row999"
+      },
+      {
+        "_index": "artex-fixture-b944e50aa2b64effa87be11c5790be0b",
+        "_id": "1",
+        "@timestamp": "2026-01-15T12:00:01.000Z",
+        "event.ingested": "2026-01-15T12:01:01.000Z",
+        "event.action": "Microsoft.Compute/virtualMachines/runCommand/action",
+        "event.outcome": "success",
+        "azure.correlation_id": "row1000",
+        "azure.subscription_id": "synth-sub",
+        "azure.resource.id": "/synthetic/vm1",
+        "EventUTC": "2026-01-15T12:00:01.000Z",
+        "ReviewKey": "artex-fixture-b944e50aa2b64effa87be11c5790be0b/1",
+        "TenantKey": "aa000000-0000-4000-8000-000000000001",
+        "CallerObjectKey": "bb000000-0000-4000-8000-000000000002",
+        "SubKey": "synth-sub",
+        "ResourceKey": "/synthetic/vm1",
+        "OperationKey": "microsoft.compute/virtualmachines/runcommand/action",
+        "CorrelationKey": "row1000",
+        "GuestKey": "/synthetic/vm1|row1000"
+      },
+      {
+        "_index": "artex-fixture-b944e50aa2b64effa87be11c5790be0b",
+        "_id": "2",
+        "@timestamp": "2026-01-15T12:00:01.001Z",
+        "event.ingested": "2026-01-15T12:01:01.001Z",
+        "event.action": "Microsoft.Compute/virtualMachines/runCommand/action",
+        "event.outcome": "success",
+        "azure.correlation_id": "row1001",
+        "azure.subscription_id": "synth-sub",
+        "azure.resource.id": "/synthetic/vm1",
+        "EventUTC": "2026-01-15T12:00:01.001Z",
+        "ReviewKey": "artex-fixture-b944e50aa2b64effa87be11c5790be0b/2",
+        "TenantKey": "aa000000-0000-4000-8000-000000000001",
+        "CallerObjectKey": "bb000000-0000-4000-8000-000000000002",
+        "SubKey": "synth-sub",
+        "ResourceKey": "/synthetic/vm1",
+        "OperationKey": "microsoft.compute/virtualmachines/runcommand/action",
+        "CorrelationKey": "row1001",
+        "GuestKey": "/synthetic/vm1|row1001"
+      },
+      {
+        "_index": "artex-fixture-b944e50aa2b64effa87be11c5790be0b",
+        "_id": "3",
+        "@timestamp": "2026-01-15T12:00:02.300Z",
+        "event.ingested": "2026-01-15T12:01:02.300Z",
+        "event.action": "Microsoft.Compute/virtualMachines/runCommand/action",
+        "event.outcome": "success",
+        "azure.correlation_id": "row2300",
+        "azure.subscription_id": "synth-sub",
+        "azure.resource.id": "/synthetic/vm1",
+        "EventUTC": "2026-01-15T12:00:02.300Z",
+        "ReviewKey": "artex-fixture-b944e50aa2b64effa87be11c5790be0b/3",
+        "TenantKey": "aa000000-0000-4000-8000-000000000001",
+        "CallerObjectKey": "bb000000-0000-4000-8000-000000000002",
+        "SubKey": "synth-sub",
+        "ResourceKey": "/synthetic/vm1",
+        "OperationKey": "microsoft.compute/virtualmachines/runcommand/action",
+        "CorrelationKey": "row2300",
+        "GuestKey": "/synthetic/vm1|row2300"
+      },
+      {
+        "_index": "artex-fixture-b944e50aa2b64effa87be11c5790be0b",
+        "_id": "4",
+        "@timestamp": "2026-01-15T12:05:00.000Z",
+        "event.ingested": "2026-01-15T12:06:00.000Z",
+        "event.action": "Microsoft.Compute/virtualMachines/runCommand/action",
+        "event.outcome": "success",
+        "azure.correlation_id": "row300000",
+        "azure.subscription_id": "synth-sub",
+        "azure.resource.id": "/synthetic/vm1",
+        "EventUTC": "2026-01-15T12:05:00.000Z",
+        "ReviewKey": "artex-fixture-b944e50aa2b64effa87be11c5790be0b/4",
+        "TenantKey": "aa000000-0000-4000-8000-000000000001",
+        "CallerObjectKey": "dd000000-0000-4000-8000-000000000004",
+        "SubKey": "synth-sub",
+        "ResourceKey": "/synthetic/vm1",
+        "OperationKey": "microsoft.compute/virtualmachines/runcommand/action",
+        "CorrelationKey": "row300000",
+        "GuestKey": "/synthetic/vm1|row300000"
+      }
+    ],
+    "CLD-002": [
+      {
+        "KeyedFailureRows": 3,
+        "GuestKeys": [
+          "/synthetic/vm1|row10",
+          "/synthetic/vm1|row11",
+          "/synthetic/vm2|row12"
+        ],
+        "VMCount": 2,
+        "FailureRows": 3,
+        "KnownCallerRows": 3,
+        "CallerExamples": "aa000000-0000-4000-8000-000000000001/bb000000-0000-4000-8000-000000000002",
+        "SubKey": "synth-sub",
+        "MinuteUTC": "2026-01-15T12:00:00.000Z"
+      }
+    ],
+    "CLD-003": [
+      {
+        "_index": "artex-fixture-b944e50aa2b64effa87be11c5790be0b",
+        "_id": "9",
+        "@timestamp": "2026-01-15T12:00:02.500Z",
+        "event.ingested": "2026-01-15T12:01:02.500Z",
+        "event.action": "Microsoft.Storage/storageAccounts/listAccountSas/action",
+        "event.outcome": "success",
+        "azure.correlation_id": "row2500",
+        "azure.subscription_id": "synth-sub",
+        "azure.resource.id": "/synthetic/vm1",
+        "EventUTC": "2026-01-15T12:00:02.500Z",
+        "ReviewKey": "artex-fixture-b944e50aa2b64effa87be11c5790be0b/9",
+        "TenantKey": "aa000000-0000-4000-8000-000000000001",
+        "CallerObjectKey": "bb000000-0000-4000-8000-000000000002",
+        "SubKey": "synth-sub",
+        "ResourceKey": "/synthetic/vm1",
+        "OperationKey": "microsoft.storage/storageaccounts/listaccountsas/action",
+        "CorrelationKey": "row2500",
+        "StorageOperation": "listAccountSas"
+      },
+      {
+        "_index": "artex-fixture-b944e50aa2b64effa87be11c5790be0b",
+        "_id": "10",
+        "@timestamp": "2026-01-15T12:00:02.501Z",
+        "event.ingested": "2026-01-15T12:01:02.501Z",
+        "event.action": "Microsoft.Storage/storageAccounts/listServiceSas/action",
+        "event.outcome": "success",
+        "azure.correlation_id": "row2501",
+        "azure.subscription_id": "synth-sub",
+        "azure.resource.id": "/synthetic/vm1",
+        "EventUTC": "2026-01-15T12:00:02.501Z",
+        "ReviewKey": "artex-fixture-b944e50aa2b64effa87be11c5790be0b/10",
+        "TenantKey": "aa000000-0000-4000-8000-000000000001",
+        "CallerObjectKey": "bb000000-0000-4000-8000-000000000002",
+        "SubKey": "synth-sub",
+        "ResourceKey": "/synthetic/vm1",
+        "OperationKey": "microsoft.storage/storageaccounts/listservicesas/action",
+        "CorrelationKey": "row2501",
+        "StorageOperation": "listServiceSas"
+      },
+      {
+        "_index": "artex-fixture-b944e50aa2b64effa87be11c5790be0b",
+        "_id": "11",
+        "@timestamp": "2026-01-15T12:00:02.502Z",
+        "event.ingested": "2026-01-15T12:01:02.502Z",
+        "event.action": "Microsoft.Storage/storageAccounts/listKeys/action",
+        "event.outcome": "success",
+        "azure.correlation_id": "row2502",
+        "azure.subscription_id": "synth-sub",
+        "azure.resource.id": "/synthetic/vm1",
+        "EventUTC": "2026-01-15T12:00:02.502Z",
+        "ReviewKey": "artex-fixture-b944e50aa2b64effa87be11c5790be0b/11",
+        "TenantKey": "aa000000-0000-4000-8000-000000000001",
+        "CallerObjectKey": "bb000000-0000-4000-8000-000000000002",
+        "SubKey": "synth-sub",
+        "ResourceKey": "/synthetic/vm1",
+        "OperationKey": "microsoft.storage/storageaccounts/listkeys/action",
+        "CorrelationKey": "row2502",
+        "StorageOperation": "listKeys"
+      }
+    ],
+    "CLD-004": [
+      {
+        "_id": "0",
+        "@timestamp": "2026-01-15T12:00:00.001Z",
+        "azure.auditlogs.Id": "audit1",
+        "azure.auditlogs.AADTenantId": "aa000000-0000-4000-8000-000000000001",
+        "azure.auditlogs.CorrelationId": "audit1",
+        "event.action": "Add member to role",
+        "event.outcome": "success",
+        "Stage": "needs_template_check"
+      },
+      {
+        "_id": "1",
+        "@timestamp": "2026-01-15T12:00:00.002Z",
+        "azure.auditlogs.Id": "audit2",
+        "azure.auditlogs.AADTenantId": "aa000000-0000-4000-8000-000000000001",
+        "azure.auditlogs.CorrelationId": "audit2",
+        "event.action": "Add member to role outside of PIM (permanent)",
+        "event.outcome": "success",
+        "Stage": "notice"
+      },
+      {
+        "_id": "2",
+        "@timestamp": "2026-01-15T12:00:00.003Z",
+        "azure.auditlogs.Id": "audit3",
+        "azure.auditlogs.AADTenantId": "aa000000-0000-4000-8000-000000000001",
+        "azure.auditlogs.CorrelationId": "audit3",
+        "event.action": "Add member to role",
+        "event.outcome": "success",
+        "Stage": "needs_template_check"
+      }
+    ],
+    "CLD-005": [
+      {
+        "_id": "4",
+        "@timestamp": "2026-01-15T12:00:00.005Z",
+        "azure.auditlogs.Id": "audit5",
+        "azure.auditlogs.AADTenantId": "aa000000-0000-4000-8000-000000000001",
+        "azure.auditlogs.CorrelationId": "audit5",
+        "Action": "create application – certificates and secrets management",
+        "event.outcome": "success",
+        "ApplicationObjectId": "bb000000-0000-4000-8000-000000000002"
+      },
+      {
+        "_id": "5",
+        "@timestamp": "2026-01-15T12:00:00.006Z",
+        "azure.auditlogs.Id": "audit6",
+        "azure.auditlogs.AADTenantId": "aa000000-0000-4000-8000-000000000001",
+        "azure.auditlogs.CorrelationId": "audit6",
+        "Action": "update application – certificates and secrets management",
+        "event.outcome": "success",
+        "ApplicationObjectId": ""
+      }
+    ],
+    "AD-001": [
+      {
+        "authority": "dc1",
+        "request_key": "21",
+        "principal": "lab\\svc_cert",
+        "first_event": "2026-01-15T12:00:00.001Z",
+        "last_event": "2026-01-15T12:00:00.002Z",
+        "audit_rows": 2,
+        "event_record_ids": [
+          "1",
+          "2"
+        ],
+        "key_state": "complete",
+        "context_state": "check_4886",
+        "receipt_review_from": "2026-01-15T11:55:00.001Z"
+      },
+      {
+        "authority": "dc1",
+        "request_key": "21",
+        "principal": "lab\\svc_cert",
+        "first_event": "2026-01-15T12:00:00.003Z",
+        "last_event": "2026-01-15T12:00:00.003Z",
+        "audit_rows": 1,
+        "event_record_ids": "3",
+        "key_state": "incomplete",
+        "context_state": "insufficient_keys",
+        "receipt_review_from": "2026-01-15T11:55:00.003Z"
+      },
+      {
+        "authority": "dc1",
+        "request_key": "21",
+        "principal": "lab\\svc_cert",
+        "first_event": "2026-01-15T12:00:00.004Z",
+        "last_event": "2026-01-15T12:00:00.004Z",
+        "audit_rows": 1,
+        "event_record_ids": "4",
+        "key_state": "incomplete",
+        "context_state": "insufficient_keys",
+        "receipt_review_from": "2026-01-15T11:55:00.004Z"
+      }
+    ],
+    "AD-002": [
+      {
+        "_index": "artex-fixture-1eb9b23a5ca74778b1efc23b2392d61e",
+        "_id": "5",
+        "@timestamp": "2026-01-15T12:00:00.006Z",
+        "winlog.computer_name": "DC1",
+        "event.code": "4724",
+        "winlog.record_id": 6,
+        "winlog.event_data.SubjectDomainName": "LAB",
+        "winlog.event_data.SubjectUserName": "HOST$",
+        "winlog.event_data.SubjectUserSid": "s1",
+        "winlog.event_data.TargetDomainName": "LAB",
+        "winlog.event_data.TargetUserName": "adm.user",
+        "winlog.event_data.TargetSid": "t1",
+        "audit_result": "success",
+        "context_state": "check_4738"
+      },
+      {
+        "_index": "artex-fixture-1eb9b23a5ca74778b1efc23b2392d61e",
+        "_id": "6",
+        "@timestamp": "2026-01-15T12:00:00.007Z",
+        "winlog.computer_name": "DC1",
+        "event.code": "4724",
+        "winlog.record_id": 7,
+        "winlog.event_data.SubjectDomainName": "LAB",
+        "winlog.event_data.SubjectUserName": "HOST$",
+        "winlog.event_data.SubjectUserSid": "s1",
+        "winlog.event_data.TargetDomainName": "LAB",
+        "winlog.event_data.TargetUserName": "adm.user",
+        "winlog.event_data.TargetSid": "",
+        "audit_result": "failure",
+        "context_state": "insufficient_keys"
+      },
+      {
+        "_index": "artex-fixture-1eb9b23a5ca74778b1efc23b2392d61e",
+        "_id": "7",
+        "@timestamp": "2026-01-15T12:00:00.008Z",
+        "winlog.computer_name": "DC1",
+        "event.code": "4724",
+        "winlog.record_id": 8,
+        "winlog.event_data.SubjectDomainName": "LAB",
+        "winlog.event_data.SubjectUserName": "HOST$",
+        "winlog.event_data.SubjectUserSid": "s1",
+        "winlog.event_data.TargetDomainName": "LAB",
+        "winlog.event_data.TargetUserName": "adm.user",
+        "winlog.event_data.TargetSid": "t1",
+        "audit_result": "unknown",
+        "context_state": "check_4738"
+      }
+    ],
+    "AD-003": [
+      {
+        "dc": "dc1",
+        "actor_domain": "lab",
+        "actor_name": "host$",
+        "actor_sid": "s1",
+        "name_pattern": "dollar_suffix",
+        "first_event": "2026-01-15T12:00:00.010Z",
+        "last_event": "2026-01-15T12:00:00.011Z",
+        "failure_rows": 2,
+        "event_record_ids": [
+          "10",
+          "11"
+        ],
+        "key_state": "complete",
+        "known_session_rows": 2,
+        "review_sessions": [
+          "10/0x12",
+          "11/0x12"
+        ]
+      },
+      {
+        "dc": "dc1",
+        "actor_domain": "lab",
+        "actor_name": "host$",
+        "actor_sid": "",
+        "name_pattern": "dollar_suffix",
+        "first_event": "2026-01-15T12:00:00.012Z",
+        "last_event": "2026-01-15T12:00:00.012Z",
+        "failure_rows": 1,
+        "event_record_ids": "12",
+        "key_state": "incomplete",
+        "known_session_rows": 0,
+        "review_sessions": null
+      },
+      {
+        "dc": "dc1",
+        "actor_domain": "lab",
+        "actor_name": "host$",
+        "actor_sid": "",
+        "name_pattern": "dollar_suffix",
+        "first_event": "2026-01-15T12:00:00.013Z",
+        "last_event": "2026-01-15T12:00:00.013Z",
+        "failure_rows": 1,
+        "event_record_ids": "13",
+        "key_state": "incomplete",
+        "known_session_rows": 0,
+        "review_sessions": null
+      }
+    ],
+    "END-001": [
+      {
+        "@timestamp": "2026-01-15T12:00:01.023Z",
+        "event.ingested": "2026-01-15T12:01:11.023Z",
+        "_index": "artex-fixture-01e58cc561104ac4b47397294486375e",
+        "_id": "0",
+        "host.name": "web-a",
+        "process.name": "W3WP.exe",
+        "process.pid": 780,
+        "process.entity_id": "unique-1",
+        "file.path": "C:\\Lab\\UpLoads\\test\\review.ASHX"
+      },
+      {
+        "@timestamp": "2026-01-15T12:00:02.023Z",
+        "event.ingested": "2026-01-15T12:00:03.723Z",
+        "_index": "artex-fixture-01e58cc561104ac4b47397294486375e",
+        "_id": "1",
+        "host.name": "web-b",
+        "process.name": "w3wp.exe",
+        "process.pid": 780,
+        "process.entity_id": "unique-2",
+        "file.path": "C:\\Lab\\UpLoads\\test\\review.ASHX"
+      },
+      {
+        "@timestamp": "2026-01-15T12:00:03.023Z",
+        "event.ingested": "2026-01-15T12:00:04.723Z",
+        "_index": "artex-fixture-01e58cc561104ac4b47397294486375e",
+        "_id": "2",
+        "host.name": "web-a",
+        "process.name": "w3wp.exe",
+        "process.pid": 780,
+        "process.entity_id": "unique-3",
+        "file.path": "C:\\Lab\\UpLoads\\approved.aspx"
+      }
+    ],
+    "END-002": [
+      {
+        "@timestamp": "2026-01-15T12:00:11.023Z",
+        "event.ingested": "2026-01-15T12:00:12.723Z",
+        "_index": "artex-fixture-01e58cc561104ac4b47397294486375e",
+        "_id": "10",
+        "host.name": "web-a",
+        "process.name": "Cmd.EXE",
+        "process.pid": 780,
+        "process.entity_id": "unique-11",
+        "process.parent.name": "W3WP.EXE",
+        "process.parent.pid": 240,
+        "process.executable": "C:\\Lab\\bin\\Cmd.EXE",
+        "process.hash.sha256": "000000000000000000000000000000000000000000000000000000000000000b"
+      },
+      {
+        "@timestamp": "2026-01-15T12:00:12.023Z",
+        "event.ingested": "2026-01-15T12:00:13.723Z",
+        "_index": "artex-fixture-01e58cc561104ac4b47397294486375e",
+        "_id": "11",
+        "host.name": "web-b",
+        "process.name": "cmd.exe",
+        "process.pid": 780,
+        "process.entity_id": "unique-12",
+        "process.parent.name": "w3wp.exe",
+        "process.parent.pid": 240,
+        "process.executable": "C:\\Lab\\bin\\cmd.exe",
+        "process.hash.sha256": "000000000000000000000000000000000000000000000000000000000000000c"
+      },
+      {
+        "@timestamp": "2026-01-15T12:00:13.023Z",
+        "event.ingested": "2026-01-15T12:00:14.723Z",
+        "_index": "artex-fixture-01e58cc561104ac4b47397294486375e",
+        "_id": "12",
+        "host.name": "web-a",
+        "process.name": "PowerShell.EXE",
+        "process.pid": 780,
+        "process.entity_id": "unique-13",
+        "process.parent.name": "w3wp.exe",
+        "process.parent.pid": 240,
+        "process.executable": "C:\\Lab\\bin\\PowerShell.EXE",
+        "process.hash.sha256": "000000000000000000000000000000000000000000000000000000000000000d"
+      },
+      {
+        "@timestamp": "2026-01-15T12:00:14.023Z",
+        "event.ingested": "2026-01-15T12:00:15.723Z",
+        "_index": "artex-fixture-01e58cc561104ac4b47397294486375e",
+        "_id": "13",
+        "host.name": "web-a",
+        "process.name": "pwsh.exe",
+        "process.pid": 780,
+        "process.entity_id": "unique-14",
+        "process.parent.name": "w3wp.exe",
+        "process.parent.pid": 240,
+        "process.executable": "C:\\Lab\\bin\\pwsh.exe",
+        "process.hash.sha256": "000000000000000000000000000000000000000000000000000000000000000e"
+      },
+      {
+        "@timestamp": "2026-01-15T12:00:21.023Z",
+        "event.ingested": "2026-01-15T12:00:22.723Z",
+        "_index": "artex-fixture-01e58cc561104ac4b47397294486375e",
+        "_id": "20",
+        "host.name": "web-a",
+        "process.name": "cmd.exe",
+        "process.pid": 780,
+        "process.entity_id": "unique-21",
+        "process.parent.name": "w3wp.exe",
+        "process.parent.pid": 240,
+        "process.executable": "C:\\Lab\\UpLoads\\test\\cmd.exe",
+        "process.hash.sha256": "0000000000000000000000000000000000000000000000000000000000000015"
+      }
+    ],
+    "END-003": [
+      {
+        "@timestamp": "2026-01-15T12:00:19.023Z",
+        "event.ingested": "2026-01-15T12:00:20.723Z",
+        "_index": "artex-fixture-01e58cc561104ac4b47397294486375e",
+        "_id": "18",
+        "host.name": "web-a",
+        "process.name": "example.EXE",
+        "process.pid": 780,
+        "process.entity_id": "unique-19",
+        "process.parent.name": "service.exe",
+        "process.parent.pid": 240,
+        "process.executable": "C:\\Lab\\UpLoads\\test\\example.EXE",
+        "process.hash.sha256": "0000000000000000000000000000000000000000000000000000000000000013"
+      },
+      {
+        "@timestamp": "2026-01-15T12:00:20.023Z",
+        "event.ingested": "2026-01-15T12:00:21.723Z",
+        "_index": "artex-fixture-01e58cc561104ac4b47397294486375e",
+        "_id": "19",
+        "host.name": "web-a",
+        "process.name": "review.exe",
+        "process.pid": 780,
+        "process.entity_id": "unique-20",
+        "process.parent.name": "service.exe",
+        "process.parent.pid": 240,
+        "process.executable": "C:\\Lab\\UpLoads\\review.exe",
+        "process.hash.sha256": "0000000000000000000000000000000000000000000000000000000000000014"
+      },
+      {
+        "@timestamp": "2026-01-15T12:00:21.023Z",
+        "event.ingested": "2026-01-15T12:00:22.723Z",
+        "_index": "artex-fixture-01e58cc561104ac4b47397294486375e",
+        "_id": "20",
+        "host.name": "web-a",
+        "process.name": "cmd.exe",
+        "process.pid": 780,
+        "process.entity_id": "unique-21",
+        "process.parent.name": "w3wp.exe",
+        "process.parent.pid": 240,
+        "process.executable": "C:\\Lab\\UpLoads\\test\\cmd.exe",
+        "process.hash.sha256": "0000000000000000000000000000000000000000000000000000000000000015"
+      }
+    ],
+    "END-004": [
+      {
+        "@timestamp": "2026-01-15T12:00:25.023Z",
+        "event.ingested": "2026-01-15T12:00:26.723Z",
+        "_index": "artex-fixture-01e58cc561104ac4b47397294486375e",
+        "_id": "24",
+        "host.name": "web-a",
+        "process.name": "cmd.exe",
+        "process.pid": 780,
+        "process.entity_id": "unique-25",
+        "process.parent.name": "RunCommandExtension.exe",
+        "process.parent.pid": 240,
+        "process.executable": "C:\\Lab\\bin\\cmd.exe",
+        "process.hash.sha256": "0000000000000000000000000000000000000000000000000000000000000019"
+      },
+      {
+        "@timestamp": "2026-01-15T12:00:26.023Z",
+        "event.ingested": "2026-01-15T12:00:27.723Z",
+        "_index": "artex-fixture-01e58cc561104ac4b47397294486375e",
+        "_id": "25",
+        "host.name": "web-b",
+        "process.name": "CMD.exe",
+        "process.pid": 780,
+        "process.entity_id": "unique-26",
+        "process.parent.name": "RUNCOMMANDEXTENSION.EXE",
+        "process.parent.pid": 240,
+        "process.executable": "C:\\Lab\\bin\\CMD.exe",
+        "process.hash.sha256": "000000000000000000000000000000000000000000000000000000000000001a"
+      }
+    ],
+    "END-005": [
+      {
+        "@timestamp": "2026-01-15T12:00:32.023Z",
+        "event.ingested": "2026-01-15T12:00:33.723Z",
+        "_index": "artex-fixture-0aeeecf58eb042a8a47d290b4a5a6fa4",
+        "_id": "0",
+        "host.name": "db-a",
+        "user.effective.name": "postgres",
+        "process.pid": 780,
+        "process.parent.pid": 240,
+        "process.executable": "/usr/bin/dash"
+      },
+      {
+        "@timestamp": "2026-01-15T12:00:33.023Z",
+        "event.ingested": "2026-01-15T12:00:34.723Z",
+        "_index": "artex-fixture-0aeeecf58eb042a8a47d290b4a5a6fa4",
+        "_id": "1",
+        "host.name": "db-a",
+        "user.effective.name": "postgres",
+        "process.pid": 780,
+        "process.parent.pid": 240,
+        "process.executable": "/usr/bin/dash"
+      }
+    ],
+    "COR-001": [
+      {
+        "TenantKey": "aa000000-0000-4000-8000-000000000001",
+        "PrincipalKey": "bb000000-0000-4000-8000-000000000002",
+        "Bucket5m": "2026-01-15T12:00:00.000Z",
+        "FirstSignIn": "2026-01-15T12:00:01.000Z",
+        "FirstRunAfterSignIn": "2026-01-15T12:00:01.001Z",
+        "LastRun": "2026-01-15T12:00:02.300Z",
+        "SignInRows": 2,
+        "RunRows": 4,
+        "RunsAfterSignIn": 2,
+        "LinkableRows": 2,
+        "OperationRefs": [
+          "/synthetic/vm1|row1001",
+          "/synthetic/vm1|row2300"
+        ]
+      }
+    ],
+    "COR-002": [
+      {
+        "TraceKey": "cc000000000040008000000000000003",
+        "Bucket2m": "2026-01-15T12:00:00.000Z",
+        "FirstWaf": "2026-01-15T12:00:01.010Z",
+        "LastIIS": "2026-01-15T12:00:01.000Z",
+        "WafRows": 3,
+        "WafSeconds": 2,
+        "IISRows": 1
+      },
+      {
+        "TraceKey": "cc000000000040008000000000000003",
+        "Bucket2m": "2026-01-15T12:02:00.000Z",
+        "FirstWaf": "2026-01-15T12:02:01.000Z",
+        "LastIIS": "2026-01-15T12:02:02.000Z",
+        "WafRows": 1,
+        "WafSeconds": 1,
+        "IISRows": 1
+      }
+    ],
+    "COR-003": [
+      {
+        "TimeGenerated": "2026-01-15T14:59:59.999Z",
+        "Scope": "synthetic",
+        "Device": "testvm",
+        "LinkId": "036ef774031d38e5a1519f51947bf846d4da3fc7c361edcf2599e12a6e49d40a",
+        "AcceptedMs": 1768478400000,
+        "ShellMs": 1768478400001,
+        "FailureMs": 1768489199999,
+        "SourceRecords": [
+          "003-within-0",
+          "003-within-2",
+          "003-within-1"
+        ]
+      },
+      {
+        "TimeGenerated": "2026-01-15T12:00:00.002Z",
+        "Scope": "synthetic",
+        "Device": "testvm",
+        "LinkId": "4d5bb0ec5cd443c69688487787302e5ac60db006396d0525a6853137147419ca",
+        "AcceptedMs": 1768478400000,
+        "ShellMs": 1768478400001,
+        "FailureMs": 1768478400002,
+        "SourceRecords": [
+          "003-authorized-2",
+          "003-authorized-1",
+          "003-authorized-0"
+        ]
+      }
+    ],
+    "COR-004": [
+      {
+        "TimeGenerated": "2026-01-15T12:04:59.999Z",
+        "Scope": "synthetic",
+        "Device": "testvm",
+        "LinkId": "bfb03d96b55509f0b239e5ee20cb1cf2abf935464f205ba308534e5c0feef905",
+        "WriteMs": 1768478400000,
+        "PostMs": 1768478400001,
+        "ShellMs": 1768478699999,
+        "SourceRecords": [
+          "004-within-0",
+          "004-within-2",
+          "004-within-1"
+        ]
+      },
+      {
+        "TimeGenerated": "2026-01-15T12:00:00.002Z",
+        "Scope": "synthetic",
+        "Device": "testvm",
+        "LinkId": "2197316cfd7d1e96b30947ba89ac0d2b6fe1ab9c5b2394c1bc47bfa2a57c69e0",
+        "WriteMs": 1768478400000,
+        "PostMs": 1768478400001,
+        "ShellMs": 1768478400002,
+        "SourceRecords": [
+          "004-authorized-2",
+          "004-authorized-1",
+          "004-authorized-0"
+        ]
+      }
+    ],
+    "COR-005": [
+      {
+        "TimeGenerated": "2026-01-15T12:00:59.999Z",
+        "Scope": "synthetic",
+        "Device": "testvm",
+        "LinkId": "908144d491b8bdabb322d61b363316848e4ed2cefcd8c52b9ede565ecbc27363",
+        "ProcessMs": 1768478400000,
+        "ConnectMs": 1768478400001,
+        "LogonMs": 1768478400002,
+        "DeniedMs": 1768478459999,
+        "SourceRecords": [
+          "005-within-0",
+          "005-within-3",
+          "005-within-2",
+          "005-within-1"
+        ]
+      },
+      {
+        "TimeGenerated": "2026-01-15T12:00:00.003Z",
+        "Scope": "synthetic",
+        "Device": "testvm",
+        "LinkId": "7734aa140a5c306d6ce28a09cb6e4985ac7555e826972a9f3c0bc873e49eb217",
+        "ProcessMs": 1768478400000,
+        "ConnectMs": 1768478400001,
+        "LogonMs": 1768478400002,
+        "DeniedMs": 1768478400003,
+        "SourceRecords": [
+          "005-authorized-3",
+          "005-authorized-2",
+          "005-authorized-1",
+          "005-authorized-0"
+        ]
+      }
+    ],
+    "COR-006": [
+      {
+        "TimeGenerated": "2026-01-15T12:00:59.999Z",
+        "Scope": "synthetic",
+        "Device": "testvm",
+        "LinkId": "e5f7c592f8ef0abdc194b87af616916fb27b877b8aa62142c152aad7a6267a88",
+        "ProcessMs": 1768478400000,
+        "ConnectMs": 1768478400001,
+        "ReceiptMs": 1768478400002,
+        "IssuedMs": 1768478459999,
+        "SourceRecords": [
+          "006-within-0",
+          "006-within-3",
+          "006-within-2",
+          "006-within-1"
+        ]
+      },
+      {
+        "TimeGenerated": "2026-01-15T12:00:00.003Z",
+        "Scope": "synthetic",
+        "Device": "testvm",
+        "LinkId": "749f8e0888fda4433fa150067a2c89ec6bc40cd417ae3ceb15293e9d33b63937",
+        "ProcessMs": 1768478400000,
+        "ConnectMs": 1768478400001,
+        "ReceiptMs": 1768478400002,
+        "IssuedMs": 1768478400003,
+        "SourceRecords": [
+          "006-authorized-3",
+          "006-authorized-2",
+          "006-authorized-1",
+          "006-authorized-0"
+        ]
+      }
+    ],
+    "COR-007": [
+      {
+        "TimeGenerated": "2026-01-15T12:04:59.999Z",
+        "Scope": "synthetic",
+        "Device": "testvm",
+        "LinkId": "ce09f383f800c27e1d2d767b6d2692d41d4bcea196b1b082b5a35dd1240d5c6b",
+        "SigninMs": 1768478400000,
+        "StartMs": 1768478400001,
+        "ShellMs": 1768478699999,
+        "SourceRecords": [
+          "007-within-0",
+          "007-within-2",
+          "007-within-1"
+        ]
+      },
+      {
+        "TimeGenerated": "2026-01-15T12:00:00.002Z",
+        "Scope": "synthetic",
+        "Device": "testvm",
+        "LinkId": "c47509d1d00520a21deca2d14d05345615cf25fb52cd684cb2d832d1b52b7379",
+        "SigninMs": 1768478400000,
+        "StartMs": 1768478400001,
+        "ShellMs": 1768478400002,
+        "SourceRecords": [
+          "007-authorized-2",
+          "007-authorized-1",
+          "007-authorized-0"
+        ]
+      }
+    ]
+  }
+}

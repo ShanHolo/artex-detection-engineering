@@ -4,7 +4,7 @@
 
 ## What I tested
 
-I replayed the same simulation used in chapters 01–04 and 08. The adapters check source exports against their manifests and construct candidate sequences. The local evaluator reads the stage selectors and ordering from the Sigma files. A separate SQLite model compares the resulting group keys and times. This checks the intended behavior. Native Kusto and Elasticsearch execution and live alert delivery remain untested.
+I replayed the same simulation used in chapters 01–04 and 08. The adapters check source exports against their manifests and construct candidate sequences. The local evaluator reads the stage selectors and ordering from the Sigma files. A separate SQLite model compares the resulting group keys and times.
 
 | Rule | Strict span | Unit and reference set | Matches | Source checks |
 |---|---:|---|---:|---|
@@ -18,7 +18,9 @@ These are lab windows. COR-003 allows enough time for the observed late outcome 
 
 **221 offline controls.** The five rule suites cover 154 sequence cases. Another 67 checks test cloud identity, file paths, worker identity, network ownership, session keys and certificate linkage. The sequence cases include exact boundary times, ties, conflicting stages, duplicates, isolation by scope, reversed delivery and a late first stage. Each rule also matched an authorized example with the same evidence pattern. Use owner, scope and change records when reviewing a match. No blanket exclusions are enabled.
 
-**Language checks.** All five KQL files passed type analysis, all five ES|QL files parsed, and all 22 Sigma documents passed schema and parsing checks. These are five correlations and 17 supporting selectors. Both stock pySigma converters rejected ordered correlation. Use the hand-written queries or a compatible Sigma backend with the controls below. The [native plan](native/README.md) has 209 synthetic records. Its dry run tests the comparator, not the engines.
+**Language checks.** All five KQL files passed type analysis, all five ES|QL files parsed, and all 22 Sigma documents passed schema and parsing checks. These are five correlations and 17 supporting selectors. Both stock pySigma converters rejected ordered correlation. Use the hand-written queries or a compatible Sigma backend with the controls below.
+
+**Native results.** All ten hand-written queries matched their expected groups on the [two synthetic batches](native/README.md). A separate adapter applied the Sigma selectors with the key, time and identity checks below. It matched the expected outcomes in 291 scenarios. Live alert delivery remains untested.
 
 ## Input contract
 

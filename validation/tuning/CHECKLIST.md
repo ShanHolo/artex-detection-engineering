@@ -15,6 +15,10 @@ Use this checklist for revisions and for new chapters. Chapter 04 includes [proc
 5. Check benign examples and a separate representative routine period when available. Report matches, misses and the size of each labeled set. Unlabeled earlier traffic is context only.
 6. Keep exceptions disabled by default. Require a specific, approved combination of owner, identity, resource, action, scope and expiration. Recheck retained positives and review every proposed exception before deployment.
 7. Record static checks, replay, native-engine tests and scheduled delivery as separate outcomes. Carry forward only results tied to the exact version tested.
+   - Run the exact files on both disposable engines. Save engine builds, file hashes, expected and observed keys, times and multiplicity. After a fix, check that the previous output fails the new regression and the corrected output passes.
+   - Exercise multi-source filters separately and in the full aggregation. Change one condition per negative case and check each intermediate count. Preserve positive cases in both event orders where order is optional.
+   - Test the YAML selectors with mapped inputs. Compare generator support, adapted behavior and live query execution separately. Check multi-value fields, case, ties, conflicting stages, missing source IDs and exact time boundaries. Record any differences in evidence available to each source.
+   - Use the [16 December checks](../2026-12-16/README.md) as a worked example. Keep representative benign activity and alert delivery as separate measurements.
 8. Prepare the English chapter, evidence figure and test links. Review the draft before any publication. Preserve the chapter index and existing statuses until evidence supports a change.
 
 | Planned chapter | First test to define when work begins |

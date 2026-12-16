@@ -1,0 +1,612 @@
+{
+  "date": "2026-12-16",
+  "baseline": "d7f5d20e9985e28038fc7105ed3bc85961328343",
+  "scope": "Native queries on synthetic fixtures. 45 passing comparisons retained, one verified replacement for COR-002 ES|QL. Offline checks can verify the saved responses.",
+  "engines": {
+    "kql": "Kusto emulator Linux amd64 2026.12.14.0641-2650-0b58667-master",
+    "kusto_oci_manifest": "mcr.microsoft.com/azuredataexplorer/kustainer-linux@sha256:475236d8f20122d17cc78abd6f95425c74cd5594d7c968f5c1f57d1536df9a17",
+    "esql": "Elasticsearch 9.6.0 Linux x86_64",
+    "elastic_build": "652adcbb4f0ec11fa3948fb0a1a1192149dcc5cf",
+    "elastic_sha512": "7a8f2dc3e808ec3846da9cec21a5ddcba8cbac570d5180e35efe1dc990eef2399be25edebb21362524ad40b0cf8fdc7a956dffe95c99901dd15f4df1a54e255e"
+  },
+  "input_rows": {
+    "kql": {
+      "tuning": {
+        "W3CIISLog": 2014,
+        "MizanIIS_CL": 3,
+        "AGWFirewallLogs": 6,
+        "SecurityEvent": 19,
+        "AADServicePrincipalSignInLogs": 3,
+        "AzureActivity": 13,
+        "AuditLogs": 8
+      },
+      "ch04": {
+        "DeviceFileEvents": 8,
+        "DeviceProcessEvents": 27
+      },
+      "review": {
+        "ArtexEvidence_CL": 209
+      }
+    },
+    "esql": {
+      "tuning": {
+        "iis.access": 2014,
+        "azure.application_gateway": 6,
+        "system.security": 19,
+        "azure.signinlogs": 3,
+        "azure.activitylogs": 13,
+        "azure.auditlogs": 8
+      },
+      "ch04": {
+        "windows.sysmon_operational": 31,
+        "auditd.log": 9
+      },
+      "review": {
+        "artex-evidence": 209
+      }
+    }
+  },
+  "review_extra": {
+    "COR-003": {
+      "cases": 45,
+      "expected": 18,
+      "observed": 18,
+      "positive": 14
+    },
+    "COR-004": {
+      "cases": 45,
+      "expected": 18,
+      "observed": 18,
+      "positive": 14
+    },
+    "COR-005": {
+      "cases": 48,
+      "expected": 18,
+      "observed": 18,
+      "positive": 14
+    },
+    "COR-006": {
+      "cases": 48,
+      "expected": 18,
+      "observed": 18,
+      "positive": 14
+    },
+    "COR-007": {
+      "cases": 45,
+      "expected": 18,
+      "observed": 18,
+      "positive": 14
+    }
+  },
+  "rules": {
+    "WEB-001": {
+      "suite": "tuning",
+      "sha256": {
+        "elastic.esql": "382de91380899ddd77bfa7c230705b37f07d9d9831c32d689e27ddaf44d27d34",
+        "sentinel.kql": "6e16c6ed5682bbad19367f3c09d880b678401f03bf6a67a3632da7194596574a",
+        "sigma.yml": "684596707b2edd61493ac426d63a236bba17c16716be74ebd3c3ac93c5412e28"
+      },
+      "kql": {
+        "expected": 3,
+        "observed": 3,
+        "run": "main batch"
+      },
+      "esql": {
+        "expected": 3,
+        "observed": 3,
+        "run": "main batch"
+      },
+      "sigma": {
+        "documents": 1,
+        "kusto_generated": true,
+        "esql_generated": true
+      }
+    },
+    "WEB-002": {
+      "suite": "tuning",
+      "sha256": {
+        "elastic.esql": "ae6e6a0c876b5fa59f52e8e3a712d6fa46f994ef6a450110949bf1973b2b7d28",
+        "sigma.yml": "4259b12fb93ad3f0e1a2bb7cad31a5c156d2ee0e4315900c9f22a8767704912b",
+        "sentinel.kql": "e25058e0abfc6b6090fe82590402c4c6127716ebd4e527dda4c76034f38cd867"
+      },
+      "kql": {
+        "expected": 1,
+        "observed": 1,
+        "run": "main batch"
+      },
+      "esql": {
+        "expected": 1,
+        "observed": 1,
+        "run": "main batch"
+      },
+      "sigma": {
+        "documents": 2,
+        "kusto_generated": false,
+        "esql_generated": true
+      }
+    },
+    "WEB-003": {
+      "suite": "tuning",
+      "sha256": {
+        "elastic.esql": "b0d5c3ac847640fa18964ae21582161aea0c25ab12d09a61e0e6b336584510de",
+        "sentinel.kql": "08a501c01b7802a1445d047ff103dea8dd20f3d97c756880b740ffb15f1513de",
+        "sigma.yml": "cc71361aeb8d6f3e9a9aab016263c31a722c8d02aff3491634745ccc672a05e1"
+      },
+      "kql": {
+        "expected": 7,
+        "observed": 7,
+        "run": "main batch"
+      },
+      "esql": {
+        "expected": 7,
+        "observed": 7,
+        "run": "main batch"
+      },
+      "sigma": {
+        "documents": 1,
+        "kusto_generated": true,
+        "esql_generated": true
+      }
+    },
+    "CLD-001": {
+      "suite": "tuning",
+      "sha256": {
+        "sentinel.kql": "9b52cd4df3a0cd1e63555c73eb30ecc6a25df376a28cdc7d7b9f18a3a6e29dc0",
+        "elastic.esql": "345f25e87307a7330b7c14686a805d047a86dd8451a3d5ba2c15817cf6b1c7fc",
+        "sigma.yml": "6203a05e6b459b8ed7065ed4e5a21bd0a069c0fd5ad410e0aeb08e2400bd4c1b"
+      },
+      "kql": {
+        "expected": 5,
+        "observed": 5,
+        "run": "main batch"
+      },
+      "esql": {
+        "expected": 5,
+        "observed": 5,
+        "run": "main batch"
+      },
+      "sigma": {
+        "documents": 1,
+        "kusto_generated": true,
+        "esql_generated": true
+      }
+    },
+    "CLD-002": {
+      "suite": "tuning",
+      "sha256": {
+        "elastic.esql": "36574396a10d8b524b1ac67b1bd3d2c7f586ec4dcaaea7542184b7ebe6b3a875",
+        "sigma.yml": "8d95b9a7a96ec02eeca71b427be4f88cd0eebfcc244098cd2fcf2cc6d8f2a912",
+        "sentinel.kql": "0dc5df2ebd22cab2bc3d4eb63cd668f827ae1592835dc4903839418654273869"
+      },
+      "kql": {
+        "expected": 1,
+        "observed": 1,
+        "run": "main batch"
+      },
+      "esql": {
+        "expected": 1,
+        "observed": 1,
+        "run": "main batch"
+      },
+      "sigma": {
+        "documents": 2,
+        "kusto_generated": false,
+        "esql_generated": true
+      }
+    },
+    "CLD-003": {
+      "suite": "tuning",
+      "sha256": {
+        "elastic.esql": "1340a8d89c7a0ec8cf4a4b6dddcb75c8fabc2f47b1c8e0c02578cbcc41ccbab7",
+        "sentinel.kql": "7a5f489fe1b47cae48decf77856cf0987d543a241f9eb4bc6cb413075798ffb2",
+        "sigma.yml": "87bcb11e85f09ddfd8f4471fde6e90cab2bc5142bde1a358f23c5b487cd493f6"
+      },
+      "kql": {
+        "expected": 3,
+        "observed": 3,
+        "run": "main batch"
+      },
+      "esql": {
+        "expected": 3,
+        "observed": 3,
+        "run": "main batch"
+      },
+      "sigma": {
+        "documents": 1,
+        "kusto_generated": true,
+        "esql_generated": true
+      }
+    },
+    "CLD-004": {
+      "suite": "tuning",
+      "sha256": {
+        "elastic.esql": "911c67a7e7ee2c1bb938b3149892d70beb1798f2b9477542ebfb20696da4dc61",
+        "sentinel.kql": "bdfbea64634c73dfbc207b09c0aa0f937d74c077f9a89533fbbd6c2f2a7d9d1f",
+        "sigma.yml": "50f59851d191042b5d34d4c0468301ea70efc05ad54be9e659d94754434c3c3f"
+      },
+      "kql": {
+        "expected": 2,
+        "observed": 2,
+        "run": "main batch"
+      },
+      "esql": {
+        "expected": 3,
+        "observed": 3,
+        "run": "main batch"
+      },
+      "sigma": {
+        "documents": 2,
+        "kusto_generated": true,
+        "esql_generated": true
+      }
+    },
+    "CLD-005": {
+      "suite": "tuning",
+      "sha256": {
+        "sigma.yml": "d9159586554ee91a9bba62e3f7a9eeb7254648222a876c5f20f3a916de2b0e74",
+        "elastic.esql": "fdce2b09ae5159736cb0793e7efb3e1731a461168912221973dd198639baacc9",
+        "sentinel.kql": "e285fdc515c744e3834883734c0290f7e3b688fecbf1f7f19a383d13a3ab59ad"
+      },
+      "kql": {
+        "expected": 2,
+        "observed": 2,
+        "run": "main batch"
+      },
+      "esql": {
+        "expected": 2,
+        "observed": 2,
+        "run": "main batch"
+      },
+      "sigma": {
+        "documents": 1,
+        "kusto_generated": true,
+        "esql_generated": true
+      }
+    },
+    "AD-001": {
+      "suite": "tuning",
+      "sha256": {
+        "sentinel.kql": "7a4aefb5930973f217d7d602fbc9250ebf4764f69a9629ef7fe15c80653de3e3",
+        "elastic.esql": "d9ec10e61446b0043217e306683b083093966e85f089fd1c31b171c83d28d1aa",
+        "sigma.yml": "fca9cf46662d49ab965ff909d0897f9c4387d92e75836b539cc87a66945dc7db"
+      },
+      "kql": {
+        "expected": 3,
+        "observed": 3,
+        "run": "main batch"
+      },
+      "esql": {
+        "expected": 3,
+        "observed": 3,
+        "run": "main batch"
+      },
+      "sigma": {
+        "documents": 1,
+        "kusto_generated": true,
+        "esql_generated": true
+      }
+    },
+    "AD-002": {
+      "suite": "tuning",
+      "sha256": {
+        "elastic.esql": "e7c5490e9c01bd06df268b937afda835331a8746ee6e2c6bf84636bc14d70c11",
+        "sentinel.kql": "a370daee48962e73813bf418efc5f081749046a72a6a6dad7e0b98cd623a95f3",
+        "sigma.yml": "f16b130436a599095aa0bd081fc812a055519acec5c964098ffecc78b29411a3"
+      },
+      "kql": {
+        "expected": 3,
+        "observed": 3,
+        "run": "main batch"
+      },
+      "esql": {
+        "expected": 3,
+        "observed": 3,
+        "run": "main batch"
+      },
+      "sigma": {
+        "documents": 1,
+        "kusto_generated": true,
+        "esql_generated": true
+      }
+    },
+    "AD-003": {
+      "suite": "tuning",
+      "sha256": {
+        "elastic.esql": "3021ec42050e3559ca00fa04c9b1ec7442e9fbefc14f814ba7ac9e2dbf039be0",
+        "sentinel.kql": "c371ad11117106503480e8c8316d29a4a6381738702490367f0da7afb3ad6125",
+        "sigma.yml": "b462eedc15e9234b8ae42c4309db491f01eea2433e0e8fd6ff91c938b438b793"
+      },
+      "kql": {
+        "expected": 3,
+        "observed": 3,
+        "run": "main batch"
+      },
+      "esql": {
+        "expected": 3,
+        "observed": 3,
+        "run": "main batch"
+      },
+      "sigma": {
+        "documents": 1,
+        "kusto_generated": true,
+        "esql_generated": true
+      }
+    },
+    "END-001": {
+      "suite": "ch04",
+      "sha256": {
+        "sigma.yml": "30f5df907ce3d039f5b20cba28d41fea090434bf1d932e702d7c10a4a43c6bf6",
+        "elastic.esql": "c3f16b1d8b586fdd5a26281b158d3e12eee598503168ef9fa05919636578a4e0",
+        "sentinel.kql": "86ca5454ff315b85035e9793157f76c7a2c95e9dddcfd45205deca25bae2ef1f"
+      },
+      "kql": {
+        "expected": 3,
+        "observed": 3,
+        "run": "main batch"
+      },
+      "esql": {
+        "expected": 3,
+        "observed": 3,
+        "run": "main batch"
+      },
+      "sigma": {
+        "documents": 1,
+        "kusto_generated": true,
+        "esql_generated": true
+      }
+    },
+    "END-002": {
+      "suite": "ch04",
+      "sha256": {
+        "elastic.esql": "46cae204a5762a93aeb410baf4893183a2b408ddef0fae45297b0a1107ef6c34",
+        "sentinel.kql": "763d8c86a0ee55a0930db5cbb05b2c297f40048d3dcc1caec48159d95053c9c5",
+        "sigma.yml": "a713829ccc12d7fca2d4f9cea57763c25c4a408f6e3e2685657a2cc937916757"
+      },
+      "kql": {
+        "expected": 5,
+        "observed": 5,
+        "run": "main batch"
+      },
+      "esql": {
+        "expected": 5,
+        "observed": 5,
+        "run": "main batch"
+      },
+      "sigma": {
+        "documents": 1,
+        "kusto_generated": true,
+        "esql_generated": true
+      }
+    },
+    "END-003": {
+      "suite": "ch04",
+      "sha256": {
+        "elastic.esql": "870fc3d1304cf7130a305e82a43e37b9078564546c7b2c437c5ff918e27392bb",
+        "sigma.yml": "31dfabaef815ca3405369bb4b919418e3b72150b19087b14888af3c75c3338ec",
+        "sentinel.kql": "a8d18a5d3658bba390f985cb1f7b2f898404b98658a09200d945bf09675fe1ad"
+      },
+      "kql": {
+        "expected": 3,
+        "observed": 3,
+        "run": "main batch"
+      },
+      "esql": {
+        "expected": 3,
+        "observed": 3,
+        "run": "main batch"
+      },
+      "sigma": {
+        "documents": 1,
+        "kusto_generated": true,
+        "esql_generated": true
+      }
+    },
+    "END-004": {
+      "suite": "ch04",
+      "sha256": {
+        "sentinel.kql": "27eca83a50e3f53a1f1a04f68befa7837a88c0601d9f6d16e76023ee676fe7d2",
+        "elastic.esql": "3c8c52e36947279f797ce805ba35b8cc9de61e27699a0fa3ad7b4aad0fe0adec",
+        "sigma.yml": "f8139563d9ef2952cc23613cdea0adfa33b4c8d46cb30e74ef23e976f9eb0624"
+      },
+      "kql": {
+        "expected": 2,
+        "observed": 2,
+        "run": "main batch"
+      },
+      "esql": {
+        "expected": 2,
+        "observed": 2,
+        "run": "main batch"
+      },
+      "sigma": {
+        "documents": 1,
+        "kusto_generated": true,
+        "esql_generated": true
+      }
+    },
+    "END-005": {
+      "suite": "ch04",
+      "sha256": {
+        "sentinel.kql": "9181727071e95cab7e6989e754ec9048fc3da116cc55ea7575d1702ec241f37a",
+        "sigma.yml": "4e6e9411088f489705ebe600809238a359dc5db1c3a2e0acbb80410d0aafa36c",
+        "elastic.esql": "79deb04f9bf04730347f92ad3f5de622a1c48be6f89c51250c43f293c16e137e"
+      },
+      "kql": {
+        "expected": 3,
+        "observed": 3,
+        "run": "main batch"
+      },
+      "esql": {
+        "expected": 2,
+        "observed": 2,
+        "run": "main batch"
+      },
+      "sigma": {
+        "documents": 1,
+        "kusto_generated": false,
+        "esql_generated": false
+      }
+    },
+    "COR-001": {
+      "suite": "tuning",
+      "sha256": {
+        "elastic.esql": "bbd351f54ad014ee89c2b79632acef82e0d1171f5f86733427afef9e47cee51e",
+        "sentinel.kql": "acb27fce2465863c9316157bc41f522cfc3e4b4f0d1b193215953ed7a73049c3",
+        "sigma.yml": "fe722cd2c5a6103d123fedee4f2a331361672549664a250c9a40863e5e2b017e"
+      },
+      "kql": {
+        "expected": 1,
+        "observed": 1,
+        "run": "main batch"
+      },
+      "esql": {
+        "expected": 1,
+        "observed": 1,
+        "run": "main batch"
+      },
+      "sigma": {
+        "documents": 3,
+        "kusto_generated": false,
+        "esql_generated": false
+      }
+    },
+    "COR-002": {
+      "suite": "tuning",
+      "sha256": {
+        "elastic.esql": "32f8fb7e7e6f3b3268c27b221c0cf6066d6dacea793246170403426fe031e643",
+        "sentinel.kql": "a7eadd30d076bd3c8b70f0134dc3690c5ae3d127adb677e8b04be820e4e4b080",
+        "sigma.yml": "a6ac6412a5e4fd39f39017e02f4e46975a4000d11cd3f402a8b9a40254490177"
+      },
+      "kql": {
+        "expected": 2,
+        "observed": 2,
+        "run": "main batch"
+      },
+      "esql": {
+        "expected": 2,
+        "observed": 2,
+        "run": "corrected query retest"
+      },
+      "sigma": {
+        "documents": 3,
+        "kusto_generated": false,
+        "esql_generated": true
+      }
+    },
+    "COR-003": {
+      "suite": "review",
+      "sha256": {
+        "sentinel.kql": "1dd99cca74e83c59218a202e61a218ad244fa1ca072cf3a28b02f87c80259325",
+        "elastic.esql": "aefc75971408f0b8edae71af481c82616073929e05fc89aa2afff6ec393482ae",
+        "sigma.yml": "4d092ce60f2f076eac16538b1beec33849ab9220dab036381bdb23889fdee2fb"
+      },
+      "kql": {
+        "expected": 2,
+        "observed": 2,
+        "run": "main batch"
+      },
+      "esql": {
+        "expected": 2,
+        "observed": 2,
+        "run": "main batch"
+      },
+      "sigma": {
+        "documents": 4,
+        "kusto_generated": false,
+        "esql_generated": false
+      }
+    },
+    "COR-004": {
+      "suite": "review",
+      "sha256": {
+        "elastic.esql": "2a366630a5b7f617651697cb11be36f27d1b2ccde4575f77510f7c9f285b0116",
+        "sigma.yml": "a58b9e1ce2f5fe6a442367c47d1e3c6fa570e15afbb797ea293401da2fb77087",
+        "sentinel.kql": "d3479d66407e7236dd50dc37a05c27ffbf7ddb186a6bde25dd967ab570053b62"
+      },
+      "kql": {
+        "expected": 2,
+        "observed": 2,
+        "run": "main batch"
+      },
+      "esql": {
+        "expected": 2,
+        "observed": 2,
+        "run": "main batch"
+      },
+      "sigma": {
+        "documents": 4,
+        "kusto_generated": false,
+        "esql_generated": false
+      }
+    },
+    "COR-005": {
+      "suite": "review",
+      "sha256": {
+        "sigma.yml": "70be7bd9eb19cca7403f24c6ff01963f7ba58dd3e901d31a03ec72c215b90ed3",
+        "sentinel.kql": "7f79bf4a7d604e852f6d8bed8a79832304c0b746300ae80f68d75e4bedf669ff",
+        "elastic.esql": "79aeab9f7df660bb193cb2ef875f31a1ffbccc4e80d6274025e3f70467636a8d"
+      },
+      "kql": {
+        "expected": 2,
+        "observed": 2,
+        "run": "main batch"
+      },
+      "esql": {
+        "expected": 2,
+        "observed": 2,
+        "run": "main batch"
+      },
+      "sigma": {
+        "documents": 5,
+        "kusto_generated": false,
+        "esql_generated": false
+      }
+    },
+    "COR-006": {
+      "suite": "review",
+      "sha256": {
+        "elastic.esql": "d5b6259de17a5abf3f732ec3cc99dddac9ae39ecfc1d7d75e93d894538b9f178",
+        "sentinel.kql": "743d3f66bedfb2fb567b2c67dc33b3d0700d07dcdabbe21345d26de248df8e7b",
+        "sigma.yml": "65659dbc96478ba3f34670aa182ee525ae7ed24b9902a9a169e5f1ea30056eeb"
+      },
+      "kql": {
+        "expected": 2,
+        "observed": 2,
+        "run": "main batch"
+      },
+      "esql": {
+        "expected": 2,
+        "observed": 2,
+        "run": "main batch"
+      },
+      "sigma": {
+        "documents": 5,
+        "kusto_generated": false,
+        "esql_generated": false
+      }
+    },
+    "COR-007": {
+      "suite": "review",
+      "sha256": {
+        "elastic.esql": "7bc1aecf1438ca2a3942e9dfef826877deb71d848807f646c3276efb1c82f33c",
+        "sentinel.kql": "55ee130999c112d4aaa9019322c7ba709014c935c9de2cf49c59b0de4ad9181f",
+        "sigma.yml": "2ad534f92933b64ec201aa770b3b4850395a85f9de29c18bac29eddc90ea3a45"
+      },
+      "kql": {
+        "expected": 2,
+        "observed": 2,
+        "run": "main batch"
+      },
+      "esql": {
+        "expected": 2,
+        "observed": 2,
+        "run": "main batch"
+      },
+      "sigma": {
+        "documents": 4,
+        "kusto_generated": false,
+        "esql_generated": false
+      }
+    }
+  }
+}

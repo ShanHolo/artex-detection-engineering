@@ -12,7 +12,7 @@ Each report records the SHA-256 of every tested rule file. The checks run locall
 
 **Sigma.** Both converters produced output for END-001 through END-004. Verify source filters, full path mappings and Windows case handling before use. Both rejected `|cased` in [END-005](../../../04-endpoint-detection/detections/AOF-END-005/sigma.yml). Preserve case-sensitive comparisons on Linux using the hand-written queries and verify the effective account mapping.
 
-These checks cover static analysis. Native results, field mappings and scheduled delivery need separate tests.
+See the [native lab results](../native/README.md) for the hand-written queries. Validate local field mappings and scheduled delivery separately.
 
 ## Reproduce
 

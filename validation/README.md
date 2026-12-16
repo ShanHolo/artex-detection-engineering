@@ -4,6 +4,12 @@
 
 There are **23 detections** across five published chapters and one review. [Chapter 04](#chapter-04--endpoint-detection) adds five endpoint detections with one experimental version each.
 
+## Current lab results
+
+[16 December update and per-rule results](2026-12-16/README.md) · [Verify the saved responses](2026-12-16/check.py) · [Sigma mappings](2026-12-16/mappings/README.md)
+
+All 23 KQL and 23 ES|QL queries matched their synthetic test plans after the COR-002 correction. This covers the 13 tuned versions, five endpoint detections and five ordered correlations in Review 01. The replay counts below measure activity in the exercise. The lab tests use separate synthetic inputs.
+
 ## Cross-Chapter Detection Review 01
 
 [Five experimental correlations](../reviews/01/README.md) use the [normalized evidence stream](review/README.md#input-contract). Their [offline checks](review/README.md) and [native test plan](review/native/README.md) are separate from the original chapter results.
@@ -15,8 +21,8 @@ Each of the **13 original detections** in chapters 01–03 and 08 has an origina
 | Test | Original queries | Tuned queries |
 |---|---|---|
 | Python replay of the Mizan Chain logs | 13 detections | [13 detections](tuning/README.md#what-changed) |
-| KQL on the Microsoft Kusto emulator | 13/13 passed | [Pending](tuning/native/README.md) |
-| ES\|QL on Elasticsearch 9.6.0 | 13/13 passed | [Pending](tuning/native/README.md) |
+| KQL on the Microsoft Kusto emulator | 13/13 passed | [13/13 passed](2026-12-16/README.md) |
+| ES\|QL on Elasticsearch 9.6.0 | 13/13 passed | [13/13 passed](2026-12-16/README.md) |
 | Scheduled alert delivery in a live SIEM | Untested | Untested |
 
 The original engine tests used **synthetic inputs**. See the runs for [chapter 01](ch01/RESULTS.md), [chapter 02](ch02/RESULTS.md) and [chapters 03 and 08](engine/native/README.md). The Python replay compares Azure and Elastic exports of the same exercise. Adding their counts would double-count the evidence.
@@ -47,7 +53,7 @@ Select a rule to open its tuned files or a result to see how I checked it. All 1
 
 [Reproduce the endpoint checks](ch04/README.md) · [Mappings](../04-endpoint-detection/VALIDATION.md) · [Native lab plan](ch04/native/README.md)
 
-All five rules passed the [offline checks](ch04/engine/README.md). Live scheduling and native engine execution remain untested. The table shows matching rows from two views of the same exercise.
+All five rules passed the [offline checks](ch04/engine/README.md). Both engines returned the expected synthetic results for [all five rules](ch04/native/README.md). Live scheduling remains untested. The table shows matching rows from two views of the same exercise.
 
 | Rule | Signal | Defender | Elastic | Sigma conversion |
 |---|---|---:|---:|---|
@@ -76,12 +82,13 @@ I grouped records by event time and used Elastic ingestion time to model when th
 
 ## Reproduce the checks
 
-From the repository root, use Python 3.11+ with PyYAML 6. The first command checks the 39 tuned files for chapters 01–03 and 08. The second checks the 15 endpoint files. The third checks the 15 review files and their correlation logic. All three run offline without the dataset.
+From the repository root, use Python 3.11+ with PyYAML 6. The first command checks the 39 tuned files for chapters 01–03 and 08. The second checks the 15 endpoint files. The third checks the 15 review files and their correlation logic. The fourth compares saved engine responses with the expected rows and fields. All four run offline without the dataset.
 
 ```sh
 python3 -B validation/tuning/check.py
 python3 -B validation/ch04/check.py
 python3 -B validation/review/check.py
+python3 -B validation/2026-12-16/check.py
 ```
 
 To repeat the replay, add `--dataset` followed by the path to the extracted [AIR-DS-2026-001 v1.0.0 dataset](../README.md#dataset-and-attribution) by Renzon Cruz. See the [full instructions](tuning/README.md#reproduce) and [native test plan](tuning/native/README.md).

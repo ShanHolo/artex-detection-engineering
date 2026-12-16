@@ -1,0 +1,266 @@
+{
+  "scope": "Synthetic ES|QL responses. The initial result should fail the corrected regression test.",
+  "previous_query_sha256": "52f221fac9169d1ad5645ac27165bf7234a6a6dc622cd0b489783eddfb1a8df1",
+  "current_query_sha256": "32f8fb7e7e6f3b3268c27b221c0cf6066d6dacea793246170403426fe031e643",
+  "main_before": [
+    {
+      "TraceKey": "cc000000000040008000000000000003",
+      "Bucket2m": "2026-01-15T12:00:00.000Z",
+      "FirstWaf": "2026-01-15T12:00:01.010Z",
+      "LastIIS": "2026-01-15T12:00:01.000Z",
+      "WafRows": 4,
+      "WafSeconds": 3,
+      "IISRows": 1
+    },
+    {
+      "TraceKey": "dd000000000040008000000000000004",
+      "Bucket2m": "2026-01-15T12:00:00.000Z",
+      "FirstWaf": "2026-01-15T12:00:03.000Z",
+      "LastIIS": "2026-01-15T12:00:02.000Z",
+      "WafRows": 1,
+      "WafSeconds": 1,
+      "IISRows": 1
+    },
+    {
+      "TraceKey": "cc000000000040008000000000000003",
+      "Bucket2m": "2026-01-15T12:02:00.000Z",
+      "FirstWaf": "2026-01-15T12:02:01.000Z",
+      "LastIIS": "2026-01-15T12:02:02.000Z",
+      "WafRows": 1,
+      "WafSeconds": 1,
+      "IISRows": 1
+    }
+  ],
+  "main_repeat_after": [
+    {
+      "TraceKey": "cc000000000040008000000000000003",
+      "Bucket2m": "2026-01-15T12:00:00.000Z",
+      "FirstWaf": "2026-01-15T12:00:01.010Z",
+      "LastIIS": "2026-01-15T12:00:01.000Z",
+      "WafRows": 3,
+      "WafSeconds": 2,
+      "IISRows": 1
+    },
+    {
+      "TraceKey": "cc000000000040008000000000000003",
+      "Bucket2m": "2026-01-15T12:02:00.000Z",
+      "FirstWaf": "2026-01-15T12:02:01.000Z",
+      "LastIIS": "2026-01-15T12:02:02.000Z",
+      "WafRows": 1,
+      "WafSeconds": 1,
+      "IISRows": 1
+    }
+  ],
+  "controls_before": [
+    {
+      "TraceKey": "a0000000000000000000000000000001",
+      "Bucket2m": "2026-01-15T12:00:00.000Z",
+      "FirstWaf": "2026-01-15T12:00:01.010Z",
+      "LastIIS": "2026-01-15T12:00:01.000Z",
+      "WafRows": 1,
+      "WafSeconds": 1,
+      "IISRows": 1
+    },
+    {
+      "TraceKey": "a0000000000000000000000000000002",
+      "Bucket2m": "2026-01-15T12:00:00.000Z",
+      "FirstWaf": "2026-01-15T12:00:01.010Z",
+      "LastIIS": "2026-01-15T12:00:01.040Z",
+      "WafRows": 1,
+      "WafSeconds": 1,
+      "IISRows": 1
+    },
+    {
+      "TraceKey": "a0000000000000000000000000000003",
+      "Bucket2m": "2026-01-15T12:00:00.000Z",
+      "FirstWaf": "2026-01-15T12:00:01.010Z",
+      "LastIIS": "2026-01-15T12:00:01.000Z",
+      "WafRows": 1,
+      "WafSeconds": 1,
+      "IISRows": 1
+    },
+    {
+      "TraceKey": "a0000000000000000000000000000004",
+      "Bucket2m": "2026-01-15T12:00:00.000Z",
+      "FirstWaf": "2026-01-15T12:00:01.010Z",
+      "LastIIS": "2026-01-15T12:00:01.010Z",
+      "WafRows": 1,
+      "WafSeconds": 1,
+      "IISRows": 1
+    },
+    {
+      "TraceKey": "a0000000000000000000000000000005",
+      "Bucket2m": "2026-01-15T12:00:00.000Z",
+      "FirstWaf": "2026-01-15T12:00:01.111Z",
+      "LastIIS": "2026-01-15T12:00:01.000Z",
+      "WafRows": 4,
+      "WafSeconds": 2,
+      "IISRows": 1
+    },
+    {
+      "TraceKey": "a0000000000000000000000000000006",
+      "Bucket2m": "2026-01-15T12:00:00.000Z",
+      "FirstWaf": "2026-01-15T12:00:01.010Z",
+      "LastIIS": "2026-01-15T12:01:59.999Z",
+      "WafRows": 1,
+      "WafSeconds": 1,
+      "IISRows": 1
+    },
+    {
+      "TraceKey": "a0000000000000000000000000000009",
+      "Bucket2m": "2026-01-15T12:00:00.000Z",
+      "FirstWaf": "2026-01-15T12:00:01.010Z",
+      "LastIIS": "2026-01-15T12:00:01.000Z",
+      "WafRows": 1,
+      "WafSeconds": 1,
+      "IISRows": 1
+    },
+    {
+      "TraceKey": "a000000000000000000000000000000a",
+      "Bucket2m": "2026-01-15T12:00:00.000Z",
+      "FirstWaf": "2026-01-15T12:00:01.010Z",
+      "LastIIS": "2026-01-15T12:00:01.000Z",
+      "WafRows": 1,
+      "WafSeconds": 1,
+      "IISRows": 1
+    },
+    {
+      "TraceKey": "a000000000000000000000000000000b",
+      "Bucket2m": "2026-01-15T12:00:00.000Z",
+      "FirstWaf": "2026-01-15T12:00:01.010Z",
+      "LastIIS": "2026-01-15T12:00:01.000Z",
+      "WafRows": 1,
+      "WafSeconds": 1,
+      "IISRows": 1
+    },
+    {
+      "TraceKey": "a000000000000000000000000000000c",
+      "Bucket2m": "2026-01-15T12:00:00.000Z",
+      "FirstWaf": "2026-01-15T12:00:01.010Z",
+      "LastIIS": "2026-01-15T12:00:01.000Z",
+      "WafRows": 1,
+      "WafSeconds": 1,
+      "IISRows": 1
+    },
+    {
+      "TraceKey": "a000000000000000000000000000000d",
+      "Bucket2m": "2026-01-15T12:00:00.000Z",
+      "FirstWaf": "2026-01-15T12:00:01.010Z",
+      "LastIIS": "2026-01-15T12:00:01.000Z",
+      "WafRows": 1,
+      "WafSeconds": 1,
+      "IISRows": 1
+    },
+    {
+      "TraceKey": "a000000000000000000000000000000e",
+      "Bucket2m": "2026-01-15T12:00:00.000Z",
+      "FirstWaf": "2026-01-15T12:00:01.010Z",
+      "LastIIS": "2026-01-15T12:00:01.000Z",
+      "WafRows": 1,
+      "WafSeconds": 1,
+      "IISRows": 1
+    },
+    {
+      "TraceKey": "a000000000000000000000000000000f",
+      "Bucket2m": "2026-01-15T12:00:00.000Z",
+      "FirstWaf": "2026-01-15T12:00:01.010Z",
+      "LastIIS": "2026-01-15T12:00:01.000Z",
+      "WafRows": 1,
+      "WafSeconds": 1,
+      "IISRows": 1
+    },
+    {
+      "TraceKey": "a0000000000000000000000000000010",
+      "Bucket2m": "2026-01-15T12:00:00.000Z",
+      "FirstWaf": "2026-01-15T12:00:01.010Z",
+      "LastIIS": "2026-01-15T12:00:01.000Z",
+      "WafRows": 1,
+      "WafSeconds": 1,
+      "IISRows": 1
+    },
+    {
+      "TraceKey": "a0000000000000000000000000000008",
+      "Bucket2m": "2026-01-15T12:02:00.000Z",
+      "FirstWaf": "2026-01-15T12:02:00.000Z",
+      "LastIIS": "2026-01-15T12:02:00.000Z",
+      "WafRows": 1,
+      "WafSeconds": 1,
+      "IISRows": 1
+    }
+  ],
+  "controls_after": [
+    {
+      "TraceKey": "a0000000000000000000000000000001",
+      "Bucket2m": "2026-01-15T12:00:00.000Z",
+      "FirstWaf": "2026-01-15T12:00:01.010Z",
+      "LastIIS": "2026-01-15T12:00:01.000Z",
+      "WafRows": 1,
+      "WafSeconds": 1,
+      "IISRows": 1
+    },
+    {
+      "TraceKey": "a0000000000000000000000000000002",
+      "Bucket2m": "2026-01-15T12:00:00.000Z",
+      "FirstWaf": "2026-01-15T12:00:01.010Z",
+      "LastIIS": "2026-01-15T12:00:01.040Z",
+      "WafRows": 1,
+      "WafSeconds": 1,
+      "IISRows": 1
+    },
+    {
+      "TraceKey": "a0000000000000000000000000000003",
+      "Bucket2m": "2026-01-15T12:00:00.000Z",
+      "FirstWaf": "2026-01-15T12:00:01.010Z",
+      "LastIIS": "2026-01-15T12:00:01.000Z",
+      "WafRows": 1,
+      "WafSeconds": 1,
+      "IISRows": 1
+    },
+    {
+      "TraceKey": "a0000000000000000000000000000004",
+      "Bucket2m": "2026-01-15T12:00:00.000Z",
+      "FirstWaf": "2026-01-15T12:00:01.010Z",
+      "LastIIS": "2026-01-15T12:00:01.010Z",
+      "WafRows": 1,
+      "WafSeconds": 1,
+      "IISRows": 1
+    },
+    {
+      "TraceKey": "a0000000000000000000000000000005",
+      "Bucket2m": "2026-01-15T12:00:00.000Z",
+      "FirstWaf": "2026-01-15T12:00:01.111Z",
+      "LastIIS": "2026-01-15T12:00:01.000Z",
+      "WafRows": 4,
+      "WafSeconds": 2,
+      "IISRows": 1
+    },
+    {
+      "TraceKey": "a0000000000000000000000000000006",
+      "Bucket2m": "2026-01-15T12:00:00.000Z",
+      "FirstWaf": "2026-01-15T12:00:01.010Z",
+      "LastIIS": "2026-01-15T12:01:59.999Z",
+      "WafRows": 1,
+      "WafSeconds": 1,
+      "IISRows": 1
+    },
+    {
+      "TraceKey": "a0000000000000000000000000000008",
+      "Bucket2m": "2026-01-15T12:02:00.000Z",
+      "FirstWaf": "2026-01-15T12:02:00.000Z",
+      "LastIIS": "2026-01-15T12:02:00.000Z",
+      "WafRows": 1,
+      "WafSeconds": 1,
+      "IISRows": 1
+    }
+  ],
+  "additional_matches_before": [
+    "waf_matched",
+    "waf_blocked",
+    "206_only",
+    "zip_only",
+    "206_zip",
+    "unrelated_directory",
+    "post",
+    "404"
+  ]
+}

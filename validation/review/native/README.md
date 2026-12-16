@@ -1,4 +1,13 @@
-# Optional lab checks for COR-003 through COR-007
+# Native lab results for COR-003 through COR-007
+
+In the [16 December tests](../../2026-12-16/README.md), all five rules returned the expected groups in both the Microsoft Kusto emulator and Elasticsearch 9.6.0.
+
+| Synthetic batch | Cases across five rules | Input rows | Groups per rule in each engine |
+|---|---:|---:|---:|
+| Published plan | 60 | 209 | 2 |
+| Additional controls | 231 | 933 | 18 |
+
+Each additional suite had 14 positive cases. Some contained more than one valid group. The commands below reproduce the published plan only.
 
 The [plan](plan.json) lists **expected** outputs. The dry run builds both input formats offline. It needs Python 3.11+ and the standard library. Run from the repository root.
 

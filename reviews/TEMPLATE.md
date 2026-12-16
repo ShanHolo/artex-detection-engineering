@@ -16,7 +16,8 @@ Record “not comparable” when the units differ. Explain dropped matches, ambi
 
 - [ ] Reproduce the baseline and check regressions.
 - [ ] Test allowed and suspicious activity, missing fields, clock ties, window boundaries and repeated or late records.
-- [ ] Validate KQL, ES|QL and Sigma source files. Record backend limitations and mapping requirements.
+- [ ] Run each complete KQL and ES|QL query on labeled synthetic inputs in isolated engines. Record versions, file hashes, expected and observed keys, timestamps and counts. Keep a regression case for each fix.
+- [ ] Check Sigma syntax, conversion support and behavior separately. Compare the mapped results against the same labels, preserving case, field cardinality, grouping, order and duplicate handling. Record unsupported features and processing steps outside the YAML.
 - [ ] Separate offline replay, native results, delivery timing and evidence from a labeled benign period.
 - [ ] Document false positives and follow-up evidence. Record any untested item explicitly.
 

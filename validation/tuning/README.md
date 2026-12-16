@@ -64,9 +64,9 @@ The extra delay is hypothetical. The model tests a timing margin and the additio
 | Check | Result | Scope |
 |---|---|---|
 | [KQL](kql-results.json) | 13/13 | The Kusto language service accepted all queries and confirmed a datetime `TimeGenerated` in each output. |
-| [ES\|QL](esql-results.json) | 13/13 | Parsed against the Elasticsearch 9.6.0 grammar. Field mappings and runtime types need a cluster. |
+| [ES\|QL](esql-results.json) | 13/13 | Parsed against the Elasticsearch 9.6.0 grammar. The separate engine test used the synthetic mappings. |
 | [Sigma](sigma-results.json) | 20/20 documents across 13 files | Schema, references, unique IDs and pySigma parsing |
-| [Synthetic lab](native/README.md) | 26 queries prepared | Hashes and expected-output checks passed. Native execution of this revision is pending. |
+| [Synthetic lab](native/README.md) | 26/26 passed | [Observed results](../2026-12-16/README.md) include a separate retest of the corrected COR-002 ES|QL query. |
 
 [Scheduled Sentinel rules](https://learn.microsoft.com/en-us/azure/sentinel/create-analytics-rules) use the output event clock for the lookback. AD-001 and AD-003 use the last event in each group. COR-001 uses the last VM operation. COR-002 uses the later of the two projected times. All grouping keys and individual time fields are preserved. In [Elastic](https://www.elastic.co/docs/solutions/security/detect-and-alert/esql), WEB-001 and AD-002 return both `_index` and `_id` to identify a repeated read of the same document.
 

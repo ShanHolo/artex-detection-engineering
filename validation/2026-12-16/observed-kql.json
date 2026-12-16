@@ -1,0 +1,985 @@
+{
+  "index_to_fixture_stream": {},
+  "results": {
+    "WEB-001": [
+      {
+        "TimeGenerated": "2026-01-15T12:00:01Z",
+        "Computer": "w1",
+        "sSiteName": "example",
+        "cIP": "192.0.2.1",
+        "csMethod": "GET",
+        "csUriStem": "/backups/example.sql",
+        "scStatus": "200",
+        "ResponseKind": "OK",
+        "scBytes": 300
+      },
+      {
+        "TimeGenerated": "2026-01-15T12:00:02Z",
+        "Computer": "w1",
+        "sSiteName": "example",
+        "cIP": "192.0.2.1",
+        "csMethod": "GET",
+        "csUriStem": "/BACKUPS/snapshot.SQL.ZIP",
+        "scStatus": "206",
+        "ResponseKind": "Partial Content",
+        "scBytes": 300
+      },
+      {
+        "TimeGenerated": "2026-01-15T12:02:02Z",
+        "Computer": "w1",
+        "sSiteName": "example",
+        "cIP": "192.0.2.1",
+        "csMethod": "GET",
+        "csUriStem": "/backups/example.sql",
+        "scStatus": "200",
+        "ResponseKind": "OK",
+        "scBytes": 300
+      }
+    ],
+    "WEB-002": [
+      {
+        "TimeGenerated": "2026-01-15T12:01:00Z",
+        "Computer": "hit",
+        "Requests": 1000,
+        "FirstEvent": "2026-01-15T12:01:00Z",
+        "LastEvent": "2026-01-15T12:01:00.999Z",
+        "PathExamples": [
+          "/p/0",
+          "/p/1",
+          "/p/2",
+          "/p/3",
+          "/p/4",
+          "/p/5",
+          "/p/6",
+          "/p/7"
+        ],
+        "SourceExamples": [
+          "192.0.2.1",
+          "192.0.2.2",
+          "192.0.2.3",
+          "192.0.2.4",
+          "192.0.2.5",
+          "192.0.2.6",
+          "192.0.2.7",
+          "192.0.2.8"
+        ]
+      }
+    ],
+    "WEB-003": [
+      {
+        "TimeGenerated": "2026-01-15T12:00:00Z",
+        "Computer": "w1",
+        "sSiteName": "example",
+        "csUriStem": "/Uploads/Example.ashx",
+        "Requests": 2,
+        "FirstEvent": "2026-01-15T12:00:00Z",
+        "LastEvent": "2026-01-15T12:00:00.001Z",
+        "MissingIdentityRow": 0,
+        "EvidenceHost": "w1",
+        "EvidenceSite": "example",
+        "EvidencePath": "/uploads/example.ashx"
+      },
+      {
+        "TimeGenerated": "2026-01-15T12:00:00Z",
+        "Computer": "",
+        "sSiteName": "example",
+        "csUriStem": "/Uploads/Example.ashx",
+        "Requests": 1,
+        "FirstEvent": "2026-01-15T12:00:00.01Z",
+        "LastEvent": "2026-01-15T12:00:00.01Z",
+        "MissingIdentityRow": 3,
+        "EvidenceHost": "",
+        "EvidenceSite": "",
+        "EvidencePath": "/uploads/example.ashx"
+      },
+      {
+        "TimeGenerated": "2026-01-15T12:00:00Z",
+        "Computer": "",
+        "sSiteName": "example",
+        "csUriStem": "/Uploads/Example.ashx",
+        "Requests": 1,
+        "FirstEvent": "2026-01-15T12:00:00.011Z",
+        "LastEvent": "2026-01-15T12:00:00.011Z",
+        "MissingIdentityRow": 4,
+        "EvidenceHost": "",
+        "EvidenceSite": "",
+        "EvidencePath": "/uploads/example.ashx"
+      },
+      {
+        "TimeGenerated": "2026-01-15T12:05:00Z",
+        "Computer": "w1",
+        "sSiteName": "example",
+        "csUriStem": "/Uploads/Example.ashx",
+        "Requests": 1,
+        "FirstEvent": "2026-01-15T12:05:00Z",
+        "LastEvent": "2026-01-15T12:05:00Z",
+        "MissingIdentityRow": 0,
+        "EvidenceHost": "w1",
+        "EvidenceSite": "example",
+        "EvidencePath": "/uploads/example.ashx"
+      },
+      {
+        "TimeGenerated": "2026-01-15T12:00:00Z",
+        "Computer": "w1",
+        "sSiteName": "Second",
+        "csUriStem": "/Uploads/Example.ashx",
+        "Requests": 2,
+        "FirstEvent": "2026-01-15T12:00:00.002Z",
+        "LastEvent": "2026-01-15T12:00:00.003Z",
+        "MissingIdentityRow": 0,
+        "EvidenceHost": "w1",
+        "EvidenceSite": "second",
+        "EvidencePath": "/uploads/example.ashx"
+      },
+      {
+        "TimeGenerated": "2026-01-15T12:00:00Z",
+        "Computer": "w1",
+        "sSiteName": "",
+        "csUriStem": "/Uploads/Example.ashx",
+        "Requests": 1,
+        "FirstEvent": "2026-01-15T12:00:00.012Z",
+        "LastEvent": "2026-01-15T12:00:00.012Z",
+        "MissingIdentityRow": 8,
+        "EvidenceHost": "",
+        "EvidenceSite": "",
+        "EvidencePath": "/uploads/example.ashx"
+      },
+      {
+        "TimeGenerated": "2026-01-15T12:00:00Z",
+        "Computer": "w1",
+        "sSiteName": "",
+        "csUriStem": "/Uploads/Example.ashx",
+        "Requests": 1,
+        "FirstEvent": "2026-01-15T12:00:00.013Z",
+        "LastEvent": "2026-01-15T12:00:00.013Z",
+        "MissingIdentityRow": 9,
+        "EvidenceHost": "",
+        "EvidenceSite": "",
+        "EvidencePath": "/uploads/example.ashx"
+      }
+    ],
+    "CLD-001": [
+      {
+        "TimeGenerated": "2026-01-15T12:00:00.999Z",
+        "EventDataId": "row999",
+        "CorrelationId": "row999",
+        "SubscriptionId": "synth-sub",
+        "_ResourceId": "/synthetic/vm1",
+        "OperationNameValue": "Microsoft.Compute/virtualMachines/runCommand/action",
+        "ActivityStatusValue": "Success",
+        "EventUTC": "2026-01-15T12:00:00.999Z",
+        "ReviewKey": "row999",
+        "TenantKey": "aa000000-0000-4000-8000-000000000001",
+        "CallerObjectKey": "bb000000-0000-4000-8000-000000000002",
+        "SubKey": "synth-sub",
+        "ResourceKey": "/synthetic/vm1",
+        "OperationKey": "microsoft.compute/virtualmachines/runcommand/action",
+        "CorrelationKey": "row999",
+        "GuestKey": "/synthetic/vm1|row999"
+      },
+      {
+        "TimeGenerated": "2026-01-15T12:00:01Z",
+        "EventDataId": "row1000",
+        "CorrelationId": "row1000",
+        "SubscriptionId": "synth-sub",
+        "_ResourceId": "/synthetic/vm1",
+        "OperationNameValue": "Microsoft.Compute/virtualMachines/runCommand/action",
+        "ActivityStatusValue": "Success",
+        "EventUTC": "2026-01-15T12:00:01Z",
+        "ReviewKey": "row1000",
+        "TenantKey": "aa000000-0000-4000-8000-000000000001",
+        "CallerObjectKey": "bb000000-0000-4000-8000-000000000002",
+        "SubKey": "synth-sub",
+        "ResourceKey": "/synthetic/vm1",
+        "OperationKey": "microsoft.compute/virtualmachines/runcommand/action",
+        "CorrelationKey": "row1000",
+        "GuestKey": "/synthetic/vm1|row1000"
+      },
+      {
+        "TimeGenerated": "2026-01-15T12:00:01.001Z",
+        "EventDataId": "row1001",
+        "CorrelationId": "row1001",
+        "SubscriptionId": "synth-sub",
+        "_ResourceId": "/synthetic/vm1",
+        "OperationNameValue": "Microsoft.Compute/virtualMachines/runCommand/action",
+        "ActivityStatusValue": "Success",
+        "EventUTC": "2026-01-15T12:00:01.001Z",
+        "ReviewKey": "row1001",
+        "TenantKey": "aa000000-0000-4000-8000-000000000001",
+        "CallerObjectKey": "bb000000-0000-4000-8000-000000000002",
+        "SubKey": "synth-sub",
+        "ResourceKey": "/synthetic/vm1",
+        "OperationKey": "microsoft.compute/virtualmachines/runcommand/action",
+        "CorrelationKey": "row1001",
+        "GuestKey": "/synthetic/vm1|row1001"
+      },
+      {
+        "TimeGenerated": "2026-01-15T12:00:02.3Z",
+        "EventDataId": "row2300",
+        "CorrelationId": "row2300",
+        "SubscriptionId": "synth-sub",
+        "_ResourceId": "/synthetic/vm1",
+        "OperationNameValue": "Microsoft.Compute/virtualMachines/runCommand/action",
+        "ActivityStatusValue": "Success",
+        "EventUTC": "2026-01-15T12:00:02.3Z",
+        "ReviewKey": "row2300",
+        "TenantKey": "aa000000-0000-4000-8000-000000000001",
+        "CallerObjectKey": "bb000000-0000-4000-8000-000000000002",
+        "SubKey": "synth-sub",
+        "ResourceKey": "/synthetic/vm1",
+        "OperationKey": "microsoft.compute/virtualmachines/runcommand/action",
+        "CorrelationKey": "row2300",
+        "GuestKey": "/synthetic/vm1|row2300"
+      },
+      {
+        "TimeGenerated": "2026-01-15T12:05:00Z",
+        "EventDataId": "row300000",
+        "CorrelationId": "row300000",
+        "SubscriptionId": "synth-sub",
+        "_ResourceId": "/synthetic/vm1",
+        "OperationNameValue": "Microsoft.Compute/virtualMachines/runCommand/action",
+        "ActivityStatusValue": "Success",
+        "EventUTC": "2026-01-15T12:05:00Z",
+        "ReviewKey": "row300000",
+        "TenantKey": "aa000000-0000-4000-8000-000000000001",
+        "CallerObjectKey": "dd000000-0000-4000-8000-000000000004",
+        "SubKey": "synth-sub",
+        "ResourceKey": "/synthetic/vm1",
+        "OperationKey": "microsoft.compute/virtualmachines/runcommand/action",
+        "CorrelationKey": "row300000",
+        "GuestKey": "/synthetic/vm1|row300000"
+      }
+    ],
+    "CLD-002": [
+      {
+        "TimeGenerated": "2026-01-15T12:00:00Z",
+        "SubKey": "synth-sub",
+        "VMCount": 2,
+        "FailureRows": 3,
+        "KnownCallerRows": 3,
+        "CallerExamples": [
+          "aa000000-0000-4000-8000-000000000001/bb000000-0000-4000-8000-000000000002"
+        ],
+        "KeyedFailureRows": 3,
+        "GuestKeys": [
+          "/synthetic/vm1|row10",
+          "/synthetic/vm1|row11",
+          "/synthetic/vm2|row12"
+        ]
+      }
+    ],
+    "CLD-003": [
+      {
+        "TimeGenerated": "2026-01-15T12:00:02.5Z",
+        "EventDataId": "row2500",
+        "CorrelationId": "row2500",
+        "SubscriptionId": "synth-sub",
+        "_ResourceId": "/synthetic/vm1",
+        "OperationNameValue": "Microsoft.Storage/storageAccounts/listAccountSas/action",
+        "ActivityStatusValue": "Success",
+        "EventUTC": "2026-01-15T12:00:02.5Z",
+        "ReviewKey": "row2500",
+        "TenantKey": "aa000000-0000-4000-8000-000000000001",
+        "CallerObjectKey": "bb000000-0000-4000-8000-000000000002",
+        "SubKey": "synth-sub",
+        "ResourceKey": "/synthetic/vm1",
+        "OperationKey": "microsoft.storage/storageaccounts/listaccountsas/action",
+        "CorrelationKey": "row2500",
+        "StorageOperation": "listAccountSas"
+      },
+      {
+        "TimeGenerated": "2026-01-15T12:00:02.501Z",
+        "EventDataId": "row2501",
+        "CorrelationId": "row2501",
+        "SubscriptionId": "synth-sub",
+        "_ResourceId": "/synthetic/vm1",
+        "OperationNameValue": "Microsoft.Storage/storageAccounts/listServiceSas/action",
+        "ActivityStatusValue": "Success",
+        "EventUTC": "2026-01-15T12:00:02.501Z",
+        "ReviewKey": "row2501",
+        "TenantKey": "aa000000-0000-4000-8000-000000000001",
+        "CallerObjectKey": "bb000000-0000-4000-8000-000000000002",
+        "SubKey": "synth-sub",
+        "ResourceKey": "/synthetic/vm1",
+        "OperationKey": "microsoft.storage/storageaccounts/listservicesas/action",
+        "CorrelationKey": "row2501",
+        "StorageOperation": "listServiceSas"
+      },
+      {
+        "TimeGenerated": "2026-01-15T12:00:02.502Z",
+        "EventDataId": "row2502",
+        "CorrelationId": "row2502",
+        "SubscriptionId": "synth-sub",
+        "_ResourceId": "/synthetic/vm1",
+        "OperationNameValue": "Microsoft.Storage/storageAccounts/listKeys/action",
+        "ActivityStatusValue": "Success",
+        "EventUTC": "2026-01-15T12:00:02.502Z",
+        "ReviewKey": "row2502",
+        "TenantKey": "aa000000-0000-4000-8000-000000000001",
+        "CallerObjectKey": "bb000000-0000-4000-8000-000000000002",
+        "SubKey": "synth-sub",
+        "ResourceKey": "/synthetic/vm1",
+        "OperationKey": "microsoft.storage/storageaccounts/listkeys/action",
+        "CorrelationKey": "row2502",
+        "StorageOperation": "listKeys"
+      }
+    ],
+    "CLD-004": [
+      {
+        "TimeGenerated": "2026-01-15T12:00:00.002Z",
+        "Id": "audit2",
+        "AADTenantId": "aa000000-0000-4000-8000-000000000001",
+        "CorrelationId": "audit2",
+        "OperationName": "Add member to role outside of PIM (permanent)",
+        "Result": "success",
+        "Stage": "notice"
+      },
+      {
+        "TimeGenerated": "2026-01-15T12:00:00.001Z",
+        "Id": "audit1",
+        "AADTenantId": "aa000000-0000-4000-8000-000000000001",
+        "CorrelationId": "audit1",
+        "OperationName": "Add member to role",
+        "Result": "success",
+        "Stage": "provisional"
+      }
+    ],
+    "CLD-005": [
+      {
+        "TimeGenerated": "2026-01-15T12:00:00.005Z",
+        "Id": "audit5",
+        "AADTenantId": "aa000000-0000-4000-8000-000000000001",
+        "CorrelationId": "audit5",
+        "Action": "create application – certificates and secrets management",
+        "Result": "success",
+        "ApplicationObjectId": "bb000000-0000-4000-8000-000000000002"
+      },
+      {
+        "TimeGenerated": "2026-01-15T12:00:00.006Z",
+        "Id": "audit6",
+        "AADTenantId": "aa000000-0000-4000-8000-000000000001",
+        "CorrelationId": "audit6",
+        "Action": "update application – certificates and secrets management",
+        "Result": "success",
+        "ApplicationObjectId": ""
+      }
+    ],
+    "AD-001": [
+      {
+        "Authority": "dc1",
+        "RequestKey": "21",
+        "Principal": "lab\\svc_cert",
+        "FirstEvent": "2026-01-15T12:00:00.004Z",
+        "LastEvent": "2026-01-15T12:00:00.004Z",
+        "TimeGenerated": "2026-01-15T12:00:00.004Z",
+        "AuditRows": 1,
+        "EventRecordIds": [
+          "4"
+        ],
+        "KeyState": "incomplete",
+        "ContextState": "insufficient_keys",
+        "ReceiptState": "insufficient_keys",
+        "ReceiptTime": null,
+        "NetworkReviewFrom": null
+      },
+      {
+        "Authority": "dc1",
+        "RequestKey": "21",
+        "Principal": "lab\\svc_cert",
+        "FirstEvent": "2026-01-15T12:00:00.003Z",
+        "LastEvent": "2026-01-15T12:00:00.003Z",
+        "TimeGenerated": "2026-01-15T12:00:00.003Z",
+        "AuditRows": 1,
+        "EventRecordIds": [
+          "3"
+        ],
+        "KeyState": "incomplete",
+        "ContextState": "insufficient_keys",
+        "ReceiptState": "insufficient_keys",
+        "ReceiptTime": null,
+        "NetworkReviewFrom": null
+      },
+      {
+        "Authority": "dc1",
+        "RequestKey": "21",
+        "Principal": "lab\\svc_cert",
+        "FirstEvent": "2026-01-15T12:00:00.001Z",
+        "LastEvent": "2026-01-15T12:00:00.002Z",
+        "TimeGenerated": "2026-01-15T12:00:00.002Z",
+        "AuditRows": 2,
+        "EventRecordIds": [
+          "1",
+          "2"
+        ],
+        "KeyState": "complete",
+        "ContextState": "check_4886",
+        "ReceiptState": "unique_receipt",
+        "ReceiptTime": "2026-01-15T12:00:00Z",
+        "NetworkReviewFrom": "2026-01-15T11:59:55Z"
+      }
+    ],
+    "AD-002": [
+      {
+        "TimeGenerated": "2026-01-15T12:00:00.006Z",
+        "Computer": "DC1",
+        "EventID": 4724,
+        "EventRecordId": "6",
+        "SubjectDomainName": "LAB",
+        "SubjectUserName": "HOST$",
+        "SubjectUserSid": "s1",
+        "TargetDomainName": "LAB",
+        "TargetUserName": "adm.user",
+        "TargetSid": "t1",
+        "AuditResult": "success",
+        "ContextState": "check_4738"
+      },
+      {
+        "TimeGenerated": "2026-01-15T12:00:00.007Z",
+        "Computer": "DC1",
+        "EventID": 4724,
+        "EventRecordId": "7",
+        "SubjectDomainName": "LAB",
+        "SubjectUserName": "HOST$",
+        "SubjectUserSid": "s1",
+        "TargetDomainName": "LAB",
+        "TargetUserName": "adm.user",
+        "TargetSid": "",
+        "AuditResult": "failure",
+        "ContextState": "insufficient_keys"
+      },
+      {
+        "TimeGenerated": "2026-01-15T12:00:00.008Z",
+        "Computer": "DC1",
+        "EventID": 4724,
+        "EventRecordId": "8",
+        "SubjectDomainName": "LAB",
+        "SubjectUserName": "HOST$",
+        "SubjectUserSid": "s1",
+        "TargetDomainName": "LAB",
+        "TargetUserName": "adm.user",
+        "TargetSid": "t1",
+        "AuditResult": "unknown",
+        "ContextState": "check_4738"
+      }
+    ],
+    "AD-003": [
+      {
+        "DC": "dc1",
+        "ActorDomain": "lab",
+        "ActorName": "host$",
+        "ActorSid": "s1",
+        "NamePattern": "dollar_suffix",
+        "FirstEvent": "2026-01-15T12:00:00.01Z",
+        "LastEvent": "2026-01-15T12:00:00.011Z",
+        "TimeGenerated": "2026-01-15T12:00:00.011Z",
+        "FailureRows": 2,
+        "EventRecordIds": [
+          "11",
+          "10"
+        ],
+        "KeyState": "complete",
+        "KnownSessionRows": 2,
+        "ReviewSessions": [
+          "11/0x12",
+          "10/0x12"
+        ],
+        "MatchedSourceRows": 2,
+        "ReviewSources": [
+          "11/192.0.2.3",
+          "10/192.0.2.3"
+        ]
+      },
+      {
+        "DC": "dc1",
+        "ActorDomain": "lab",
+        "ActorName": "host$",
+        "ActorSid": "",
+        "NamePattern": "dollar_suffix",
+        "FirstEvent": "2026-01-15T12:00:00.013Z",
+        "LastEvent": "2026-01-15T12:00:00.013Z",
+        "TimeGenerated": "2026-01-15T12:00:00.013Z",
+        "FailureRows": 1,
+        "EventRecordIds": [
+          "13"
+        ],
+        "KeyState": "incomplete",
+        "KnownSessionRows": 0,
+        "ReviewSessions": [],
+        "MatchedSourceRows": 0,
+        "ReviewSources": []
+      },
+      {
+        "DC": "dc1",
+        "ActorDomain": "lab",
+        "ActorName": "host$",
+        "ActorSid": "",
+        "NamePattern": "dollar_suffix",
+        "FirstEvent": "2026-01-15T12:00:00.012Z",
+        "LastEvent": "2026-01-15T12:00:00.012Z",
+        "TimeGenerated": "2026-01-15T12:00:00.012Z",
+        "FailureRows": 1,
+        "EventRecordIds": [
+          "12"
+        ],
+        "KeyState": "incomplete",
+        "KnownSessionRows": 0,
+        "ReviewSessions": [],
+        "MatchedSourceRows": 0,
+        "ReviewSources": []
+      }
+    ],
+    "END-001": [
+      {
+        "TimeGenerated": "2026-01-15T12:00:01.023Z",
+        "DeviceName": "web-a",
+        "DeviceId": "asset-web-a",
+        "ReportId": 1,
+        "FileName": "review.ASHX",
+        "FolderPath": "C:\\Lab\\UpLoads\\test\\review.ASHX",
+        "SHA256": "0000000000000000000000000000000000000000000000000000000000000001",
+        "InitiatingProcessFileName": "W3WP.exe",
+        "InitiatingProcessId": 240,
+        "InitiatingProcessUniqueId": "parent-web-a"
+      },
+      {
+        "TimeGenerated": "2026-01-15T12:00:02.023Z",
+        "DeviceName": "web-b",
+        "DeviceId": "asset-web-b",
+        "ReportId": 2,
+        "FileName": "review.ASHX",
+        "FolderPath": "C:\\Lab\\UpLoads\\test\\review.ASHX",
+        "SHA256": "0000000000000000000000000000000000000000000000000000000000000002",
+        "InitiatingProcessFileName": "w3wp.exe",
+        "InitiatingProcessId": 240,
+        "InitiatingProcessUniqueId": "parent-web-b"
+      },
+      {
+        "TimeGenerated": "2026-01-15T12:00:03.023Z",
+        "DeviceName": "web-a",
+        "DeviceId": "asset-web-a",
+        "ReportId": 3,
+        "FileName": "approved.aspx",
+        "FolderPath": "C:\\Lab\\UpLoads",
+        "SHA256": "0000000000000000000000000000000000000000000000000000000000000003",
+        "InitiatingProcessFileName": "w3wp.exe",
+        "InitiatingProcessId": 240,
+        "InitiatingProcessUniqueId": "parent-web-a"
+      }
+    ],
+    "END-002": [
+      {
+        "TimeGenerated": "2026-01-15T12:00:09.023Z",
+        "DeviceName": "web-a",
+        "DeviceId": "asset-web-a",
+        "ReportId": 9,
+        "FileName": "Cmd.EXE",
+        "FolderPath": "C:\\Lab\\bin\\Cmd.EXE",
+        "SHA256": "0000000000000000000000000000000000000000000000000000000000000009",
+        "InitiatingProcessFileName": "W3WP.EXE",
+        "InitiatingProcessId": 240,
+        "InitiatingProcessUniqueId": "parent-web-a",
+        "ProcessCreationTime": "2026-01-15T12:00:09.01Z",
+        "ProcessId": 780,
+        "ProcessUniqueId": "unique-9",
+        "AccountName": "lab"
+      },
+      {
+        "TimeGenerated": "2026-01-15T12:00:10.023Z",
+        "DeviceName": "web-b",
+        "DeviceId": "asset-web-b",
+        "ReportId": 10,
+        "FileName": "cmd.exe",
+        "FolderPath": "C:\\Lab\\bin\\cmd.exe",
+        "SHA256": "000000000000000000000000000000000000000000000000000000000000000a",
+        "InitiatingProcessFileName": "w3wp.exe",
+        "InitiatingProcessId": 240,
+        "InitiatingProcessUniqueId": "parent-web-b",
+        "ProcessCreationTime": "2026-01-15T12:00:10.01Z",
+        "ProcessId": 780,
+        "ProcessUniqueId": "unique-10",
+        "AccountName": "lab"
+      },
+      {
+        "TimeGenerated": "2026-01-15T12:00:11.023Z",
+        "DeviceName": "web-a",
+        "DeviceId": "asset-web-a",
+        "ReportId": 11,
+        "FileName": "PowerShell.EXE",
+        "FolderPath": "C:\\Lab\\bin\\PowerShell.EXE",
+        "SHA256": "000000000000000000000000000000000000000000000000000000000000000b",
+        "InitiatingProcessFileName": "w3wp.exe",
+        "InitiatingProcessId": 240,
+        "InitiatingProcessUniqueId": "parent-web-a",
+        "ProcessCreationTime": "2026-01-15T12:00:11.01Z",
+        "ProcessId": 780,
+        "ProcessUniqueId": "unique-11",
+        "AccountName": "lab"
+      },
+      {
+        "TimeGenerated": "2026-01-15T12:00:12.023Z",
+        "DeviceName": "web-a",
+        "DeviceId": "asset-web-a",
+        "ReportId": 12,
+        "FileName": "pwsh.exe",
+        "FolderPath": "C:\\Lab\\bin\\pwsh.exe",
+        "SHA256": "000000000000000000000000000000000000000000000000000000000000000c",
+        "InitiatingProcessFileName": "w3wp.exe",
+        "InitiatingProcessId": 240,
+        "InitiatingProcessUniqueId": "parent-web-a",
+        "ProcessCreationTime": "2026-01-15T12:00:12.01Z",
+        "ProcessId": 780,
+        "ProcessUniqueId": "unique-12",
+        "AccountName": "lab"
+      },
+      {
+        "TimeGenerated": "2026-01-15T12:00:19.023Z",
+        "DeviceName": "web-a",
+        "DeviceId": "asset-web-a",
+        "ReportId": 19,
+        "FileName": "cmd.exe",
+        "FolderPath": "C:\\Lab\\UpLoads\\test\\cmd.exe",
+        "SHA256": "0000000000000000000000000000000000000000000000000000000000000013",
+        "InitiatingProcessFileName": "w3wp.exe",
+        "InitiatingProcessId": 240,
+        "InitiatingProcessUniqueId": "parent-web-a",
+        "ProcessCreationTime": "2026-01-15T12:00:19.01Z",
+        "ProcessId": 780,
+        "ProcessUniqueId": "unique-19",
+        "AccountName": "lab"
+      }
+    ],
+    "END-003": [
+      {
+        "TimeGenerated": "2026-01-15T12:00:17.023Z",
+        "DeviceName": "web-a",
+        "DeviceId": "asset-web-a",
+        "ReportId": 17,
+        "FileName": "example.EXE",
+        "FolderPath": "C:\\Lab\\UpLoads\\test\\example.EXE",
+        "SHA256": "0000000000000000000000000000000000000000000000000000000000000011",
+        "InitiatingProcessFileName": "service.exe",
+        "InitiatingProcessId": 240,
+        "InitiatingProcessUniqueId": "parent-web-a",
+        "ProcessCreationTime": "2026-01-15T12:00:17.01Z",
+        "ProcessId": 780,
+        "ProcessUniqueId": "unique-17",
+        "AccountName": "lab"
+      },
+      {
+        "TimeGenerated": "2026-01-15T12:00:18.023Z",
+        "DeviceName": "web-a",
+        "DeviceId": "asset-web-a",
+        "ReportId": 18,
+        "FileName": "review.exe",
+        "FolderPath": "C:\\Lab\\UpLoads",
+        "SHA256": "0000000000000000000000000000000000000000000000000000000000000012",
+        "InitiatingProcessFileName": "service.exe",
+        "InitiatingProcessId": 240,
+        "InitiatingProcessUniqueId": "parent-web-a",
+        "ProcessCreationTime": "2026-01-15T12:00:18.01Z",
+        "ProcessId": 780,
+        "ProcessUniqueId": "unique-18",
+        "AccountName": "lab"
+      },
+      {
+        "TimeGenerated": "2026-01-15T12:00:19.023Z",
+        "DeviceName": "web-a",
+        "DeviceId": "asset-web-a",
+        "ReportId": 19,
+        "FileName": "cmd.exe",
+        "FolderPath": "C:\\Lab\\UpLoads\\test\\cmd.exe",
+        "SHA256": "0000000000000000000000000000000000000000000000000000000000000013",
+        "InitiatingProcessFileName": "w3wp.exe",
+        "InitiatingProcessId": 240,
+        "InitiatingProcessUniqueId": "parent-web-a",
+        "ProcessCreationTime": "2026-01-15T12:00:19.01Z",
+        "ProcessId": 780,
+        "ProcessUniqueId": "unique-19",
+        "AccountName": "lab"
+      }
+    ],
+    "END-004": [
+      {
+        "TimeGenerated": "2026-01-15T12:00:23.023Z",
+        "DeviceName": "web-a",
+        "DeviceId": "asset-web-a",
+        "ReportId": 23,
+        "FileName": "cmd.exe",
+        "FolderPath": "C:\\Lab\\bin\\cmd.exe",
+        "SHA256": "0000000000000000000000000000000000000000000000000000000000000017",
+        "InitiatingProcessFileName": "RunCommandExtension.exe",
+        "InitiatingProcessId": 240,
+        "InitiatingProcessUniqueId": "parent-web-a",
+        "ProcessCreationTime": "2026-01-15T12:00:23.01Z",
+        "ProcessId": 780,
+        "ProcessUniqueId": "unique-23",
+        "AccountName": "lab"
+      },
+      {
+        "TimeGenerated": "2026-01-15T12:00:24.023Z",
+        "DeviceName": "web-b",
+        "DeviceId": "asset-web-b",
+        "ReportId": 24,
+        "FileName": "CMD.exe",
+        "FolderPath": "C:\\Lab\\bin\\CMD.exe",
+        "SHA256": "0000000000000000000000000000000000000000000000000000000000000018",
+        "InitiatingProcessFileName": "RUNCOMMANDEXTENSION.EXE",
+        "InitiatingProcessId": 240,
+        "InitiatingProcessUniqueId": "parent-web-b",
+        "ProcessCreationTime": "2026-01-15T12:00:24.01Z",
+        "ProcessId": 780,
+        "ProcessUniqueId": "unique-24",
+        "AccountName": "lab"
+      }
+    ],
+    "END-005": [
+      {
+        "TimeGenerated": "2026-01-15T12:00:28.023Z",
+        "DeviceName": "db-a",
+        "DeviceId": "asset-db-a",
+        "ReportId": 28,
+        "FileName": "dash",
+        "FolderPath": "/usr/bin/dash",
+        "SHA256": "000000000000000000000000000000000000000000000000000000000000001c",
+        "InitiatingProcessFileName": "parent",
+        "InitiatingProcessId": 240,
+        "InitiatingProcessUniqueId": "parent-db-a",
+        "ProcessCreationTime": "2026-01-15T12:00:28.01Z",
+        "ProcessId": 780,
+        "ProcessUniqueId": "unique-28",
+        "AccountName": "postgres"
+      },
+      {
+        "TimeGenerated": "2026-01-15T12:00:29.023Z",
+        "DeviceName": "db-a",
+        "DeviceId": "asset-db-a",
+        "ReportId": 29,
+        "FileName": "dash",
+        "FolderPath": "/usr/bin",
+        "SHA256": "000000000000000000000000000000000000000000000000000000000000001d",
+        "InitiatingProcessFileName": "parent",
+        "InitiatingProcessId": 240,
+        "InitiatingProcessUniqueId": "parent-db-a",
+        "ProcessCreationTime": "2026-01-15T12:00:29.01Z",
+        "ProcessId": 780,
+        "ProcessUniqueId": "unique-29",
+        "AccountName": "postgres"
+      },
+      {
+        "TimeGenerated": "2026-01-15T12:00:30.023Z",
+        "DeviceName": "db-a",
+        "DeviceId": "asset-db-a",
+        "ReportId": 30,
+        "FileName": "dash",
+        "FolderPath": "/usr/bin/",
+        "SHA256": "000000000000000000000000000000000000000000000000000000000000001e",
+        "InitiatingProcessFileName": "parent",
+        "InitiatingProcessId": 240,
+        "InitiatingProcessUniqueId": "parent-db-a",
+        "ProcessCreationTime": "2026-01-15T12:00:30.01Z",
+        "ProcessId": 780,
+        "ProcessUniqueId": "unique-30",
+        "AccountName": "postgres"
+      }
+    ],
+    "COR-001": [
+      {
+        "TimeGenerated": "2026-01-15T12:00:02.3Z",
+        "TenantKey": "aa000000-0000-4000-8000-000000000001",
+        "PrincipalKey": "bb000000-0000-4000-8000-000000000002",
+        "Bucket5m": "2026-01-15T12:00:00Z",
+        "FirstSignIn": "2026-01-15T12:00:01Z",
+        "FirstRunAfterSignIn": "2026-01-15T12:00:01.001Z",
+        "LastRun": "2026-01-15T12:00:02.3Z",
+        "SignInRows": 2,
+        "RunRows": 4,
+        "RunsAfterSignIn": 2,
+        "LinkableRows": 2,
+        "OperationRefs": [
+          "/synthetic/vm1|row1001",
+          "/synthetic/vm1|row2300"
+        ]
+      }
+    ],
+    "COR-002": [
+      {
+        "TimeGenerated": "2026-01-15T12:00:01.01Z",
+        "TraceKey": "cc000000000040008000000000000003",
+        "Bucket2m": "2026-01-15T12:00:00Z",
+        "FirstWaf": "2026-01-15T12:00:01.01Z",
+        "LastIIS": "2026-01-15T12:00:01Z",
+        "WafRows": 3,
+        "WafSeconds": 2,
+        "IISRows": 1
+      },
+      {
+        "TimeGenerated": "2026-01-15T12:02:02Z",
+        "TraceKey": "cc000000000040008000000000000003",
+        "Bucket2m": "2026-01-15T12:02:00Z",
+        "FirstWaf": "2026-01-15T12:02:01Z",
+        "LastIIS": "2026-01-15T12:02:02Z",
+        "WafRows": 1,
+        "WafSeconds": 1,
+        "IISRows": 1
+      }
+    ],
+    "COR-003": [
+      {
+        "TimeGenerated": "2026-01-15T14:59:59.999Z",
+        "Scope": "synthetic",
+        "Device": "testvm",
+        "LinkId": "036ef774031d38e5a1519f51947bf846d4da3fc7c361edcf2599e12a6e49d40a",
+        "AcceptedMs": 1768478400000,
+        "ShellMs": 1768478400001,
+        "FailureMs": 1768489199999,
+        "SourceRecords": [
+          "003-within-0",
+          "003-within-2",
+          "003-within-1"
+        ]
+      },
+      {
+        "TimeGenerated": "2026-01-15T12:00:00.002Z",
+        "Scope": "synthetic",
+        "Device": "testvm",
+        "LinkId": "4d5bb0ec5cd443c69688487787302e5ac60db006396d0525a6853137147419ca",
+        "AcceptedMs": 1768478400000,
+        "ShellMs": 1768478400001,
+        "FailureMs": 1768478400002,
+        "SourceRecords": [
+          "003-authorized-2",
+          "003-authorized-1",
+          "003-authorized-0"
+        ]
+      }
+    ],
+    "COR-004": [
+      {
+        "TimeGenerated": "2026-01-15T12:04:59.999Z",
+        "Scope": "synthetic",
+        "Device": "testvm",
+        "LinkId": "bfb03d96b55509f0b239e5ee20cb1cf2abf935464f205ba308534e5c0feef905",
+        "WriteMs": 1768478400000,
+        "PostMs": 1768478400001,
+        "ShellMs": 1768478699999,
+        "SourceRecords": [
+          "004-within-0",
+          "004-within-2",
+          "004-within-1"
+        ]
+      },
+      {
+        "TimeGenerated": "2026-01-15T12:00:00.002Z",
+        "Scope": "synthetic",
+        "Device": "testvm",
+        "LinkId": "2197316cfd7d1e96b30947ba89ac0d2b6fe1ab9c5b2394c1bc47bfa2a57c69e0",
+        "WriteMs": 1768478400000,
+        "PostMs": 1768478400001,
+        "ShellMs": 1768478400002,
+        "SourceRecords": [
+          "004-authorized-2",
+          "004-authorized-1",
+          "004-authorized-0"
+        ]
+      }
+    ],
+    "COR-005": [
+      {
+        "TimeGenerated": "2026-01-15T12:00:59.999Z",
+        "Scope": "synthetic",
+        "Device": "testvm",
+        "LinkId": "908144d491b8bdabb322d61b363316848e4ed2cefcd8c52b9ede565ecbc27363",
+        "ProcessMs": 1768478400000,
+        "ConnectMs": 1768478400001,
+        "LogonMs": 1768478400002,
+        "DeniedMs": 1768478459999,
+        "SourceRecords": [
+          "005-within-0",
+          "005-within-3",
+          "005-within-2",
+          "005-within-1"
+        ]
+      },
+      {
+        "TimeGenerated": "2026-01-15T12:00:00.003Z",
+        "Scope": "synthetic",
+        "Device": "testvm",
+        "LinkId": "7734aa140a5c306d6ce28a09cb6e4985ac7555e826972a9f3c0bc873e49eb217",
+        "ProcessMs": 1768478400000,
+        "ConnectMs": 1768478400001,
+        "LogonMs": 1768478400002,
+        "DeniedMs": 1768478400003,
+        "SourceRecords": [
+          "005-authorized-3",
+          "005-authorized-2",
+          "005-authorized-1",
+          "005-authorized-0"
+        ]
+      }
+    ],
+    "COR-006": [
+      {
+        "TimeGenerated": "2026-01-15T12:00:59.999Z",
+        "Scope": "synthetic",
+        "Device": "testvm",
+        "LinkId": "e5f7c592f8ef0abdc194b87af616916fb27b877b8aa62142c152aad7a6267a88",
+        "ProcessMs": 1768478400000,
+        "ConnectMs": 1768478400001,
+        "ReceiptMs": 1768478400002,
+        "IssuedMs": 1768478459999,
+        "SourceRecords": [
+          "006-within-0",
+          "006-within-3",
+          "006-within-2",
+          "006-within-1"
+        ]
+      },
+      {
+        "TimeGenerated": "2026-01-15T12:00:00.003Z",
+        "Scope": "synthetic",
+        "Device": "testvm",
+        "LinkId": "749f8e0888fda4433fa150067a2c89ec6bc40cd417ae3ceb15293e9d33b63937",
+        "ProcessMs": 1768478400000,
+        "ConnectMs": 1768478400001,
+        "ReceiptMs": 1768478400002,
+        "IssuedMs": 1768478400003,
+        "SourceRecords": [
+          "006-authorized-3",
+          "006-authorized-2",
+          "006-authorized-1",
+          "006-authorized-0"
+        ]
+      }
+    ],
+    "COR-007": [
+      {
+        "TimeGenerated": "2026-01-15T12:04:59.999Z",
+        "Scope": "synthetic",
+        "Device": "testvm",
+        "LinkId": "ce09f383f800c27e1d2d767b6d2692d41d4bcea196b1b082b5a35dd1240d5c6b",
+        "SigninMs": 1768478400000,
+        "StartMs": 1768478400001,
+        "ShellMs": 1768478699999,
+        "SourceRecords": [
+          "007-within-0",
+          "007-within-2",
+          "007-within-1"
+        ]
+      },
+      {
+        "TimeGenerated": "2026-01-15T12:00:00.002Z",
+        "Scope": "synthetic",
+        "Device": "testvm",
+        "LinkId": "c47509d1d00520a21deca2d14d05345615cf25fb52cd684cb2d832d1b52b7379",
+        "SigninMs": 1768478400000,
+        "StartMs": 1768478400001,
+        "ShellMs": 1768478400002,
+        "SourceRecords": [
+          "007-authorized-2",
+          "007-authorized-1",
+          "007-authorized-0"
+        ]
+      }
+    ]
+  }
+}

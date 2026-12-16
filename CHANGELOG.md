@@ -1,5 +1,12 @@
 # Change history
 
+## 16 December 2026 · Detection Engineering Update — Rule Validation & Improvements
+
+- Fixed the [tuned ES|QL query for COR-002](08-cross-domain-correlation/detections/AOF-COR-002/tuned/elastic.esql). For a deployment using that query, replace it and keep the existing trace and two-minute bucket keys. The original chapter query, KQL and Sigma definitions are unchanged.
+- Added [23 regression cases](validation/tuning/native/cor002_controls.py). The previous query produced 15 groups on Elasticsearch 9.6.0. The fix returned the seven expected groups.
+- Published [native results for all 23 detections](validation/2026-12-16/README.md) with the initial discrepancy, corrected output and a verifier for the saved synthetic responses.
+- Documented [Sigma mappings and conversion limits](validation/2026-12-16/README.md#sigma-portability), including the two stages of CLD-004 and [291 sequence checks](validation/2026-12-16/sigma/README.md). Updated the [chapter checklist](validation/tuning/CHECKLIST.md) and [review template](reviews/TEMPLATE.md).
+
 ## 16 December 2026 · Chapter order and Review 01
 
 - Moved [Endpoint Detection](04-endpoint-detection/README.md) from chapter 05 to 04 and [Cross-Domain Correlation](08-cross-domain-correlation/README.md) from chapter 04 to 08. Kubernetes, network and malware research now occupy chapters 05–07.

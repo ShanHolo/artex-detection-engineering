@@ -1,6 +1,6 @@
-# Chapter 04 · Native lab preflight
+# Chapter 04 · Native lab results
 
-**Native execution is pending.** The [plan](plan.json) lists expected matches for synthetic inputs. The [fixture builder](fixtures.py) labels each example independently of the query text. The [runner](run.py) checks the [SHA-256 digests](queries.json) of all ten queries before use.
+**All ten queries passed.** The [16 December lab run](../../2026-12-16/README.md) returned the counts below with the expected field values. The [plan](plan.json) lists expected matches for synthetic inputs. The [fixture builder](fixtures.py) labels each example independently of the query text. The [runner](run.py) checks the [SHA-256 digests](queries.json) of all ten queries before use.
 
 | Input batch | Rows | END-001 | END-002 | END-003 | END-004 | END-005 |
 |---|---:|---:|---:|---:|---:|---:|
@@ -19,7 +19,7 @@ python3 -B validation/ch04/native/check.py
 python3 -B validation/engine/native/check_guards.py
 ```
 
-The self-test checks the generated inputs and simulates result comparisons. For every query, it rejects a missing row, a duplicate replacing another row, an added column, and the loss or alteration of any projected field. This includes the output time, host and Elastic document identity. Only a native run can verify the actual output.
+The self-test checks the generated inputs and simulates result comparisons. For every query, it rejects a missing row, a duplicate replacing another row, an added column, and the loss or alteration of any projected field. This includes the output time, host and Elastic document identity.
 
 ## Optional engine execution
 

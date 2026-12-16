@@ -10,7 +10,7 @@
 
 The stock pySigma Kusto and ES|QL backends both reported all five ordered correlations as unsupported. Use the hand-written queries on the normalized evidence stream. A Sigma deployment needs a compatible correlation backend and separate checks for strictly increasing timestamps, the exclusive time boundary, event identity and duplicate delivery.
 
-These checks do not execute queries, validate Elastic field mappings or measure alert delivery.
+The [native lab tests](../native/README.md) cover the hand-written queries on synthetic inputs. Local field mappings and alert delivery still need testing.
 
 ## Reproduce
 

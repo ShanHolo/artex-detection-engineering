@@ -1,6 +1,6 @@
 # Chapter 08 · Synthetic correlation checks
 
-[Native engine results](../engine/native/README.md) · [Sigma conversion limits](../engine/README.md)
+[Original queries](../engine/native/README.md) · [Tuned queries](../2026-12-16/README.md) · [Sigma conversion limits](../engine/README.md)
 
 [Chapter](../../08-cross-domain-correlation/README.md) · [Field mappings](../../08-cross-domain-correlation/VALIDATION.md) · [Case results](tests-results.json)
 

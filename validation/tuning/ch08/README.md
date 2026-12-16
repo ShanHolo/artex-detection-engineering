@@ -46,6 +46,8 @@ At ten minutes, all 22 keys existed but 12 still lacked evidence. The last eligi
 
 [Sentinel](../../../08-cross-domain-correlation/detections/AOF-COR-002/tuned/sentinel.kql) · [Elastic](../../../08-cross-domain-correlation/detections/AOF-COR-002/tuned/elastic.esql) · [Sigma](../../../08-cross-domain-correlation/detections/AOF-COR-002/tuned/sigma.yml)
 
+**16 December regression.** In the [synthetic test](../../2026-12-16/README.md#cor-002-regression), the previous ES|QL query returned a third group and counted a WAF action that did not qualify. The revised query assigns each row to WAF, IIS or neither before aggregation. It returned the two expected groups and passed [23 additional cases](../native/README.md#cor-002-regression-controls).
+
 Each export contained 3,008 distinct trace-second combinations. Elastic supplied 3,013 eligible WAF rows and Azure supplied 3,008. The tuned queries retain `WafRows` alongside `WafSeconds`. Both sources still produced two groups, one in each event order. Neither match contained a repeated WAF second. Both groups were complete at bucket close.
 
 **Proposed control.** Upsert by rule, normalized trace and two-minute UTC bucket. Preserve raw counts because different policy events can share a second. Treat this as a measure of repeated evidence. An authorized transfer can still match.

@@ -67,7 +67,7 @@
     },
     {
       "path": "08-cross-domain-correlation/detections/AOF-COR-002/tuned/elastic.esql",
-      "sha256": "52f221fac9169d1ad5645ac27165bf7234a6a6dc622cd0b489783eddfb1a8df1",
+      "sha256": "32f8fb7e7e6f3b3268c27b221c0cf6066d6dacea793246170403426fe031e643",
       "syntax_errors": 0
     }
   ]

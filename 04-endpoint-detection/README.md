@@ -92,9 +92,9 @@ The counts come from Python replay of each export. Each rule has one experimenta
 
 ## 5. Validation
 
-**Checks.** All five KQL queries passed static type checks, all five ES|QL queries parsed and all five Sigma rules passed schema and parsing checks. The stock Sigma converters could translate four rules for each target. END-005 needs case-sensitive matching. [Reproduce the 81 synthetic cases and log replay](../validation/ch04/README.md).
+**Checks.** All ten hand-written queries returned the expected rows and fields in the [native lab](../validation/ch04/native/README.md). All five Sigma rules passed schema and parsing checks. The stock Sigma converters could translate four rules for each target. END-005 needs case-sensitive matching. [Reproduce the 81 synthetic cases and log replay](../validation/ch04/README.md).
 
-**Limits.** Five of ten authorized examples matched. The exercise lacks a representative labeled benign baseline. Native query execution and live alert delivery remain untested. This chapter uses logs only. I’ll assess YARA against file or memory evidence in chapter 07.
+**Limits.** Five of ten authorized examples matched. The exercise lacks a representative labeled benign baseline. Live alert delivery remains untested. This chapter uses logs only. I’ll assess YARA against file or memory evidence in chapter 07.
 
 ## Cross-Chapter Detection Review 01
 

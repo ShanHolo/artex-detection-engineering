@@ -181,7 +181,7 @@ Selected Azure fields
 
 ### Tuned rules · Experimental
 
-The counts below come from offline replay, including the documented post-processing. The tuned queries passed static checks. Native engine results in section 5 apply to the original queries only.
+The counts below come from the offline replay and its post-processing. All 6 tuned queries returned the expected results in the [synthetic lab tests](../validation/2026-12-16/README.md). Section 5 reports the original query tests.
 
 | Rule | Review output | Change | Tuned queries |
 |---|---:|---|---|

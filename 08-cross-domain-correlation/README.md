@@ -84,12 +84,14 @@ I compared `AGWFirewallLogs.TransactionId` with `MizanIIS_CL.TraceId` after remo
 
 ### Tuned rules · Experimental
 
-The counts below come from offline replay, including the documented post-processing. The tuned queries passed static checks. Native engine results in section 5 apply to the original queries only.
+The counts below come from the offline replay and its post-processing. All 4 tuned queries returned the expected results in the [synthetic lab tests](../validation/2026-12-16/README.md). Section 5 reports the original query tests.
 
 | Rule | Review output | Change | Tuned queries |
 |---|---:|---|---|
 | AOF-COR-001 | 22 groups | Keep the VM and correlation ID for each of the 134 later success records. Compare process start times with the first sign-in. | [KQL](detections/AOF-COR-001/tuned/sentinel.kql) · [ES\|QL](detections/AOF-COR-001/tuned/elastic.esql) · [Sigma](detections/AOF-COR-001/tuned/sigma.yml) |
 | AOF-COR-002 | 2 trace groups | Keep both orders of WAF and IIS events and count distinct WAF trace-seconds alongside raw rows. | [KQL](detections/AOF-COR-002/tuned/sentinel.kql) · [ES\|QL](detections/AOF-COR-002/tuned/elastic.esql) · [Sigma](detections/AOF-COR-002/tuned/sigma.yml) |
+
+**COR-002 correction.** On 23 separate synthetic cases, the previous tuned ES|QL query returned 15 groups instead of seven. Classifying each row as eligible WAF or IIS evidence before grouping kept all seven expected groups and removed the eight extras. The two-minute UTC window and trace key are unchanged.
 
 **When did the process start?** Of 134 Azure success records that followed a sign-in, 122 had a process start after that sign-in. In the other 12, the process had already started or shared the same timestamp. The sign-in alone cannot establish what authorized the command. The [optional VM check](../validation/tuning/ch08/README.md#vm-process-timing) keeps all 22 groups.
 

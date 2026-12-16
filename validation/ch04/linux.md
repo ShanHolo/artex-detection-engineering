@@ -29,4 +29,4 @@ python3 -B linux.py --dataset "$DATASET" > local-linux.json
 diff -u linux-results.json local-linux.json
 ```
 
-This Python replay models the two filters. Native query execution and scheduled alert delivery require separate tests.
+This Python replay models the two filters. Both queries passed the [synthetic lab tests](native/README.md). Scheduled alert delivery remains untested.

@@ -59,7 +59,7 @@ For 001, availability lagged bucket close by 112–413 seconds. Four groups took
 
 ## Query and Sigma scope
 
-The counts above come from a Python replay. A passing replay does not establish native query execution. ES|QL expects suitable keyword, numeric and date mappings across both input streams. The output cap is 10,000 groups. The Sigma documents use canonical field names. A deployment pipeline must map the two sources, normalize the fields and derive the UTC bucket **before** correlation.
+The counts above come from a Python replay. The [native lab tests](../validation/2026-12-16/README.md) compare synthetic results from the tuned queries. For COR-002, check the full aggregation as well as the initial filter. The earlier ES|QL filter selected the expected events in isolation, but the complete query admitted additional groups. ES|QL expects suitable keyword, numeric and date mappings across both input streams. The output cap is 10,000 groups. The Sigma documents use canonical field names. A deployment pipeline must map the two sources, normalize the fields and derive the UTC bucket **before** correlation.
 
 | Rule | Derived group fields | Correlation contract |
 |---|---|---|
