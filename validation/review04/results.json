@@ -1,0 +1,180 @@
+{
+  "method": "Offline SQLite models of checked KQL and ES|QL with a YAML-driven Sigma adapter. The temporal comparator illustrates the extra controls. No native engine or alert delivery.",
+  "cases": 93,
+  "synthetic_rows": 259,
+  "malformed_input_controls": 188,
+  "rules": {
+    "013": {
+      "sha256": {
+        "sentinel.kql": "b3dbc6afc392d351765746f07e0c1cbb0f1b9b4fa6f019b56ed56f62173c06f2",
+        "elastic.esql": "77eb9a92fe17268567cec1ed478fdf5098796fa43650c75cc7b0ab537dbb4f81",
+        "sigma.yml": "fedccf732a2304fb9536854173aaa79c591f3af1e01961f4046ed1b8d24627f4"
+      },
+      "cases": 24,
+      "strict_groups": 6,
+      "temporal_groups": 10,
+      "temporal_only": [
+        "conflict",
+        "last_reversed",
+        "reused_record",
+        "reversed"
+      ],
+      "discrepancies": 0,
+      "authorized_positive_controls": 1,
+      "malformed_input_controls": 47,
+      "new_keys_per_revisit": [
+        0,
+        1,
+        0,
+        0
+      ],
+      "boundary_control": {
+        "rolling_groups": 1,
+        "fixed_groups": 0
+      },
+      "fact_replay": {
+        "unique_facts": 13,
+        "candidate_keys": 9,
+        "stages": {
+          "transfer": 9,
+          "write": 2,
+          "execute": 2
+        },
+        "strict_groups": 2,
+        "temporal_groups": 2,
+        "excluded_keys": 7,
+        "discrepancies": 0
+      }
+    },
+    "014": {
+      "sha256": {
+        "sentinel.kql": "5c91468f3d21d0086b3502606de733d0d0c8cbc667896736939f1eb5066ea7b8",
+        "elastic.esql": "ba22b8e1c67087ff5a8f82883efb9bf50e6ee17f59ca10c8ab4aa2a3d54884b8",
+        "sigma.yml": "2ef4672ff0f56096eb13d8fd9dd2fb2734771aed2004edff318016d42121b58e"
+      },
+      "cases": 21,
+      "strict_groups": 5,
+      "temporal_groups": 8,
+      "temporal_only": [
+        "conflict",
+        "reused_record",
+        "reversed"
+      ],
+      "discrepancies": 0,
+      "authorized_positive_controls": 1,
+      "malformed_input_controls": 47,
+      "new_keys_per_revisit": [
+        0,
+        1,
+        0,
+        0
+      ],
+      "boundary_control": {
+        "rolling_groups": 1,
+        "fixed_groups": 0
+      },
+      "fact_replay": {
+        "unique_facts": 16,
+        "candidate_keys": 8,
+        "stages": {
+          "close": 8,
+          "process": 8
+        },
+        "strict_groups": 8,
+        "temporal_groups": 8,
+        "excluded_keys": 0,
+        "discrepancies": 0
+      }
+    },
+    "015": {
+      "sha256": {
+        "sentinel.kql": "ab3e014b11ef94dd06f78ac188ea826f71670e83afbb24d3c1534d5c754a6abc",
+        "elastic.esql": "7526fa1fdbb9b9590fd56009670ada127af1534974b29115cc7992e8e0c220f6",
+        "sigma.yml": "c682df035485c65283b3940930a4360df19071908a5a4d404765a42f81ddb384"
+      },
+      "cases": 24,
+      "strict_groups": 6,
+      "temporal_groups": 10,
+      "temporal_only": [
+        "conflict",
+        "last_reversed",
+        "reused_record",
+        "reversed"
+      ],
+      "discrepancies": 0,
+      "authorized_positive_controls": 1,
+      "malformed_input_controls": 47,
+      "new_keys_per_revisit": [
+        0,
+        1,
+        0,
+        0
+      ],
+      "boundary_control": {
+        "rolling_groups": 1,
+        "fixed_groups": 0
+      },
+      "fact_replay": {
+        "unique_facts": 3,
+        "candidate_keys": 1,
+        "stages": {
+          "shell": 1,
+          "python": 1,
+          "accept": 1
+        },
+        "strict_groups": 1,
+        "temporal_groups": 1,
+        "excluded_keys": 0,
+        "discrepancies": 0
+      }
+    },
+    "016": {
+      "sha256": {
+        "sentinel.kql": "916233fb8358485c43bf6514b3876cdadb1f920a3227a1862d44001521648d9e",
+        "elastic.esql": "ea1cb80b2172f741d81a8ecba2051d2cffa903fed85018e353c1fef07ea26050",
+        "sigma.yml": "bac3b8ae42fa1b7ea98fe9458747a5b90390459ada9a7a0b3385754388dc88a8"
+      },
+      "cases": 24,
+      "strict_groups": 6,
+      "temporal_groups": 10,
+      "temporal_only": [
+        "conflict",
+        "last_reversed",
+        "reused_record",
+        "reversed"
+      ],
+      "discrepancies": 0,
+      "authorized_positive_controls": 1,
+      "malformed_input_controls": 47,
+      "new_keys_per_revisit": [
+        0,
+        1,
+        0,
+        0
+      ],
+      "boundary_control": {
+        "rolling_groups": 1,
+        "fixed_groups": 0
+      },
+      "fact_replay": {
+        "unique_facts": 6,
+        "candidate_keys": 2,
+        "stages": {
+          "initial": 2,
+          "latest": 2,
+          "snapshot": 2
+        },
+        "strict_groups": 2,
+        "temporal_groups": 2,
+        "excluded_keys": 0,
+        "discrepancies": 0
+      }
+    }
+  },
+  "input": {
+    "files": 4,
+    "rows": 38,
+    "unique_facts": 38,
+    "exact_replays": 0
+  }
+}

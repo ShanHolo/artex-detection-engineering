@@ -78,4 +78,4 @@ Apply the [source-specific checks](../../validation/review03/README.md#input-con
 
 An approved replication test, certificate enrollment or controller read can match. I added no exclusions. This retrospective replay leaves live alert delivery unmeasured.
 
-[Chapter 06](../../06-network-detection/README.md) · [Review 02](../02/README.md) · [Review index](../README.md) · [Dataset and attribution](../../README.md#dataset-and-attribution)
+[Chapter 06](../../06-network-detection/README.md) · [Review 02](../02/README.md) · [Next · Review 04](../04/README.md) · [Review index](../README.md) · [Dataset and attribution](../../README.md#dataset-and-attribution)

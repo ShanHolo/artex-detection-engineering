@@ -81,12 +81,12 @@ These experimental rules use [normalized Zeek HTTP transactions](../validation/c
 
 I [replayed](../validation/ch06/results.json) 253,266 Zeek HTTP records from the exercise window across 19 captures on 15 hosts. The rules selected 1,419 distinct HTTP transactions. I checked 57 labeled rows and 45 adapter controls. The three hand-written queries in each language returned the expected synthetic records in [Kusto and Elasticsearch](../validation/ch06/native/README.md).
 
-Those tests cover selection and evidence fields. They leave live alert delivery and production false-positive rates unmeasured. I added no allowlist. I’ll assess YARA in chapter 07 if suitable file or memory evidence is available.
+Those tests cover selection and evidence fields. They leave live alert delivery and production false-positive rates unmeasured. I added no allowlist. [Chapter 07](../07-malware-forensic-research/README.md) tests YARA against the files on disk.
 
 ## Cross-Chapter Detection Review 03
 
 [Which POST was closest to the shell?](../reviews/03/README.md) Packet timing changed my shortlist. I also revisited a directory replication check, certificate enrollment and the Secret reads from chapter 05.
 
-[Previous · Kubernetes Detection](../05-kubernetes-detection/README.md) · [Series index](../README.md) · Next planned chapter · Malware & Forensic Research
+[Previous · Kubernetes Detection](../05-kubernetes-detection/README.md) · [Series index](../README.md) · [Next · Malware & Forensic Research](../07-malware-forensic-research/README.md)
 
 [Dataset and attribution](../README.md#dataset-and-attribution)

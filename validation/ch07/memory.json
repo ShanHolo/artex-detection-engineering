@@ -1,0 +1,51 @@
+{
+  "controls": 32,
+  "bytes": 20397948928,
+  "sha256": "243adb4fcd120176a80831e472d14c9b6f0b609901bc894653e60d11bd0b716c",
+  "counts": {
+    "ascii": {
+      "customer_directory": 7903,
+      "customer_path/e.ashx": 64,
+      "customer_path/g.ashx": 607,
+      "customer_path/put.ashx": 3284,
+      "customer_path/s.ashx": 167,
+      "filename/e.ashx": 86,
+      "filename/g.ashx": 670,
+      "filename/put.ashx": 3529,
+      "filename/s.ashx": 194,
+      "upload_path/certify.exe": 5,
+      "upload_path/ep.exe": 1,
+      "upload_path/gp.exe": 4,
+      "upload_path/jp.exe": 1,
+      "upload_path/mk.exe": 42,
+      "upload_path/ps.exe": 1,
+      "upload_path/rubeus.exe": 13,
+      "upload_path/sp.exe": 1,
+      "worker_name": 182
+    },
+    "utf-16-le": {
+      "cache_name/e.ashx": 12,
+      "cache_name/g.ashx": 27,
+      "cache_name/put.ashx": 9,
+      "cache_name/s.ashx": 15,
+      "customer_directory": 23178,
+      "customer_path/e.ashx": 53,
+      "customer_path/g.ashx": 246,
+      "customer_path/put.ashx": 4349,
+      "customer_path/s.ashx": 122,
+      "filename/e.ashx": 93,
+      "filename/g.ashx": 319,
+      "filename/put.ashx": 4623,
+      "filename/s.ashx": 169,
+      "upload_path/certify.exe": 796,
+      "upload_path/ep.exe": 270,
+      "upload_path/gp.exe": 116,
+      "upload_path/jp.exe": 209,
+      "upload_path/mk.exe": 647,
+      "upload_path/ps.exe": 133,
+      "upload_path/rubeus.exe": 298,
+      "upload_path/sp.exe": 198,
+      "worker_name": 9640
+    }
+  }
+}

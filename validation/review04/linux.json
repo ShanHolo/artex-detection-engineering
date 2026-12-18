@@ -1,0 +1,91 @@
+{
+  "scope": "air-ds-2026-001-v1",
+  "FOR_003": {
+    "collection_start": "2026-12-07T06:35:58.142874Z",
+    "collection_end": "2026-12-07T06:36:02.720828Z",
+    "tcp4": 16,
+    "tcp6": 2,
+    "wildcard": 6,
+    "python": 2,
+    "selected": 1,
+    "pslist": 168,
+    "pstree": 168,
+    "pslist_line": 23,
+    "pstree_line": 23,
+    "interpreter_hash_matches": 9,
+    "pid": 156617,
+    "socket_line": 14,
+    "port": 9911,
+    "inode": "961039",
+    "process_start": "2026-12-06T20:03:31Z",
+    "upload_metadata_line": 179,
+    "script_created": "2026-12-06T20:03:32.168092263Z",
+    "script_modified": "2026-12-06T20:03:32.170092271Z",
+    "script_bytes": 854
+  },
+  "COR_015": {
+    "shell": {
+      "line": 61923,
+      "time": "2026-12-06T20:03:31.336317Z"
+    },
+    "wrapper": {
+      "line": 61924,
+      "time": "2026-12-06T20:03:31.336678Z"
+    },
+    "python": {
+      "line": 61927,
+      "time": "2026-12-06T20:03:31.340139Z"
+    },
+    "accept": {
+      "line": 26253,
+      "time": "2026-12-06T20:03:32.346075Z"
+    },
+    "span_us": 1009758,
+    "loopback_peer": true,
+    "interpreter_hash_agrees": true,
+    "unique_ids_usable": false
+  },
+  "sparse_memory": {
+    "target": {
+      "capture_utc": "2026-12-07T13:04:32.877105Z",
+      "stored_bytes": 24285184,
+      "argv_matches": 1
+    },
+    "control_dumps": 4,
+    "control_matches": 0
+  },
+  "synthetic_checks": [
+    "approved temporary service still qualifies",
+    "IPv6",
+    "loopback",
+    "not listening",
+    "zero local port",
+    "different inode",
+    "different socket filename",
+    "unresolved PID",
+    "nonunique PID",
+    "ambiguous tree",
+    "inconsistent clock",
+    "different image",
+    "different argv",
+    "other path",
+    "prefix confusion",
+    "path traversal",
+    "argument only",
+    "case changed",
+    "full chain",
+    "order of input",
+    "one microsecond before limit",
+    "exclusive limit",
+    "same millisecond reversed",
+    "missing wrapper",
+    "ambiguous shell",
+    "other device",
+    "PID reuse",
+    "wrong port",
+    "wrong protocol",
+    "hash mismatch",
+    "duplicate accept",
+    "conflicting listener"
+  ]
+}

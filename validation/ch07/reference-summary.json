@@ -1,0 +1,37 @@
+{
+  "corpus_sha256": "37839d0dd01dc95d8e0a5eeb7d51f51f98426d0bbcbb05a95c58dcdcc5aa4196",
+  "groups": {
+    "framework-ashx": {
+      "candidates": 0,
+      "duplicates": 0,
+      "reads": 0,
+      "rejected_headers": 0,
+      "selected": 0
+    },
+    "framework-aspx": {
+      "candidates": 66,
+      "duplicates": 33,
+      "reads": 66,
+      "rejected_headers": 0,
+      "selected": 33
+    },
+    "system32-dll": {
+      "candidates": 2892,
+      "duplicates": 0,
+      "reads": 128,
+      "rejected_headers": 0,
+      "selected": 128
+    },
+    "system32-exe": {
+      "candidates": 584,
+      "duplicates": 0,
+      "reads": 128,
+      "rejected_headers": 0,
+      "selected": 128
+    }
+  },
+  "reads": 322,
+  "sector_offset": 237568,
+  "selected": 289,
+  "status": "unlabelled"
+}

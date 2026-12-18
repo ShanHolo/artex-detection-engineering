@@ -122,4 +122,4 @@ Microsoft documents the [service principal sign-in](https://learn.microsoft.com/
 
 Thanks to Renzon Cruz for building Mizan Chain and sharing [AIR-DS-2026-001 v1.0.0](https://huggingface.co/datasets/r3nzsec/air-ds-2026-001-artex-mizan-chain) under [CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/). I selected and formatted fields from the simulation logs and calculated the counts and timings. This is an independent, not-for-profit learning project.
 
-[Series index](../README.md) · [Cross-Chapter Detection Reviews](../reviews/README.md) · [Validation](../validation/ch08/README.md)
+[Previous · Malware & Forensic Research](../07-malware-forensic-research/README.md) · [Series index](../README.md) · [Cross-Chapter Detection Reviews](../reviews/README.md) · [Validation](../validation/ch08/README.md)

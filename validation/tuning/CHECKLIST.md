@@ -1,6 +1,6 @@
 # Review checklist for the eight chapters
 
-Use this checklist for revisions and for new chapters. Chapter 04 includes [process identity and PID reuse controls](../ch04/README.md). Chapter 05 includes [Pod identity and timing checks](../review02/README.md). Chapter 06 includes [sensor overlap, direction and capture time checks](../ch06/README.md). Chapter 07 is planned. Chapter 08 covers cross-domain correlation.
+Use this checklist for revisions and for new chapters. Chapter 04 includes [process identity and PID reuse controls](../ch04/README.md). Chapter 05 includes [Pod identity and timing checks](../review02/README.md). Chapter 06 includes [sensor overlap, direction and capture time checks](../ch06/README.md). Chapter 07 covers [file and socket observations](../ch07/README.md) and [YARA controls](../ch07/yara.md). Chapter 08 covers cross-domain correlation.
 
 1. State the observable behavior, required fields and query scope. Keep the ATT&CK rationale separate from the conclusion. Leave weak associations unmapped.
 2. Keep the original result, time bounds, source hashes and unit of measurement. Make the raw evidence traceable from a summary without redistributing sensitive values.
@@ -20,7 +20,3 @@ Use this checklist for revisions and for new chapters. Chapter 04 includes [proc
    - Test the YAML selectors with mapped inputs. Compare generator support, adapted behavior and live query execution separately. Check multi-value fields, case, ties, conflicting stages, missing source IDs and exact time boundaries. Record any differences in evidence available to each source.
    - Use the [16 December checks](../2026-12-16/README.md) as a worked example. Keep representative benign activity and alert delivery as separate measurements.
 8. Prepare the English chapter, evidence figure and test links. Review the draft before any publication. Preserve the chapter index and existing statuses until evidence supports a change.
-
-| Planned chapter | First test to define when work begins |
-|---|---|
-| 07 · Malware & Forensic Research | Establish artifact provenance and a benign comparison set before deciding whether YARA is appropriate. |

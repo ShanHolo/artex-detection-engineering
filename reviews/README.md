@@ -1,6 +1,6 @@
 # Cross-Chapter Detection Reviews
 
-[Series index](../README.md) · [Review 01](01/README.md) · [Review 02](02/README.md) · [Review 03](03/README.md) · [New review template](TEMPLATE.md) · [Change history](../CHANGELOG.md)
+[Series index](../README.md) · [Review 01](01/README.md) · [Review 02](02/README.md) · [Review 03](03/README.md) · [Review 04](04/README.md) · [New review template](TEMPLATE.md) · [Change history](../CHANGELOG.md)
 
 After each of chapters 04 through 07, I revisit earlier detections and ask what the new evidence changes. A review can keep a rule as it stands, improve its context, propose a separate correlation or leave a question open. The four reviews sit alongside the eight chapters. [Chapter 08](../08-cross-domain-correlation/README.md) brings the evidence together.
 
@@ -9,7 +9,7 @@ After each of chapters 04 through 07, I revisit earlier detections and ask what 
 | 01 | Chapter 04 · Endpoint | IIS, Azure, Entra ID and AD against host activity | [🟢 Published · 5 new rules](01/README.md) |
 | 02 | [Chapter 05 · Kubernetes](../05-kubernetes-detection/README.md) | Pod UIDs and host processes, node identity and Key Vault requests | [🟢 Published · 2 new rules](02/README.md) |
 | 03 | [Chapter 06 · Network](../06-network-detection/README.md) | IIS and Sysmon timing, directory RPC calls, certificate issuance and Kubernetes Secret reads | [🟢 Published · 3 new rules](03/README.md) |
-| 04 | Chapter 07 · Malware and forensics | Revisit file versions, hashes and process identity. Assess YARA if suitable samples exist | Planned |
+| 04 | [Chapter 07 · Malware and forensics](../07-malware-forensic-research/README.md) | HTTP transfers, NTFS and execution, Linux socket ownership and handler revisions | [🟢 Published · 4 new rules](04/README.md) |
 
 ## How I review a chapter
 

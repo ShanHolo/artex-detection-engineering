@@ -1,0 +1,16 @@
+// AOF-COR-016 | Apply validation/review04 binding and completeness checks before grouping.
+ArtexEvidence_CL
+| where Stream == "revision" and Stage in ("initial", "latest", "snapshot")
+| where isnotempty(Scope) and isnotempty(Device) and isnotempty(LinkId) and isnotempty(RecordId) and EventMs > 0
+| distinct Scope, Device, LinkId, Stage, EventMs, RecordId
+| summarize StageRows = count(),
+        SourceRecords = make_set(RecordId, 4),
+        FirstMs = min(EventMs),
+        LastMs = max(EventMs),
+        InitialMs = minif(EventMs, Stage == "initial"),
+        LatestMs = minif(EventMs, Stage == "latest"),
+        SnapshotMs = minif(EventMs, Stage == "snapshot")
+    by Scope, Device, LinkId
+| where StageRows == 3 and array_length(SourceRecords) == 3
+| where InitialMs > 0 and LatestMs > 0 and SnapshotMs > 0 and InitialMs <= LatestMs and LatestMs <= SnapshotMs and LastMs - FirstMs < 86400000
+| project TimeGenerated = unixtime_milliseconds_todatetime(LastMs), Scope, Device, LinkId, InitialMs, LatestMs, SnapshotMs, SourceRecords

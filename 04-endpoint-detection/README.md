@@ -94,7 +94,7 @@ The counts come from Python replay of each export. Each rule has one experimenta
 
 **Checks.** All ten hand-written queries returned the expected rows and fields in the [native lab](../validation/ch04/native/README.md). All five Sigma rules passed schema and parsing checks. The stock Sigma converters could translate four rules for each target. END-005 needs case-sensitive matching. [Reproduce the 81 synthetic cases and log replay](../validation/ch04/README.md).
 
-**Limits.** Five of ten authorized examples matched. The exercise lacks a representative labeled benign baseline. Live alert delivery remains untested. This chapter uses logs only. I’ll assess YARA against file or memory evidence in chapter 07.
+**Limits.** Five of ten authorized examples matched. The exercise lacks a representative labeled benign baseline. Live alert delivery remains untested. This chapter uses logs only. [Chapter 07](../07-malware-forensic-research/README.md) compares these records with the disk image and tests ten YARA signatures.
 
 ## Cross-Chapter Detection Review 01
 

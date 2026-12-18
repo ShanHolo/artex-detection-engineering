@@ -1,0 +1,309 @@
+{
+  "sha256": {
+    "Network Logs & PCAPs/20261206T1848Z/zeek/pcap-20261206T1848Z-web01/http.log": "c72ee4947ce707fd786b5796df85348f3786d299fb3db4bd3326a942c146b228",
+    "Network Logs & PCAPs/20261206T1848Z/zeek/pcap-20261206T1848Z-web01/files.log": "fe87aff7c61b4a694da17125d747a595a59ff68a4655fab1f5e46cd8c842d63b",
+    "ELK Logs/ELASTIC-LIVE-20261207/events/logs-windows.sysmon_operational-mizan.ndjson.gz": "f4390fb7f6193a42c6275d1910372d2ea89f48b89d89f82e2f483ddacb74d868",
+    "Azure Logs/law-mizan-soc/MizanUpload_CL.jsonl.gz": "9d9ae22693ed162ccfcfd35a8cc60e03f0d07f7f447d49a964dfce058a649f09",
+    "Azure Logs/defender-xdr/hunting/DeviceFileEvents.jsonl.gz": "ba13353f3e5aebcc8853da93be3be1a03946415bf7509647233ff710262d1f5b",
+    "Azure Logs/defender-xdr/hunting/DeviceProcessEvents.jsonl.gz": "13d026f47ba798829ba380548649d34e9e896f438e3e57ac5d9213cffd0df8c8"
+  },
+  "prior_sha256": {
+    "validation/review03/web.json": "8f0648694ba24042869dc36df5d2c5a65b21f61ff52739553febfe38bfbc3d9c",
+    "04-endpoint-detection/replay-results.json": "39a0a9e458a304443826a288556d5272da997d680e6f31c701172f853bc877d0"
+  },
+  "controls": 38,
+  "network": {
+    "posts": 1413,
+    "origin_files": 1206,
+    "executable_hints": 10,
+    "excluded_file_lines": [
+      102258
+    ]
+  },
+  "paired_starts": 40,
+  "stages": {
+    "transfer": 9,
+    "write": 2,
+    "execute": 2
+  },
+  "transfers": [
+    {
+      "http": 46900,
+      "zeek_file": 90247,
+      "transfer_utc": "2026-12-06T19:45:42.2810420Z",
+      "bytes": 27136,
+      "digest_prefix": "8524fbc0d73e",
+      "equal_content_file_lines": [
+        44507
+      ]
+    },
+    {
+      "http": 46909,
+      "zeek_file": 90262,
+      "transfer_utc": "2026-12-06T19:45:50.2348660Z",
+      "bytes": 57344,
+      "digest_prefix": "9a8e9d587b57",
+      "equal_content_file_lines": [
+        44516
+      ]
+    },
+    {
+      "http": 46934,
+      "zeek_file": 90295,
+      "transfer_utc": "2026-12-06T19:46:11.6825910Z",
+      "bytes": 119192,
+      "digest_prefix": "4d292623516f",
+      "equal_content_file_lines": []
+    },
+    {
+      "http": 46935,
+      "zeek_file": 90297,
+      "transfer_utc": "2026-12-06T19:46:12.0084530Z",
+      "bytes": 49528,
+      "digest_prefix": "a113f192195f",
+      "equal_content_file_lines": []
+    },
+    {
+      "http": 47037,
+      "zeek_file": 90436,
+      "transfer_utc": "2026-12-06T19:48:19.7428160Z",
+      "bytes": 63488,
+      "digest_prefix": "ec68a6bf7f10",
+      "equal_content_file_lines": [
+        44518
+      ]
+    },
+    {
+      "http": 50067,
+      "zeek_file": 93996,
+      "transfer_utc": "2026-12-06T20:30:20.8661240Z",
+      "bytes": 474112,
+      "digest_prefix": "aaeb69f93cfb",
+      "equal_content_file_lines": [
+        45093
+      ],
+      "defender_file": 45093,
+      "sysmon_11": 493752,
+      "sysmon_29": 493751,
+      "write_utc": "2026-12-06T20:30:20.8758699Z",
+      "defender_start": 63590,
+      "sysmon_1": 493471,
+      "execute_utc": "2026-12-06T20:32:13.2549690Z",
+      "starts_same_image": 4
+    },
+    {
+      "http": 50074,
+      "zeek_file": 94006,
+      "transfer_utc": "2026-12-06T20:30:24.0696250Z",
+      "bytes": 995840,
+      "digest_prefix": "19f8744d3186",
+      "equal_content_file_lines": [
+        45094
+      ],
+      "defender_file": 45094,
+      "sysmon_11": 493727,
+      "sysmon_29": 493726,
+      "write_utc": "2026-12-06T20:30:24.1522414Z",
+      "defender_start": 63564,
+      "sysmon_1": 493639,
+      "execute_utc": "2026-12-06T20:30:31.4261197Z",
+      "starts_same_image": 13
+    },
+    {
+      "http": 57848,
+      "zeek_file": 104061,
+      "transfer_utc": "2026-12-06T23:01:04.6606310Z",
+      "bytes": 4835840,
+      "digest_prefix": "9962aa4d7157",
+      "equal_content_file_lines": []
+    },
+    {
+      "http": 57850,
+      "zeek_file": 104065,
+      "transfer_utc": "2026-12-06T23:01:07.7442230Z",
+      "bytes": 4835840,
+      "digest_prefix": "9962aa4d7157",
+      "equal_content_file_lines": []
+    }
+  ],
+  "cor004": {
+    "handler_versions": [
+      {
+        "handler": "g.ashx",
+        "sequence": 1,
+        "upload": 158,
+        "upload_utc": "2026-12-06T19:38:50.0000000Z",
+        "digest_prefix": "b9655b1137d8",
+        "sysmon_11": 498681,
+        "created_utc": "2026-12-06T19:38:50.6250000Z",
+        "defender_file": 44482,
+        "sysmon_26": 498671,
+        "deleted_utc": "2026-12-06T19:39:22.3850000Z"
+      },
+      {
+        "handler": "g.ashx",
+        "sequence": 2,
+        "upload": 159,
+        "upload_utc": "2026-12-06T19:39:22.0000000Z",
+        "digest_prefix": "7d371e501648",
+        "sysmon_11": 498672,
+        "created_utc": "2026-12-06T19:39:22.3850000Z",
+        "sysmon_26": 498504,
+        "deleted_utc": "2026-12-06T19:39:53.3910000Z"
+      },
+      {
+        "handler": "g.ashx",
+        "sequence": 3,
+        "upload": 161,
+        "upload_utc": "2026-12-06T19:39:53.0000000Z",
+        "digest_prefix": "7460a3195f79",
+        "sysmon_11": 498505,
+        "created_utc": "2026-12-06T19:39:53.3910000Z",
+        "sysmon_26": 497982,
+        "deleted_utc": "2026-12-06T19:43:31.9100000Z"
+      },
+      {
+        "handler": "g.ashx",
+        "sequence": 4,
+        "upload": 168,
+        "upload_utc": "2026-12-06T19:43:32.0000000Z",
+        "digest_prefix": "530e482e70bf",
+        "sysmon_11": 497983,
+        "created_utc": "2026-12-06T19:43:31.9100000Z",
+        "sysmon_26": 497966,
+        "deleted_utc": "2026-12-06T19:43:45.4080000Z"
+      },
+      {
+        "handler": "g.ashx",
+        "sequence": 5,
+        "upload": 169,
+        "upload_utc": "2026-12-06T19:43:45.0000000Z",
+        "digest_prefix": "5bf05ff71a7b",
+        "sysmon_11": 497967,
+        "created_utc": "2026-12-06T19:43:45.4080000Z"
+      },
+      {
+        "handler": "put.ashx",
+        "sequence": 1,
+        "upload": 173,
+        "upload_utc": "2026-12-06T19:45:39.0000000Z",
+        "digest_prefix": "4f751ecdc2df",
+        "sysmon_11": 497456,
+        "created_utc": "2026-12-06T19:45:38.9850000Z",
+        "defender_file": 44548
+      },
+      {
+        "handler": "s.ashx",
+        "sequence": 1,
+        "upload": 160,
+        "upload_utc": "2026-12-06T19:39:28.0000000Z",
+        "digest_prefix": "bef6ad9e6775",
+        "sysmon_11": 498663,
+        "created_utc": "2026-12-06T19:39:28.0050000Z",
+        "defender_file": 44486
+      }
+    ],
+    "request_context": [
+      {
+        "http": 46301,
+        "w3c": 28994,
+        "frame": 257251,
+        "start_utc": "2026-12-06T19:39:24.320344Z",
+        "shell_line": 498651,
+        "shell_utc": "2026-12-06T19:39:29.819000Z",
+        "upload": 159,
+        "selected": true
+      },
+      {
+        "http": 46352,
+        "w3c": 29022,
+        "frame": 258420,
+        "start_utc": "2026-12-06T19:39:48.841817Z",
+        "shell_line": 498488,
+        "shell_utc": "2026-12-06T19:39:54.595000Z",
+        "upload": 160,
+        "selected": true
+      },
+      {
+        "http": 46383,
+        "w3c": 29031,
+        "frame": 258611,
+        "start_utc": "2026-12-06T19:39:54.588529Z",
+        "shell_line": 498488,
+        "shell_utc": "2026-12-06T19:39:54.595000Z",
+        "upload": 160,
+        "selected": false
+      },
+      {
+        "http": 47049,
+        "w3c": 29368,
+        "frame": 273808,
+        "start_utc": "2026-12-06T19:48:34.359572Z",
+        "shell_line": 496926,
+        "shell_utc": "2026-12-06T19:48:52.045000Z",
+        "upload": 173,
+        "selected": true
+      },
+      {
+        "http": 47049,
+        "w3c": 29368,
+        "frame": 273808,
+        "start_utc": "2026-12-06T19:48:34.359572Z",
+        "shell_line": 496919,
+        "shell_utc": "2026-12-06T19:48:52.253000Z",
+        "upload": 173,
+        "selected": true
+      },
+      {
+        "http": 47049,
+        "w3c": 29368,
+        "frame": 273808,
+        "start_utc": "2026-12-06T19:48:34.359572Z",
+        "shell_line": 496911,
+        "shell_utc": "2026-12-06T19:48:52.458000Z",
+        "upload": 173,
+        "selected": true
+      },
+      {
+        "http": 47069,
+        "w3c": 29375,
+        "frame": 274409,
+        "start_utc": "2026-12-06T19:49:01.212177Z",
+        "shell_line": 496899,
+        "shell_utc": "2026-12-06T19:49:01.345000Z",
+        "upload": 173,
+        "selected": true
+      },
+      {
+        "http": 47082,
+        "w3c": 29382,
+        "frame": 274783,
+        "start_utc": "2026-12-06T19:49:19.203146Z",
+        "shell_line": 496879,
+        "shell_utc": "2026-12-06T19:49:19.363000Z",
+        "upload": 173,
+        "selected": true
+      },
+      {
+        "http": 47099,
+        "w3c": 29387,
+        "frame": 275369,
+        "start_utc": "2026-12-06T19:49:45.357205Z",
+        "shell_line": 496863,
+        "shell_utc": "2026-12-06T19:49:45.500000Z",
+        "upload": 173,
+        "selected": true
+      },
+      {
+        "http": 47111,
+        "w3c": 29391,
+        "frame": 275764,
+        "start_utc": "2026-12-06T19:50:04.000262Z",
+        "shell_line": 496842,
+        "shell_utc": "2026-12-06T19:50:04.145000Z",
+        "upload": 173,
+        "selected": true
+      }
+    ]
+  }
+}

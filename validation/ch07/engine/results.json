@@ -1,0 +1,308 @@
+{
+  "scope": "Offline KQL type analysis, ES|QL grammar and Sigma validation. No SIEM execution or delivery tests.",
+  "sha256": {
+    "AOF-FOR-001": {
+      "sentinel.kql": "20b84b415981c4e06f8f1d221ad143a2fe6b6ad2e03c58edf4843c2ca5499113",
+      "elastic.esql": "b23dfe4d93be2448ac4f197c924b3c111e42480ba810297470f967ffb365726e",
+      "sigma.yml": "08b71a1873a6c9f9cfd7af14d705bc94a9929723181d1bdd68401ac110d9f465"
+    },
+    "AOF-FOR-002": {
+      "sentinel.kql": "6cf5620d154fe51d7cbca8cc2b1a7e7a5b7e6e222fc9cda1f928bd140b0748f7",
+      "elastic.esql": "e74ab441ec10874f7482163778cbf250d2f5e9ab98ba1dafeb03697f2284ad20",
+      "sigma.yml": "09e9f50a0d4fbb56bb567796eed2c1ba31cd010360a533acbe6e7bc9906c8737"
+    },
+    "AOF-FOR-003": {
+      "sentinel.kql": "5ddf4362d1985aa3ba7d81b3f96de8889ad848686dbdf78a4038ec94d68737b4",
+      "elastic.esql": "638d8b9813a59a8d31a5bce41fd7a400f6768d328d029849536b9a36890da2dd",
+      "sigma.yml": "b39f5c1359e45f28bb7bd96c6422240fe78052efc460fc8cefe7a9460c00e729"
+    },
+    "AOF-COR-013": {
+      "sentinel.kql": "b3dbc6afc392d351765746f07e0c1cbb0f1b9b4fa6f019b56ed56f62173c06f2",
+      "elastic.esql": "77eb9a92fe17268567cec1ed478fdf5098796fa43650c75cc7b0ab537dbb4f81",
+      "sigma.yml": "fedccf732a2304fb9536854173aaa79c591f3af1e01961f4046ed1b8d24627f4"
+    },
+    "AOF-COR-014": {
+      "sentinel.kql": "5c91468f3d21d0086b3502606de733d0d0c8cbc667896736939f1eb5066ea7b8",
+      "elastic.esql": "ba22b8e1c67087ff5a8f82883efb9bf50e6ee17f59ca10c8ab4aa2a3d54884b8",
+      "sigma.yml": "2ef4672ff0f56096eb13d8fd9dd2fb2734771aed2004edff318016d42121b58e"
+    },
+    "AOF-COR-015": {
+      "sentinel.kql": "ab3e014b11ef94dd06f78ac188ea826f71670e83afbb24d3c1534d5c754a6abc",
+      "elastic.esql": "7526fa1fdbb9b9590fd56009670ada127af1534974b29115cc7992e8e0c220f6",
+      "sigma.yml": "c682df035485c65283b3940930a4360df19071908a5a4d404765a42f81ddb384"
+    },
+    "AOF-COR-016": {
+      "sentinel.kql": "916233fb8358485c43bf6514b3876cdadb1f920a3227a1862d44001521648d9e",
+      "elastic.esql": "ea1cb80b2172f741d81a8ecba2051d2cffa903fed85018e353c1fef07ea26050",
+      "sigma.yml": "bac3b8ae42fa1b7ea98fe9458747a5b90390459ada9a7a0b3385754388dc88a8"
+    }
+  },
+  "normalized_selector_comparisons_against_sigma": {
+    "AOF-FOR-001": 10,
+    "AOF-FOR-002": 10,
+    "AOF-FOR-003": 10
+  },
+  "correlation_contracts": {
+    "AOF-COR-013": {
+      "stream": "webfile",
+      "stages": [
+        "transfer",
+        "write",
+        "execute"
+      ],
+      "type": "temporal",
+      "strict_span_seconds": 300
+    },
+    "AOF-COR-014": {
+      "stream": "file",
+      "stages": [
+        "close",
+        "process"
+      ],
+      "type": "temporal",
+      "strict_span_seconds": 300
+    },
+    "AOF-COR-015": {
+      "stream": "linux",
+      "stages": [
+        "shell",
+        "python",
+        "accept"
+      ],
+      "type": "temporal",
+      "strict_span_seconds": 60
+    },
+    "AOF-COR-016": {
+      "stream": "revision",
+      "stages": [
+        "initial",
+        "latest",
+        "snapshot"
+      ],
+      "type": "temporal",
+      "strict_span_seconds": 86400
+    }
+  },
+  "kql": {
+    "version": "12.4.1",
+    "schemas": {
+      "ArtexForensics_CL": {
+        "TimeGenerated": "datetime",
+        "Scope": "string",
+        "Device": "string",
+        "RecordId": "string",
+        "Artifact": "string",
+        "Location": "string",
+        "ItemKind": "string",
+        "ContentClass": "string",
+        "State": "string",
+        "Reference": "string",
+        "SourceLine": "long"
+      },
+      "ArtexEvidence_CL": {
+        "Scope": "string",
+        "Device": "string",
+        "LinkId": "string",
+        "RecordId": "string",
+        "Stream": "string",
+        "Stage": "string",
+        "EventMs": "long"
+      }
+    },
+    "outputs": {
+      "AOF-FOR-001": {
+        "TimeGenerated": "datetime",
+        "Scope": "string",
+        "Device": "string",
+        "RecordId": "string",
+        "Artifact": "string",
+        "Reference": "string",
+        "SourceLine": "long"
+      },
+      "AOF-FOR-002": {
+        "TimeGenerated": "datetime",
+        "Scope": "string",
+        "Device": "string",
+        "RecordId": "string",
+        "Artifact": "string",
+        "Reference": "string",
+        "SourceLine": "long"
+      },
+      "AOF-FOR-003": {
+        "TimeGenerated": "datetime",
+        "Scope": "string",
+        "Device": "string",
+        "RecordId": "string",
+        "Artifact": "string",
+        "Reference": "string",
+        "SourceLine": "long"
+      },
+      "AOF-COR-013": {
+        "TimeGenerated": "datetime",
+        "Scope": "string",
+        "Device": "string",
+        "LinkId": "string",
+        "TransferMs": "long",
+        "WriteMs": "long",
+        "ExecuteMs": "long",
+        "SourceRecords": "dynamic"
+      },
+      "AOF-COR-014": {
+        "TimeGenerated": "datetime",
+        "Scope": "string",
+        "Device": "string",
+        "LinkId": "string",
+        "CloseMs": "long",
+        "ProcessMs": "long",
+        "SourceRecords": "dynamic"
+      },
+      "AOF-COR-015": {
+        "TimeGenerated": "datetime",
+        "Scope": "string",
+        "Device": "string",
+        "LinkId": "string",
+        "ShellMs": "long",
+        "PythonMs": "long",
+        "AcceptMs": "long",
+        "SourceRecords": "dynamic"
+      },
+      "AOF-COR-016": {
+        "TimeGenerated": "datetime",
+        "Scope": "string",
+        "Device": "string",
+        "LinkId": "string",
+        "InitialMs": "long",
+        "LatestMs": "long",
+        "SnapshotMs": "long",
+        "SourceRecords": "dynamic"
+      }
+    },
+    "rejected_per_table": [
+      "unknown column",
+      "broken predicate",
+      "missing time",
+      "text event time",
+      "missing output key"
+    ]
+  },
+  "esql": {
+    "parser": "Elasticsearch v9.6.0",
+    "grammar_passed": 7,
+    "malformed_where_rejected": true,
+    "output_key_names_checked": true,
+    "field_types_checked": false
+  },
+  "sigma": {
+    "scope": "Schema and pySigma parsing. Stock converter output requires local mapping and parity tests.",
+    "unique_documents": 18,
+    "files": {
+      "AOF-FOR-001": {
+        "documents": 1,
+        "schema": "pass",
+        "parse": "pass",
+        "sha256": "08b71a1873a6c9f9cfd7af14d705bc94a9929723181d1bdd68401ac110d9f465",
+        "kusto": {
+          "result": "generated",
+          "count": 1
+        },
+        "esql": {
+          "result": "generated",
+          "count": 1
+        }
+      },
+      "AOF-FOR-002": {
+        "documents": 1,
+        "schema": "pass",
+        "parse": "pass",
+        "sha256": "09e9f50a0d4fbb56bb567796eed2c1ba31cd010360a533acbe6e7bc9906c8737",
+        "kusto": {
+          "result": "generated",
+          "count": 1
+        },
+        "esql": {
+          "result": "generated",
+          "count": 1
+        }
+      },
+      "AOF-FOR-003": {
+        "documents": 1,
+        "schema": "pass",
+        "parse": "pass",
+        "sha256": "b39f5c1359e45f28bb7bd96c6422240fe78052efc460fc8cefe7a9460c00e729",
+        "kusto": {
+          "result": "generated",
+          "count": 1
+        },
+        "esql": {
+          "result": "generated",
+          "count": 1
+        }
+      },
+      "AOF-COR-013": {
+        "documents": 4,
+        "schema": "pass",
+        "parse": "pass",
+        "sha256": "fedccf732a2304fb9536854173aaa79c591f3af1e01961f4046ed1b8d24627f4",
+        "kusto": {
+          "result": "unsupported",
+          "reason": "Backend does not support correlation rules."
+        },
+        "esql": {
+          "result": "generated",
+          "count": 1
+        }
+      },
+      "AOF-COR-014": {
+        "documents": 3,
+        "schema": "pass",
+        "parse": "pass",
+        "sha256": "2ef4672ff0f56096eb13d8fd9dd2fb2734771aed2004edff318016d42121b58e",
+        "kusto": {
+          "result": "unsupported",
+          "reason": "Backend does not support correlation rules."
+        },
+        "esql": {
+          "result": "generated",
+          "count": 1
+        }
+      },
+      "AOF-COR-015": {
+        "documents": 4,
+        "schema": "pass",
+        "parse": "pass",
+        "sha256": "c682df035485c65283b3940930a4360df19071908a5a4d404765a42f81ddb384",
+        "kusto": {
+          "result": "unsupported",
+          "reason": "Backend does not support correlation rules."
+        },
+        "esql": {
+          "result": "generated",
+          "count": 1
+        }
+      },
+      "AOF-COR-016": {
+        "documents": 4,
+        "schema": "pass",
+        "parse": "pass",
+        "sha256": "bac3b8ae42fa1b7ea98fe9458747a5b90390459ada9a7a0b3385754388dc88a8",
+        "kusto": {
+          "result": "unsupported",
+          "reason": "Backend does not support correlation rules."
+        },
+        "esql": {
+          "result": "generated",
+          "count": 1
+        }
+      }
+    },
+    "prior_rules": 35,
+    "prior_sigma_files": 48,
+    "prior_distinct_uuids": 91,
+    "prior_uuid_sha256": "0caaedc2acd5310585967f82c008e13b59ba8ed2ca32acb8c0acc2998f930230",
+    "versions": {
+      "pysigma": "1.1.0",
+      "pysigma-backend-kusto": "1.0.1",
+      "pysigma-backend-elasticsearch": "2.0.3"
+    }
+  }
+}

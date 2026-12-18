@@ -4,12 +4,12 @@
 
 <picture>
   <source media="(max-width: 640px)" srcset="assets/artex-method-mobile.png">
-  <img src="assets/artex-method.png" width="100%" alt="Correlate Mizan Chain logs from IIS, Azure, Microsoft Entra ID, Windows, Linux, Kubernetes and Zeek. Compare event and ingestion times and test detection rules in KQL, ES|QL and Sigma.">
+  <img src="assets/artex-method.png" width="100%" alt="Correlate Mizan Chain logs from IIS, Azure, Microsoft Entra ID, Windows, Linux, Kubernetes and Zeek. Compare event and ingestion times with disk and memory snapshots. Test detection rules in KQL, ES|QL and Sigma and scan files with 10 YARA signatures.">
 </picture>
 
 After reading Renzon Cruz’s [Inside Mizan Chain: The Fintech I Built for ARTEX to Attack (Part 1)](https://agenticir.si/research/artex-vs-mizan-chain), I wondered how much of the simulated intrusion I could reconstruct from the logs alone. What would I have spotted? What would I have missed?
 
-I started this **personal, not-for-profit project** to learn from others and collaborate with the cybersecurity community. I’ll share each detection in **KQL for Microsoft Sentinel**, **ES|QL for Elastic** and **Sigma** so you can test it and adapt it to your environment.
+I started this **personal, not-for-profit project** to learn from others and collaborate with the cybersecurity community. I’ve shared each detection in **KQL for Microsoft Sentinel**, **ES|QL for Elastic** and **Sigma** so you can test it and adapt it to your environment.
 
 Thank you, Renzon ([@r3nzsec](https://x.com/r3nzsec)), for building Mizan Chain and sharing the dataset that made this series possible.
 
@@ -27,10 +27,10 @@ Chapter 01 starts with the customer portal that Cruz describes in [How it grew](
 | 04 | [Endpoint Detection](04-endpoint-detection/README.md) | [🟢 Published](validation/ch04/README.md) |
 | 05 | [Kubernetes Detection](05-kubernetes-detection/README.md) | [🟢 Published](validation/ch05/README.md) |
 | 06 | [Network Detection](06-network-detection/README.md) | [🟢 Published](validation/ch06/README.md) |
-| 07 | Malware & Forensic Research | Planned |
+| 07 | [Malware & Forensic Research](07-malware-forensic-research/README.md) | [🟢 Published](validation/ch07/README.md) |
 | 08 | [Cross-Domain Correlation](08-cross-domain-correlation/README.md) | [🟢 Published](validation/ch08/README.md) |
 
-Select a chapter to read the investigation or its status to see the validation results. I moved Cross-Domain Correlation to the end of the series so readers can follow the evidence from each source first. The two original correlations are already available.
+Select a chapter to read the investigation or its status to see the validation results. I moved Cross-Domain Correlation to the end of the series so readers can follow the evidence from each source first. Chapter 08 contains the two original cross-domain correlations.
 
 ## Cross-Chapter Detection Reviews
 
@@ -38,25 +38,30 @@ When a new source changes how I read earlier evidence, I revisit the relevant ru
 
 In [Review 03](reviews/03/README.md), I followed the same requests across sensors. One POST reached the server just before a shell started, even though its IIS timestamp placed it later. The review also examines replication, certificate enrollment and Kubernetes Secret reads.
 
+In [Review 04](reviews/04/README.md), I followed two uploads from the network to execution, checked which versions of eight tools ran and revisited the timeline of an ASP.NET handler that had five versions across the exercise.
+
 | Review | Research area | Status |
 |---|---|---|
 | 01 | [Endpoint, Web, Cloud & Active Directory](reviews/01/README.md) | [🟢 Published · 5 new rules](validation/review/README.md) |
 | 02 | [Kubernetes & Previous Chapters](reviews/02/README.md) | [🟢 Published · 2 new rules](validation/review02/README.md) |
 | 03 | [Network & Previous Chapters](reviews/03/README.md) | [🟢 Published · 3 new rules](validation/review03/README.md) |
-| 04 | Malware, Forensics & Previous Chapters | Planned |
+| 04 | [Malware, Forensics & Previous Chapters](reviews/04/README.md) | [🟢 Published · 4 new rules](validation/review04/README.md) |
 
 [How I review the evidence](reviews/README.md) · [Change history](CHANGELOG.md)
 
 ## Detection Engineering Coverage
 
-**35 detection rules · 7/8 chapters · 3/4 reviews**
+**42 detection rules · 8/8 chapters · 4/4 reviews · 10 additional YARA signatures**
 
-The chapters contain 25 detections. The three reviews add ten experimental correlations. Each rule has KQL, ES|QL and Sigma files and counts once across formats and versions. See how I prepared the evidence for [Review 01](validation/review/README.md#input-contract), [Review 02](validation/review02/README.md#input-contract) and [Review 03](validation/review03/README.md#input-contract).
+The eight chapters contain 28 detections. The four reviews add 14 correlations. Each detection counts once across KQL, ES|QL and Sigma. The [YARA signatures](07-malware-forensic-research/yara/artex-web01.yar) scan files and are counted separately.
+
+See how I prepared the evidence for [Review 01](validation/review/README.md#input-contract), [Review 02](validation/review02/README.md#input-contract), [Review 03](validation/review03/README.md#input-contract) and [Review 04](validation/review04/README.md#input-contract).
 
 ## Validation
 
-**35 KQL and 35 ES|QL queries passed their synthetic tests** in the Microsoft Kusto Emulator and Elasticsearch 9.6.0.
+**42 KQL and 42 ES|QL queries passed their synthetic tests** in the Microsoft Kusto Emulator and Elasticsearch 9.6.0.
 
+- **18 December 2026** · [Chapter 07 and Review 04](validation/ch07/native/README.md). Both engines returned the expected records for seven new detections. The [YARA checks](validation/ch07/yara.md) matched 18 upload paths with 12 distinct hashes. None of the 52 synthetic inputs or 289 reference files matched.
 - **18 December 2026** · [Chapter 06 and Review 03](validation/ch06/native/README.md). Both engines returned the expected records for the three network rules and three correlations. The [Sigma checks](validation/ch06/engine/README.md) explain why the correlations require hand-written KQL and extra grouping checks.
 - **18 December 2026** · [Chapter 05 and Review 02](validation/ch05/native/README.md). Both engines returned the expected records for the six new rules. The tests cover duplicate events, request identities and timing boundaries.
 - **16 December 2026** · [Results for the first 23 rules](validation/2026-12-16/README.md), including the [COR-002 correction](validation/2026-12-16/README.md#cor-002-regression).

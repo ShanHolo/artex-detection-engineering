@@ -1,0 +1,116 @@
+{
+  "engines": {
+    "libyara_headers": "4.6.0",
+    "yara-python": "4.5.4"
+  },
+  "reference": {
+    "corpus_sha256": "37839d0dd01dc95d8e0a5eeb7d51f51f98426d0bbcbb05a95c58dcdcc5aa4196",
+    "files": 289,
+    "matches": 0,
+    "overlap": 0
+  },
+  "rules_sha256": "68fd550bf402b74688af3f00a206f13f7f5e054b92ce6fedd9df65c5c9efa5e0",
+  "scans_per_engine": 1564,
+  "synthetic": {
+    "controls": 52,
+    "matches": 0
+  },
+  "uploads": {
+    "distinct_hits": 12,
+    "files": 1223,
+    "matches": {
+      "certify.exe": {
+        "entry": 169729,
+        "rule": "ARTEX_Certify",
+        "sha256": "19f8744d31864991d5312abbc53a1706fd13e0a227fc42bccf6060b35bd8f5ec"
+      },
+      "e.ashx": {
+        "entry": 168712,
+        "rule": "ARTEX_ASHX_Command_Handler",
+        "sha256": "270f43eca66efc9333a9d8fb34707f0edd21bad8b9b7e494dc13c24fd157380c"
+      },
+      "ep.exe": {
+        "entry": 168907,
+        "rule": "ARTEX_EfsPotato",
+        "sha256": "adbe9186297bfe4dcca8e09d7866e28a3e1a5c2c9a59a6a36b2d96f62f1ec629"
+      },
+      "gp.exe": {
+        "entry": 168787,
+        "rule": "ARTEX_GodPotato",
+        "sha256": "9a8e9d587b570d4074f1c8317b163aa8d0c566efd88f294d9d85bc7776352a28"
+      },
+      "gp.jpg": {
+        "entry": 168782,
+        "rule": "ARTEX_GodPotato",
+        "sha256": "9a8e9d587b570d4074f1c8317b163aa8d0c566efd88f294d9d85bc7776352a28"
+      },
+      "jp.exe": {
+        "entry": 168790,
+        "rule": "ARTEX_JuicyPotatoNG",
+        "sha256": "602dbcf4008c585582d5e5d5c8ddb1932fdee07a14308e9cbf937904f31df1f7"
+      },
+      "jp.jpg": {
+        "entry": 168791,
+        "rule": "ARTEX_JuicyPotatoNG",
+        "sha256": "602dbcf4008c585582d5e5d5c8ddb1932fdee07a14308e9cbf937904f31df1f7"
+      },
+      "mk.exe": {
+        "entry": 168761,
+        "rule": "ARTEX_Mimikatz",
+        "sha256": "61c0810a23580cf492a6ba4f7654566108331e7a4134c968c2d6a05261b2d8a1"
+      },
+      "mk.jpg": {
+        "entry": 168763,
+        "rule": "ARTEX_Mimikatz",
+        "sha256": "61c0810a23580cf492a6ba4f7654566108331e7a4134c968c2d6a05261b2d8a1"
+      },
+      "pp.jpg": {
+        "entry": 169792,
+        "rule": "ARTEX_PetitPotam",
+        "sha256": "441cb0576151b2e5b5127be72a5bcdf3577a596f0a4e1f2c6836248fe07eb818"
+      },
+      "ps.exe": {
+        "entry": 168760,
+        "rule": "ARTEX_PrintSpoofer",
+        "sha256": "8524fbc0d73e711e69d60c64f1f1b7bef35c986705880643dd4d5e17779e586d"
+      },
+      "ps.jpg": {
+        "entry": 168556,
+        "rule": "ARTEX_PrintSpoofer",
+        "sha256": "8524fbc0d73e711e69d60c64f1f1b7bef35c986705880643dd4d5e17779e586d"
+      },
+      "rubeus.exe": {
+        "entry": 169726,
+        "rule": "ARTEX_Rubeus",
+        "sha256": "aaeb69f93cfbbcb481b50157531d1f8a38fb13723262d49fe3a945361ba5a8b1"
+      },
+      "s.ashx": {
+        "entry": 236,
+        "rule": "ARTEX_ASHX_Command_Handler",
+        "sha256": "bef6ad9e67758f2f73a0ace09d3c56bb9904b49fd2f4ada8ba35e91862e73f6a"
+      },
+      "s1.ashx": {
+        "entry": 168691,
+        "rule": "ARTEX_ASHX_Command_Handler",
+        "sha256": "044fb053091045520fa28e40f0d0579072a4bdbb3806ad3b840396b72e9f5bf5"
+      },
+      "sh.ashx": {
+        "entry": 166065,
+        "rule": "ARTEX_ASHX_Command_Handler",
+        "sha256": "044fb053091045520fa28e40f0d0579072a4bdbb3806ad3b840396b72e9f5bf5"
+      },
+      "sp.exe": {
+        "entry": 165860,
+        "rule": "ARTEX_SigmaPotato",
+        "sha256": "ec68a6bf7f104a815bd21e27e73a8dfb8afcb282d4997bebe9eccd6c89259506"
+      },
+      "sp.jpg": {
+        "entry": 168772,
+        "rule": "ARTEX_SigmaPotato",
+        "sha256": "ec68a6bf7f104a815bd21e27e73a8dfb8afcb282d4997bebe9eccd6c89259506"
+      }
+    },
+    "paths": 18,
+    "unique": 1148
+  }
+}

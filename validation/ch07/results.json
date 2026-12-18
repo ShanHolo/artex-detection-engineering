@@ -1,0 +1,68 @@
+{
+  "disk_metadata": {
+    "equal_input_positions": true,
+    "observations": 18,
+    "positives": {
+      "AOF-FOR-001": 2,
+      "AOF-FOR-002": 6,
+      "AOF-FOR-003": 0
+    },
+    "raw_sigma_extra_without_adapter": {
+      "AOF-FOR-001": 0,
+      "AOF-FOR-002": 0,
+      "AOF-FOR-003": 0
+    },
+    "unmatched": 10
+  },
+  "independent_controls": {
+    "equal_input_positions": true,
+    "observations": 12,
+    "positives": {
+      "AOF-FOR-001": 1,
+      "AOF-FOR-002": 1,
+      "AOF-FOR-003": 1
+    },
+    "raw_sigma_extra_without_adapter": {
+      "AOF-FOR-001": 0,
+      "AOF-FOR-002": 0,
+      "AOF-FOR-003": 0
+    },
+    "rejected_duplicate_batches": 2,
+    "rejected_malformed": 46,
+    "unmatched": 9
+  },
+  "native_fixture": {
+    "equal_input_positions": true,
+    "observations": 54,
+    "positives": {
+      "AOF-FOR-001": 4,
+      "AOF-FOR-002": 4,
+      "AOF-FOR-003": 4
+    },
+    "raw_sigma_extra_without_adapter": {
+      "AOF-FOR-001": 7,
+      "AOF-FOR-002": 7,
+      "AOF-FOR-003": 7
+    },
+    "unmatched": 42
+  },
+  "replay": {
+    "by_source": {
+      "disk": 1223,
+      "socket": 18
+    },
+    "equal_input_positions": true,
+    "observations": 1241,
+    "positives": {
+      "AOF-FOR-001": 15,
+      "AOF-FOR-002": 14,
+      "AOF-FOR-003": 1
+    },
+    "raw_sigma_extra_without_adapter": {
+      "AOF-FOR-001": 0,
+      "AOF-FOR-002": 0,
+      "AOF-FOR-003": 0
+    },
+    "unmatched": 1211
+  }
+}

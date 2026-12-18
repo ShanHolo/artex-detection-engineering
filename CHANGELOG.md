@@ -1,5 +1,13 @@
 # Change history
 
+## 18 December 2026 · Malware & Forensic Research and Review 04
+
+- Published [chapter 07](07-malware-forensic-research/README.md) with FOR-001 through FOR-003. The replay selected 15 ASP.NET paths, 14 PE paths and one Linux socket.
+- Added [ten YARA signatures](07-malware-forensic-research/yara/artex-web01.yar). The [two scanner runs](validation/ch07/yara.md) agreed on 18 paths with 12 distinct hashes. Production false-positive rates remain unknown.
+- Added [Review 04](reviews/04/README.md) with COR-013 through COR-016. Thirteen overlapping groups connect HTTP transfers, file versions, process starts and a Linux listener.
+- Verified [14 hand-written queries](validation/ch07/native/README.md) with synthetic data in the Microsoft Kusto Emulator and Elasticsearch 9.6.0. Documented [Sigma conversion limits](validation/ch07/engine/README.md).
+- All eight chapters and four reviews are published. The 42 detections include the 35 earlier rules without changes. File signatures are counted separately.
+
 ## 18 December 2026 · Network Detection and Review 03
 
 - Published [chapter 06](06-network-detection/README.md) with NET-001 through NET-003. The replay selected 1,419 HTTP transactions. Three archive requests received redirects and three Python file requests returned 404.

@@ -1,0 +1,70 @@
+title: ARTEX COR 014 FILE Close Evidence
+id: bef6e663-3904-590c-8c38-43ba79c67390
+status: experimental
+description: Normalized stage for AOF-COR-014. Use the Review 04 adapter before correlation.
+author: ShanHolo
+date: '2026-12-18'
+name: artex_cor_014_close
+logsource:
+    product: artex
+    service: evidence
+detection:
+    selection:
+        Stream: file
+        Stage: close
+    condition: selection
+fields:
+- Scope
+- Device
+- LinkId
+- RecordId
+- EventMs
+falsepositives:
+- Authorized testing of a new upload feature
+level: informational
+---
+title: ARTEX COR 014 FILE Process Evidence
+id: d4a98520-4daa-51cd-a397-d5d58e195b39
+status: experimental
+description: Normalized stage for AOF-COR-014. Use the Review 04 adapter before correlation.
+author: ShanHolo
+date: '2026-12-18'
+name: artex_cor_014_process
+logsource:
+    product: artex
+    service: evidence
+detection:
+    selection:
+        Stream: file
+        Stage: process
+    condition: selection
+fields:
+- Scope
+- Device
+- LinkId
+- RecordId
+- EventMs
+falsepositives:
+- Authorized testing of a new upload feature
+level: informational
+---
+title: Closed Upload File Linked to an Executed Disk Image
+id: 9f20548f-0d0b-5352-b934-536c646a5d2a
+status: experimental
+description: A journal close and matching process share an upload path. Require the forensic adapter to verify file reference, size
+    and image hash. Enforce uniqueness, ordering and strict span with validation/review04.
+author: ShanHolo
+date: '2026-12-18'
+correlation:
+    type: temporal
+    rules:
+    - artex_cor_014_close
+    - artex_cor_014_process
+    group-by:
+    - Scope
+    - Device
+    - LinkId
+    timespan: 300s
+falsepositives:
+- Authorized testing of a new upload feature
+level: medium

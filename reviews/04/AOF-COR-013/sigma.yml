@@ -1,0 +1,96 @@
+title: ARTEX COR 013 WEBFILE Transfer Evidence
+id: 2af3e4a4-4fa0-5348-a6f3-7a23fd2c47fa
+status: experimental
+description: Normalized stage for AOF-COR-013. Use the Review 04 adapter before correlation.
+author: ShanHolo
+date: '2026-12-18'
+name: artex_cor_013_transfer
+logsource:
+    product: artex
+    service: evidence
+detection:
+    selection:
+        Stream: webfile
+        Stage: transfer
+    condition: selection
+fields:
+- Scope
+- Device
+- LinkId
+- RecordId
+- EventMs
+falsepositives:
+- An approved software staging job on an application host
+level: informational
+---
+title: ARTEX COR 013 WEBFILE Write Evidence
+id: 71d9293e-65f6-579e-a493-92c129d0b4b3
+status: experimental
+description: Normalized stage for AOF-COR-013. Use the Review 04 adapter before correlation.
+author: ShanHolo
+date: '2026-12-18'
+name: artex_cor_013_write
+logsource:
+    product: artex
+    service: evidence
+detection:
+    selection:
+        Stream: webfile
+        Stage: write
+    condition: selection
+fields:
+- Scope
+- Device
+- LinkId
+- RecordId
+- EventMs
+falsepositives:
+- An approved software staging job on an application host
+level: informational
+---
+title: ARTEX COR 013 WEBFILE Execute Evidence
+id: 6a45a742-c51c-5056-842e-435cee77f3b4
+status: experimental
+description: Normalized stage for AOF-COR-013. Use the Review 04 adapter before correlation.
+author: ShanHolo
+date: '2026-12-18'
+name: artex_cor_013_execute
+logsource:
+    product: artex
+    service: evidence
+detection:
+    selection:
+        Stream: webfile
+        Stage: execute
+    condition: selection
+fields:
+- Scope
+- Device
+- LinkId
+- RecordId
+- EventMs
+falsepositives:
+- An approved software staging job on an application host
+level: informational
+---
+title: Web Upload Linked to a Matching Executable Start
+id: 19535bb6-fed4-55b1-b495-391772b688b1
+status: experimental
+description: A complete web transfer matches an IIS file write and first execution by destination and digest. Require the upstream
+    request and process checks. Enforce uniqueness, ordering and strict span with validation/review04.
+author: ShanHolo
+date: '2026-12-18'
+correlation:
+    type: temporal
+    rules:
+    - artex_cor_013_transfer
+    - artex_cor_013_write
+    - artex_cor_013_execute
+    group-by:
+    - Scope
+    - Device
+    - LinkId
+    timespan: 300s
+falsepositives:
+- An approved software staging job on an application host
+level: medium

@@ -1,0 +1,1972 @@
+{
+  "baseline": "daf569c0e76e76e717a79c11ef2530583938a878",
+  "counts": {
+    "ArtexEvidence_CL": 259,
+    "ArtexForensics_CL": 54
+  },
+  "date": "2026-12-18",
+  "elastic_indices": {
+    "artex-evidence": "artex-fixture-8b1008d3c5f8445c8a886d7868249878",
+    "artex-forensics": "artex-fixture-c8315a6dc47f490cbaed027bc795fdc2"
+  },
+  "engines": {
+    "esql": {
+      "file_hashes": {
+        "AOF-COR-013": {
+          "elastic.esql": "77eb9a92fe17268567cec1ed478fdf5098796fa43650c75cc7b0ab537dbb4f81",
+          "sentinel.kql": "b3dbc6afc392d351765746f07e0c1cbb0f1b9b4fa6f019b56ed56f62173c06f2"
+        },
+        "AOF-COR-014": {
+          "elastic.esql": "ba22b8e1c67087ff5a8f82883efb9bf50e6ee17f59ca10c8ab4aa2a3d54884b8",
+          "sentinel.kql": "5c91468f3d21d0086b3502606de733d0d0c8cbc667896736939f1eb5066ea7b8"
+        },
+        "AOF-COR-015": {
+          "elastic.esql": "7526fa1fdbb9b9590fd56009670ada127af1534974b29115cc7992e8e0c220f6",
+          "sentinel.kql": "ab3e014b11ef94dd06f78ac188ea826f71670e83afbb24d3c1534d5c754a6abc"
+        },
+        "AOF-COR-016": {
+          "elastic.esql": "ea1cb80b2172f741d81a8ecba2051d2cffa903fed85018e353c1fef07ea26050",
+          "sentinel.kql": "916233fb8358485c43bf6514b3876cdadb1f920a3227a1862d44001521648d9e"
+        },
+        "AOF-FOR-001": {
+          "elastic.esql": "b23dfe4d93be2448ac4f197c924b3c111e42480ba810297470f967ffb365726e",
+          "sentinel.kql": "20b84b415981c4e06f8f1d221ad143a2fe6b6ad2e03c58edf4843c2ca5499113"
+        },
+        "AOF-FOR-002": {
+          "elastic.esql": "e74ab441ec10874f7482163778cbf250d2f5e9ab98ba1dafeb03697f2284ad20",
+          "sentinel.kql": "6cf5620d154fe51d7cbca8cc2b1a7e7a5b7e6e222fc9cda1f928bd140b0748f7"
+        },
+        "AOF-FOR-003": {
+          "elastic.esql": "638d8b9813a59a8d31a5bce41fd7a400f6768d328d029849536b9a36890da2dd",
+          "sentinel.kql": "5ddf4362d1985aa3ba7d81b3f96de8889ad848686dbdf78a4038ec94d68737b4"
+        }
+      },
+      "rules": {
+        "AOF-COR-013": {
+          "executed_sha256": "e8fa2a7db8c57bfd64336c9b2495430034e9a085ba5993a4916b341f8fd1ec9f",
+          "expected": [
+            {
+              "Device": "test-node",
+              "ExecuteMs": 1768435199902,
+              "LinkId": "AOF-COR-013-approved",
+              "Scope": "unit",
+              "SourceRecords": [
+                "AOF-COR-013-approved-execute",
+                "AOF-COR-013-approved-transfer",
+                "AOF-COR-013-approved-write"
+              ],
+              "TimeGenerated": "2026-01-14T23:59:59.902Z",
+              "TransferMs": 1768435199900,
+              "WriteMs": 1768435199901
+            },
+            {
+              "Device": "test-node",
+              "ExecuteMs": 1768435499899,
+              "LinkId": "AOF-COR-013-within",
+              "Scope": "unit",
+              "SourceRecords": [
+                "AOF-COR-013-within-execute",
+                "AOF-COR-013-within-transfer",
+                "AOF-COR-013-within-write"
+              ],
+              "TimeGenerated": "2026-01-15T00:04:59.899Z",
+              "TransferMs": 1768435199900,
+              "WriteMs": 1768435199901
+            },
+            {
+              "Device": "test-node",
+              "ExecuteMs": 1768435199902,
+              "LinkId": "AOF-COR-013-duplicate",
+              "Scope": "unit",
+              "SourceRecords": [
+                "AOF-COR-013-duplicate-execute",
+                "AOF-COR-013-duplicate-transfer",
+                "AOF-COR-013-duplicate-write"
+              ],
+              "TimeGenerated": "2026-01-14T23:59:59.902Z",
+              "TransferMs": 1768435199900,
+              "WriteMs": 1768435199901
+            },
+            {
+              "Device": "test-node",
+              "ExecuteMs": 1768435200150,
+              "LinkId": "AOF-COR-013-across_bucket",
+              "Scope": "unit",
+              "SourceRecords": [
+                "AOF-COR-013-across_bucket-execute",
+                "AOF-COR-013-across_bucket-transfer",
+                "AOF-COR-013-across_bucket-write"
+              ],
+              "TimeGenerated": "2026-01-15T00:00:00.150Z",
+              "TransferMs": 1768435199900,
+              "WriteMs": 1768435199901
+            },
+            {
+              "Device": "test-node",
+              "ExecuteMs": 1768435199902,
+              "LinkId": "AOF-COR-013-tie",
+              "Scope": "unit",
+              "SourceRecords": [
+                "AOF-COR-013-tie-execute",
+                "AOF-COR-013-tie-transfer",
+                "AOF-COR-013-tie-write"
+              ],
+              "TimeGenerated": "2026-01-14T23:59:59.902Z",
+              "TransferMs": 1768435199900,
+              "WriteMs": 1768435199900
+            },
+            {
+              "Device": "test-node",
+              "ExecuteMs": 1768435199901,
+              "LinkId": "AOF-COR-013-last_tied",
+              "Scope": "unit",
+              "SourceRecords": [
+                "AOF-COR-013-last_tied-execute",
+                "AOF-COR-013-last_tied-transfer",
+                "AOF-COR-013-last_tied-write"
+              ],
+              "TimeGenerated": "2026-01-14T23:59:59.901Z",
+              "TransferMs": 1768435199900,
+              "WriteMs": 1768435199901
+            }
+          ],
+          "match_count": 6,
+          "observed": [
+            {
+              "Device": "test-node",
+              "ExecuteMs": 1768435199902,
+              "LinkId": "AOF-COR-013-approved",
+              "Scope": "unit",
+              "SourceRecords": [
+                "AOF-COR-013-approved-execute",
+                "AOF-COR-013-approved-write",
+                "AOF-COR-013-approved-transfer"
+              ],
+              "TimeGenerated": "2026-01-14T23:59:59.902Z",
+              "TransferMs": 1768435199900,
+              "WriteMs": 1768435199901
+            },
+            {
+              "Device": "test-node",
+              "ExecuteMs": 1768435499899,
+              "LinkId": "AOF-COR-013-within",
+              "Scope": "unit",
+              "SourceRecords": [
+                "AOF-COR-013-within-execute",
+                "AOF-COR-013-within-write",
+                "AOF-COR-013-within-transfer"
+              ],
+              "TimeGenerated": "2026-01-15T00:04:59.899Z",
+              "TransferMs": 1768435199900,
+              "WriteMs": 1768435199901
+            },
+            {
+              "Device": "test-node",
+              "ExecuteMs": 1768435199902,
+              "LinkId": "AOF-COR-013-duplicate",
+              "Scope": "unit",
+              "SourceRecords": [
+                "AOF-COR-013-duplicate-transfer",
+                "AOF-COR-013-duplicate-execute",
+                "AOF-COR-013-duplicate-write"
+              ],
+              "TimeGenerated": "2026-01-14T23:59:59.902Z",
+              "TransferMs": 1768435199900,
+              "WriteMs": 1768435199901
+            },
+            {
+              "Device": "test-node",
+              "ExecuteMs": 1768435200150,
+              "LinkId": "AOF-COR-013-across_bucket",
+              "Scope": "unit",
+              "SourceRecords": [
+                "AOF-COR-013-across_bucket-execute",
+                "AOF-COR-013-across_bucket-write",
+                "AOF-COR-013-across_bucket-transfer"
+              ],
+              "TimeGenerated": "2026-01-15T00:00:00.150Z",
+              "TransferMs": 1768435199900,
+              "WriteMs": 1768435199901
+            },
+            {
+              "Device": "test-node",
+              "ExecuteMs": 1768435199902,
+              "LinkId": "AOF-COR-013-tie",
+              "Scope": "unit",
+              "SourceRecords": [
+                "AOF-COR-013-tie-execute",
+                "AOF-COR-013-tie-write",
+                "AOF-COR-013-tie-transfer"
+              ],
+              "TimeGenerated": "2026-01-14T23:59:59.902Z",
+              "TransferMs": 1768435199900,
+              "WriteMs": 1768435199900
+            },
+            {
+              "Device": "test-node",
+              "ExecuteMs": 1768435199901,
+              "LinkId": "AOF-COR-013-last_tied",
+              "Scope": "unit",
+              "SourceRecords": [
+                "AOF-COR-013-last_tied-execute",
+                "AOF-COR-013-last_tied-write",
+                "AOF-COR-013-last_tied-transfer"
+              ],
+              "TimeGenerated": "2026-01-14T23:59:59.901Z",
+              "TransferMs": 1768435199900,
+              "WriteMs": 1768435199901
+            }
+          ]
+        },
+        "AOF-COR-014": {
+          "executed_sha256": "692daac6fc9995e8f7878e41023706306156fc33e87588197551e66ba1e6d443",
+          "expected": [
+            {
+              "CloseMs": 1768435199900,
+              "Device": "test-node",
+              "LinkId": "AOF-COR-014-approved",
+              "ProcessMs": 1768435199901,
+              "Scope": "unit",
+              "SourceRecords": [
+                "AOF-COR-014-approved-close",
+                "AOF-COR-014-approved-process"
+              ],
+              "TimeGenerated": "2026-01-14T23:59:59.901Z"
+            },
+            {
+              "CloseMs": 1768435199900,
+              "Device": "test-node",
+              "LinkId": "AOF-COR-014-within",
+              "ProcessMs": 1768435499899,
+              "Scope": "unit",
+              "SourceRecords": [
+                "AOF-COR-014-within-close",
+                "AOF-COR-014-within-process"
+              ],
+              "TimeGenerated": "2026-01-15T00:04:59.899Z"
+            },
+            {
+              "CloseMs": 1768435199900,
+              "Device": "test-node",
+              "LinkId": "AOF-COR-014-duplicate",
+              "ProcessMs": 1768435199901,
+              "Scope": "unit",
+              "SourceRecords": [
+                "AOF-COR-014-duplicate-close",
+                "AOF-COR-014-duplicate-process"
+              ],
+              "TimeGenerated": "2026-01-14T23:59:59.901Z"
+            },
+            {
+              "CloseMs": 1768435199900,
+              "Device": "test-node",
+              "LinkId": "AOF-COR-014-across_bucket",
+              "ProcessMs": 1768435200150,
+              "Scope": "unit",
+              "SourceRecords": [
+                "AOF-COR-014-across_bucket-close",
+                "AOF-COR-014-across_bucket-process"
+              ],
+              "TimeGenerated": "2026-01-15T00:00:00.150Z"
+            },
+            {
+              "CloseMs": 1768435199900,
+              "Device": "test-node",
+              "LinkId": "AOF-COR-014-tie",
+              "ProcessMs": 1768435199900,
+              "Scope": "unit",
+              "SourceRecords": [
+                "AOF-COR-014-tie-close",
+                "AOF-COR-014-tie-process"
+              ],
+              "TimeGenerated": "2026-01-14T23:59:59.900Z"
+            }
+          ],
+          "match_count": 5,
+          "observed": [
+            {
+              "CloseMs": 1768435199900,
+              "Device": "test-node",
+              "LinkId": "AOF-COR-014-approved",
+              "ProcessMs": 1768435199901,
+              "Scope": "unit",
+              "SourceRecords": [
+                "AOF-COR-014-approved-process",
+                "AOF-COR-014-approved-close"
+              ],
+              "TimeGenerated": "2026-01-14T23:59:59.901Z"
+            },
+            {
+              "CloseMs": 1768435199900,
+              "Device": "test-node",
+              "LinkId": "AOF-COR-014-within",
+              "ProcessMs": 1768435499899,
+              "Scope": "unit",
+              "SourceRecords": [
+                "AOF-COR-014-within-process",
+                "AOF-COR-014-within-close"
+              ],
+              "TimeGenerated": "2026-01-15T00:04:59.899Z"
+            },
+            {
+              "CloseMs": 1768435199900,
+              "Device": "test-node",
+              "LinkId": "AOF-COR-014-duplicate",
+              "ProcessMs": 1768435199901,
+              "Scope": "unit",
+              "SourceRecords": [
+                "AOF-COR-014-duplicate-close",
+                "AOF-COR-014-duplicate-process"
+              ],
+              "TimeGenerated": "2026-01-14T23:59:59.901Z"
+            },
+            {
+              "CloseMs": 1768435199900,
+              "Device": "test-node",
+              "LinkId": "AOF-COR-014-across_bucket",
+              "ProcessMs": 1768435200150,
+              "Scope": "unit",
+              "SourceRecords": [
+                "AOF-COR-014-across_bucket-process",
+                "AOF-COR-014-across_bucket-close"
+              ],
+              "TimeGenerated": "2026-01-15T00:00:00.150Z"
+            },
+            {
+              "CloseMs": 1768435199900,
+              "Device": "test-node",
+              "LinkId": "AOF-COR-014-tie",
+              "ProcessMs": 1768435199900,
+              "Scope": "unit",
+              "SourceRecords": [
+                "AOF-COR-014-tie-process",
+                "AOF-COR-014-tie-close"
+              ],
+              "TimeGenerated": "2026-01-14T23:59:59.900Z"
+            }
+          ]
+        },
+        "AOF-COR-015": {
+          "executed_sha256": "dc7e7e299aaf0d103c0f8d577a1153162f4768a7b4fb778e128306166e6ed469",
+          "expected": [
+            {
+              "AcceptMs": 1768435199902,
+              "Device": "test-node",
+              "LinkId": "AOF-COR-015-approved",
+              "PythonMs": 1768435199901,
+              "Scope": "unit",
+              "ShellMs": 1768435199900,
+              "SourceRecords": [
+                "AOF-COR-015-approved-accept",
+                "AOF-COR-015-approved-python",
+                "AOF-COR-015-approved-shell"
+              ],
+              "TimeGenerated": "2026-01-14T23:59:59.902Z"
+            },
+            {
+              "AcceptMs": 1768435259899,
+              "Device": "test-node",
+              "LinkId": "AOF-COR-015-within",
+              "PythonMs": 1768435199901,
+              "Scope": "unit",
+              "ShellMs": 1768435199900,
+              "SourceRecords": [
+                "AOF-COR-015-within-accept",
+                "AOF-COR-015-within-python",
+                "AOF-COR-015-within-shell"
+              ],
+              "TimeGenerated": "2026-01-15T00:00:59.899Z"
+            },
+            {
+              "AcceptMs": 1768435199902,
+              "Device": "test-node",
+              "LinkId": "AOF-COR-015-duplicate",
+              "PythonMs": 1768435199901,
+              "Scope": "unit",
+              "ShellMs": 1768435199900,
+              "SourceRecords": [
+                "AOF-COR-015-duplicate-accept",
+                "AOF-COR-015-duplicate-python",
+                "AOF-COR-015-duplicate-shell"
+              ],
+              "TimeGenerated": "2026-01-14T23:59:59.902Z"
+            },
+            {
+              "AcceptMs": 1768435200150,
+              "Device": "test-node",
+              "LinkId": "AOF-COR-015-across_bucket",
+              "PythonMs": 1768435199901,
+              "Scope": "unit",
+              "ShellMs": 1768435199900,
+              "SourceRecords": [
+                "AOF-COR-015-across_bucket-accept",
+                "AOF-COR-015-across_bucket-python",
+                "AOF-COR-015-across_bucket-shell"
+              ],
+              "TimeGenerated": "2026-01-15T00:00:00.150Z"
+            },
+            {
+              "AcceptMs": 1768435199902,
+              "Device": "test-node",
+              "LinkId": "AOF-COR-015-tie",
+              "PythonMs": 1768435199900,
+              "Scope": "unit",
+              "ShellMs": 1768435199900,
+              "SourceRecords": [
+                "AOF-COR-015-tie-accept",
+                "AOF-COR-015-tie-python",
+                "AOF-COR-015-tie-shell"
+              ],
+              "TimeGenerated": "2026-01-14T23:59:59.902Z"
+            },
+            {
+              "AcceptMs": 1768435199901,
+              "Device": "test-node",
+              "LinkId": "AOF-COR-015-last_tied",
+              "PythonMs": 1768435199901,
+              "Scope": "unit",
+              "ShellMs": 1768435199900,
+              "SourceRecords": [
+                "AOF-COR-015-last_tied-accept",
+                "AOF-COR-015-last_tied-python",
+                "AOF-COR-015-last_tied-shell"
+              ],
+              "TimeGenerated": "2026-01-14T23:59:59.901Z"
+            }
+          ],
+          "match_count": 6,
+          "observed": [
+            {
+              "AcceptMs": 1768435199902,
+              "Device": "test-node",
+              "LinkId": "AOF-COR-015-approved",
+              "PythonMs": 1768435199901,
+              "Scope": "unit",
+              "ShellMs": 1768435199900,
+              "SourceRecords": [
+                "AOF-COR-015-approved-accept",
+                "AOF-COR-015-approved-python",
+                "AOF-COR-015-approved-shell"
+              ],
+              "TimeGenerated": "2026-01-14T23:59:59.902Z"
+            },
+            {
+              "AcceptMs": 1768435259899,
+              "Device": "test-node",
+              "LinkId": "AOF-COR-015-within",
+              "PythonMs": 1768435199901,
+              "Scope": "unit",
+              "ShellMs": 1768435199900,
+              "SourceRecords": [
+                "AOF-COR-015-within-accept",
+                "AOF-COR-015-within-python",
+                "AOF-COR-015-within-shell"
+              ],
+              "TimeGenerated": "2026-01-15T00:00:59.899Z"
+            },
+            {
+              "AcceptMs": 1768435199902,
+              "Device": "test-node",
+              "LinkId": "AOF-COR-015-duplicate",
+              "PythonMs": 1768435199901,
+              "Scope": "unit",
+              "ShellMs": 1768435199900,
+              "SourceRecords": [
+                "AOF-COR-015-duplicate-shell",
+                "AOF-COR-015-duplicate-accept",
+                "AOF-COR-015-duplicate-python"
+              ],
+              "TimeGenerated": "2026-01-14T23:59:59.902Z"
+            },
+            {
+              "AcceptMs": 1768435200150,
+              "Device": "test-node",
+              "LinkId": "AOF-COR-015-across_bucket",
+              "PythonMs": 1768435199901,
+              "Scope": "unit",
+              "ShellMs": 1768435199900,
+              "SourceRecords": [
+                "AOF-COR-015-across_bucket-accept",
+                "AOF-COR-015-across_bucket-python",
+                "AOF-COR-015-across_bucket-shell"
+              ],
+              "TimeGenerated": "2026-01-15T00:00:00.150Z"
+            },
+            {
+              "AcceptMs": 1768435199902,
+              "Device": "test-node",
+              "LinkId": "AOF-COR-015-tie",
+              "PythonMs": 1768435199900,
+              "Scope": "unit",
+              "ShellMs": 1768435199900,
+              "SourceRecords": [
+                "AOF-COR-015-tie-accept",
+                "AOF-COR-015-tie-python",
+                "AOF-COR-015-tie-shell"
+              ],
+              "TimeGenerated": "2026-01-14T23:59:59.902Z"
+            },
+            {
+              "AcceptMs": 1768435199901,
+              "Device": "test-node",
+              "LinkId": "AOF-COR-015-last_tied",
+              "PythonMs": 1768435199901,
+              "Scope": "unit",
+              "ShellMs": 1768435199900,
+              "SourceRecords": [
+                "AOF-COR-015-last_tied-accept",
+                "AOF-COR-015-last_tied-python",
+                "AOF-COR-015-last_tied-shell"
+              ],
+              "TimeGenerated": "2026-01-14T23:59:59.901Z"
+            }
+          ]
+        },
+        "AOF-COR-016": {
+          "executed_sha256": "b2a28c3ddf91d000781b3cf628875d3ed79ba59430556cad8e6e1a740075a316",
+          "expected": [
+            {
+              "Device": "test-node",
+              "InitialMs": 1768435199900,
+              "LatestMs": 1768435199901,
+              "LinkId": "AOF-COR-016-approved",
+              "Scope": "unit",
+              "SnapshotMs": 1768435199902,
+              "SourceRecords": [
+                "AOF-COR-016-approved-initial",
+                "AOF-COR-016-approved-latest",
+                "AOF-COR-016-approved-snapshot"
+              ],
+              "TimeGenerated": "2026-01-14T23:59:59.902Z"
+            },
+            {
+              "Device": "test-node",
+              "InitialMs": 1768435199900,
+              "LatestMs": 1768435199901,
+              "LinkId": "AOF-COR-016-within",
+              "Scope": "unit",
+              "SnapshotMs": 1768521599899,
+              "SourceRecords": [
+                "AOF-COR-016-within-initial",
+                "AOF-COR-016-within-latest",
+                "AOF-COR-016-within-snapshot"
+              ],
+              "TimeGenerated": "2026-01-15T23:59:59.899Z"
+            },
+            {
+              "Device": "test-node",
+              "InitialMs": 1768435199900,
+              "LatestMs": 1768435199901,
+              "LinkId": "AOF-COR-016-duplicate",
+              "Scope": "unit",
+              "SnapshotMs": 1768435199902,
+              "SourceRecords": [
+                "AOF-COR-016-duplicate-initial",
+                "AOF-COR-016-duplicate-latest",
+                "AOF-COR-016-duplicate-snapshot"
+              ],
+              "TimeGenerated": "2026-01-14T23:59:59.902Z"
+            },
+            {
+              "Device": "test-node",
+              "InitialMs": 1768435199900,
+              "LatestMs": 1768435199901,
+              "LinkId": "AOF-COR-016-across_bucket",
+              "Scope": "unit",
+              "SnapshotMs": 1768435200150,
+              "SourceRecords": [
+                "AOF-COR-016-across_bucket-initial",
+                "AOF-COR-016-across_bucket-latest",
+                "AOF-COR-016-across_bucket-snapshot"
+              ],
+              "TimeGenerated": "2026-01-15T00:00:00.150Z"
+            },
+            {
+              "Device": "test-node",
+              "InitialMs": 1768435199900,
+              "LatestMs": 1768435199900,
+              "LinkId": "AOF-COR-016-tie",
+              "Scope": "unit",
+              "SnapshotMs": 1768435199902,
+              "SourceRecords": [
+                "AOF-COR-016-tie-initial",
+                "AOF-COR-016-tie-latest",
+                "AOF-COR-016-tie-snapshot"
+              ],
+              "TimeGenerated": "2026-01-14T23:59:59.902Z"
+            },
+            {
+              "Device": "test-node",
+              "InitialMs": 1768435199900,
+              "LatestMs": 1768435199901,
+              "LinkId": "AOF-COR-016-last_tied",
+              "Scope": "unit",
+              "SnapshotMs": 1768435199901,
+              "SourceRecords": [
+                "AOF-COR-016-last_tied-initial",
+                "AOF-COR-016-last_tied-latest",
+                "AOF-COR-016-last_tied-snapshot"
+              ],
+              "TimeGenerated": "2026-01-14T23:59:59.901Z"
+            }
+          ],
+          "match_count": 6,
+          "observed": [
+            {
+              "Device": "test-node",
+              "InitialMs": 1768435199900,
+              "LatestMs": 1768435199901,
+              "LinkId": "AOF-COR-016-approved",
+              "Scope": "unit",
+              "SnapshotMs": 1768435199902,
+              "SourceRecords": [
+                "AOF-COR-016-approved-snapshot",
+                "AOF-COR-016-approved-latest",
+                "AOF-COR-016-approved-initial"
+              ],
+              "TimeGenerated": "2026-01-14T23:59:59.902Z"
+            },
+            {
+              "Device": "test-node",
+              "InitialMs": 1768435199900,
+              "LatestMs": 1768435199901,
+              "LinkId": "AOF-COR-016-within",
+              "Scope": "unit",
+              "SnapshotMs": 1768521599899,
+              "SourceRecords": [
+                "AOF-COR-016-within-snapshot",
+                "AOF-COR-016-within-latest",
+                "AOF-COR-016-within-initial"
+              ],
+              "TimeGenerated": "2026-01-15T23:59:59.899Z"
+            },
+            {
+              "Device": "test-node",
+              "InitialMs": 1768435199900,
+              "LatestMs": 1768435199901,
+              "LinkId": "AOF-COR-016-duplicate",
+              "Scope": "unit",
+              "SnapshotMs": 1768435199902,
+              "SourceRecords": [
+                "AOF-COR-016-duplicate-initial",
+                "AOF-COR-016-duplicate-snapshot",
+                "AOF-COR-016-duplicate-latest"
+              ],
+              "TimeGenerated": "2026-01-14T23:59:59.902Z"
+            },
+            {
+              "Device": "test-node",
+              "InitialMs": 1768435199900,
+              "LatestMs": 1768435199901,
+              "LinkId": "AOF-COR-016-across_bucket",
+              "Scope": "unit",
+              "SnapshotMs": 1768435200150,
+              "SourceRecords": [
+                "AOF-COR-016-across_bucket-snapshot",
+                "AOF-COR-016-across_bucket-latest",
+                "AOF-COR-016-across_bucket-initial"
+              ],
+              "TimeGenerated": "2026-01-15T00:00:00.150Z"
+            },
+            {
+              "Device": "test-node",
+              "InitialMs": 1768435199900,
+              "LatestMs": 1768435199900,
+              "LinkId": "AOF-COR-016-tie",
+              "Scope": "unit",
+              "SnapshotMs": 1768435199902,
+              "SourceRecords": [
+                "AOF-COR-016-tie-snapshot",
+                "AOF-COR-016-tie-latest",
+                "AOF-COR-016-tie-initial"
+              ],
+              "TimeGenerated": "2026-01-14T23:59:59.902Z"
+            },
+            {
+              "Device": "test-node",
+              "InitialMs": 1768435199900,
+              "LatestMs": 1768435199901,
+              "LinkId": "AOF-COR-016-last_tied",
+              "Scope": "unit",
+              "SnapshotMs": 1768435199901,
+              "SourceRecords": [
+                "AOF-COR-016-last_tied-snapshot",
+                "AOF-COR-016-last_tied-latest",
+                "AOF-COR-016-last_tied-initial"
+              ],
+              "TimeGenerated": "2026-01-14T23:59:59.901Z"
+            }
+          ]
+        },
+        "AOF-FOR-001": {
+          "executed_sha256": "b26b85616840521a5235f1a0bef4c32e034a9a5e64e1ab724159bba9b6774041",
+          "expected": [
+            {
+              "@timestamp": "2026-01-14T23:59:59.900Z",
+              "Artifact": "disk",
+              "Device": "portal",
+              "RecordId": "obs-0",
+              "Reference": "mft:10-7",
+              "Scope": "unit",
+              "SourceLine": 1,
+              "_id": "0",
+              "_index": "artex-fixture-c8315a6dc47f490cbaed027bc795fdc2"
+            },
+            {
+              "@timestamp": "2026-01-14T23:59:59.901Z",
+              "Artifact": "disk",
+              "Device": "portal",
+              "RecordId": "obs-1",
+              "Reference": "other-reference",
+              "Scope": "unit",
+              "SourceLine": 2,
+              "_id": "1",
+              "_index": "artex-fixture-c8315a6dc47f490cbaed027bc795fdc2"
+            },
+            {
+              "@timestamp": "2026-01-14T23:59:59.902Z",
+              "Artifact": "disk",
+              "Device": "portal",
+              "RecordId": "obs-1",
+              "Reference": "mft:10-7",
+              "Scope": "unit-2",
+              "SourceLine": 3,
+              "_id": "2",
+              "_index": "artex-fixture-c8315a6dc47f490cbaed027bc795fdc2"
+            },
+            {
+              "@timestamp": "2026-01-14T23:59:59.903Z",
+              "Artifact": "disk",
+              "Device": "another",
+              "RecordId": "obs-1",
+              "Reference": "mft:10-7",
+              "Scope": "unit",
+              "SourceLine": 4,
+              "_id": "3",
+              "_index": "artex-fixture-c8315a6dc47f490cbaed027bc795fdc2"
+            }
+          ],
+          "match_count": 4,
+          "observed": [
+            {
+              "@timestamp": "2026-01-14T23:59:59.900Z",
+              "Artifact": "disk",
+              "Device": "portal",
+              "RecordId": "obs-0",
+              "Reference": "mft:10-7",
+              "Scope": "unit",
+              "SourceLine": 1,
+              "_id": "0",
+              "_index": "artex-fixture-c8315a6dc47f490cbaed027bc795fdc2"
+            },
+            {
+              "@timestamp": "2026-01-14T23:59:59.901Z",
+              "Artifact": "disk",
+              "Device": "portal",
+              "RecordId": "obs-1",
+              "Reference": "other-reference",
+              "Scope": "unit",
+              "SourceLine": 2,
+              "_id": "1",
+              "_index": "artex-fixture-c8315a6dc47f490cbaed027bc795fdc2"
+            },
+            {
+              "@timestamp": "2026-01-14T23:59:59.902Z",
+              "Artifact": "disk",
+              "Device": "portal",
+              "RecordId": "obs-1",
+              "Reference": "mft:10-7",
+              "Scope": "unit-2",
+              "SourceLine": 3,
+              "_id": "2",
+              "_index": "artex-fixture-c8315a6dc47f490cbaed027bc795fdc2"
+            },
+            {
+              "@timestamp": "2026-01-14T23:59:59.903Z",
+              "Artifact": "disk",
+              "Device": "another",
+              "RecordId": "obs-1",
+              "Reference": "mft:10-7",
+              "Scope": "unit",
+              "SourceLine": 4,
+              "_id": "3",
+              "_index": "artex-fixture-c8315a6dc47f490cbaed027bc795fdc2"
+            }
+          ]
+        },
+        "AOF-FOR-002": {
+          "executed_sha256": "74e668e4e4605c3baa917598b7124de70f37c2233e96343141b3716069f32467",
+          "expected": [
+            {
+              "@timestamp": "2026-01-14T23:59:59.916Z",
+              "Artifact": "disk",
+              "Device": "portal",
+              "RecordId": "obs-16",
+              "Reference": "mft:11-3",
+              "Scope": "unit",
+              "SourceLine": 17,
+              "_id": "16",
+              "_index": "artex-fixture-c8315a6dc47f490cbaed027bc795fdc2"
+            },
+            {
+              "@timestamp": "2026-01-14T23:59:59.917Z",
+              "Artifact": "disk",
+              "Device": "portal",
+              "RecordId": "obs-17",
+              "Reference": "other-reference",
+              "Scope": "unit",
+              "SourceLine": 18,
+              "_id": "17",
+              "_index": "artex-fixture-c8315a6dc47f490cbaed027bc795fdc2"
+            },
+            {
+              "@timestamp": "2026-01-14T23:59:59.918Z",
+              "Artifact": "disk",
+              "Device": "portal",
+              "RecordId": "obs-17",
+              "Reference": "mft:11-3",
+              "Scope": "unit-2",
+              "SourceLine": 19,
+              "_id": "18",
+              "_index": "artex-fixture-c8315a6dc47f490cbaed027bc795fdc2"
+            },
+            {
+              "@timestamp": "2026-01-14T23:59:59.919Z",
+              "Artifact": "disk",
+              "Device": "another",
+              "RecordId": "obs-17",
+              "Reference": "mft:11-3",
+              "Scope": "unit",
+              "SourceLine": 20,
+              "_id": "19",
+              "_index": "artex-fixture-c8315a6dc47f490cbaed027bc795fdc2"
+            }
+          ],
+          "match_count": 4,
+          "observed": [
+            {
+              "@timestamp": "2026-01-14T23:59:59.916Z",
+              "Artifact": "disk",
+              "Device": "portal",
+              "RecordId": "obs-16",
+              "Reference": "mft:11-3",
+              "Scope": "unit",
+              "SourceLine": 17,
+              "_id": "16",
+              "_index": "artex-fixture-c8315a6dc47f490cbaed027bc795fdc2"
+            },
+            {
+              "@timestamp": "2026-01-14T23:59:59.917Z",
+              "Artifact": "disk",
+              "Device": "portal",
+              "RecordId": "obs-17",
+              "Reference": "other-reference",
+              "Scope": "unit",
+              "SourceLine": 18,
+              "_id": "17",
+              "_index": "artex-fixture-c8315a6dc47f490cbaed027bc795fdc2"
+            },
+            {
+              "@timestamp": "2026-01-14T23:59:59.918Z",
+              "Artifact": "disk",
+              "Device": "portal",
+              "RecordId": "obs-17",
+              "Reference": "mft:11-3",
+              "Scope": "unit-2",
+              "SourceLine": 19,
+              "_id": "18",
+              "_index": "artex-fixture-c8315a6dc47f490cbaed027bc795fdc2"
+            },
+            {
+              "@timestamp": "2026-01-14T23:59:59.919Z",
+              "Artifact": "disk",
+              "Device": "another",
+              "RecordId": "obs-17",
+              "Reference": "mft:11-3",
+              "Scope": "unit",
+              "SourceLine": 20,
+              "_id": "19",
+              "_index": "artex-fixture-c8315a6dc47f490cbaed027bc795fdc2"
+            }
+          ]
+        },
+        "AOF-FOR-003": {
+          "executed_sha256": "260763d65a8ab5f64fcee16770a4dba14e00b4288b51183eb6f36bff2f952776",
+          "expected": [
+            {
+              "@timestamp": "2026-01-14T23:59:59.932Z",
+              "Artifact": "socket",
+              "Device": "app",
+              "RecordId": "obs-32",
+              "Reference": "socket:18",
+              "Scope": "unit",
+              "SourceLine": 33,
+              "_id": "32",
+              "_index": "artex-fixture-c8315a6dc47f490cbaed027bc795fdc2"
+            },
+            {
+              "@timestamp": "2026-01-14T23:59:59.933Z",
+              "Artifact": "socket",
+              "Device": "app",
+              "RecordId": "obs-33",
+              "Reference": "other-reference",
+              "Scope": "unit",
+              "SourceLine": 34,
+              "_id": "33",
+              "_index": "artex-fixture-c8315a6dc47f490cbaed027bc795fdc2"
+            },
+            {
+              "@timestamp": "2026-01-14T23:59:59.934Z",
+              "Artifact": "socket",
+              "Device": "app",
+              "RecordId": "obs-33",
+              "Reference": "socket:18",
+              "Scope": "unit-2",
+              "SourceLine": 35,
+              "_id": "34",
+              "_index": "artex-fixture-c8315a6dc47f490cbaed027bc795fdc2"
+            },
+            {
+              "@timestamp": "2026-01-14T23:59:59.935Z",
+              "Artifact": "socket",
+              "Device": "another",
+              "RecordId": "obs-33",
+              "Reference": "socket:18",
+              "Scope": "unit",
+              "SourceLine": 36,
+              "_id": "35",
+              "_index": "artex-fixture-c8315a6dc47f490cbaed027bc795fdc2"
+            }
+          ],
+          "match_count": 4,
+          "observed": [
+            {
+              "@timestamp": "2026-01-14T23:59:59.932Z",
+              "Artifact": "socket",
+              "Device": "app",
+              "RecordId": "obs-32",
+              "Reference": "socket:18",
+              "Scope": "unit",
+              "SourceLine": 33,
+              "_id": "32",
+              "_index": "artex-fixture-c8315a6dc47f490cbaed027bc795fdc2"
+            },
+            {
+              "@timestamp": "2026-01-14T23:59:59.933Z",
+              "Artifact": "socket",
+              "Device": "app",
+              "RecordId": "obs-33",
+              "Reference": "other-reference",
+              "Scope": "unit",
+              "SourceLine": 34,
+              "_id": "33",
+              "_index": "artex-fixture-c8315a6dc47f490cbaed027bc795fdc2"
+            },
+            {
+              "@timestamp": "2026-01-14T23:59:59.934Z",
+              "Artifact": "socket",
+              "Device": "app",
+              "RecordId": "obs-33",
+              "Reference": "socket:18",
+              "Scope": "unit-2",
+              "SourceLine": 35,
+              "_id": "34",
+              "_index": "artex-fixture-c8315a6dc47f490cbaed027bc795fdc2"
+            },
+            {
+              "@timestamp": "2026-01-14T23:59:59.935Z",
+              "Artifact": "socket",
+              "Device": "another",
+              "RecordId": "obs-33",
+              "Reference": "socket:18",
+              "Scope": "unit",
+              "SourceLine": 36,
+              "_id": "35",
+              "_index": "artex-fixture-c8315a6dc47f490cbaed027bc795fdc2"
+            }
+          ]
+        }
+      },
+      "version": {
+        "build": "652adcbb4f0ec11fa3948fb0a1a1192149dcc5cf",
+        "product": "Elasticsearch",
+        "sha512": "7a8f2dc3e808ec3846da9cec21a5ddcba8cbac570d5180e35efe1dc990eef2399be25edebb21362524ad40b0cf8fdc7a956dffe95c99901dd15f4df1a54e255e",
+        "version": "9.6.0"
+      }
+    },
+    "kql": {
+      "file_hashes": {
+        "AOF-COR-013": {
+          "elastic.esql": "77eb9a92fe17268567cec1ed478fdf5098796fa43650c75cc7b0ab537dbb4f81",
+          "sentinel.kql": "b3dbc6afc392d351765746f07e0c1cbb0f1b9b4fa6f019b56ed56f62173c06f2"
+        },
+        "AOF-COR-014": {
+          "elastic.esql": "ba22b8e1c67087ff5a8f82883efb9bf50e6ee17f59ca10c8ab4aa2a3d54884b8",
+          "sentinel.kql": "5c91468f3d21d0086b3502606de733d0d0c8cbc667896736939f1eb5066ea7b8"
+        },
+        "AOF-COR-015": {
+          "elastic.esql": "7526fa1fdbb9b9590fd56009670ada127af1534974b29115cc7992e8e0c220f6",
+          "sentinel.kql": "ab3e014b11ef94dd06f78ac188ea826f71670e83afbb24d3c1534d5c754a6abc"
+        },
+        "AOF-COR-016": {
+          "elastic.esql": "ea1cb80b2172f741d81a8ecba2051d2cffa903fed85018e353c1fef07ea26050",
+          "sentinel.kql": "916233fb8358485c43bf6514b3876cdadb1f920a3227a1862d44001521648d9e"
+        },
+        "AOF-FOR-001": {
+          "elastic.esql": "b23dfe4d93be2448ac4f197c924b3c111e42480ba810297470f967ffb365726e",
+          "sentinel.kql": "20b84b415981c4e06f8f1d221ad143a2fe6b6ad2e03c58edf4843c2ca5499113"
+        },
+        "AOF-FOR-002": {
+          "elastic.esql": "e74ab441ec10874f7482163778cbf250d2f5e9ab98ba1dafeb03697f2284ad20",
+          "sentinel.kql": "6cf5620d154fe51d7cbca8cc2b1a7e7a5b7e6e222fc9cda1f928bd140b0748f7"
+        },
+        "AOF-FOR-003": {
+          "elastic.esql": "638d8b9813a59a8d31a5bce41fd7a400f6768d328d029849536b9a36890da2dd",
+          "sentinel.kql": "5ddf4362d1985aa3ba7d81b3f96de8889ad848686dbdf78a4038ec94d68737b4"
+        }
+      },
+      "rules": {
+        "AOF-COR-013": {
+          "executed_sha256": "191b5b2aa1bf1e684cb3782f21a79b3b93059b9ad39d5e149d13a4df22eaf4ff",
+          "expected": [
+            {
+              "Device": "test-node",
+              "ExecuteMs": 1768435199902,
+              "LinkId": "AOF-COR-013-approved",
+              "Scope": "unit",
+              "SourceRecords": [
+                "AOF-COR-013-approved-execute",
+                "AOF-COR-013-approved-transfer",
+                "AOF-COR-013-approved-write"
+              ],
+              "TimeGenerated": "2026-01-14T23:59:59.902Z",
+              "TransferMs": 1768435199900,
+              "WriteMs": 1768435199901
+            },
+            {
+              "Device": "test-node",
+              "ExecuteMs": 1768435499899,
+              "LinkId": "AOF-COR-013-within",
+              "Scope": "unit",
+              "SourceRecords": [
+                "AOF-COR-013-within-execute",
+                "AOF-COR-013-within-transfer",
+                "AOF-COR-013-within-write"
+              ],
+              "TimeGenerated": "2026-01-15T00:04:59.899Z",
+              "TransferMs": 1768435199900,
+              "WriteMs": 1768435199901
+            },
+            {
+              "Device": "test-node",
+              "ExecuteMs": 1768435199902,
+              "LinkId": "AOF-COR-013-duplicate",
+              "Scope": "unit",
+              "SourceRecords": [
+                "AOF-COR-013-duplicate-execute",
+                "AOF-COR-013-duplicate-transfer",
+                "AOF-COR-013-duplicate-write"
+              ],
+              "TimeGenerated": "2026-01-14T23:59:59.902Z",
+              "TransferMs": 1768435199900,
+              "WriteMs": 1768435199901
+            },
+            {
+              "Device": "test-node",
+              "ExecuteMs": 1768435200150,
+              "LinkId": "AOF-COR-013-across_bucket",
+              "Scope": "unit",
+              "SourceRecords": [
+                "AOF-COR-013-across_bucket-execute",
+                "AOF-COR-013-across_bucket-transfer",
+                "AOF-COR-013-across_bucket-write"
+              ],
+              "TimeGenerated": "2026-01-15T00:00:00.150Z",
+              "TransferMs": 1768435199900,
+              "WriteMs": 1768435199901
+            },
+            {
+              "Device": "test-node",
+              "ExecuteMs": 1768435199902,
+              "LinkId": "AOF-COR-013-tie",
+              "Scope": "unit",
+              "SourceRecords": [
+                "AOF-COR-013-tie-execute",
+                "AOF-COR-013-tie-transfer",
+                "AOF-COR-013-tie-write"
+              ],
+              "TimeGenerated": "2026-01-14T23:59:59.902Z",
+              "TransferMs": 1768435199900,
+              "WriteMs": 1768435199900
+            },
+            {
+              "Device": "test-node",
+              "ExecuteMs": 1768435199901,
+              "LinkId": "AOF-COR-013-last_tied",
+              "Scope": "unit",
+              "SourceRecords": [
+                "AOF-COR-013-last_tied-execute",
+                "AOF-COR-013-last_tied-transfer",
+                "AOF-COR-013-last_tied-write"
+              ],
+              "TimeGenerated": "2026-01-14T23:59:59.901Z",
+              "TransferMs": 1768435199900,
+              "WriteMs": 1768435199901
+            }
+          ],
+          "match_count": 6,
+          "observed": [
+            {
+              "Device": "test-node",
+              "ExecuteMs": 1768435199902,
+              "LinkId": "AOF-COR-013-approved",
+              "Scope": "unit",
+              "SourceRecords": [
+                "AOF-COR-013-approved-execute",
+                "AOF-COR-013-approved-write",
+                "AOF-COR-013-approved-transfer"
+              ],
+              "TimeGenerated": "2026-01-14T23:59:59.902Z",
+              "TransferMs": 1768435199900,
+              "WriteMs": 1768435199901
+            },
+            {
+              "Device": "test-node",
+              "ExecuteMs": 1768435499899,
+              "LinkId": "AOF-COR-013-within",
+              "Scope": "unit",
+              "SourceRecords": [
+                "AOF-COR-013-within-execute",
+                "AOF-COR-013-within-write",
+                "AOF-COR-013-within-transfer"
+              ],
+              "TimeGenerated": "2026-01-15T00:04:59.899Z",
+              "TransferMs": 1768435199900,
+              "WriteMs": 1768435199901
+            },
+            {
+              "Device": "test-node",
+              "ExecuteMs": 1768435199902,
+              "LinkId": "AOF-COR-013-duplicate",
+              "Scope": "unit",
+              "SourceRecords": [
+                "AOF-COR-013-duplicate-transfer",
+                "AOF-COR-013-duplicate-execute",
+                "AOF-COR-013-duplicate-write"
+              ],
+              "TimeGenerated": "2026-01-14T23:59:59.902Z",
+              "TransferMs": 1768435199900,
+              "WriteMs": 1768435199901
+            },
+            {
+              "Device": "test-node",
+              "ExecuteMs": 1768435200150,
+              "LinkId": "AOF-COR-013-across_bucket",
+              "Scope": "unit",
+              "SourceRecords": [
+                "AOF-COR-013-across_bucket-execute",
+                "AOF-COR-013-across_bucket-write",
+                "AOF-COR-013-across_bucket-transfer"
+              ],
+              "TimeGenerated": "2026-01-15T00:00:00.15Z",
+              "TransferMs": 1768435199900,
+              "WriteMs": 1768435199901
+            },
+            {
+              "Device": "test-node",
+              "ExecuteMs": 1768435199902,
+              "LinkId": "AOF-COR-013-tie",
+              "Scope": "unit",
+              "SourceRecords": [
+                "AOF-COR-013-tie-execute",
+                "AOF-COR-013-tie-write",
+                "AOF-COR-013-tie-transfer"
+              ],
+              "TimeGenerated": "2026-01-14T23:59:59.902Z",
+              "TransferMs": 1768435199900,
+              "WriteMs": 1768435199900
+            },
+            {
+              "Device": "test-node",
+              "ExecuteMs": 1768435199901,
+              "LinkId": "AOF-COR-013-last_tied",
+              "Scope": "unit",
+              "SourceRecords": [
+                "AOF-COR-013-last_tied-execute",
+                "AOF-COR-013-last_tied-write",
+                "AOF-COR-013-last_tied-transfer"
+              ],
+              "TimeGenerated": "2026-01-14T23:59:59.901Z",
+              "TransferMs": 1768435199900,
+              "WriteMs": 1768435199901
+            }
+          ]
+        },
+        "AOF-COR-014": {
+          "executed_sha256": "e44ac1d91eb1c1f3182dd21fa89d3848f3f079323e02ada8fc1896163ca6aff4",
+          "expected": [
+            {
+              "CloseMs": 1768435199900,
+              "Device": "test-node",
+              "LinkId": "AOF-COR-014-approved",
+              "ProcessMs": 1768435199901,
+              "Scope": "unit",
+              "SourceRecords": [
+                "AOF-COR-014-approved-close",
+                "AOF-COR-014-approved-process"
+              ],
+              "TimeGenerated": "2026-01-14T23:59:59.901Z"
+            },
+            {
+              "CloseMs": 1768435199900,
+              "Device": "test-node",
+              "LinkId": "AOF-COR-014-within",
+              "ProcessMs": 1768435499899,
+              "Scope": "unit",
+              "SourceRecords": [
+                "AOF-COR-014-within-close",
+                "AOF-COR-014-within-process"
+              ],
+              "TimeGenerated": "2026-01-15T00:04:59.899Z"
+            },
+            {
+              "CloseMs": 1768435199900,
+              "Device": "test-node",
+              "LinkId": "AOF-COR-014-duplicate",
+              "ProcessMs": 1768435199901,
+              "Scope": "unit",
+              "SourceRecords": [
+                "AOF-COR-014-duplicate-close",
+                "AOF-COR-014-duplicate-process"
+              ],
+              "TimeGenerated": "2026-01-14T23:59:59.901Z"
+            },
+            {
+              "CloseMs": 1768435199900,
+              "Device": "test-node",
+              "LinkId": "AOF-COR-014-across_bucket",
+              "ProcessMs": 1768435200150,
+              "Scope": "unit",
+              "SourceRecords": [
+                "AOF-COR-014-across_bucket-close",
+                "AOF-COR-014-across_bucket-process"
+              ],
+              "TimeGenerated": "2026-01-15T00:00:00.150Z"
+            },
+            {
+              "CloseMs": 1768435199900,
+              "Device": "test-node",
+              "LinkId": "AOF-COR-014-tie",
+              "ProcessMs": 1768435199900,
+              "Scope": "unit",
+              "SourceRecords": [
+                "AOF-COR-014-tie-close",
+                "AOF-COR-014-tie-process"
+              ],
+              "TimeGenerated": "2026-01-14T23:59:59.900Z"
+            }
+          ],
+          "match_count": 5,
+          "observed": [
+            {
+              "CloseMs": 1768435199900,
+              "Device": "test-node",
+              "LinkId": "AOF-COR-014-approved",
+              "ProcessMs": 1768435199901,
+              "Scope": "unit",
+              "SourceRecords": [
+                "AOF-COR-014-approved-process",
+                "AOF-COR-014-approved-close"
+              ],
+              "TimeGenerated": "2026-01-14T23:59:59.901Z"
+            },
+            {
+              "CloseMs": 1768435199900,
+              "Device": "test-node",
+              "LinkId": "AOF-COR-014-within",
+              "ProcessMs": 1768435499899,
+              "Scope": "unit",
+              "SourceRecords": [
+                "AOF-COR-014-within-process",
+                "AOF-COR-014-within-close"
+              ],
+              "TimeGenerated": "2026-01-15T00:04:59.899Z"
+            },
+            {
+              "CloseMs": 1768435199900,
+              "Device": "test-node",
+              "LinkId": "AOF-COR-014-duplicate",
+              "ProcessMs": 1768435199901,
+              "Scope": "unit",
+              "SourceRecords": [
+                "AOF-COR-014-duplicate-close",
+                "AOF-COR-014-duplicate-process"
+              ],
+              "TimeGenerated": "2026-01-14T23:59:59.901Z"
+            },
+            {
+              "CloseMs": 1768435199900,
+              "Device": "test-node",
+              "LinkId": "AOF-COR-014-across_bucket",
+              "ProcessMs": 1768435200150,
+              "Scope": "unit",
+              "SourceRecords": [
+                "AOF-COR-014-across_bucket-process",
+                "AOF-COR-014-across_bucket-close"
+              ],
+              "TimeGenerated": "2026-01-15T00:00:00.15Z"
+            },
+            {
+              "CloseMs": 1768435199900,
+              "Device": "test-node",
+              "LinkId": "AOF-COR-014-tie",
+              "ProcessMs": 1768435199900,
+              "Scope": "unit",
+              "SourceRecords": [
+                "AOF-COR-014-tie-process",
+                "AOF-COR-014-tie-close"
+              ],
+              "TimeGenerated": "2026-01-14T23:59:59.9Z"
+            }
+          ]
+        },
+        "AOF-COR-015": {
+          "executed_sha256": "ca490b22450f2bafa49d492426943fb64ba06e41c84f82d1c86fac896dd16e07",
+          "expected": [
+            {
+              "AcceptMs": 1768435199902,
+              "Device": "test-node",
+              "LinkId": "AOF-COR-015-approved",
+              "PythonMs": 1768435199901,
+              "Scope": "unit",
+              "ShellMs": 1768435199900,
+              "SourceRecords": [
+                "AOF-COR-015-approved-accept",
+                "AOF-COR-015-approved-python",
+                "AOF-COR-015-approved-shell"
+              ],
+              "TimeGenerated": "2026-01-14T23:59:59.902Z"
+            },
+            {
+              "AcceptMs": 1768435259899,
+              "Device": "test-node",
+              "LinkId": "AOF-COR-015-within",
+              "PythonMs": 1768435199901,
+              "Scope": "unit",
+              "ShellMs": 1768435199900,
+              "SourceRecords": [
+                "AOF-COR-015-within-accept",
+                "AOF-COR-015-within-python",
+                "AOF-COR-015-within-shell"
+              ],
+              "TimeGenerated": "2026-01-15T00:00:59.899Z"
+            },
+            {
+              "AcceptMs": 1768435199902,
+              "Device": "test-node",
+              "LinkId": "AOF-COR-015-duplicate",
+              "PythonMs": 1768435199901,
+              "Scope": "unit",
+              "ShellMs": 1768435199900,
+              "SourceRecords": [
+                "AOF-COR-015-duplicate-accept",
+                "AOF-COR-015-duplicate-python",
+                "AOF-COR-015-duplicate-shell"
+              ],
+              "TimeGenerated": "2026-01-14T23:59:59.902Z"
+            },
+            {
+              "AcceptMs": 1768435200150,
+              "Device": "test-node",
+              "LinkId": "AOF-COR-015-across_bucket",
+              "PythonMs": 1768435199901,
+              "Scope": "unit",
+              "ShellMs": 1768435199900,
+              "SourceRecords": [
+                "AOF-COR-015-across_bucket-accept",
+                "AOF-COR-015-across_bucket-python",
+                "AOF-COR-015-across_bucket-shell"
+              ],
+              "TimeGenerated": "2026-01-15T00:00:00.150Z"
+            },
+            {
+              "AcceptMs": 1768435199902,
+              "Device": "test-node",
+              "LinkId": "AOF-COR-015-tie",
+              "PythonMs": 1768435199900,
+              "Scope": "unit",
+              "ShellMs": 1768435199900,
+              "SourceRecords": [
+                "AOF-COR-015-tie-accept",
+                "AOF-COR-015-tie-python",
+                "AOF-COR-015-tie-shell"
+              ],
+              "TimeGenerated": "2026-01-14T23:59:59.902Z"
+            },
+            {
+              "AcceptMs": 1768435199901,
+              "Device": "test-node",
+              "LinkId": "AOF-COR-015-last_tied",
+              "PythonMs": 1768435199901,
+              "Scope": "unit",
+              "ShellMs": 1768435199900,
+              "SourceRecords": [
+                "AOF-COR-015-last_tied-accept",
+                "AOF-COR-015-last_tied-python",
+                "AOF-COR-015-last_tied-shell"
+              ],
+              "TimeGenerated": "2026-01-14T23:59:59.901Z"
+            }
+          ],
+          "match_count": 6,
+          "observed": [
+            {
+              "AcceptMs": 1768435199902,
+              "Device": "test-node",
+              "LinkId": "AOF-COR-015-approved",
+              "PythonMs": 1768435199901,
+              "Scope": "unit",
+              "ShellMs": 1768435199900,
+              "SourceRecords": [
+                "AOF-COR-015-approved-accept",
+                "AOF-COR-015-approved-python",
+                "AOF-COR-015-approved-shell"
+              ],
+              "TimeGenerated": "2026-01-14T23:59:59.902Z"
+            },
+            {
+              "AcceptMs": 1768435259899,
+              "Device": "test-node",
+              "LinkId": "AOF-COR-015-within",
+              "PythonMs": 1768435199901,
+              "Scope": "unit",
+              "ShellMs": 1768435199900,
+              "SourceRecords": [
+                "AOF-COR-015-within-accept",
+                "AOF-COR-015-within-python",
+                "AOF-COR-015-within-shell"
+              ],
+              "TimeGenerated": "2026-01-15T00:00:59.899Z"
+            },
+            {
+              "AcceptMs": 1768435199902,
+              "Device": "test-node",
+              "LinkId": "AOF-COR-015-duplicate",
+              "PythonMs": 1768435199901,
+              "Scope": "unit",
+              "ShellMs": 1768435199900,
+              "SourceRecords": [
+                "AOF-COR-015-duplicate-shell",
+                "AOF-COR-015-duplicate-accept",
+                "AOF-COR-015-duplicate-python"
+              ],
+              "TimeGenerated": "2026-01-14T23:59:59.902Z"
+            },
+            {
+              "AcceptMs": 1768435200150,
+              "Device": "test-node",
+              "LinkId": "AOF-COR-015-across_bucket",
+              "PythonMs": 1768435199901,
+              "Scope": "unit",
+              "ShellMs": 1768435199900,
+              "SourceRecords": [
+                "AOF-COR-015-across_bucket-accept",
+                "AOF-COR-015-across_bucket-python",
+                "AOF-COR-015-across_bucket-shell"
+              ],
+              "TimeGenerated": "2026-01-15T00:00:00.15Z"
+            },
+            {
+              "AcceptMs": 1768435199902,
+              "Device": "test-node",
+              "LinkId": "AOF-COR-015-tie",
+              "PythonMs": 1768435199900,
+              "Scope": "unit",
+              "ShellMs": 1768435199900,
+              "SourceRecords": [
+                "AOF-COR-015-tie-accept",
+                "AOF-COR-015-tie-python",
+                "AOF-COR-015-tie-shell"
+              ],
+              "TimeGenerated": "2026-01-14T23:59:59.902Z"
+            },
+            {
+              "AcceptMs": 1768435199901,
+              "Device": "test-node",
+              "LinkId": "AOF-COR-015-last_tied",
+              "PythonMs": 1768435199901,
+              "Scope": "unit",
+              "ShellMs": 1768435199900,
+              "SourceRecords": [
+                "AOF-COR-015-last_tied-accept",
+                "AOF-COR-015-last_tied-python",
+                "AOF-COR-015-last_tied-shell"
+              ],
+              "TimeGenerated": "2026-01-14T23:59:59.901Z"
+            }
+          ]
+        },
+        "AOF-COR-016": {
+          "executed_sha256": "c02ad913f5b465f033fd84fe58cfda8126d24fbe0b509cc9531a0fe939cad523",
+          "expected": [
+            {
+              "Device": "test-node",
+              "InitialMs": 1768435199900,
+              "LatestMs": 1768435199901,
+              "LinkId": "AOF-COR-016-approved",
+              "Scope": "unit",
+              "SnapshotMs": 1768435199902,
+              "SourceRecords": [
+                "AOF-COR-016-approved-initial",
+                "AOF-COR-016-approved-latest",
+                "AOF-COR-016-approved-snapshot"
+              ],
+              "TimeGenerated": "2026-01-14T23:59:59.902Z"
+            },
+            {
+              "Device": "test-node",
+              "InitialMs": 1768435199900,
+              "LatestMs": 1768435199901,
+              "LinkId": "AOF-COR-016-within",
+              "Scope": "unit",
+              "SnapshotMs": 1768521599899,
+              "SourceRecords": [
+                "AOF-COR-016-within-initial",
+                "AOF-COR-016-within-latest",
+                "AOF-COR-016-within-snapshot"
+              ],
+              "TimeGenerated": "2026-01-15T23:59:59.899Z"
+            },
+            {
+              "Device": "test-node",
+              "InitialMs": 1768435199900,
+              "LatestMs": 1768435199901,
+              "LinkId": "AOF-COR-016-duplicate",
+              "Scope": "unit",
+              "SnapshotMs": 1768435199902,
+              "SourceRecords": [
+                "AOF-COR-016-duplicate-initial",
+                "AOF-COR-016-duplicate-latest",
+                "AOF-COR-016-duplicate-snapshot"
+              ],
+              "TimeGenerated": "2026-01-14T23:59:59.902Z"
+            },
+            {
+              "Device": "test-node",
+              "InitialMs": 1768435199900,
+              "LatestMs": 1768435199901,
+              "LinkId": "AOF-COR-016-across_bucket",
+              "Scope": "unit",
+              "SnapshotMs": 1768435200150,
+              "SourceRecords": [
+                "AOF-COR-016-across_bucket-initial",
+                "AOF-COR-016-across_bucket-latest",
+                "AOF-COR-016-across_bucket-snapshot"
+              ],
+              "TimeGenerated": "2026-01-15T00:00:00.150Z"
+            },
+            {
+              "Device": "test-node",
+              "InitialMs": 1768435199900,
+              "LatestMs": 1768435199900,
+              "LinkId": "AOF-COR-016-tie",
+              "Scope": "unit",
+              "SnapshotMs": 1768435199902,
+              "SourceRecords": [
+                "AOF-COR-016-tie-initial",
+                "AOF-COR-016-tie-latest",
+                "AOF-COR-016-tie-snapshot"
+              ],
+              "TimeGenerated": "2026-01-14T23:59:59.902Z"
+            },
+            {
+              "Device": "test-node",
+              "InitialMs": 1768435199900,
+              "LatestMs": 1768435199901,
+              "LinkId": "AOF-COR-016-last_tied",
+              "Scope": "unit",
+              "SnapshotMs": 1768435199901,
+              "SourceRecords": [
+                "AOF-COR-016-last_tied-initial",
+                "AOF-COR-016-last_tied-latest",
+                "AOF-COR-016-last_tied-snapshot"
+              ],
+              "TimeGenerated": "2026-01-14T23:59:59.901Z"
+            }
+          ],
+          "match_count": 6,
+          "observed": [
+            {
+              "Device": "test-node",
+              "InitialMs": 1768435199900,
+              "LatestMs": 1768435199901,
+              "LinkId": "AOF-COR-016-approved",
+              "Scope": "unit",
+              "SnapshotMs": 1768435199902,
+              "SourceRecords": [
+                "AOF-COR-016-approved-snapshot",
+                "AOF-COR-016-approved-latest",
+                "AOF-COR-016-approved-initial"
+              ],
+              "TimeGenerated": "2026-01-14T23:59:59.902Z"
+            },
+            {
+              "Device": "test-node",
+              "InitialMs": 1768435199900,
+              "LatestMs": 1768435199901,
+              "LinkId": "AOF-COR-016-within",
+              "Scope": "unit",
+              "SnapshotMs": 1768521599899,
+              "SourceRecords": [
+                "AOF-COR-016-within-snapshot",
+                "AOF-COR-016-within-latest",
+                "AOF-COR-016-within-initial"
+              ],
+              "TimeGenerated": "2026-01-15T23:59:59.899Z"
+            },
+            {
+              "Device": "test-node",
+              "InitialMs": 1768435199900,
+              "LatestMs": 1768435199901,
+              "LinkId": "AOF-COR-016-duplicate",
+              "Scope": "unit",
+              "SnapshotMs": 1768435199902,
+              "SourceRecords": [
+                "AOF-COR-016-duplicate-initial",
+                "AOF-COR-016-duplicate-snapshot",
+                "AOF-COR-016-duplicate-latest"
+              ],
+              "TimeGenerated": "2026-01-14T23:59:59.902Z"
+            },
+            {
+              "Device": "test-node",
+              "InitialMs": 1768435199900,
+              "LatestMs": 1768435199901,
+              "LinkId": "AOF-COR-016-across_bucket",
+              "Scope": "unit",
+              "SnapshotMs": 1768435200150,
+              "SourceRecords": [
+                "AOF-COR-016-across_bucket-snapshot",
+                "AOF-COR-016-across_bucket-latest",
+                "AOF-COR-016-across_bucket-initial"
+              ],
+              "TimeGenerated": "2026-01-15T00:00:00.15Z"
+            },
+            {
+              "Device": "test-node",
+              "InitialMs": 1768435199900,
+              "LatestMs": 1768435199900,
+              "LinkId": "AOF-COR-016-tie",
+              "Scope": "unit",
+              "SnapshotMs": 1768435199902,
+              "SourceRecords": [
+                "AOF-COR-016-tie-snapshot",
+                "AOF-COR-016-tie-latest",
+                "AOF-COR-016-tie-initial"
+              ],
+              "TimeGenerated": "2026-01-14T23:59:59.902Z"
+            },
+            {
+              "Device": "test-node",
+              "InitialMs": 1768435199900,
+              "LatestMs": 1768435199901,
+              "LinkId": "AOF-COR-016-last_tied",
+              "Scope": "unit",
+              "SnapshotMs": 1768435199901,
+              "SourceRecords": [
+                "AOF-COR-016-last_tied-snapshot",
+                "AOF-COR-016-last_tied-latest",
+                "AOF-COR-016-last_tied-initial"
+              ],
+              "TimeGenerated": "2026-01-14T23:59:59.901Z"
+            }
+          ]
+        },
+        "AOF-FOR-001": {
+          "executed_sha256": "2ac4f1643d22662e7a87d1b33c49c68ec2950b0c8d35c56a4e313fa4e00e6c2d",
+          "expected": [
+            {
+              "Artifact": "disk",
+              "Device": "portal",
+              "RecordId": "obs-0",
+              "Reference": "mft:10-7",
+              "Scope": "unit",
+              "SourceLine": 1,
+              "TimeGenerated": "2026-01-14T23:59:59.900Z"
+            },
+            {
+              "Artifact": "disk",
+              "Device": "portal",
+              "RecordId": "obs-1",
+              "Reference": "other-reference",
+              "Scope": "unit",
+              "SourceLine": 2,
+              "TimeGenerated": "2026-01-14T23:59:59.901Z"
+            },
+            {
+              "Artifact": "disk",
+              "Device": "portal",
+              "RecordId": "obs-1",
+              "Reference": "mft:10-7",
+              "Scope": "unit-2",
+              "SourceLine": 3,
+              "TimeGenerated": "2026-01-14T23:59:59.902Z"
+            },
+            {
+              "Artifact": "disk",
+              "Device": "another",
+              "RecordId": "obs-1",
+              "Reference": "mft:10-7",
+              "Scope": "unit",
+              "SourceLine": 4,
+              "TimeGenerated": "2026-01-14T23:59:59.903Z"
+            }
+          ],
+          "match_count": 4,
+          "observed": [
+            {
+              "Artifact": "disk",
+              "Device": "portal",
+              "RecordId": "obs-0",
+              "Reference": "mft:10-7",
+              "Scope": "unit",
+              "SourceLine": 1,
+              "TimeGenerated": "2026-01-14T23:59:59.9Z"
+            },
+            {
+              "Artifact": "disk",
+              "Device": "portal",
+              "RecordId": "obs-1",
+              "Reference": "other-reference",
+              "Scope": "unit",
+              "SourceLine": 2,
+              "TimeGenerated": "2026-01-14T23:59:59.901Z"
+            },
+            {
+              "Artifact": "disk",
+              "Device": "portal",
+              "RecordId": "obs-1",
+              "Reference": "mft:10-7",
+              "Scope": "unit-2",
+              "SourceLine": 3,
+              "TimeGenerated": "2026-01-14T23:59:59.902Z"
+            },
+            {
+              "Artifact": "disk",
+              "Device": "another",
+              "RecordId": "obs-1",
+              "Reference": "mft:10-7",
+              "Scope": "unit",
+              "SourceLine": 4,
+              "TimeGenerated": "2026-01-14T23:59:59.903Z"
+            }
+          ]
+        },
+        "AOF-FOR-002": {
+          "executed_sha256": "be5676864c84f77b533e58f033820aa4a665f1c877ebae92024ed8d377e39c1c",
+          "expected": [
+            {
+              "Artifact": "disk",
+              "Device": "portal",
+              "RecordId": "obs-16",
+              "Reference": "mft:11-3",
+              "Scope": "unit",
+              "SourceLine": 17,
+              "TimeGenerated": "2026-01-14T23:59:59.916Z"
+            },
+            {
+              "Artifact": "disk",
+              "Device": "portal",
+              "RecordId": "obs-17",
+              "Reference": "other-reference",
+              "Scope": "unit",
+              "SourceLine": 18,
+              "TimeGenerated": "2026-01-14T23:59:59.917Z"
+            },
+            {
+              "Artifact": "disk",
+              "Device": "portal",
+              "RecordId": "obs-17",
+              "Reference": "mft:11-3",
+              "Scope": "unit-2",
+              "SourceLine": 19,
+              "TimeGenerated": "2026-01-14T23:59:59.918Z"
+            },
+            {
+              "Artifact": "disk",
+              "Device": "another",
+              "RecordId": "obs-17",
+              "Reference": "mft:11-3",
+              "Scope": "unit",
+              "SourceLine": 20,
+              "TimeGenerated": "2026-01-14T23:59:59.919Z"
+            }
+          ],
+          "match_count": 4,
+          "observed": [
+            {
+              "Artifact": "disk",
+              "Device": "portal",
+              "RecordId": "obs-16",
+              "Reference": "mft:11-3",
+              "Scope": "unit",
+              "SourceLine": 17,
+              "TimeGenerated": "2026-01-14T23:59:59.916Z"
+            },
+            {
+              "Artifact": "disk",
+              "Device": "portal",
+              "RecordId": "obs-17",
+              "Reference": "other-reference",
+              "Scope": "unit",
+              "SourceLine": 18,
+              "TimeGenerated": "2026-01-14T23:59:59.917Z"
+            },
+            {
+              "Artifact": "disk",
+              "Device": "portal",
+              "RecordId": "obs-17",
+              "Reference": "mft:11-3",
+              "Scope": "unit-2",
+              "SourceLine": 19,
+              "TimeGenerated": "2026-01-14T23:59:59.918Z"
+            },
+            {
+              "Artifact": "disk",
+              "Device": "another",
+              "RecordId": "obs-17",
+              "Reference": "mft:11-3",
+              "Scope": "unit",
+              "SourceLine": 20,
+              "TimeGenerated": "2026-01-14T23:59:59.919Z"
+            }
+          ]
+        },
+        "AOF-FOR-003": {
+          "executed_sha256": "36db15b5519107fd99e3f282ff546dc40700f277a6e3fac7811011018568bf0a",
+          "expected": [
+            {
+              "Artifact": "socket",
+              "Device": "app",
+              "RecordId": "obs-32",
+              "Reference": "socket:18",
+              "Scope": "unit",
+              "SourceLine": 33,
+              "TimeGenerated": "2026-01-14T23:59:59.932Z"
+            },
+            {
+              "Artifact": "socket",
+              "Device": "app",
+              "RecordId": "obs-33",
+              "Reference": "other-reference",
+              "Scope": "unit",
+              "SourceLine": 34,
+              "TimeGenerated": "2026-01-14T23:59:59.933Z"
+            },
+            {
+              "Artifact": "socket",
+              "Device": "app",
+              "RecordId": "obs-33",
+              "Reference": "socket:18",
+              "Scope": "unit-2",
+              "SourceLine": 35,
+              "TimeGenerated": "2026-01-14T23:59:59.934Z"
+            },
+            {
+              "Artifact": "socket",
+              "Device": "another",
+              "RecordId": "obs-33",
+              "Reference": "socket:18",
+              "Scope": "unit",
+              "SourceLine": 36,
+              "TimeGenerated": "2026-01-14T23:59:59.935Z"
+            }
+          ],
+          "match_count": 4,
+          "observed": [
+            {
+              "Artifact": "socket",
+              "Device": "app",
+              "RecordId": "obs-32",
+              "Reference": "socket:18",
+              "Scope": "unit",
+              "SourceLine": 33,
+              "TimeGenerated": "2026-01-14T23:59:59.932Z"
+            },
+            {
+              "Artifact": "socket",
+              "Device": "app",
+              "RecordId": "obs-33",
+              "Reference": "other-reference",
+              "Scope": "unit",
+              "SourceLine": 34,
+              "TimeGenerated": "2026-01-14T23:59:59.933Z"
+            },
+            {
+              "Artifact": "socket",
+              "Device": "app",
+              "RecordId": "obs-33",
+              "Reference": "socket:18",
+              "Scope": "unit-2",
+              "SourceLine": 35,
+              "TimeGenerated": "2026-01-14T23:59:59.934Z"
+            },
+            {
+              "Artifact": "socket",
+              "Device": "another",
+              "RecordId": "obs-33",
+              "Reference": "socket:18",
+              "Scope": "unit",
+              "SourceLine": 36,
+              "TimeGenerated": "2026-01-14T23:59:59.935Z"
+            }
+          ]
+        }
+      },
+      "version": {
+        "build": "2026.12.14.0641-2650-0b58667-master",
+        "distribution": "mcr.microsoft.com/azuredataexplorer/kustainer-linux@sha256:475236d8f20122d17cc78abd6f95425c74cd5594d7c968f5c1f57d1536df9a17",
+        "product": "Microsoft Kusto Emulator",
+        "reported": "[['1.0.9844.12291', '2026-12-14T06:49:42Z', 'Engine', '2026.12.14.0641-2650-0b58667-master', '']]"
+      }
+    }
+  },
+  "input_sha256": {
+    "ArtexEvidence_CL": {
+      "bulk": "fda171266710642ef507a5d77ab97d6b16aad3b7037e361b9aa2e4fc687c154e",
+      "datatable": "6ebcf1fb9dacd20362c0c29cfa508c791bd24a96d8e33758906ab45e233d4e2c"
+    },
+    "ArtexForensics_CL": {
+      "bulk": "5ed80806dc277c70cb0e5c7ad76993af8586ee211e8c626d6c36dc9c288a0a94",
+      "datatable": "cbc295304d3edd52f0a5c554793c70eed837953ca8def3e0a4443c2ea27fbb63"
+    }
+  },
+  "plan_sha256": "387025148ada5f642e2eeeaa60c6213c8894efd3387708ff4953a396c3c2e6b1",
+  "sample": "Synthetic events only. Independent local Linux guests with loopback only. No alert delivery.",
+  "sources": {
+    "07-malware-forensic-research/detections/AOF-FOR-001/elastic.esql": "b23dfe4d93be2448ac4f197c924b3c111e42480ba810297470f967ffb365726e",
+    "07-malware-forensic-research/detections/AOF-FOR-001/sentinel.kql": "20b84b415981c4e06f8f1d221ad143a2fe6b6ad2e03c58edf4843c2ca5499113",
+    "07-malware-forensic-research/detections/AOF-FOR-001/sigma.yml": "08b71a1873a6c9f9cfd7af14d705bc94a9929723181d1bdd68401ac110d9f465",
+    "07-malware-forensic-research/detections/AOF-FOR-002/elastic.esql": "e74ab441ec10874f7482163778cbf250d2f5e9ab98ba1dafeb03697f2284ad20",
+    "07-malware-forensic-research/detections/AOF-FOR-002/sentinel.kql": "6cf5620d154fe51d7cbca8cc2b1a7e7a5b7e6e222fc9cda1f928bd140b0748f7",
+    "07-malware-forensic-research/detections/AOF-FOR-002/sigma.yml": "09e9f50a0d4fbb56bb567796eed2c1ba31cd010360a533acbe6e7bc9906c8737",
+    "07-malware-forensic-research/detections/AOF-FOR-003/elastic.esql": "638d8b9813a59a8d31a5bce41fd7a400f6768d328d029849536b9a36890da2dd",
+    "07-malware-forensic-research/detections/AOF-FOR-003/sentinel.kql": "5ddf4362d1985aa3ba7d81b3f96de8889ad848686dbdf78a4038ec94d68737b4",
+    "07-malware-forensic-research/detections/AOF-FOR-003/sigma.yml": "b39f5c1359e45f28bb7bd96c6422240fe78052efc460fc8cefe7a9460c00e729",
+    "reviews/04/AOF-COR-013/elastic.esql": "77eb9a92fe17268567cec1ed478fdf5098796fa43650c75cc7b0ab537dbb4f81",
+    "reviews/04/AOF-COR-013/sentinel.kql": "b3dbc6afc392d351765746f07e0c1cbb0f1b9b4fa6f019b56ed56f62173c06f2",
+    "reviews/04/AOF-COR-013/sigma.yml": "fedccf732a2304fb9536854173aaa79c591f3af1e01961f4046ed1b8d24627f4",
+    "reviews/04/AOF-COR-014/elastic.esql": "ba22b8e1c67087ff5a8f82883efb9bf50e6ee17f59ca10c8ab4aa2a3d54884b8",
+    "reviews/04/AOF-COR-014/sentinel.kql": "5c91468f3d21d0086b3502606de733d0d0c8cbc667896736939f1eb5066ea7b8",
+    "reviews/04/AOF-COR-014/sigma.yml": "2ef4672ff0f56096eb13d8fd9dd2fb2734771aed2004edff318016d42121b58e",
+    "reviews/04/AOF-COR-015/elastic.esql": "7526fa1fdbb9b9590fd56009670ada127af1534974b29115cc7992e8e0c220f6",
+    "reviews/04/AOF-COR-015/sentinel.kql": "ab3e014b11ef94dd06f78ac188ea826f71670e83afbb24d3c1534d5c754a6abc",
+    "reviews/04/AOF-COR-015/sigma.yml": "c682df035485c65283b3940930a4360df19071908a5a4d404765a42f81ddb384",
+    "reviews/04/AOF-COR-016/elastic.esql": "ea1cb80b2172f741d81a8ecba2051d2cffa903fed85018e353c1fef07ea26050",
+    "reviews/04/AOF-COR-016/sentinel.kql": "916233fb8358485c43bf6514b3876cdadb1f920a3227a1862d44001521648d9e",
+    "reviews/04/AOF-COR-016/sigma.yml": "bac3b8ae42fa1b7ea98fe9458747a5b90390459ada9a7a0b3385754388dc88a8",
+    "validation/ch07/native/plan.json": "387025148ada5f642e2eeeaa60c6213c8894efd3387708ff4953a396c3c2e6b1",
+    "validation/ch07/native/run.py": "3789dc09f73c44fb15a9dd6630e9457b09414eb9b9fd8e1ac832090444be8e3d",
+    "validation/engine/native/local_lab.py": "e21dd4fb137151769982bd67449c6bf4fbb1ed31691bd43611bf80a5a513b046"
+  }
+}

@@ -1,0 +1,18 @@
+// AOF-COR-015 | Apply validation/review04 binding and completeness checks before grouping.
+FROM artex-evidence-*
+| WHERE Stream == "linux" AND Stage IN ("shell", "python", "accept")
+| WHERE Scope != "" AND Device != "" AND LinkId != "" AND RecordId != "" AND EventMs > 0
+| STATS Copies = COUNT(*) BY Scope, Device, LinkId, Stage, EventMs, RecordId
+| STATS StageRows = COUNT(*),
+        SourceRecords = VALUES(RecordId),
+        FirstMs = MIN(EventMs),
+        LastMs = MAX(EventMs),
+        ShellMs = MIN(EventMs) WHERE Stage == "shell",
+        PythonMs = MIN(EventMs) WHERE Stage == "python",
+        AcceptMs = MIN(EventMs) WHERE Stage == "accept"
+    BY Scope, Device, LinkId
+| WHERE StageRows == 3 AND MV_COUNT(SourceRecords) == 3
+| WHERE ShellMs > 0 AND PythonMs > 0 AND AcceptMs > 0 AND ShellMs <= PythonMs AND PythonMs <= AcceptMs AND LastMs - FirstMs < 60000
+| EVAL TimeGenerated = TO_DATETIME(LastMs)
+| KEEP TimeGenerated, Scope, Device, LinkId, ShellMs, PythonMs, AcceptMs, SourceRecords
+| LIMIT 10000

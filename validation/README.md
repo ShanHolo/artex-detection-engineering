@@ -2,19 +2,45 @@
 
 [Series index](../README.md) · [Tuning results](tuning/README.md) · [Reproduce the checks](#reproduce-the-checks)
 
-There are **35 detections** across seven published chapters and three reviews. The replay counts below measure activity in the Mizan Chain exercise. The native tests use synthetic inputs.
+There are **42 detections** across eight published chapters and four reviews, plus [ten YARA signatures](ch07/yara.md). The replay counts below measure activity in the Mizan Chain exercise. The native tests use synthetic inputs.
 
 ## Current lab results
 
-All **35 KQL and 35 ES|QL queries** returned the expected records in their synthetic test plans. Each of the three runs covered a different set of rules.
+All **42 KQL and 42 ES|QL queries** returned the expected records in their synthetic test plans. Each of the four runs covered a different set of rules.
 
 | Date | Coverage | Kusto | Elasticsearch | Results |
 |---|---|---:|---:|---|
+| 18 December 2026 | Three forensic detections and four Review 04 correlations | 7/7 | 7/7 | [Native results](ch07/native/README.md) · [Verify](ch07/native/verify_results.py) |
 | 18 December 2026 | Three network detections and three Review 03 correlations | 6/6 | 6/6 | [Native results](ch06/native/README.md) · [Verify](ch06/native/verify_results.py) |
 | 18 December 2026 | Four Kubernetes detections and two Review 02 correlations | 6/6 | 6/6 | [Native results](ch05/native/README.md) · [Verify](ch05/native/verify_results.py) |
 | 16 December 2026 | Thirteen tuned rules, five endpoint detections and five Review 01 correlations | 23/23 | 23/23 | [Results after the COR-002 correction](2026-12-16/README.md) · [Verify](2026-12-16/check.py) |
 
 See the [earlier Sigma mappings](2026-12-16/mappings/README.md) and [chapter 05 and Review 02 checks](ch05/engine/README.md) for conversion support and required adaptations.
+
+## Chapter 07 · Malware & Forensic Research
+
+[Chapter 07](../07-malware-forensic-research/README.md) checks [normalized file and socket observations](ch07/README.md#input-contract). The [offline replay](ch07/results.json) selected 30 of 1,241 observations.
+
+| Rule | Signal | Replay | Stock Sigma conversion |
+|---|---|---:|---|
+| [AOF-FOR-001](../07-malware-forensic-research/detections/AOF-FOR-001/) | ASP.NET directive at an ASHX or ASPX upload path | 15 paths | Both |
+| [AOF-FOR-002](../07-malware-forensic-research/detections/AOF-FOR-002/) | Windows PE in uploads, regardless of extension | 14 paths | Both |
+| [AOF-FOR-003](../07-malware-forensic-research/detections/AOF-FOR-003/) | Python script under temporary storage with a wildcard listener | 1 socket | Both |
+
+The [YARA file checks](ch07/yara.md) covered 1,223 uploads, 289 unlabeled Windows reference files and 52 synthetic controls. Both scanners matched the same 18 upload paths, representing 12 distinct hashes.
+
+## Cross-Chapter Detection Review 04
+
+[Review 04](../reviews/04/README.md) uses [38 verified facts across 20 candidate keys](review04/README.md#input-contract). The two transfers in COR-013 overlap with COR-014.
+
+| Rule | Signal | Complete groups | Stock Sigma conversion |
+|---|---|---:|---|
+| [AOF-COR-013](../reviews/04/AOF-COR-013/) | HTTP transfer, IIS worker write and execution | 2 | ES\|QL only, extra checks required |
+| [AOF-COR-014](../reviews/04/AOF-COR-014/) | NTFS close and first process start of that version | 8 | ES\|QL only, extra checks required |
+| [AOF-COR-015](../reviews/04/AOF-COR-015/) | Shell, Python and accepted connection | 1 | ES\|QL only, extra checks required |
+| [AOF-COR-016](../reviews/04/AOF-COR-016/) | Initial upload, changed version and snapshot match | 2 | ES\|QL only, extra checks required |
+
+The [Sigma checks](ch07/engine/README.md) cover query generation. Use the supplied KQL for these four correlations. Apply the documented checks for identity, order, completeness and timing on every backend.
 
 ## Chapter 06 · Network Detection
 
@@ -132,14 +158,14 @@ I grouped records by event time and used Elastic ingestion time to model when th
 
 ## Reproduce the checks
 
-From the repository root, use Python 3.11+ with PyYAML 6 and SQLite JSON functions. The first command checks the six new rules and runs the previous offline checks for the 29 earlier rules. The second verifies the saved native results for chapter 06 and Review 03 separately.
+From the repository root, use Python 3.11+ with PyYAML 6 and SQLite JSON functions. The first command checks the seven new rules, the saved YARA results and the offline checks for the 35 earlier rules. The second verifies the saved native results for chapter 07 and Review 04 separately.
 
 ```sh
-python3 -B validation/ch06/check.py
-python3 -B validation/ch06/native/verify_results.py
+python3 -B validation/ch07/check.py
+python3 -B validation/ch07/native/verify_results.py
 ```
 
-To repeat the log replay, set `DATASET` to the extracted [AIR-DS-2026-001 v1.0.0 dataset](../README.md#dataset-and-attribution) by Renzon Cruz.
+For the forensic replay, follow the [disk and socket procedure](ch07/README.md), [Review 04 checks](review04/README.md) and [YARA instructions](ch07/yara.md). To repeat the earlier log replays, set `DATASET` to the extracted [AIR-DS-2026-001 v1.0.0 dataset](../README.md#dataset-and-attribution) by Renzon Cruz.
 
 ```sh
 python3 -B validation/ch06/check.py --dataset "$DATASET"

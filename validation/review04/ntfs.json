@@ -1,0 +1,531 @@
+{
+  "archive_sha256": "2e59b53c30cf5169fc3fb7b48b7955d7e63c0ed3a272ee101b9fd86f8e22f678",
+  "checks": [
+    "create through close",
+    "unordered export",
+    "later read close",
+    "missing close",
+    "no data extension",
+    "two closes",
+    "duplicate USN",
+    "new sequence",
+    "reused parent",
+    "other MFT",
+    "other parent",
+    "other birth",
+    "time reversal",
+    "later DATA_EXTEND",
+    "later DATA_OVERWRITE",
+    "later DATA_TRUNCATION",
+    "later FILE_DELETE",
+    "later HARD_LINK_CHANGE",
+    "later RENAME_NEW_NAME",
+    "later RENAME_OLD_NAME",
+    "later REPARSE_POINT_CHANGE",
+    "same file",
+    "earliest of two starts",
+    "duplicate disk row",
+    "no disk row",
+    "other disk path",
+    "other disk sequence",
+    "other disk entry",
+    "other disk size",
+    "other disk hash",
+    "wrong hash format",
+    "missing process",
+    "duplicate process identity",
+    "two versions same path",
+    "size conflict",
+    "start before close",
+    "first time tie",
+    "reject c:/windows/temp/sample.exe",
+    "reject c:/inetpub/mizanpay/uploads/../sample.exe",
+    "reject c:/inetpub/mizanpay/uploads/sample.exe:other.exe",
+    "reject c:/inetpub/mizanpay/uploads/sample.exe.tmp",
+    "reject d:/inetpub/mizanpay/uploads/sample.exe"
+  ],
+  "complete_below_300s": 8,
+  "eligible_closes": 8,
+  "export_lines": {
+    "results/Windows.Forensics.Usn.json": 528031,
+    "results/Windows.NTFS.MFT.json": 163547
+  },
+  "facts": 16,
+  "groups": [
+    {
+      "close_line": 477010,
+      "closed": "2026-12-06T20:30:24.152071Z",
+      "create_line": 477008,
+      "entry": 169729,
+      "file": "certify.exe",
+      "matched": true,
+      "mft": 162173,
+      "process_line": 63564,
+      "sequence": 1,
+      "size": 995840,
+      "span_ms": 7274,
+      "start": "2026-12-06T20:30:31.426119Z",
+      "starts": 13
+    },
+    {
+      "close_line": 452471,
+      "closed": "2026-12-06T19:46:16.097361Z",
+      "create_line": 452468,
+      "entry": 168907,
+      "file": "ep.exe",
+      "matched": true,
+      "mft": 161352,
+      "process_line": 60308,
+      "sequence": 3,
+      "size": 17920,
+      "span_ms": 2057,
+      "start": "2026-12-06T19:46:18.154074Z",
+      "starts": 4
+    },
+    {
+      "close_line": 450413,
+      "closed": "2026-12-06T19:42:03.885598Z",
+      "create_line": 450408,
+      "entry": 168787,
+      "file": "gp.exe",
+      "matched": true,
+      "mft": 161234,
+      "process_line": 60002,
+      "sequence": 6,
+      "size": 57344,
+      "span_ms": 5,
+      "start": "2026-12-06T19:42:03.890784Z",
+      "starts": 1
+    },
+    {
+      "close_line": 450573,
+      "closed": "2026-12-06T19:43:11.222608Z",
+      "create_line": 450568,
+      "entry": 168790,
+      "file": "jp.exe",
+      "matched": true,
+      "mft": 161237,
+      "process_line": 60146,
+      "sequence": 7,
+      "size": 153600,
+      "span_ms": 11,
+      "start": "2026-12-06T19:43:11.233798Z",
+      "starts": 4
+    },
+    {
+      "close_line": 450282,
+      "closed": "2026-12-06T19:41:42.710518Z",
+      "create_line": 450277,
+      "entry": 168761,
+      "file": "mk.exe",
+      "matched": true,
+      "mft": 161208,
+      "process_line": 59973,
+      "sequence": 5,
+      "size": 1355264,
+      "span_ms": 14670,
+      "start": "2026-12-06T19:41:57.380569Z",
+      "starts": 6
+    },
+    {
+      "close_line": 450276,
+      "closed": "2026-12-06T19:41:42.693780Z",
+      "create_line": 450271,
+      "entry": 168760,
+      "file": "ps.exe",
+      "matched": true,
+      "mft": 161207,
+      "process_line": 59932,
+      "sequence": 6,
+      "size": 27136,
+      "span_ms": 27,
+      "start": "2026-12-06T19:41:42.720804Z",
+      "starts": 5
+    },
+    {
+      "close_line": 476821,
+      "closed": "2026-12-06T20:30:20.875082Z",
+      "create_line": 476819,
+      "entry": 169726,
+      "file": "rubeus.exe",
+      "matched": true,
+      "mft": 162170,
+      "process_line": 63590,
+      "sequence": 1,
+      "size": 474112,
+      "span_ms": 112379,
+      "start": "2026-12-06T20:32:13.254969Z",
+      "starts": 4
+    },
+    {
+      "close_line": 450488,
+      "closed": "2026-12-06T19:42:23.148176Z",
+      "create_line": 450483,
+      "entry": 165860,
+      "file": "sp.exe",
+      "matched": true,
+      "mft": 158463,
+      "process_line": 60052,
+      "sequence": 17,
+      "size": 63488,
+      "span_ms": 8,
+      "start": "2026-12-06T19:42:23.156249Z",
+      "starts": 3
+    }
+  ],
+  "linked_starts": 40,
+  "members_sha256": {
+    "results/Windows.Forensics.Usn.json": "31fc9ac1aa7552bcf0df9da5dc0a685133d7697b3a918fa24202f87ecfefede1",
+    "results/Windows.NTFS.MFT.json": "205e0cddd45d9751f13a673be6332c6b940479fa08f55d66dee968d6e3a6cd8e",
+    "uploads/auto/C%3A/Windows/AppCompat/Programs/Amcache.hve": "ff1d416fe105f816368e43fb013022f6ae3110957b2afc72c1ea33d83bbc8c14",
+    "uploads/auto/C%3A/Windows/Prefetch/CERTIFY.EXE-42E293E3.pf": "27a173d84fa56ad254c1d6507fa6731082d79b1c2f36f26beeb53d795828224b",
+    "uploads/auto/C%3A/Windows/Prefetch/EP.EXE-C8D30556.pf": "d28a417f4ba2f3b16f06208a74f88261f518dd6a4ff99582a52a1dd6fa8bed90",
+    "uploads/auto/C%3A/Windows/Prefetch/GP.EXE-93B7E7D0.pf": "0d143aa5b753e5d491abcbc50dc4dfcfab81b651cde018d5d64dae9293479b3e",
+    "uploads/auto/C%3A/Windows/Prefetch/GP.EXE-ACDE65AC.pf": "1712b42579270f642117cfb94d9f5f6f519f8a455190eed70f0138ab3f511b83",
+    "uploads/auto/C%3A/Windows/Prefetch/JP.EXE-C40F3B87.pf": "b45d50ba2c56fe953d2084f5f3847a7b78b530ac4fe5a76b252f609392e0182d",
+    "uploads/auto/C%3A/Windows/Prefetch/MK.EXE-93B9EAA5.pf": "696ab38d169b196d68dbc0c0b0327cecd94192337223b49bc6669debbcf908e1",
+    "uploads/auto/C%3A/Windows/Prefetch/PS.EXE-5EBF1284.pf": "55a1992845fceefa4931ad6c4b8ea8bdd3c59892d536659491a27037cc02eddb",
+    "uploads/auto/C%3A/Windows/Prefetch/PS.EXE-77E59060.pf": "fa0988af91fd059c02230b0daebc7b3149b7753f6e9156b0259f47108c82f939",
+    "uploads/auto/C%3A/Windows/Prefetch/RUBEUS.EXE-B02BD2CB.pf": "b5914e6090766da2a8bdafeef6851f7943ef84ba5388efd3745375400490bc04",
+    "uploads/auto/C%3A/Windows/Prefetch/SP.EXE-551536AC.pf": "44811a1a6b20736ba2fd7ef3286773d4ed0a29fe9b614411e94afffa577bf969",
+    "uploads/auto/C%3A/Windows/Prefetch/SP.EXE-6E3BB488.pf": "e9573b695a3479405ec8dff7dfb66c4357f51114af646254f0887ca9f5e79e9e"
+  },
+  "optional": {
+    "amcache_inventory": [
+      {
+        "cell": 2230216,
+        "name": "mk.exe",
+        "original_name": "mimikatz.exe",
+        "process_lines": [
+          59973,
+          60322,
+          60341,
+          60374,
+          63653,
+          63658
+        ],
+        "size": 1355264
+      }
+    ],
+    "base_hive_sequence": [
+      136,
+      135
+    ],
+    "other_paths": [
+      {
+        "prefetch": "GP.EXE-ACDE65AC.pf",
+        "same_version_lines": [
+          60292
+        ],
+        "slots": 1,
+        "windows_temp": true
+      },
+      {
+        "prefetch": "PS.EXE-77E59060.pf",
+        "same_version_lines": [
+          60288,
+          60302,
+          60305,
+          60316,
+          60318,
+          60321
+        ],
+        "slots": 6,
+        "windows_temp": true
+      },
+      {
+        "prefetch": "SP.EXE-6E3BB488.pf",
+        "same_version_lines": [
+          60339
+        ],
+        "slots": 1,
+        "windows_temp": true
+      }
+    ],
+    "paired_slots": 35,
+    "prefetch": [
+      {
+        "frn": null,
+        "matches": [
+          {
+            "at": "2026-12-06T20:38:23.119740Z",
+            "delta_us": 2856,
+            "process_line": 63662,
+            "slot": 1
+          },
+          {
+            "at": "2026-12-06T20:32:46.828923Z",
+            "delta_us": 936,
+            "process_line": 63599,
+            "slot": 2
+          },
+          {
+            "at": "2026-12-06T20:32:36.891811Z",
+            "delta_us": 525,
+            "process_line": 63597,
+            "slot": 3
+          },
+          {
+            "at": "2026-12-06T20:32:28.886288Z",
+            "delta_us": 1256,
+            "process_line": 63593,
+            "slot": 4
+          },
+          {
+            "at": "2026-12-06T20:32:21.036760Z",
+            "delta_us": 889,
+            "process_line": 63591,
+            "slot": 5
+          },
+          {
+            "at": "2026-12-06T20:31:30.137188Z",
+            "delta_us": 47,
+            "process_line": 63572,
+            "slot": 6
+          },
+          {
+            "at": "2026-12-06T20:30:41.281772Z",
+            "delta_us": 928,
+            "process_line": 63568,
+            "slot": 7
+          },
+          {
+            "at": "2026-12-06T20:30:38.656479Z",
+            "delta_us": 937,
+            "process_line": 63567,
+            "slot": 8
+          }
+        ],
+        "metric_index": 4,
+        "prefetch": "CERTIFY.EXE-42E293E3.pf",
+        "slots": 8
+      },
+      {
+        "frn": null,
+        "matches": [
+          {
+            "at": "2026-12-06T19:46:50.091094Z",
+            "delta_us": 3215,
+            "process_line": 60319,
+            "slot": 1
+          },
+          {
+            "at": "2026-12-06T19:46:41.776636Z",
+            "delta_us": 3151,
+            "process_line": 60315,
+            "slot": 2
+          },
+          {
+            "at": "2026-12-06T19:46:33.470318Z",
+            "delta_us": 1787,
+            "process_line": 60310,
+            "slot": 3
+          },
+          {
+            "at": "2026-12-06T19:46:18.162784Z",
+            "delta_us": 8710,
+            "process_line": 60308,
+            "slot": 4
+          }
+        ],
+        "metric_index": 4,
+        "prefetch": "EP.EXE-C8D30556.pf",
+        "slots": 4
+      },
+      {
+        "frn": null,
+        "matches": [
+          {
+            "at": "2026-12-06T19:42:03.901422Z",
+            "delta_us": 10638,
+            "process_line": 60002,
+            "slot": 1
+          }
+        ],
+        "metric_index": 4,
+        "prefetch": "GP.EXE-93B7E7D0.pf",
+        "slots": 1
+      },
+      {
+        "frn": null,
+        "matches": [
+          {
+            "at": "2026-12-06T19:45:47.871768Z",
+            "delta_us": 2341,
+            "process_line": 60291,
+            "slot": 1
+          },
+          {
+            "at": "2026-12-06T19:43:42.863316Z",
+            "delta_us": 1268,
+            "process_line": 60183,
+            "slot": 2
+          },
+          {
+            "at": "2026-12-06T19:43:24.818222Z",
+            "delta_us": 1917,
+            "process_line": 60163,
+            "slot": 3
+          },
+          {
+            "at": "2026-12-06T19:43:11.238411Z",
+            "delta_us": 4613,
+            "process_line": 60146,
+            "slot": 4
+          }
+        ],
+        "metric_index": 4,
+        "prefetch": "JP.EXE-C40F3B87.pf",
+        "slots": 4
+      },
+      {
+        "frn": [
+          168761,
+          5
+        ],
+        "matches": [
+          {
+            "at": "2026-12-06T20:37:16.417545Z",
+            "delta_us": 7277,
+            "process_line": 63658,
+            "slot": 1
+          },
+          {
+            "at": "2026-12-06T20:35:59.684370Z",
+            "delta_us": 3480,
+            "process_line": 63653,
+            "slot": 2
+          },
+          {
+            "at": "2026-12-06T19:50:51.260678Z",
+            "delta_us": 888,
+            "process_line": 60374,
+            "slot": 3
+          },
+          {
+            "at": "2026-12-06T19:48:38.273897Z",
+            "delta_us": 917,
+            "process_line": 60341,
+            "slot": 4
+          },
+          {
+            "at": "2026-12-06T19:47:05.102266Z",
+            "delta_us": 2945,
+            "process_line": 60322,
+            "slot": 5
+          },
+          {
+            "at": "2026-12-06T19:41:57.422352Z",
+            "delta_us": 41783,
+            "process_line": 59973,
+            "slot": 6
+          }
+        ],
+        "metric_index": 7,
+        "prefetch": "MK.EXE-93B9EAA5.pf",
+        "slots": 6
+      },
+      {
+        "frn": null,
+        "matches": [
+          {
+            "at": "2026-12-06T19:42:17.229483Z",
+            "delta_us": 2421,
+            "process_line": 60051,
+            "slot": 1
+          },
+          {
+            "at": "2026-12-06T19:41:57.370880Z",
+            "delta_us": 1992,
+            "process_line": 59972,
+            "slot": 2
+          },
+          {
+            "at": "2026-12-06T19:41:48.952888Z",
+            "delta_us": 1555,
+            "process_line": 59957,
+            "slot": 3
+          },
+          {
+            "at": "2026-12-06T19:41:45.621877Z",
+            "delta_us": 1494,
+            "process_line": 59954,
+            "slot": 4
+          },
+          {
+            "at": "2026-12-06T19:41:42.722382Z",
+            "delta_us": 1578,
+            "process_line": 59932,
+            "slot": 5
+          }
+        ],
+        "metric_index": 4,
+        "prefetch": "PS.EXE-5EBF1284.pf",
+        "slots": 5
+      },
+      {
+        "frn": null,
+        "matches": [
+          {
+            "at": "2026-12-06T20:32:37.758855Z",
+            "delta_us": 1185,
+            "process_line": 63598,
+            "slot": 1
+          },
+          {
+            "at": "2026-12-06T20:32:29.642986Z",
+            "delta_us": 1552,
+            "process_line": 63594,
+            "slot": 2
+          },
+          {
+            "at": "2026-12-06T20:32:21.578399Z",
+            "delta_us": 2384,
+            "process_line": 63592,
+            "slot": 3
+          },
+          {
+            "at": "2026-12-06T20:32:13.261251Z",
+            "delta_us": 6282,
+            "process_line": 63590,
+            "slot": 4
+          }
+        ],
+        "metric_index": 4,
+        "prefetch": "RUBEUS.EXE-B02BD2CB.pf",
+        "slots": 4
+      },
+      {
+        "frn": null,
+        "matches": [
+          {
+            "at": "2026-12-06T19:42:34.256900Z",
+            "delta_us": 864,
+            "process_line": 60081,
+            "slot": 1
+          },
+          {
+            "at": "2026-12-06T19:42:32.152115Z",
+            "delta_us": 916,
+            "process_line": 60080,
+            "slot": 2
+          },
+          {
+            "at": "2026-12-06T19:42:23.179772Z",
+            "delta_us": 23523,
+            "process_line": 60052,
+            "slot": 3
+          }
+        ],
+        "metric_index": 13,
+        "prefetch": "SP.EXE-551536AC.pf",
+        "slots": 3
+      }
+    ],
+    "prefetch_total": 209,
+    "registry_logs_replayed": false
+  },
+  "passed": 42,
+  "process_sha256": "13d026f47ba798829ba380548649d34e9e896f438e3e57ac5d9213cffd0df8c8",
+  "process_starts": 40
+}

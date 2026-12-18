@@ -47,4 +47,4 @@ For the 40 executable starts, I traced Sysmon parent entity IDs and PIDs on the 
 | END-004 | [Windows Command Shell](https://attack.mitre.org/techniques/T1059/003/) | Check the VM operation, owner and approved change. A process start alone cannot establish completion. |
 | END-005 | [Unix Shell](https://attack.mitre.org/techniques/T1059/004/) | Check service jobs and account ownership. The account name does not identify a parent process. |
 
-The [hash inventory](observed-sha256.csv) comes from event fields. I did not retrieve, run or classify binaries. The project needs representative file or memory samples and benign controls before I can test a content-based YARA rule.
+The [hash inventory](observed-sha256.csv) comes from event fields. I did not retrieve, run or classify binaries. The separate [chapter 07 YARA checks](../validation/ch07/yara.md) use the disk image, synthetic controls and an unlabeled reference sample.

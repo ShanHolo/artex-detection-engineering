@@ -1,0 +1,96 @@
+title: ARTEX COR 015 LINUX Shell Evidence
+id: c3907334-8293-5aa6-9c5d-e2dd0619a5a0
+status: experimental
+description: Normalized stage for AOF-COR-015. Use the Review 04 adapter before correlation.
+author: ShanHolo
+date: '2026-12-18'
+name: artex_cor_015_shell
+logsource:
+    product: artex
+    service: evidence
+detection:
+    selection:
+        Stream: linux
+        Stage: shell
+    condition: selection
+fields:
+- Scope
+- Device
+- LinkId
+- RecordId
+- EventMs
+falsepositives:
+- An authorized temporary diagnostic listener
+level: informational
+---
+title: ARTEX COR 015 LINUX Python Evidence
+id: b8b4302a-b8e5-5916-af37-26fb8e56df08
+status: experimental
+description: Normalized stage for AOF-COR-015. Use the Review 04 adapter before correlation.
+author: ShanHolo
+date: '2026-12-18'
+name: artex_cor_015_python
+logsource:
+    product: artex
+    service: evidence
+detection:
+    selection:
+        Stream: linux
+        Stage: python
+    condition: selection
+fields:
+- Scope
+- Device
+- LinkId
+- RecordId
+- EventMs
+falsepositives:
+- An authorized temporary diagnostic listener
+level: informational
+---
+title: ARTEX COR 015 LINUX Accept Evidence
+id: 28957884-60ea-5ed2-8dd1-ad7272e1e767
+status: experimental
+description: Normalized stage for AOF-COR-015. Use the Review 04 adapter before correlation.
+author: ShanHolo
+date: '2026-12-18'
+name: artex_cor_015_accept
+logsource:
+    product: artex
+    service: evidence
+detection:
+    selection:
+        Stream: linux
+        Stage: accept
+    condition: selection
+fields:
+- Scope
+- Device
+- LinkId
+- RecordId
+- EventMs
+falsepositives:
+- An authorized temporary diagnostic listener
+level: informational
+---
+title: Shell Launch of a Python Listener With Later Socket Evidence
+id: 8587a598-dfff-5462-9295-e1b2577d12ba
+status: experimental
+description: A shell chain leads to Python and a TCP accept. Require the process and subsequent socket identity checks. Enforce uniqueness,
+    ordering and strict span with validation/review04.
+author: ShanHolo
+date: '2026-12-18'
+correlation:
+    type: temporal
+    rules:
+    - artex_cor_015_shell
+    - artex_cor_015_python
+    - artex_cor_015_accept
+    group-by:
+    - Scope
+    - Device
+    - LinkId
+    timespan: 60s
+falsepositives:
+- An authorized temporary diagnostic listener
+level: medium

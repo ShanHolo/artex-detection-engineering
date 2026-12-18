@@ -1,0 +1,96 @@
+title: ARTEX COR 016 REVISION Initial Evidence
+id: f2eac457-95c8-55ab-8cb9-68fcaf94b0da
+status: experimental
+description: Normalized stage for AOF-COR-016. Use the Review 04 adapter before correlation.
+author: ShanHolo
+date: '2026-12-18'
+name: artex_cor_016_initial
+logsource:
+    product: artex
+    service: evidence
+detection:
+    selection:
+        Stream: revision
+        Stage: initial
+    condition: selection
+fields:
+- Scope
+- Device
+- LinkId
+- RecordId
+- EventMs
+falsepositives:
+- Repeated authorized deployments to a writable handler path
+level: informational
+---
+title: ARTEX COR 016 REVISION Latest Evidence
+id: 66f06a4b-a6bd-5698-9d82-8a0646fdb89e
+status: experimental
+description: Normalized stage for AOF-COR-016. Use the Review 04 adapter before correlation.
+author: ShanHolo
+date: '2026-12-18'
+name: artex_cor_016_latest
+logsource:
+    product: artex
+    service: evidence
+detection:
+    selection:
+        Stream: revision
+        Stage: latest
+    condition: selection
+fields:
+- Scope
+- Device
+- LinkId
+- RecordId
+- EventMs
+falsepositives:
+- Repeated authorized deployments to a writable handler path
+level: informational
+---
+title: ARTEX COR 016 REVISION Snapshot Evidence
+id: aa27ba6d-3951-55fd-9872-c3c05a7a9a69
+status: experimental
+description: Normalized stage for AOF-COR-016. Use the Review 04 adapter before correlation.
+author: ShanHolo
+date: '2026-12-18'
+name: artex_cor_016_snapshot
+logsource:
+    product: artex
+    service: evidence
+detection:
+    selection:
+        Stream: revision
+        Stage: snapshot
+    condition: selection
+fields:
+- Scope
+- Device
+- LinkId
+- RecordId
+- EventMs
+falsepositives:
+- Repeated authorized deployments to a writable handler path
+level: informational
+---
+title: Changed Web Handler Found in a Later Disk Snapshot
+id: 5551afec-9254-5544-bc05-e3dffe8e121b
+status: experimental
+description: A handler received different accepted versions at one path. The most recent version matches the file at collection by
+    size and SHA-256. Enforce uniqueness, ordering and strict span with validation/review04.
+author: ShanHolo
+date: '2026-12-18'
+correlation:
+    type: temporal
+    rules:
+    - artex_cor_016_initial
+    - artex_cor_016_latest
+    - artex_cor_016_snapshot
+    group-by:
+    - Scope
+    - Device
+    - LinkId
+    timespan: 86400s
+falsepositives:
+- Repeated authorized deployments to a writable handler path
+level: medium

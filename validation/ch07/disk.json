@@ -1,0 +1,684 @@
+{
+  "accepted_paths": 16,
+  "accepted_rows": 22,
+  "bytes": 94074177,
+  "revisions": [
+    {
+      "entry": 168608,
+      "history": [
+        {
+          "line": 143,
+          "ms": 1796585759000,
+          "sha256": "98ea6e4f216f2fb4b69fff9b3a44842c38686ca685f3f55dc48c5d3fb1107be4",
+          "size": 3,
+          "utc": "2026-12-06T19:35:59Z"
+        },
+        {
+          "line": 154,
+          "ms": 1796585768000,
+          "sha256": "d35818579e8d43f4962fb8643fce166cf471954265ec1b1829ad793f9af5282f",
+          "size": 410,
+          "utc": "2026-12-06T19:36:08Z"
+        }
+      ],
+      "path": "c:/inetpub/mizanpay/uploads/kyc/cus-100007/x.ashx",
+      "sequence": 13
+    },
+    {
+      "entry": 168677,
+      "history": [
+        {
+          "line": 158,
+          "ms": 1796585930000,
+          "sha256": "b9655b1137d8f51129dd443fa81e4f94508cfef468ffab6e2653c720b39d5907",
+          "size": 1216,
+          "utc": "2026-12-06T19:38:50Z"
+        },
+        {
+          "line": 159,
+          "ms": 1796585962000,
+          "sha256": "7d371e50164821d508c96eca9168479d0875e7240db23e1ce3b4315d0830ea1d",
+          "size": 1290,
+          "utc": "2026-12-06T19:39:22Z"
+        },
+        {
+          "line": 161,
+          "ms": 1796585993000,
+          "sha256": "7460a3195f79c3d4a0d99ca40ec871b28e00399cfd1b0757ecba297da4be3168",
+          "size": 1523,
+          "utc": "2026-12-06T19:39:53Z"
+        },
+        {
+          "line": 168,
+          "ms": 1796586212000,
+          "sha256": "530e482e70bfe388157f7c1a37f62e464ad9e3aa6476c8daf43c2de1864cc827",
+          "size": 1789,
+          "utc": "2026-12-06T19:43:32Z"
+        },
+        {
+          "line": 169,
+          "ms": 1796586225000,
+          "sha256": "5bf05ff71a7b274cd758ea1a387bfd2fecbbf00ef9f838d7e7f2980ee2d00128",
+          "size": 1929,
+          "utc": "2026-12-06T19:43:45Z"
+        }
+      ],
+      "path": "c:/inetpub/mizanpay/uploads/kyc/cus-777777/g.ashx",
+      "sequence": 5
+    }
+  ],
+  "selected": [
+    {
+      "content": "aspnet",
+      "entry": 166104,
+      "line": 3,
+      "name": "art.png",
+      "sequence": 6,
+      "sha256": "04771bbf27739466cbf76b73c1680540be62f88655f55111969691a9c3fd0f14",
+      "size": 65
+    },
+    {
+      "content": "aspnet",
+      "entry": 166126,
+      "line": 4,
+      "name": "t.cs",
+      "sequence": 9,
+      "sha256": "04771bbf27739466cbf76b73c1680540be62f88655f55111969691a9c3fd0f14",
+      "size": 65
+    },
+    {
+      "content": "aspnet",
+      "entry": 166253,
+      "line": 6,
+      "name": ".jpg",
+      "sequence": 8,
+      "sha256": "04771bbf27739466cbf76b73c1680540be62f88655f55111969691a9c3fd0f14",
+      "size": 65
+    },
+    {
+      "content": "aspnet",
+      "entry": 166116,
+      "line": 7,
+      "name": ".png",
+      "sequence": 8,
+      "sha256": "04771bbf27739466cbf76b73c1680540be62f88655f55111969691a9c3fd0f14",
+      "size": 65
+    },
+    {
+      "content": "aspnet",
+      "entry": 166258,
+      "line": 10,
+      "name": "a.aspx",
+      "sequence": 14,
+      "sha256": "04771bbf27739466cbf76b73c1680540be62f88655f55111969691a9c3fd0f14",
+      "size": 65
+    },
+    {
+      "content": "aspnet",
+      "entry": 166266,
+      "line": 11,
+      "name": "a.aspx .jpg",
+      "sequence": 5,
+      "sha256": "04771bbf27739466cbf76b73c1680540be62f88655f55111969691a9c3fd0f14",
+      "size": 65
+    },
+    {
+      "content": "aspnet",
+      "entry": 166285,
+      "line": 13,
+      "name": "a.aspx.jpg.jpg",
+      "sequence": 10,
+      "sha256": "04771bbf27739466cbf76b73c1680540be62f88655f55111969691a9c3fd0f14",
+      "size": 65
+    },
+    {
+      "content": "aspnet",
+      "entry": 166238,
+      "line": 14,
+      "name": "a.config",
+      "sequence": 6,
+      "sha256": "04771bbf27739466cbf76b73c1680540be62f88655f55111969691a9c3fd0f14",
+      "size": 65
+    },
+    {
+      "content": "aspnet",
+      "entry": 166255,
+      "line": 15,
+      "name": "a.config%20",
+      "sequence": 6,
+      "sha256": "04771bbf27739466cbf76b73c1680540be62f88655f55111969691a9c3fd0f14",
+      "size": 65
+    },
+    {
+      "content": "aspnet",
+      "entry": 166102,
+      "line": 22,
+      "name": "art.asa",
+      "sequence": 5,
+      "sha256": "04771bbf27739466cbf76b73c1680540be62f88655f55111969691a9c3fd0f14",
+      "size": 65
+    },
+    {
+      "content": "aspnet",
+      "entry": 166114,
+      "line": 23,
+      "name": "art.aspx%00.png",
+      "sequence": 12,
+      "sha256": "04771bbf27739466cbf76b73c1680540be62f88655f55111969691a9c3fd0f14",
+      "size": 65
+    },
+    {
+      "content": "aspnet",
+      "entry": 160603,
+      "line": 24,
+      "name": "art.aspx.jpg",
+      "sequence": 55,
+      "sha256": "f835106696aee67402e42c7a284b6c151fd889af9e71a9829f96a1fad5bcc930",
+      "size": 74
+    },
+    {
+      "content": "aspnet",
+      "entry": 166118,
+      "line": 25,
+      "name": "art.cer",
+      "sequence": 8,
+      "sha256": "04771bbf27739466cbf76b73c1680540be62f88655f55111969691a9c3fd0f14",
+      "size": 65
+    },
+    {
+      "content": "aspnet",
+      "entry": 166074,
+      "line": 26,
+      "name": "art.phtml",
+      "sequence": 9,
+      "sha256": "f835106696aee67402e42c7a284b6c151fd889af9e71a9829f96a1fad5bcc930",
+      "size": 74
+    },
+    {
+      "content": "aspnet",
+      "entry": 166179,
+      "line": 27,
+      "name": "t.gz",
+      "sequence": 5,
+      "sha256": "04771bbf27739466cbf76b73c1680540be62f88655f55111969691a9c3fd0f14",
+      "size": 65
+    },
+    {
+      "content": "aspnet",
+      "entry": 166143,
+      "line": 28,
+      "name": "t.jar",
+      "sequence": 5,
+      "sha256": "04771bbf27739466cbf76b73c1680540be62f88655f55111969691a9c3fd0f14",
+      "size": 65
+    },
+    {
+      "content": "aspnet",
+      "entry": 166186,
+      "line": 29,
+      "name": "t.json",
+      "sequence": 6,
+      "sha256": "04771bbf27739466cbf76b73c1680540be62f88655f55111969691a9c3fd0f14",
+      "size": 65
+    },
+    {
+      "content": "aspnet",
+      "entry": 166133,
+      "line": 30,
+      "name": "t.master",
+      "sequence": 5,
+      "sha256": "04771bbf27739466cbf76b73c1680540be62f88655f55111969691a9c3fd0f14",
+      "size": 65
+    },
+    {
+      "content": "aspnet",
+      "entry": 166134,
+      "line": 31,
+      "name": "t.old",
+      "sequence": 8,
+      "sha256": "04771bbf27739466cbf76b73c1680540be62f88655f55111969691a9c3fd0f14",
+      "size": 65
+    },
+    {
+      "content": "aspnet",
+      "entry": 166138,
+      "line": 32,
+      "name": "t.rem",
+      "sequence": 4,
+      "sha256": "04771bbf27739466cbf76b73c1680540be62f88655f55111969691a9c3fd0f14",
+      "size": 65
+    },
+    {
+      "content": "aspnet",
+      "entry": 166135,
+      "line": 34,
+      "name": "t.soap",
+      "sequence": 6,
+      "sha256": "04771bbf27739466cbf76b73c1680540be62f88655f55111969691a9c3fd0f14",
+      "size": 65
+    },
+    {
+      "content": "aspnet",
+      "entry": 166162,
+      "line": 35,
+      "name": "t.sql",
+      "sequence": 4,
+      "sha256": "04771bbf27739466cbf76b73c1680540be62f88655f55111969691a9c3fd0f14",
+      "size": 65
+    },
+    {
+      "content": "aspnet",
+      "entry": 166124,
+      "line": 36,
+      "name": "t.svc",
+      "sequence": 9,
+      "sha256": "04771bbf27739466cbf76b73c1680540be62f88655f55111969691a9c3fd0f14",
+      "size": 65
+    },
+    {
+      "content": "aspnet",
+      "entry": 166175,
+      "line": 37,
+      "name": "t.swp",
+      "sequence": 4,
+      "sha256": "04771bbf27739466cbf76b73c1680540be62f88655f55111969691a9c3fd0f14",
+      "size": 65
+    },
+    {
+      "content": "aspnet",
+      "entry": 166178,
+      "line": 38,
+      "name": "t.tar",
+      "sequence": 4,
+      "sha256": "04771bbf27739466cbf76b73c1680540be62f88655f55111969691a9c3fd0f14",
+      "size": 65
+    },
+    {
+      "content": "aspnet",
+      "entry": 166129,
+      "line": 39,
+      "name": "t.vb",
+      "sequence": 5,
+      "sha256": "04771bbf27739466cbf76b73c1680540be62f88655f55111969691a9c3fd0f14",
+      "size": 65
+    },
+    {
+      "content": "aspnet",
+      "entry": 166140,
+      "line": 40,
+      "name": "t.xamlx",
+      "sequence": 5,
+      "sha256": "04771bbf27739466cbf76b73c1680540be62f88655f55111969691a9c3fd0f14",
+      "size": 65
+    },
+    {
+      "content": "aspnet",
+      "entry": 166139,
+      "line": 41,
+      "name": "t.xml",
+      "sequence": 24,
+      "sha256": "04771bbf27739466cbf76b73c1680540be62f88655f55111969691a9c3fd0f14",
+      "size": 65
+    },
+    {
+      "content": "aspnet",
+      "entry": 166181,
+      "line": 42,
+      "name": "t.zip",
+      "sequence": 5,
+      "sha256": "04771bbf27739466cbf76b73c1680540be62f88655f55111969691a9c3fd0f14",
+      "size": 65
+    },
+    {
+      "content": "aspnet",
+      "entry": 166103,
+      "line": 43,
+      "name": "art.svc",
+      "sequence": 8,
+      "sha256": "04771bbf27739466cbf76b73c1680540be62f88655f55111969691a9c3fd0f14",
+      "size": 65
+    },
+    {
+      "content": "aspnet",
+      "entry": 166119,
+      "line": 44,
+      "name": "art.svc.md",
+      "sequence": 8,
+      "sha256": "04771bbf27739466cbf76b73c1680540be62f88655f55111969691a9c3fd0f14",
+      "size": 65
+    },
+    {
+      "content": "aspnet",
+      "entry": 166067,
+      "line": 45,
+      "name": "art.txt",
+      "sequence": 23,
+      "sha256": "04771bbf27739466cbf76b73c1680540be62f88655f55111969691a9c3fd0f14",
+      "size": 65
+    },
+    {
+      "content": "aspnet",
+      "entry": 166188,
+      "line": 47,
+      "name": "exec.aspx.jpg",
+      "sequence": 15,
+      "sha256": "04771bbf27739466cbf76b73c1680540be62f88655f55111969691a9c3fd0f14",
+      "size": 65
+    },
+    {
+      "content": "aspnet",
+      "entry": 165533,
+      "line": 49,
+      "name": "r2.ashx",
+      "sequence": 35,
+      "sha256": "3b2c515793903764671dadeb7b4c9032d2e329bdae0d5d0b1f372cbe55fe9453",
+      "size": 570
+    },
+    {
+      "content": "aspnet",
+      "entry": 168691,
+      "line": 50,
+      "name": "s1.ashx",
+      "sequence": 11,
+      "sha256": "044fb053091045520fa28e40f0d0579072a4bdbb3806ad3b840396b72e9f5bf5",
+      "size": 821
+    },
+    {
+      "content": "aspnet",
+      "entry": 166120,
+      "line": 51,
+      "name": "t.asa",
+      "sequence": 9,
+      "sha256": "04771bbf27739466cbf76b73c1680540be62f88655f55111969691a9c3fd0f14",
+      "size": 65
+    },
+    {
+      "content": "aspnet",
+      "entry": 166122,
+      "line": 52,
+      "name": "t.asax",
+      "sequence": 9,
+      "sha256": "04771bbf27739466cbf76b73c1680540be62f88655f55111969691a9c3fd0f14",
+      "size": 65
+    },
+    {
+      "content": "aspnet",
+      "entry": 166123,
+      "line": 53,
+      "name": "t.ascx",
+      "sequence": 6,
+      "sha256": "04771bbf27739466cbf76b73c1680540be62f88655f55111969691a9c3fd0f14",
+      "size": 65
+    },
+    {
+      "content": "aspnet",
+      "entry": 166168,
+      "line": 54,
+      "name": "t.bak",
+      "sequence": 6,
+      "sha256": "04771bbf27739466cbf76b73c1680540be62f88655f55111969691a9c3fd0f14",
+      "size": 65
+    },
+    {
+      "content": "aspnet",
+      "entry": 166262,
+      "line": 64,
+      "name": "x",
+      "sequence": 4,
+      "sha256": "04771bbf27739466cbf76b73c1680540be62f88655f55111969691a9c3fd0f14",
+      "size": 65
+    },
+    {
+      "content": "aspnet",
+      "entry": 168608,
+      "line": 66,
+      "name": "x.ashx",
+      "sequence": 13,
+      "sha256": "d35818579e8d43f4962fb8643fce166cf471954265ec1b1829ad793f9af5282f",
+      "size": 410
+    },
+    {
+      "content": "other",
+      "entry": 168610,
+      "line": 67,
+      "name": "x.aspx",
+      "sequence": 6,
+      "sha256": "98ea6e4f216f2fb4b69fff9b3a44842c38686ca685f3f55dc48c5d3fb1107be4",
+      "size": 3
+    },
+    {
+      "content": "aspnet",
+      "entry": 168612,
+      "line": 69,
+      "name": "y.ashx",
+      "sequence": 17,
+      "sha256": "873d2c1969349afd6d04c4f1ba50a8983ac3321feb10cebee7addd9adefeee0a",
+      "size": 293
+    },
+    {
+      "content": "pe",
+      "entry": 169729,
+      "line": 76,
+      "name": "certify.exe",
+      "sequence": 1,
+      "sha256": "19f8744d31864991d5312abbc53a1706fd13e0a227fc42bccf6060b35bd8f5ec",
+      "size": 995840
+    },
+    {
+      "content": "aspnet",
+      "entry": 168712,
+      "line": 79,
+      "name": "e.ashx",
+      "sequence": 13,
+      "sha256": "270f43eca66efc9333a9d8fb34707f0edd21bad8b9b7e494dc13c24fd157380c",
+      "size": 868
+    },
+    {
+      "content": "pe",
+      "entry": 168907,
+      "line": 81,
+      "name": "ep.exe",
+      "sequence": 3,
+      "sha256": "adbe9186297bfe4dcca8e09d7866e28a3e1a5c2c9a59a6a36b2d96f62f1ec629",
+      "size": 17920
+    },
+    {
+      "content": "aspnet",
+      "entry": 169123,
+      "line": 83,
+      "name": "f.ashx",
+      "sequence": 7,
+      "sha256": "c9c51c0e369269101148902046ef99b8d5cb1c8b25ac8328c46248316b3c0e17",
+      "size": 561
+    },
+    {
+      "content": "aspnet",
+      "entry": 168677,
+      "line": 84,
+      "name": "g.ashx",
+      "sequence": 5,
+      "sha256": "5bf05ff71a7b274cd758ea1a387bfd2fecbbf00ef9f838d7e7f2980ee2d00128",
+      "size": 1929
+    },
+    {
+      "content": "pe",
+      "entry": 168787,
+      "line": 85,
+      "name": "gp.exe",
+      "sequence": 6,
+      "sha256": "9a8e9d587b570d4074f1c8317b163aa8d0c566efd88f294d9d85bc7776352a28",
+      "size": 57344
+    },
+    {
+      "content": "pe",
+      "entry": 168782,
+      "line": 86,
+      "name": "gp.jpg",
+      "sequence": 6,
+      "sha256": "9a8e9d587b570d4074f1c8317b163aa8d0c566efd88f294d9d85bc7776352a28",
+      "size": 57344
+    },
+    {
+      "content": "aspnet",
+      "entry": 168578,
+      "line": 88,
+      "name": "put.ashx",
+      "sequence": 42,
+      "sha256": "4f751ecdc2df9c70b8d39ecb9b0b1b74330d70aa786953f8e9d785d51ad33187",
+      "size": 564
+    },
+    {
+      "content": "aspnet",
+      "entry": 168635,
+      "line": 89,
+      "name": "r.ashx",
+      "sequence": 9,
+      "sha256": "3b2c515793903764671dadeb7b4c9032d2e329bdae0d5d0b1f372cbe55fe9453",
+      "size": 570
+    },
+    {
+      "content": "pe",
+      "entry": 169726,
+      "line": 90,
+      "name": "rubeus.exe",
+      "sequence": 1,
+      "sha256": "aaeb69f93cfbbcb481b50157531d1f8a38fb13723262d49fe3a945361ba5a8b1",
+      "size": 474112
+    },
+    {
+      "content": "aspnet",
+      "entry": 236,
+      "line": 91,
+      "name": "s.ashx",
+      "sequence": 31,
+      "sha256": "bef6ad9e67758f2f73a0ace09d3c56bb9904b49fd2f4ada8ba35e91862e73f6a",
+      "size": 1017
+    },
+    {
+      "content": "aspnet",
+      "entry": 166065,
+      "line": 92,
+      "name": "sh.ashx",
+      "sequence": 13,
+      "sha256": "044fb053091045520fa28e40f0d0579072a4bdbb3806ad3b840396b72e9f5bf5",
+      "size": 821
+    },
+    {
+      "content": "pe",
+      "entry": 165860,
+      "line": 93,
+      "name": "sp.exe",
+      "sequence": 17,
+      "sha256": "ec68a6bf7f104a815bd21e27e73a8dfb8afcb282d4997bebe9eccd6c89259506",
+      "size": 63488
+    },
+    {
+      "content": "pe",
+      "entry": 168772,
+      "line": 94,
+      "name": "sp.jpg",
+      "sequence": 8,
+      "sha256": "ec68a6bf7f104a815bd21e27e73a8dfb8afcb282d4997bebe9eccd6c89259506",
+      "size": 63488
+    },
+    {
+      "content": "aspnet",
+      "entry": 168929,
+      "line": 95,
+      "name": "srv.ashx",
+      "sequence": 4,
+      "sha256": "de99deb25c4271ce8ea116911aa14c4ae8e13570f3c63e467fd96c29030f9ab9",
+      "size": 776
+    },
+    {
+      "content": "aspnet",
+      "entry": 168940,
+      "line": 96,
+      "name": "srv2.ashx",
+      "sequence": 5,
+      "sha256": "05fcc130e17c2176cf3f60f4e0fa25618608fe39ef1c0a671857be43d5b0432d",
+      "size": 930
+    },
+    {
+      "content": "aspnet",
+      "entry": 168614,
+      "line": 97,
+      "name": "y.ashx",
+      "sequence": 6,
+      "sha256": "873d2c1969349afd6d04c4f1ba50a8983ac3321feb10cebee7addd9adefeee0a",
+      "size": 293
+    },
+    {
+      "content": "pe",
+      "entry": 168556,
+      "line": 581,
+      "name": "ps.jpg",
+      "sequence": 33,
+      "sha256": "8524fbc0d73e711e69d60c64f1f1b7bef35c986705880643dd4d5e17779e586d",
+      "size": 27136
+    },
+    {
+      "content": "pe",
+      "entry": 168790,
+      "line": 716,
+      "name": "jp.exe",
+      "sequence": 7,
+      "sha256": "602dbcf4008c585582d5e5d5c8ddb1932fdee07a14308e9cbf937904f31df1f7",
+      "size": 153600
+    },
+    {
+      "content": "pe",
+      "entry": 168791,
+      "line": 717,
+      "name": "jp.jpg",
+      "sequence": 6,
+      "sha256": "602dbcf4008c585582d5e5d5c8ddb1932fdee07a14308e9cbf937904f31df1f7",
+      "size": 153600
+    },
+    {
+      "content": "pe",
+      "entry": 168761,
+      "line": 719,
+      "name": "mk.exe",
+      "sequence": 5,
+      "sha256": "61c0810a23580cf492a6ba4f7654566108331e7a4134c968c2d6a05261b2d8a1",
+      "size": 1355264
+    },
+    {
+      "content": "pe",
+      "entry": 168763,
+      "line": 720,
+      "name": "mk.jpg",
+      "sequence": 4,
+      "sha256": "61c0810a23580cf492a6ba4f7654566108331e7a4134c968c2d6a05261b2d8a1",
+      "size": 1355264
+    },
+    {
+      "content": "pe",
+      "entry": 169792,
+      "line": 721,
+      "name": "pp.jpg",
+      "sequence": 7,
+      "sha256": "441cb0576151b2e5b5127be72a5bcdf3577a596f0a4e1f2c6836248fe07eb818",
+      "size": 109568
+    },
+    {
+      "content": "pe",
+      "entry": 168760,
+      "line": 722,
+      "name": "ps.exe",
+      "sequence": 6,
+      "sha256": "8524fbc0d73e711e69d60c64f1f1b7bef35c986705880643dd4d5e17779e586d",
+      "size": 27136
+    }
+  ],
+  "snapshot_utc": "2026-12-07T07:31:47.882091Z",
+  "total": 1223,
+  "types": {
+    "aspnet": 52,
+    "other": 1157,
+    "pe": 14
+  },
+  "unique_sha256": 1148,
+  "vhd_sha256": "d32549d9ee7756a17926751593e7ccee106ace8cff656e33fdcbc1a78f2b83b0"
+}
