@@ -1,0 +1,96 @@
+title: ARTEX COR 010 DRS Process Evidence
+id: e0c40491-91c8-581e-8ee5-3d132e8e2862
+status: experimental
+description: Normalized stage for AOF-COR-010. Use the Review 03 adapter before correlation.
+author: ShanHolo
+date: '2026-12-18'
+name: artex_cor_010_process
+logsource:
+    product: artex
+    service: evidence
+detection:
+    selection:
+        Stream: drs
+        Stage: process
+    condition: selection
+fields:
+- Scope
+- Device
+- LinkId
+- RecordId
+- EventMs
+falsepositives:
+- An authorized replication diagnostic denied access
+level: informational
+---
+title: ARTEX COR 010 DRS Rpc Evidence
+id: 2059cbb4-00bc-525b-8ff6-0fa2fa177da6
+status: experimental
+description: Normalized stage for AOF-COR-010. Use the Review 03 adapter before correlation.
+author: ShanHolo
+date: '2026-12-18'
+name: artex_cor_010_rpc
+logsource:
+    product: artex
+    service: evidence
+detection:
+    selection:
+        Stream: drs
+        Stage: rpc
+    condition: selection
+fields:
+- Scope
+- Device
+- LinkId
+- RecordId
+- EventMs
+falsepositives:
+- An authorized replication diagnostic denied access
+level: informational
+---
+title: ARTEX COR 010 DRS Failure Evidence
+id: 28ca232d-e2fc-5e01-8bc8-f15cbca59864
+status: experimental
+description: Normalized stage for AOF-COR-010. Use the Review 03 adapter before correlation.
+author: ShanHolo
+date: '2026-12-18'
+name: artex_cor_010_failure
+logsource:
+    product: artex
+    service: evidence
+detection:
+    selection:
+        Stream: drs
+        Stage: failure
+    condition: selection
+fields:
+- Scope
+- Device
+- LinkId
+- RecordId
+- EventMs
+falsepositives:
+- An authorized replication diagnostic denied access
+level: informational
+---
+title: Replication RPC Request Linked to a Failed Directory Right Check
+id: 23300991-d307-5dbc-961a-ce4ae098dc37
+status: experimental
+description: A process connection matches a paired replication call and a failed access audit on the same logon session. Enforce uniqueness,
+    ordering and strict span with validation/review03.
+author: ShanHolo
+date: '2026-12-18'
+correlation:
+    type: temporal
+    rules:
+    - artex_cor_010_process
+    - artex_cor_010_rpc
+    - artex_cor_010_failure
+    group-by:
+    - Scope
+    - Device
+    - LinkId
+    timespan: 5s
+falsepositives:
+- An authorized replication diagnostic denied access
+level: medium

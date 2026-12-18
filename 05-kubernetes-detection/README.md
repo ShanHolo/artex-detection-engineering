@@ -90,6 +90,6 @@ The lab lacks a labeled period of normal activity. I kept the rules experimental
 
 [Did the node start a matching process?](../reviews/02/README.md) I found a matching `mount` process for each UID. Defender and Linux audit placed those processes on opposite sides of the scheduler binding. The same review examines a separate request to Azure Key Vault.
 
-[Previous · Endpoint Detection](../04-endpoint-detection/README.md) · [Series index](../README.md) · Next planned chapter · Network Detection
+[Previous · Endpoint Detection](../04-endpoint-detection/README.md) · [Series index](../README.md) · [Next · Network Detection](../06-network-detection/README.md)
 
 [Dataset and attribution](../README.md#dataset-and-attribution)

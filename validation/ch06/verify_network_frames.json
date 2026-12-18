@@ -1,0 +1,586 @@
+{
+  "captures": {
+    "egress01b": {
+      "first": "2026-12-06T20:27:42.391990Z",
+      "frames": 1026681,
+      "last": "2026-12-06T21:13:07.785100Z",
+      "sha256": "9e05a6bd46228208b832a95e38bf9b206c5fdc6a9767f953887869b48f1c42a8",
+      "transactions": [
+        {
+          "alerts": [
+            {
+              "line": 210,
+              "pcap_cnt": 9123,
+              "sid": 2027264,
+              "status": 308
+            },
+            {
+              "line": 211,
+              "pcap_cnt": 9123,
+              "sid": 2034567,
+              "status": 308
+            }
+          ],
+          "eve_http": [
+            {
+              "line": 212,
+              "pcap_cnt": 9123,
+              "status": 308
+            }
+          ],
+          "get_frame": 9104,
+          "get_frames": 1,
+          "get_utc": "2026-12-06T20:28:10.510470Z",
+          "kind": "archive",
+          "response_frame": 9121,
+          "response_frames": 1,
+          "response_utc": "2026-12-06T20:28:10.565593Z",
+          "row": 31,
+          "status": 308,
+          "zeek_bytes": 0,
+          "zeek_minus_get_us": 0
+        },
+        {
+          "alerts": [
+            {
+              "line": 273,
+              "pcap_cnt": 9126,
+              "sid": 2027264,
+              "status": 308
+            },
+            {
+              "line": 274,
+              "pcap_cnt": 9126,
+              "sid": 2034567,
+              "status": 308
+            }
+          ],
+          "eve_http": [
+            {
+              "line": 275,
+              "pcap_cnt": 9126,
+              "status": 308
+            }
+          ],
+          "get_frame": 9053,
+          "get_frames": 1,
+          "get_utc": "2026-12-06T20:28:10.454778Z",
+          "kind": "archive",
+          "response_frame": 9124,
+          "response_frames": 1,
+          "response_utc": "2026-12-06T20:28:10.565669Z",
+          "row": 32,
+          "status": 308,
+          "zeek_bytes": 0,
+          "zeek_minus_get_us": 0
+        },
+        {
+          "alerts": [
+            {
+              "line": 794,
+              "pcap_cnt": 143832,
+              "sid": 2027264,
+              "status": 308
+            },
+            {
+              "line": 809,
+              "pcap_cnt": 143832,
+              "sid": 2034567,
+              "status": 308
+            }
+          ],
+          "eve_http": [
+            {
+              "line": 821,
+              "pcap_cnt": 143832,
+              "status": 308
+            }
+          ],
+          "get_frame": 143813,
+          "get_frames": 1,
+          "get_utc": "2026-12-06T20:29:19.860340Z",
+          "kind": "archive",
+          "response_frame": 143831,
+          "response_frames": 1,
+          "response_utc": "2026-12-06T20:29:19.915256Z",
+          "row": 94,
+          "status": 308,
+          "zeek_bytes": 0,
+          "zeek_minus_get_us": 0
+        },
+        {
+          "alerts": [
+            {
+              "line": 773,
+              "pcap_cnt": 143836,
+              "sid": 2027264,
+              "status": 308
+            },
+            {
+              "line": 782,
+              "pcap_cnt": 143836,
+              "sid": 2034567,
+              "status": 308
+            }
+          ],
+          "eve_http": [
+            {
+              "line": 783,
+              "pcap_cnt": 143836,
+              "status": 308
+            }
+          ],
+          "get_frame": 143797,
+          "get_frames": 1,
+          "get_utc": "2026-12-06T20:29:19.804715Z",
+          "kind": "archive",
+          "response_frame": 143834,
+          "response_frames": 1,
+          "response_utc": "2026-12-06T20:29:19.915317Z",
+          "row": 95,
+          "status": 308,
+          "zeek_bytes": 0,
+          "zeek_minus_get_us": 0
+        },
+        {
+          "alerts": [
+            {
+              "line": 910,
+              "pcap_cnt": 144689,
+              "sid": 2027264,
+              "status": 308
+            },
+            {
+              "line": 911,
+              "pcap_cnt": 144689,
+              "sid": 2034567,
+              "status": 308
+            }
+          ],
+          "eve_http": [
+            {
+              "line": 912,
+              "pcap_cnt": 144689,
+              "status": 308
+            }
+          ],
+          "get_frame": 144681,
+          "get_frames": 1,
+          "get_utc": "2026-12-06T20:29:23.263788Z",
+          "kind": "archive",
+          "response_frame": 144688,
+          "response_frames": 1,
+          "response_utc": "2026-12-06T20:29:23.317275Z",
+          "row": 101,
+          "status": 308,
+          "zeek_bytes": 0,
+          "zeek_minus_get_us": 0
+        },
+        {
+          "alerts": [
+            {
+              "line": 797,
+              "pcap_cnt": 144693,
+              "sid": 2027264,
+              "status": 308
+            },
+            {
+              "line": 811,
+              "pcap_cnt": 144693,
+              "sid": 2034567,
+              "status": 308
+            }
+          ],
+          "eve_http": [
+            {
+              "line": 812,
+              "pcap_cnt": 144693,
+              "status": 308
+            }
+          ],
+          "get_frame": 144676,
+          "get_frames": 1,
+          "get_utc": "2026-12-06T20:29:23.209448Z",
+          "kind": "archive",
+          "response_frame": 144691,
+          "response_frames": 1,
+          "response_utc": "2026-12-06T20:29:23.317318Z",
+          "row": 102,
+          "status": 308,
+          "zeek_bytes": 0,
+          "zeek_minus_get_us": 0
+        }
+      ]
+    },
+    "k8s02": {
+      "first": "2026-12-06T18:48:42.774924Z",
+      "frames": 761706,
+      "last": "2026-12-06T20:31:15.479067Z",
+      "sha256": "ea206f6443cb8e9318dfa4685cd20b7627312ad2dc0c47d35a50dc10e4fd527a",
+      "transactions": [
+        {
+          "alerts": [],
+          "eve_http": [
+            {
+              "line": 53057,
+              "pcap_cnt": null,
+              "status": null
+            }
+          ],
+          "get_frame": 490857,
+          "get_frames": 1,
+          "get_utc": "2026-12-06T20:07:07.118509Z",
+          "kind": "script",
+          "response_frame": 490859,
+          "response_frames": 1,
+          "response_utc": "2026-12-06T20:07:07.119501Z",
+          "row": 4695,
+          "status": 404,
+          "zeek_bytes": 0,
+          "zeek_minus_get_us": 0
+        },
+        {
+          "alerts": [
+            {
+              "line": 30306,
+              "pcap_cnt": 490945,
+              "sid": 2034635,
+              "status": 404
+            }
+          ],
+          "eve_http": [
+            {
+              "line": 30321,
+              "pcap_cnt": 490947,
+              "status": 404
+            }
+          ],
+          "get_frame": 490941,
+          "get_frames": 1,
+          "get_utc": "2026-12-06T20:07:07.118504Z",
+          "kind": "script",
+          "response_frame": 490943,
+          "response_frames": 1,
+          "response_utc": "2026-12-06T20:07:07.119506Z",
+          "row": 4696,
+          "status": 404,
+          "zeek_bytes": 0,
+          "zeek_minus_get_us": 559396
+        },
+        {
+          "alerts": [
+            {
+              "line": 30366,
+              "pcap_cnt": 500778,
+              "sid": 2034635,
+              "status": 404
+            }
+          ],
+          "eve_http": [
+            {
+              "line": 30382,
+              "pcap_cnt": 500780,
+              "status": 404
+            }
+          ],
+          "get_frame": 500774,
+          "get_frames": 1,
+          "get_utc": "2026-12-06T20:08:55.112783Z",
+          "kind": "script",
+          "response_frame": 500776,
+          "response_frames": 1,
+          "response_utc": "2026-12-06T20:08:55.113577Z",
+          "row": 4799,
+          "status": 404,
+          "zeek_bytes": 0,
+          "zeek_minus_get_us": 0
+        },
+        {
+          "alerts": [
+            {
+              "line": 30810,
+              "pcap_cnt": 500861,
+              "sid": 2034635,
+              "status": 404
+            }
+          ],
+          "eve_http": [
+            {
+              "line": 30864,
+              "pcap_cnt": 500863,
+              "status": 404
+            }
+          ],
+          "get_frame": 500857,
+          "get_frames": 1,
+          "get_utc": "2026-12-06T20:08:55.112778Z",
+          "kind": "script",
+          "response_frame": 500859,
+          "response_frames": 1,
+          "response_utc": "2026-12-06T20:08:55.113581Z",
+          "row": 4804,
+          "status": 404,
+          "zeek_bytes": 0,
+          "zeek_minus_get_us": 360687
+        }
+      ]
+    },
+    "lnx01": {
+      "first": "2026-12-06T18:48:20.746768Z",
+      "frames": 814761,
+      "last": "2026-12-06T20:28:36.391543Z",
+      "sha256": "a1a60af5fabc38c0a87d84d8691fa4f2cb00b273dc5426dc01d801e81f52dcb5",
+      "transactions": [
+        {
+          "alerts": [
+            {
+              "line": 116204,
+              "pcap_cnt": 654513,
+              "sid": 2034635,
+              "status": 404
+            }
+          ],
+          "eve_http": [
+            {
+              "line": 116205,
+              "pcap_cnt": 654513,
+              "status": 404
+            }
+          ],
+          "get_frame": 654507,
+          "get_frames": 1,
+          "get_utc": "2026-12-06T20:07:07.118572Z",
+          "kind": "script",
+          "response_frame": 654509,
+          "response_frames": 1,
+          "response_utc": "2026-12-06T20:07:07.119268Z",
+          "row": 26569,
+          "status": 404,
+          "zeek_bytes": 0,
+          "zeek_minus_get_us": 0
+        },
+        {
+          "alerts": [
+            {
+              "line": 117022,
+              "pcap_cnt": 665720,
+              "sid": 2034635,
+              "status": 404
+            }
+          ],
+          "eve_http": [
+            {
+              "line": 117043,
+              "pcap_cnt": 665720,
+              "status": 404
+            }
+          ],
+          "get_frame": 665714,
+          "get_frames": 1,
+          "get_utc": "2026-12-06T20:08:55.112874Z",
+          "kind": "script",
+          "response_frame": 665716,
+          "response_frames": 1,
+          "response_utc": "2026-12-06T20:08:55.113361Z",
+          "row": 26671,
+          "status": 404,
+          "zeek_bytes": 0,
+          "zeek_minus_get_us": 0
+        },
+        {
+          "alerts": [
+            {
+              "line": 126975,
+              "pcap_cnt": 792946,
+              "sid": 2027264,
+              "status": 308
+            },
+            {
+              "line": 126976,
+              "pcap_cnt": 792946,
+              "sid": 2034567,
+              "status": 308
+            }
+          ],
+          "eve_http": [
+            {
+              "line": 126986,
+              "pcap_cnt": 792946,
+              "status": 308
+            }
+          ],
+          "get_frame": 792811,
+          "get_frames": 1,
+          "get_utc": "2026-12-06T20:28:10.454636Z",
+          "kind": "archive",
+          "response_frame": 792945,
+          "response_frames": 1,
+          "response_utc": "2026-12-06T20:28:10.565813Z",
+          "row": 27854,
+          "status": 308,
+          "zeek_bytes": 0,
+          "zeek_minus_get_us": 0
+        }
+      ]
+    },
+    "lnx01b": {
+      "first": "2026-12-06T20:34:08.614121Z",
+      "frames": 2560603,
+      "last": "2026-12-07T00:41:19.815253Z",
+      "sha256": "71622479237b0d8d5f2ba7df1f248c8ba6c3dd57c033a25eb05ecf4c883a51c8",
+      "transactions": [
+        {
+          "alerts": [],
+          "eve_http": [],
+          "get_frame": 685654,
+          "get_frames": 1,
+          "get_utc": "2026-12-06T20:47:50.171802Z",
+          "kind": "script",
+          "response_frame": 685656,
+          "response_frames": 1,
+          "response_utc": "2026-12-06T20:47:50.172424Z",
+          "row": 625,
+          "status": 404,
+          "zeek_bytes": 0,
+          "zeek_minus_get_us": 0
+        }
+      ]
+    },
+    "web01": {
+      "first": "2026-12-06T18:48:23.569397Z",
+      "frames": 632523,
+      "last": "2026-12-06T23:48:23.612796Z",
+      "sha256": "acb42fee2dd7808574978c59191f84f8cec06015ee9ffcf436e062139d0cac58",
+      "transactions": [
+        {
+          "alerts": [
+            {
+              "line": 159106,
+              "pcap_cnt": 373268,
+              "sid": 2034635,
+              "status": 404
+            }
+          ],
+          "eve_http": [
+            {
+              "line": 159107,
+              "pcap_cnt": 373268,
+              "status": 404
+            }
+          ],
+          "get_frame": 373261,
+          "get_frames": 1,
+          "get_utc": "2026-12-06T20:47:50.171502Z",
+          "kind": "script",
+          "response_frame": 373263,
+          "response_frames": 1,
+          "response_utc": "2026-12-06T20:47:50.172464Z",
+          "row": 50964,
+          "status": 404,
+          "zeek_bytes": 0,
+          "zeek_minus_get_us": 0
+        }
+      ]
+    }
+  },
+  "egress_pairs": [
+    {
+      "get_to_get_us": 55692,
+      "get_to_syn_us": 104,
+      "internal_row": 32,
+      "outward_row": 31,
+      "outward_syn_frame": 9054,
+      "response_to_response_us": 76,
+      "same_get_fields": [
+        "octets"
+      ],
+      "same_initial_seq": false,
+      "same_request_target": true
+    },
+    {
+      "get_to_get_us": 55625,
+      "get_to_syn_us": 167,
+      "internal_row": 95,
+      "outward_row": 94,
+      "outward_syn_frame": 143798,
+      "response_to_response_us": 61,
+      "same_get_fields": [
+        "octets"
+      ],
+      "same_initial_seq": false,
+      "same_request_target": true
+    },
+    {
+      "get_to_get_us": 54340,
+      "get_to_syn_us": 213,
+      "internal_row": 102,
+      "outward_row": 101,
+      "outward_syn_frame": 144677,
+      "response_to_response_us": 43,
+      "same_get_fields": [
+        "octets"
+      ],
+      "same_initial_seq": false,
+      "same_request_target": true
+    }
+  ],
+  "lnx_gap_us": 332222578,
+  "observations": {
+    "suricata_alert_rows_by_sid": {
+      "2027264": 7,
+      "2034567": 7,
+      "2034635": 6
+    },
+    "zeek_rows": 15
+  },
+  "shared_frames": [
+    {
+      "from_view": [
+        "lnx01",
+        27854
+      ],
+      "get_offset_us": 142,
+      "response_offset_us": -144,
+      "to_view": [
+        "egress01b",
+        32
+      ]
+    },
+    {
+      "from_view": [
+        "k8s02",
+        4695
+      ],
+      "get_offset_us": 63,
+      "response_offset_us": -233,
+      "to_view": [
+        "lnx01",
+        26569
+      ]
+    },
+    {
+      "from_view": [
+        "k8s02",
+        4799
+      ],
+      "get_offset_us": 91,
+      "response_offset_us": -216,
+      "to_view": [
+        "lnx01",
+        26671
+      ]
+    },
+    {
+      "from_view": [
+        "web01",
+        50964
+      ],
+      "get_offset_us": 300,
+      "response_offset_us": -40,
+      "to_view": [
+        "lnx01b",
+        625
+      ]
+    }
+  ]
+}

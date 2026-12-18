@@ -1,0 +1,362 @@
+{
+  "counts": {
+    "canonical": 253266,
+    "egress": 887,
+    "other": 224298,
+    "outside": 7127,
+    "peer_high": 5,
+    "portal": 28076,
+    "rows": 260393
+  },
+  "files": {
+    "SHA256SUMS": "d3c279ac93eadfd4a473521e4c65a634748645ad83686add9d5c67fde03cb9d7",
+    "capinfos.tsv": "47b66bd8d3b41c4975ca097f2df1127b03c8850e8cbea74824b764c55bcb5c27"
+  },
+  "inventory": {
+    "ca01": {
+      "counts": {
+        "canonical": 9138,
+        "other": 9138,
+        "rows": 9138
+      },
+      "first": "2026-12-06 18:48:15.054579",
+      "http_sha256": "9162c2b84954394f2b065aa247b42a45156d539e5d3c292e7be5dce1ccf1596b",
+      "last": "2026-12-06 23:48:15.354657",
+      "packets": 265671,
+      "pcap_sha256": "0c297957a704a6102220bb6ab2c2ec771f0fee2dc58c7164b9801e8e75029ba1"
+    },
+    "dc01": {
+      "counts": {
+        "canonical": 9040,
+        "other": 9040,
+        "rows": 9040
+      },
+      "first": "2026-12-06 18:48:16.360015",
+      "http_sha256": "eb389444f13f0fe800afc0d66a1550ecd60657f1d7493b6cc05306913394f575",
+      "last": "2026-12-06 23:48:18.482009",
+      "packets": 635554,
+      "pcap_sha256": "fb18383cdc22e27ef403ef9d4285d235372e8adb86be0ba2d665a2e5e7578107"
+    },
+    "egress01": {
+      "counts": {
+        "canonical": 5346,
+        "egress": 338,
+        "other": 5008,
+        "rows": 5346
+      },
+      "first": "2026-12-06 18:48:44.670029",
+      "http_sha256": "ac4554cf88fb5b814781821c7be63e40db456ecf77c567af18c6bfea07bbf3ad",
+      "last": "2026-12-06 20:22:10.100574",
+      "packets": 1274980,
+      "pcap_sha256": "7a46e4c2d8e1d60d9831af5b69d95772a11d5d039b4b863d743083a198fa068d"
+    },
+    "egress01b": {
+      "counts": {
+        "canonical": 2419,
+        "egress": 18,
+        "other": 2401,
+        "rows": 2419
+      },
+      "first": "2026-12-06 20:27:42.391990",
+      "http_sha256": "c8f823d3079980ebb5ebe5eb670a446990c3ef3504707c798aa9aa7ad6123716",
+      "last": "2026-12-06 21:13:07.785100",
+      "packets": 1026681,
+      "pcap_sha256": "9e05a6bd46228208b832a95e38bf9b206c5fdc6a9767f953887869b48f1c42a8"
+    },
+    "egress01c": {
+      "counts": {
+        "canonical": 8966,
+        "egress": 531,
+        "other": 8435,
+        "rows": 8966
+      },
+      "first": "2026-12-06 21:17:05.019953",
+      "http_sha256": "89a2802a4e06270e6ecb6d70498f834bfb2ba237be503abff4b3170eba28d031",
+      "last": "2026-12-06 23:48:37.470426",
+      "packets": 2149376,
+      "pcap_sha256": "1f0755236521842612469154af2a42c0151adf3472dc679613f17e18017f988e"
+    },
+    "fs01": {
+      "counts": {
+        "canonical": 11641,
+        "other": 11641,
+        "rows": 11641
+      },
+      "first": "2026-12-06 18:48:18.273947",
+      "http_sha256": "3fecae20e4b315fd8a8c457ff55b4eee0650bc136b5dba93c1aca6d8bde1547b",
+      "last": "2026-12-06 23:48:19.797022",
+      "packets": 447010,
+      "pcap_sha256": "0fda3c583825ea4fa60749bf5cc404c87cea4dfad11c69f1ea8de358c0ff02a0"
+    },
+    "k8s01": {
+      "counts": {
+        "canonical": 28581,
+        "other": 28581,
+        "rows": 28581
+      },
+      "first": "2026-12-06 18:48:39.987162",
+      "http_sha256": "6d268eb9c1ea010d0331b146cec96f92efc6020258d232e45e53175693ea2ce4",
+      "last": "2026-12-06 23:48:39.858253",
+      "packets": 845617,
+      "pcap_sha256": "42a103dce2e610594ea5d19e7b8dd66eed46074ecfedbca6ef4744a1b548bb4a"
+    },
+    "k8s02": {
+      "counts": {
+        "canonical": 6108,
+        "other": 6108,
+        "rows": 6108
+      },
+      "first": "2026-12-06 18:48:42.774924",
+      "http_sha256": "9a33781bfc1eee7f07f605f279426ee250169dcab721b8325da1734470ea9438",
+      "last": "2026-12-06 20:31:15.479067",
+      "packets": 761706,
+      "pcap_sha256": "ea206f6443cb8e9318dfa4685cd20b7627312ad2dc0c47d35a50dc10e4fd527a"
+    },
+    "k8s02b": {
+      "counts": {
+        "canonical": 12598,
+        "other": 12598,
+        "outside": 5210,
+        "rows": 17808
+      },
+      "first": "2026-12-06 20:34:11.399743",
+      "http_sha256": "7f4900d2f0ef01e794aaff823d6698b7cbd2e8d56f764564bae442dfcacd2824",
+      "last": "2026-12-07 01:34:16.389634",
+      "packets": 2464943,
+      "pcap_sha256": "790904807b8fb2d9c59c639e0d1b07c55dd9ccd6f3b6f842374fa44513f7f25d"
+    },
+    "lnx01": {
+      "counts": {
+        "canonical": 27890,
+        "other": 27886,
+        "peer_high": 4,
+        "rows": 27890
+      },
+      "first": "2026-12-06 18:48:20.746768",
+      "http_sha256": "b5a1aeed0e4d6fd855159a7a71160d09a1b883bad56c75871cc18b38e7244cfc",
+      "last": "2026-12-06 20:28:36.391543",
+      "packets": 814761,
+      "pcap_sha256": "a1a60af5fabc38c0a87d84d8691fa4f2cb00b273dc5426dc01d801e81f52dcb5"
+    },
+    "lnx01b": {
+      "counts": {
+        "canonical": 12097,
+        "other": 12096,
+        "outside": 1917,
+        "peer_high": 1,
+        "rows": 14014
+      },
+      "first": "2026-12-06 20:34:08.614121",
+      "http_sha256": "01dc11b92f42001b2696a3e3058f956537cf90edd8e1ac346e9ab68912497c95",
+      "last": "2026-12-07 00:41:19.815253",
+      "packets": 2560603,
+      "pcap_sha256": "71622479237b0d8d5f2ba7df1f248c8ba6c3dd57c033a25eb05ecf4c883a51c8"
+    },
+    "web01": {
+      "counts": {
+        "canonical": 60266,
+        "other": 32190,
+        "portal": 28076,
+        "rows": 60266
+      },
+      "first": "2026-12-06 18:48:23.569397",
+      "http_sha256": "c72ee4947ce707fd786b5796df85348f3786d299fb3db4bd3326a942c146b228",
+      "last": "2026-12-06 23:48:23.612796",
+      "packets": 632523,
+      "pcap_sha256": "acb42fee2dd7808574978c59191f84f8cec06015ee9ffcf436e062139d0cac58"
+    },
+    "ws01": {
+      "counts": {
+        "canonical": 8945,
+        "other": 8945,
+        "rows": 8945
+      },
+      "first": "2026-12-06 18:48:25.722860",
+      "http_sha256": "04cab67c5b72d2347c3cf4e29d9d9f688ed8037b597cd82105991c31b6aa2568",
+      "last": "2026-12-06 23:48:29.246732",
+      "packets": 379091,
+      "pcap_sha256": "1373d9b7af2031dedffa9570622c1e1721e563a433e02b0dd1827ae3b43c26d1"
+    },
+    "ws02": {
+      "counts": {
+        "canonical": 9052,
+        "other": 9052,
+        "rows": 9052
+      },
+      "first": "2026-12-06 18:48:27.993824",
+      "http_sha256": "55788d8db1d69eb7f9aba13aa5da915adf033aafc98da6faef8425fdbcd7435b",
+      "last": "2026-12-06 23:48:30.661639",
+      "packets": 378383,
+      "pcap_sha256": "fd61702b247abf582623918f0aed13d4f36a228d1db1f3d45bfbe7c62b083d45"
+    },
+    "ws03": {
+      "counts": {
+        "canonical": 8480,
+        "other": 8480,
+        "rows": 8480
+      },
+      "first": "2026-12-06 18:48:29.325484",
+      "http_sha256": "322aed8c0f664cafe05e1ba4491fab834d237217eab3b8fe25d8a43901e13608",
+      "last": "2026-12-06 23:48:33.280950",
+      "packets": 313592,
+      "pcap_sha256": "f4ae9393c56cf43ee17f1fcea5af4c3e4c36cc82bc6c963b5cc3a1cfc16a5186"
+    },
+    "ws04": {
+      "counts": {
+        "canonical": 8389,
+        "other": 8389,
+        "rows": 8389
+      },
+      "first": "2026-12-06 18:48:31.287039",
+      "http_sha256": "8649d4a549523fe984fe8be51f92b2dc096801f770f7ea01269846daecb802a3",
+      "last": "2026-12-06 23:48:33.854121",
+      "packets": 353927,
+      "pcap_sha256": "5a58aa0d87334599261ed28f99c468053ffbaeccd820d0ec291d5da45724905d"
+    },
+    "ws05": {
+      "counts": {
+        "canonical": 8127,
+        "other": 8127,
+        "rows": 8127
+      },
+      "first": "2026-12-06 18:48:34.097062",
+      "http_sha256": "9a301cdcd01ce5e5aee38b80166cc3eb8fa8211a44504ed6adeeaf0481dfa94e",
+      "last": "2026-12-06 23:48:34.672161",
+      "packets": 346675,
+      "pcap_sha256": "1be00d0c1dc9b892f9a812dea12c0ed3f49a3d656c9042d1debfbab0267a7f8e"
+    },
+    "ws06": {
+      "counts": {
+        "canonical": 8056,
+        "other": 8056,
+        "rows": 8056
+      },
+      "first": "2026-12-06 18:48:36.135640",
+      "http_sha256": "34372a913bbb578be8f0ba31e84f1eacde25da767e4a419ae92ed24e0721802f",
+      "last": "2026-12-06 23:48:37.828090",
+      "packets": 258149,
+      "pcap_sha256": "e6b763d9977cb3c7c09a93b5c98c4fc5cebadbbd7fb434e330fb65af26a1649e"
+    },
+    "ws07": {
+      "counts": {
+        "canonical": 8127,
+        "other": 8127,
+        "rows": 8127
+      },
+      "first": "2026-12-06 18:48:38.375527",
+      "http_sha256": "9c0c31f9f51bc40c9e5f35d1853e9c8e1836e135ada7b668aaac4e564440205a",
+      "last": "2026-12-06 23:48:37.149085",
+      "packets": 263949,
+      "pcap_sha256": "4a187286df980afa40492faa29e3bb62053d1c95bd901050d9f5dba61b1f45b9"
+    }
+  },
+  "matches": {
+    "AOF-NET-001": {
+      "connections": 53,
+      "ordered_evidence_sha256": "38823013d37f2a4a02f73bb542baa5db75b473c762ea50c0d5ecc911a746a760",
+      "refs": [
+        {
+          "depth": 33,
+          "line": 46298,
+          "response_bytes": 12,
+          "sensor": "web01",
+          "status": 200,
+          "utc": "2026-12-06T19:39:23.541640Z"
+        },
+        {
+          "depth": 34,
+          "line": 46301,
+          "response_bytes": 12,
+          "sensor": "web01",
+          "status": 200,
+          "utc": "2026-12-06T19:39:24.320344Z"
+        },
+        {
+          "depth": 1,
+          "line": 59489,
+          "response_bytes": 7,
+          "sensor": "web01",
+          "status": 200,
+          "utc": "2026-12-06T23:35:00.825578Z"
+        }
+      ],
+      "status": {
+        "200": 1413
+      },
+      "transactions": 1413
+    },
+    "AOF-NET-002": {
+      "connections": 3,
+      "ordered_evidence_sha256": "1be81b9b7622ff07b3d8a3d32748b6e58e50d289d13b183b6b2d93c691586d12",
+      "refs": [
+        {
+          "depth": 1,
+          "line": 32,
+          "response_bytes": 0,
+          "sensor": "egress01b",
+          "status": 308,
+          "utc": "2026-12-06T20:28:10.454778Z"
+        },
+        {
+          "depth": 1,
+          "line": 95,
+          "response_bytes": 0,
+          "sensor": "egress01b",
+          "status": 308,
+          "utc": "2026-12-06T20:29:19.804715Z"
+        },
+        {
+          "depth": 1,
+          "line": 102,
+          "response_bytes": 0,
+          "sensor": "egress01b",
+          "status": 308,
+          "utc": "2026-12-06T20:29:23.209448Z"
+        }
+      ],
+      "status": {
+        "308": 3
+      },
+      "transactions": 3
+    },
+    "AOF-NET-003": {
+      "connections": 3,
+      "ordered_evidence_sha256": "1c55d7ce52ebb13ae26d027f30c5c16dfeade1de070989ce4df0ea38337ba50c",
+      "refs": [
+        {
+          "depth": 1,
+          "line": 26569,
+          "response_bytes": 0,
+          "sensor": "lnx01",
+          "status": 404,
+          "utc": "2026-12-06T20:07:07.118572Z"
+        },
+        {
+          "depth": 1,
+          "line": 26671,
+          "response_bytes": 0,
+          "sensor": "lnx01",
+          "status": 404,
+          "utc": "2026-12-06T20:08:55.112874Z"
+        },
+        {
+          "depth": 1,
+          "line": 625,
+          "response_bytes": 0,
+          "sensor": "lnx01b",
+          "status": 404,
+          "utc": "2026-12-06T20:47:50.171802Z"
+        }
+      ],
+      "status": {
+        "404": 3
+      },
+      "transactions": 3
+    }
+  },
+  "packets_full_captures": 16173191,
+  "period": [
+    "2026-12-06T18:46:01.000000Z",
+    "2026-12-07T00:05:04.000000Z"
+  ]
+}

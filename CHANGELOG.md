@@ -1,5 +1,12 @@
 # Change history
 
+## 18 December 2026 · Network Detection and Review 03
+
+- Published [chapter 06](06-network-detection/README.md) with NET-001 through NET-003. The replay selected 1,419 HTTP transactions. Three archive requests received redirects and three Python file requests returned 404.
+- Added [Review 03](reviews/03/README.md). COR-010 and COR-011 connect process and network evidence with a failed replication right check and a certificate request. COR-012 matches 47 of 56 successful Secret reads to 42 paired TLS flows.
+- Verified all [12 new queries](validation/ch06/native/README.md) on synthetic data in the Microsoft Kusto Emulator and Elasticsearch 9.6.0. Documented [packet checks](validation/ch06/packet-checks.md), [correlation requirements](validation/review03/README.md) and [Sigma conversion limits](validation/ch06/engine/README.md).
+- The series contains 35 detections. All 29 previous rule definitions are unchanged.
+
 ## 18 December 2026 · Kubernetes Detection and Review 02
 
 - Published [chapter 05](05-kubernetes-detection/README.md) with K8S-001 through K8S-004. The API replay identified 90 distinct requests and four Pod UIDs behind a single reused name.

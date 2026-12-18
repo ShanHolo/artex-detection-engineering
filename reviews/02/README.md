@@ -73,7 +73,7 @@ Entra line 804 recorded `CreatedDateTime` at 23:01:36.820958 and `TimeGenerated`
 | CLD-001 to 003 and COR-001 · Azure | No Run Command start targeted either node or `lnx01`. A Key Vault denial has a different unit from a Run Command operation. | Keep the earlier rules. Add COR-009 as a separate review. |
 | Directory identity | The audit username `k.haddad` lacks a user UID. A matching name alone cannot establish the same directory principal. | Defer user attribution. |
 
-The client address on **164 Kubernetes requests** belonged to `lnx01` in the surrounding inventory samples. Defender recorded four connection attempts to the API endpoint. Neither the address nor a user-agent string uniquely identifies which process sent an individual request. I’ll revisit that gap in chapter 06.
+The client address on **164 Kubernetes requests** belonged to `lnx01` in the surrounding inventory samples. Defender recorded four connection attempts to the API endpoint. Neither the address nor a user-agent string uniquely identifies which process sent an individual request. [Review 03](../03/README.md) checks those requests against the network captures and explains why process attribution remains open.
 
 ## Validation and limits
 
@@ -81,4 +81,4 @@ The client address on **164 Kubernetes requests** belonged to `lnx01` in the sur
 
 Both rules need [normalized evidence](../../validation/review02/README.md#input-contract). The Sigma versions need additional processing for identity, uniqueness and timing. In the [native lab](../../validation/ch05/native/README.md), both engines returned six expected Pod groups and four expected vault groups on synthetic inputs. Live alert delivery remains untested.
 
-[Previous · Review 01](../01/README.md) · [Review process](../README.md) · [Series index](../../README.md) · [Dataset and attribution](../../README.md#dataset-and-attribution)
+[Previous · Review 01](../01/README.md) · [Next · Review 03](../03/README.md) · [Review process](../README.md) · [Series index](../../README.md) · [Dataset and attribution](../../README.md#dataset-and-attribution)

@@ -1,0 +1,597 @@
+{
+  "audit_links": [
+    {
+      "azure_lines": [
+        615264,
+        615274,
+        615293
+      ],
+      "client": "dc01",
+      "elastic_lines": [
+        2338034,
+        2338019,
+        2337993
+      ],
+      "network_line": null,
+      "previous_record": "239834",
+      "previous_utc": "2026-12-06T20:53:58.674023Z",
+      "process_line": null,
+      "process_utc": null,
+      "result_records": [
+        "239849",
+        "239876"
+      ],
+      "results_utc": [
+        "2026-12-06T20:53:58.772675Z",
+        "2026-12-06T20:54:01.823370Z"
+      ],
+      "server": "ca01",
+      "stream": "ca",
+      "zeek_client_rpc": 4227,
+      "zeek_server_rpc": 171
+    },
+    {
+      "azure_lines": [
+        618579,
+        618588,
+        618622
+      ],
+      "client": "dc01",
+      "elastic_lines": [
+        2337168,
+        2337157,
+        2337145
+      ],
+      "network_line": null,
+      "previous_record": "240700",
+      "previous_utc": "2026-12-06T21:00:53.731254Z",
+      "process_line": null,
+      "process_utc": null,
+      "result_records": [
+        "240712",
+        "240724"
+      ],
+      "results_utc": [
+        "2026-12-06T21:00:53.765214Z",
+        "2026-12-06T21:00:56.814673Z"
+      ],
+      "server": "ca01",
+      "stream": "ca",
+      "zeek_client_rpc": 4342,
+      "zeek_server_rpc": 186
+    },
+    {
+      "azure_lines": [
+        619720,
+        619728,
+        619762
+      ],
+      "client": "dc01",
+      "elastic_lines": [
+        2336969,
+        2336958,
+        2336941
+      ],
+      "network_line": null,
+      "previous_record": "240899",
+      "previous_utc": "2026-12-06T21:02:28.643143Z",
+      "process_line": null,
+      "process_utc": null,
+      "result_records": [
+        "240911",
+        "240928"
+      ],
+      "results_utc": [
+        "2026-12-06T21:02:28.702907Z",
+        "2026-12-06T21:02:31.737366Z"
+      ],
+      "server": "ca01",
+      "stream": "ca",
+      "zeek_client_rpc": 4428,
+      "zeek_server_rpc": 200
+    },
+    {
+      "azure_lines": [
+        584702,
+        584705
+      ],
+      "client": "web01",
+      "elastic_lines": [
+        2559256,
+        2559254
+      ],
+      "network_line": 25820,
+      "previous_record": "889053",
+      "previous_utc": "2026-12-06T19:47:05.202011Z",
+      "process_line": 60322,
+      "process_utc": "2026-12-06T19:47:05.099321Z",
+      "result_records": [
+        "889056"
+      ],
+      "results_utc": [
+        "2026-12-06T19:47:05.208122Z"
+      ],
+      "server": "dc01",
+      "stream": "drs",
+      "zeek_client_rpc": 211,
+      "zeek_server_rpc": 2082
+    },
+    {
+      "azure_lines": [
+        585219,
+        585222
+      ],
+      "client": "web01",
+      "elastic_lines": [
+        2558891,
+        2558890
+      ],
+      "network_line": null,
+      "previous_record": "889418",
+      "previous_utc": "2026-12-06T19:48:38.346743Z",
+      "process_line": null,
+      "process_utc": null,
+      "result_records": [
+        "889421"
+      ],
+      "results_utc": [
+        "2026-12-06T19:48:38.352295Z"
+      ],
+      "server": "dc01",
+      "stream": "drs",
+      "zeek_client_rpc": 218,
+      "zeek_server_rpc": 2105
+    },
+    {
+      "azure_lines": [
+        586261,
+        586264
+      ],
+      "client": "web01",
+      "elastic_lines": [
+        2557878,
+        2557876
+      ],
+      "network_line": null,
+      "previous_record": "890431",
+      "previous_utc": "2026-12-06T19:50:51.354509Z",
+      "process_line": null,
+      "process_utc": null,
+      "result_records": [
+        "890434"
+      ],
+      "results_utc": [
+        "2026-12-06T19:50:51.360029Z"
+      ],
+      "server": "dc01",
+      "stream": "drs",
+      "zeek_client_rpc": 225,
+      "zeek_server_rpc": 2120
+    },
+    {
+      "azure_lines": [
+        606563,
+        606582,
+        606638
+      ],
+      "client": "web01",
+      "elastic_lines": [
+        2340280,
+        2340262,
+        2340247
+      ],
+      "network_line": 26408,
+      "previous_record": "237588",
+      "previous_utc": "2026-12-06T20:33:29.195142Z",
+      "process_line": 63616,
+      "process_utc": "2026-12-06T20:33:27.988371Z",
+      "result_records": [
+        "237606",
+        "237622"
+      ],
+      "results_utc": [
+        "2026-12-06T20:33:29.443255Z",
+        "2026-12-06T20:33:32.493245Z"
+      ],
+      "server": "ca01",
+      "stream": "ca",
+      "zeek_client_rpc": 302,
+      "zeek_server_rpc": 155
+    }
+  ],
+  "controls": [
+    "two independent sensors",
+    "inclusive clock limit",
+    "one side missing",
+    "same sensor twice",
+    "duplicate server row",
+    "two clients",
+    "method mismatch",
+    "late request",
+    "late reply",
+    "reused tuple",
+    "wrong source port",
+    "wrong source IP",
+    "other audited host",
+    "wrong result type",
+    "logon before TCP",
+    "logon after RPC",
+    "audit outside RPC",
+    "two audit candidates",
+    "missing connection",
+    "two possible contacts",
+    "different process",
+    "other destination port",
+    "contact before creation",
+    "wrong destination name",
+    "wrong client name",
+    "wrong protocol",
+    "unmatched process",
+    "one CA receipt",
+    "receipt predates call",
+    "issuance precedes receipt",
+    "one audit two calls"
+  ],
+  "facts": 124,
+  "prior": {
+    "certificate_additional_contacts": 0,
+    "certificate_ambiguous_anchor": 0,
+    "certificate_ambiguous_process": 0,
+    "certificate_candidates": 1,
+    "certificate_no_contact": 3,
+    "certificate_unique_receipt": 4,
+    "directory_additional_contacts": 1,
+    "directory_ambiguous_anchor": 0,
+    "directory_ambiguous_process": 0,
+    "directory_candidates": 1,
+    "directory_no_contact": 2,
+    "directory_unique_logon": 3,
+    "failed_checks": 3,
+    "issuance_records": 8,
+    "request_groups": 4,
+    "upload_process_starts": 40,
+    "windows_exports_agree": true
+  },
+  "sha256": {
+    "Azure Logs/defender-xdr/hunting/DeviceNetworkEvents.jsonl.gz": "2db5375bf30df81fd7469f7d2b5e737ebf5b9aaf309cb9748c3daeaedf9b0829",
+    "Azure Logs/defender-xdr/hunting/DeviceNetworkInfo.jsonl.gz": "41f230e583d58e95a56b047792c7720284003bebe54c766012c9445abf9128d5",
+    "Azure Logs/defender-xdr/hunting/DeviceProcessEvents.jsonl.gz": "13d026f47ba798829ba380548649d34e9e896f438e3e57ac5d9213cffd0df8c8",
+    "Azure Logs/law-mizan-soc/SecurityEvent.jsonl.gz": "a6998f09d484b62d4b796bb333f817df1e21b746bb96047afd5f75ff14e66f90",
+    "ELK Logs/ELASTIC-LIVE-20261207/events/logs-system.security-mizan.ndjson.gz": "e652e70f882e7ac823df67a0df381685bd5d485fefdbb7cf4d6579c2e838b885",
+    "Network Logs & PCAPs/20261206T1848Z/pcap-20261206T1848Z-ca01.cap": "0c297957a704a6102220bb6ab2c2ec771f0fee2dc58c7164b9801e8e75029ba1",
+    "Network Logs & PCAPs/20261206T1848Z/pcap-20261206T1848Z-dc01.cap": "fb18383cdc22e27ef403ef9d4285d235372e8adb86be0ba2d665a2e5e7578107",
+    "Network Logs & PCAPs/20261206T1848Z/pcap-20261206T1848Z-web01.cap": "acb42fee2dd7808574978c59191f84f8cec06015ee9ffcf436e062139d0cac58",
+    "Network Logs & PCAPs/20261206T1848Z/zeek/pcap-20261206T1848Z-ca01/conn.log": "14b15fc5057f6431dd1c7541158597a1441980b9e51bc99c64e1910e6efea629",
+    "Network Logs & PCAPs/20261206T1848Z/zeek/pcap-20261206T1848Z-ca01/dce_rpc.log": "3859c9c183dc0ccfb667959ea8e392121201a57c5e3cc01d2ee9ab0b34cf6f29",
+    "Network Logs & PCAPs/20261206T1848Z/zeek/pcap-20261206T1848Z-dc01/conn.log": "b2e3e3d7d8bddc362645dacd18f8cd3ae002255f4562ebac85482fc2d6fed1ef",
+    "Network Logs & PCAPs/20261206T1848Z/zeek/pcap-20261206T1848Z-dc01/dce_rpc.log": "fddfd6aadff39bb02d3c50edb0f3276f1db44e21280bbecba29a6be380959ef8",
+    "Network Logs & PCAPs/20261206T1848Z/zeek/pcap-20261206T1848Z-fs01/conn.log": "484c61e5ab50ed68c75db4e2857242256a0f3a513b44dd6cbd71727dc75f3876",
+    "Network Logs & PCAPs/20261206T1848Z/zeek/pcap-20261206T1848Z-fs01/dce_rpc.log": "5816d06463cf3392b476f8b158144ce9c8671332cf2733a2d4a025b2043efaea",
+    "Network Logs & PCAPs/20261206T1848Z/zeek/pcap-20261206T1848Z-web01/conn.log": "063491f7c0dd5b31eb550b40ddef1d42633d5c153346518b83482099550ea611",
+    "Network Logs & PCAPs/20261206T1848Z/zeek/pcap-20261206T1848Z-web01/dce_rpc.log": "2236cc1118f5a70199399df3c8b9d0f34f5e01ea8278f2adabba10e7cbbe6300"
+  },
+  "summary": {
+    "ca": {
+      "by_client": {
+        "dc01": 6,
+        "web01": 2
+      },
+      "complete_spans_ms": [
+        1455
+      ],
+      "distinct_flows": 4,
+      "groups_by_size": {
+        "1": 4,
+        "2": 3,
+        "3": 1
+      },
+      "max_sensor_delta_us": {
+        "at": 2687,
+        "end": 3012,
+        "open": 2233
+      },
+      "paired_calls": 8,
+      "sensor_rows": 16,
+      "stages": {
+        "issued": 4,
+        "process": 1,
+        "rpc": 8
+      }
+    },
+    "drs": {
+      "by_client": {
+        "fs01": 104,
+        "web01": 3
+      },
+      "complete_spans_ms": [
+        109
+      ],
+      "distinct_flows": 30,
+      "groups_by_size": {
+        "1": 104,
+        "2": 2,
+        "3": 1
+      },
+      "max_sensor_delta_us": {
+        "at": 3645,
+        "end": 3475,
+        "open": 12031
+      },
+      "paired_calls": 107,
+      "sensor_rows": 214,
+      "stages": {
+        "failure": 3,
+        "process": 1,
+        "rpc": 107
+      }
+    }
+  },
+  "web01_packet_checks": [
+    {
+      "client_port": 55867,
+      "dc01": {
+        "call": 2,
+        "conn_line": 13922,
+        "context": 1,
+        "dce_rpc_line": 2077,
+        "opnum": 3,
+        "reply_complete": "2026-12-06T19:47:05.171857Z",
+        "reply_frames": [
+          126343,
+          126343
+        ],
+        "reply_length": 172,
+        "request_complete": "2026-12-06T19:47:05.171624Z",
+        "request_frames": [
+          126342,
+          126342
+        ],
+        "request_length": 168
+      },
+      "network_line": 25819,
+      "network_utc": "2026-12-06T19:47:05.166696Z",
+      "server_port": 135,
+      "stream": "map",
+      "web01": {
+        "call": 2,
+        "conn_line": 5837,
+        "context": 1,
+        "dce_rpc_line": 206,
+        "opnum": 3,
+        "reply_complete": "2026-12-06T19:47:05.169061Z",
+        "reply_frames": [
+          271951,
+          271951
+        ],
+        "reply_length": 172,
+        "request_complete": "2026-12-06T19:47:05.168768Z",
+        "request_frames": [
+          271950,
+          271950
+        ],
+        "request_length": 168
+      }
+    },
+    {
+      "client_port": 55868,
+      "dc01": {
+        "call": 6,
+        "conn_line": 14368,
+        "context": 0,
+        "dce_rpc_line": 2082,
+        "opnum": 3,
+        "reply_complete": "2026-12-06T19:47:05.208253Z",
+        "reply_frames": [
+          126391,
+          126391
+        ],
+        "reply_length": 268,
+        "request_complete": "2026-12-06T19:47:05.207722Z",
+        "request_frames": [
+          126390,
+          126390
+        ],
+        "request_length": 476
+      },
+      "network_line": 25820,
+      "network_utc": "2026-12-06T19:47:05.170155Z",
+      "server_port": 49677,
+      "stream": "drs",
+      "web01": {
+        "call": 6,
+        "conn_line": 5955,
+        "context": 0,
+        "dce_rpc_line": 211,
+        "opnum": 3,
+        "reply_complete": "2026-12-06T19:47:05.205465Z",
+        "reply_frames": [
+          271999,
+          271999
+        ],
+        "reply_length": 268,
+        "request_complete": "2026-12-06T19:47:05.204866Z",
+        "request_frames": [
+          271998,
+          271998
+        ],
+        "request_length": 476
+      }
+    },
+    {
+      "client_port": 55974,
+      "dc01": {
+        "call": 6,
+        "conn_line": 14805,
+        "context": 0,
+        "dce_rpc_line": 2105,
+        "opnum": 3,
+        "reply_complete": "2026-12-06T19:48:38.352385Z",
+        "reply_frames": [
+          129175,
+          129175
+        ],
+        "reply_length": 268,
+        "request_complete": "2026-12-06T19:48:38.352003Z",
+        "request_frames": [
+          129174,
+          129174
+        ],
+        "request_length": 476
+      },
+      "server_port": 49677,
+      "stream": "drs",
+      "web01": {
+        "call": 6,
+        "conn_line": 6045,
+        "context": 0,
+        "dce_rpc_line": 218,
+        "opnum": 3,
+        "reply_complete": "2026-12-06T19:48:38.349349Z",
+        "reply_frames": [
+          273966,
+          273966
+        ],
+        "reply_length": 268,
+        "request_complete": "2026-12-06T19:48:38.348906Z",
+        "request_frames": [
+          273965,
+          273965
+        ],
+        "request_length": 476
+      }
+    },
+    {
+      "client_port": 56091,
+      "dc01": {
+        "call": 6,
+        "conn_line": 15374,
+        "context": 0,
+        "dce_rpc_line": 2120,
+        "opnum": 3,
+        "reply_complete": "2026-12-06T19:50:51.360101Z",
+        "reply_frames": [
+          132840,
+          132840
+        ],
+        "reply_length": 268,
+        "request_complete": "2026-12-06T19:50:51.359642Z",
+        "request_frames": [
+          132838,
+          132838
+        ],
+        "request_length": 476
+      },
+      "server_port": 49677,
+      "stream": "drs",
+      "web01": {
+        "call": 6,
+        "conn_line": 6174,
+        "context": 0,
+        "dce_rpc_line": 225,
+        "opnum": 3,
+        "reply_complete": "2026-12-06T19:50:51.356626Z",
+        "reply_frames": [
+          276659,
+          276659
+        ],
+        "reply_length": 268,
+        "request_complete": "2026-12-06T19:50:51.356113Z",
+        "request_frames": [
+          276658,
+          276658
+        ],
+        "request_length": 476
+      }
+    },
+    {
+      "ca01": {
+        "call": 3,
+        "conn_line": 4934,
+        "context": 3,
+        "dce_rpc_line": 155,
+        "opnum": 6,
+        "reply_complete": "2026-12-06T20:33:29.447467Z",
+        "reply_frames": [
+          90429,
+          90429
+        ],
+        "reply_length": 4764,
+        "request_complete": "2026-12-06T20:33:29.049058Z",
+        "request_frames": [
+          90302,
+          90303
+        ],
+        "request_length": 1516
+      },
+      "client_port": 59211,
+      "network_line": 26408,
+      "network_utc": "2026-12-06T20:33:29.028342Z",
+      "server_port": 49784,
+      "stream": "ca",
+      "web01": {
+        "call": 3,
+        "conn_line": 9167,
+        "context": 3,
+        "dce_rpc_line": 302,
+        "opnum": 6,
+        "reply_complete": "2026-12-06T20:33:29.447306Z",
+        "reply_frames": [
+          342620,
+          342621
+        ],
+        "reply_length": 4764,
+        "request_complete": "2026-12-06T20:33:29.048476Z",
+        "request_frames": [
+          342600,
+          342600
+        ],
+        "request_length": 1516
+      }
+    },
+    {
+      "ca01": {
+        "call": 5,
+        "conn_line": 4934,
+        "context": 3,
+        "dce_rpc_line": 158,
+        "opnum": 6,
+        "reply_complete": "2026-12-06T20:33:32.493359Z",
+        "reply_frames": [
+          90484,
+          90484
+        ],
+        "reply_length": 4764,
+        "request_complete": "2026-12-06T20:33:32.466134Z",
+        "request_frames": [
+          90452,
+          90452
+        ],
+        "request_length": 284
+      },
+      "client_port": 59211,
+      "network_line": 26408,
+      "network_utc": "2026-12-06T20:33:29.028342Z",
+      "server_port": 49784,
+      "stream": "ca",
+      "web01": {
+        "call": 5,
+        "conn_line": 9167,
+        "context": 3,
+        "dce_rpc_line": 305,
+        "opnum": 6,
+        "reply_complete": "2026-12-06T20:33:32.493165Z",
+        "reply_frames": [
+          342726,
+          342727
+        ],
+        "reply_length": 4764,
+        "request_complete": "2026-12-06T20:33:32.465538Z",
+        "request_frames": [
+          342723,
+          342723
+        ],
+        "request_length": 284
+      }
+    }
+  ]
+}

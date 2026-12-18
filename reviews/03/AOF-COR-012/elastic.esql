@@ -1,0 +1,17 @@
+// AOF-COR-012 | Apply validation/review03 binding and completeness checks before grouping.
+FROM artex-evidence-*
+| WHERE Stream == "kube" AND Stage IN ("tls", "read")
+| WHERE Scope != "" AND Device != "" AND LinkId != "" AND RecordId != "" AND EventMs > 0
+| STATS Copies = COUNT(*) BY Scope, Device, LinkId, Stage, EventMs, RecordId
+| STATS StageRows = COUNT(*),
+        SourceRecords = VALUES(RecordId),
+        FirstMs = MIN(EventMs),
+        LastMs = MAX(EventMs),
+        TlsMs = MIN(EventMs) WHERE Stage == "tls",
+        ReadMs = MIN(EventMs) WHERE Stage == "read"
+    BY Scope, Device, LinkId
+| WHERE StageRows == 2 AND MV_COUNT(SourceRecords) == 2
+| WHERE TlsMs > 0 AND ReadMs > 0 AND TlsMs <= ReadMs AND LastMs - FirstMs < 300000
+| EVAL TimeGenerated = TO_DATETIME(LastMs)
+| KEEP TimeGenerated, Scope, Device, LinkId, TlsMs, ReadMs, SourceRecords
+| LIMIT 10000

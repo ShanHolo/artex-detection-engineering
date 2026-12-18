@@ -1,0 +1,8 @@
+// AOF-NET-003 | Apply validation/ch06 first. One row per scoped sensor transaction.
+ArtexNetwork_CL
+| where ViewKind == "peer_high"
+| where Method == "GET"
+| where PathClass == "python"
+| where HostClass == "matching_ipv4"
+| where isnotempty(Scope) and isnotempty(Sensor) and isnotempty(RecordId) and isnotempty(ClientIp) and isnotempty(ServerIp) and SourceLine > 0 and ServerPort > 0 and ServerPort <= 65535 and isnotnull(TimeGenerated)
+| project TimeGenerated, Scope, Sensor, RecordId, ClientIp, ServerIp, ServerPort, StatusCode, SourceLine

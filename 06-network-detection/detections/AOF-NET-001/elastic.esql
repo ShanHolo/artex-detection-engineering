@@ -1,0 +1,9 @@
+// AOF-NET-001 | Apply validation/ch06 first. One row per scoped sensor transaction.
+FROM artex-network-* METADATA _index, _id
+| WHERE ViewKind == "portal"
+| WHERE Method == "POST"
+| WHERE PathClass == "upload_handler"
+| WHERE StatusCode == 200
+| WHERE Scope != "" AND Sensor != "" AND RecordId != "" AND ClientIp != "" AND ServerIp != "" AND SourceLine > 0 AND ServerPort > 0 AND ServerPort <= 65535 AND @timestamp IS NOT NULL
+| KEEP @timestamp, Scope, Sensor, RecordId, ClientIp, ServerIp, ServerPort, StatusCode, SourceLine, _index, _id
+| LIMIT 10000

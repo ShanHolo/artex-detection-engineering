@@ -1,0 +1,96 @@
+title: ARTEX COR 011 CA Process Evidence
+id: 80c5f0b6-bd5f-5c01-9384-c2ddfceb1924
+status: experimental
+description: Normalized stage for AOF-COR-011. Use the Review 03 adapter before correlation.
+author: ShanHolo
+date: '2026-12-18'
+name: artex_cor_011_process
+logsource:
+    product: artex
+    service: evidence
+detection:
+    selection:
+        Stream: ca
+        Stage: process
+    condition: selection
+fields:
+- Scope
+- Device
+- LinkId
+- RecordId
+- EventMs
+falsepositives:
+- An approved certificate enrollment using the same tooling
+level: informational
+---
+title: ARTEX COR 011 CA Rpc Evidence
+id: 682e86e9-3ced-557e-a719-bf36543ed1d2
+status: experimental
+description: Normalized stage for AOF-COR-011. Use the Review 03 adapter before correlation.
+author: ShanHolo
+date: '2026-12-18'
+name: artex_cor_011_rpc
+logsource:
+    product: artex
+    service: evidence
+detection:
+    selection:
+        Stream: ca
+        Stage: rpc
+    condition: selection
+fields:
+- Scope
+- Device
+- LinkId
+- RecordId
+- EventMs
+falsepositives:
+- An approved certificate enrollment using the same tooling
+level: informational
+---
+title: ARTEX COR 011 CA Issued Evidence
+id: b19afd00-4909-58d2-9ef2-ef0506bc57f0
+status: experimental
+description: Normalized stage for AOF-COR-011. Use the Review 03 adapter before correlation.
+author: ShanHolo
+date: '2026-12-18'
+name: artex_cor_011_issued
+logsource:
+    product: artex
+    service: evidence
+detection:
+    selection:
+        Stream: ca
+        Stage: issued
+    condition: selection
+fields:
+- Scope
+- Device
+- LinkId
+- RecordId
+- EventMs
+falsepositives:
+- An approved certificate enrollment using the same tooling
+level: informational
+---
+title: Certificate Request RPC Linked to a Recorded Issuance
+id: 6f10eb17-9b6e-58bb-b566-edec7c9021fd
+status: experimental
+description: A process contact matches a paired Request2 call, receipt and first issuance for a CA request. Enforce uniqueness, ordering
+    and strict span with validation/review03.
+author: ShanHolo
+date: '2026-12-18'
+correlation:
+    type: temporal
+    rules:
+    - artex_cor_011_process
+    - artex_cor_011_rpc
+    - artex_cor_011_issued
+    group-by:
+    - Scope
+    - Device
+    - LinkId
+    timespan: 5s
+falsepositives:
+- An approved certificate enrollment using the same tooling
+level: medium

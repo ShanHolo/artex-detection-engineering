@@ -1,0 +1,30 @@
+title: HTTP 200 After a POST to an Upload Handler Path
+id: a4b355a2-3303-5cda-aec8-f328a8fc1832
+status: experimental
+description: Identify an ASPX or ASHX route under uploads on a monitored portal. Check the original application request and server
+    activity.
+author: ShanHolo
+date: '2026-12-18'
+logsource:
+    product: artex
+    service: network
+    definition: Canonical Zeek HTTP transactions after the validation/ch06 adapter and its identity checks.
+detection:
+    selection:
+        ViewKind: portal
+        Method: POST
+        PathClass: upload_handler
+        StatusCode: 200
+    condition: selection
+fields:
+- Scope
+- Sensor
+- RecordId
+- ClientIp
+- ServerIp
+- ServerPort
+- StatusCode
+- SourceLine
+falsepositives:
+- A legitimate upload handler under the public upload tree
+level: medium

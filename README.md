@@ -4,7 +4,7 @@
 
 <picture>
   <source media="(max-width: 640px)" srcset="assets/artex-method-mobile.png">
-  <img src="assets/artex-method.png" width="100%" alt="Correlate Mizan Chain logs from IIS, Azure, Microsoft Entra ID, Windows, Linux and Kubernetes. Compare event and ingestion times and test detection rules in KQL, ES|QL and Sigma.">
+  <img src="assets/artex-method.png" width="100%" alt="Correlate Mizan Chain logs from IIS, Azure, Microsoft Entra ID, Windows, Linux, Kubernetes and Zeek. Compare event and ingestion times and test detection rules in KQL, ES|QL and Sigma.">
 </picture>
 
 After reading Renzon Cruz’s [Inside Mizan Chain: The Fintech I Built for ARTEX to Attack (Part 1)](https://agenticir.si/research/artex-vs-mizan-chain), I wondered how much of the simulated intrusion I could reconstruct from the logs alone. What would I have spotted? What would I have missed?
@@ -26,7 +26,7 @@ Chapter 01 starts with the customer portal that Cruz describes in [How it grew](
 | 03 | [Active Directory Detection](03-active-directory-detection/README.md) | [🟢 Published](validation/ch03/README.md) |
 | 04 | [Endpoint Detection](04-endpoint-detection/README.md) | [🟢 Published](validation/ch04/README.md) |
 | 05 | [Kubernetes Detection](05-kubernetes-detection/README.md) | [🟢 Published](validation/ch05/README.md) |
-| 06 | Network Detection | Planned |
+| 06 | [Network Detection](06-network-detection/README.md) | [🟢 Published](validation/ch06/README.md) |
 | 07 | Malware & Forensic Research | Planned |
 | 08 | [Cross-Domain Correlation](08-cross-domain-correlation/README.md) | [🟢 Published](validation/ch08/README.md) |
 
@@ -36,25 +36,28 @@ Select a chapter to read the investigation or its status to see the validation r
 
 When a new source changes how I read earlier evidence, I revisit the relevant rules. [Review 01](reviews/01/README.md) compared cloud sign-ins with processes on the VM. In [Review 02](reviews/02/README.md), I followed four Pod UIDs to the node. Defender recorded each mount process before the scheduler binding. Linux audit placed all four after it.
 
+In [Review 03](reviews/03/README.md), I followed the same requests across sensors. One POST reached the server just before a shell started, even though its IIS timestamp placed it later. The review also examines replication, certificate enrollment and Kubernetes Secret reads.
+
 | Review | Research area | Status |
 |---|---|---|
 | 01 | [Endpoint, Web, Cloud & Active Directory](reviews/01/README.md) | [🟢 Published · 5 new rules](validation/review/README.md) |
 | 02 | [Kubernetes & Previous Chapters](reviews/02/README.md) | [🟢 Published · 2 new rules](validation/review02/README.md) |
-| 03 | Network & Previous Chapters | Planned |
+| 03 | [Network & Previous Chapters](reviews/03/README.md) | [🟢 Published · 3 new rules](validation/review03/README.md) |
 | 04 | Malware, Forensics & Previous Chapters | Planned |
 
 [How I review the evidence](reviews/README.md) · [Change history](CHANGELOG.md)
 
 ## Detection Engineering Coverage
 
-**29 detection rules · 6/8 chapters · 2/4 reviews**
+**35 detection rules · 7/8 chapters · 3/4 reviews**
 
-The chapters contain 22 detections. The two reviews add seven experimental correlations. Each rule has KQL, ES|QL and Sigma files and counts once across formats and versions. See how I prepared the evidence for [Review 01](validation/review/README.md#input-contract) and [Review 02](validation/review02/README.md#input-contract).
+The chapters contain 25 detections. The three reviews add ten experimental correlations. Each rule has KQL, ES|QL and Sigma files and counts once across formats and versions. See how I prepared the evidence for [Review 01](validation/review/README.md#input-contract), [Review 02](validation/review02/README.md#input-contract) and [Review 03](validation/review03/README.md#input-contract).
 
 ## Validation
 
-**29 KQL and 29 ES|QL queries passed their synthetic tests** in the Microsoft Kusto Emulator and Elasticsearch 9.6.0.
+**35 KQL and 35 ES|QL queries passed their synthetic tests** in the Microsoft Kusto Emulator and Elasticsearch 9.6.0.
 
+- **18 December 2026** · [Chapter 06 and Review 03](validation/ch06/native/README.md). Both engines returned the expected records for the three network rules and three correlations. The [Sigma checks](validation/ch06/engine/README.md) explain why the correlations require hand-written KQL and extra grouping checks.
 - **18 December 2026** · [Chapter 05 and Review 02](validation/ch05/native/README.md). Both engines returned the expected records for the six new rules. The tests cover duplicate events, request identities and timing boundaries.
 - **16 December 2026** · [Results for the first 23 rules](validation/2026-12-16/README.md), including the [COR-002 correction](validation/2026-12-16/README.md#cor-002-regression).
 

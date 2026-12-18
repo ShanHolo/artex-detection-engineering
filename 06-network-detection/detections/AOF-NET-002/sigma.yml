@@ -1,0 +1,30 @@
+title: Outbound HTTP Archive Request to an IPv4 Literal
+id: 34d242ff-aea3-509d-bb34-e9cd3804d1ea
+status: experimental
+description: A workload requests a TGZ or TAR.GZ path over HTTP with a literal Host matching the destination. Check the response before
+    inferring transfer.
+author: ShanHolo
+date: '2026-12-18'
+logsource:
+    product: artex
+    service: network
+    definition: Canonical Zeek HTTP transactions after the validation/ch06 adapter and its identity checks.
+detection:
+    selection:
+        ViewKind: egress
+        Method: GET
+        PathClass: tar_gzip
+        HostClass: matching_ipv4
+    condition: selection
+fields:
+- Scope
+- Sensor
+- RecordId
+- ClientIp
+- ServerIp
+- ServerPort
+- StatusCode
+- SourceLine
+falsepositives:
+- An administrator retrieving a diagnostic bundle from a temporary mirror
+level: low

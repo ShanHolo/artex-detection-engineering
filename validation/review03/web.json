@@ -1,0 +1,265 @@
+{
+  "sha256": {
+    "Network Logs & PCAPs/20261206T1848Z/pcap-20261206T1848Z-web01.cap": "acb42fee2dd7808574978c59191f84f8cec06015ee9ffcf436e062139d0cac58",
+    "Network Logs & PCAPs/20261206T1848Z/zeek/pcap-20261206T1848Z-web01/http.log": "c72ee4947ce707fd786b5796df85348f3786d299fb3db4bd3326a942c146b228",
+    "Network Logs & PCAPs/20261206T1848Z/zeek/pcap-20261206T1848Z-web01/conn.log": "063491f7c0dd5b31eb550b40ddef1d42633d5c153346518b83482099550ea611",
+    "Azure Logs/law-mizan-soc/W3CIISLog.jsonl.gz": "b8b2ab15425f682a0c380d32e9541218c82648be578c8fd76fa336fe1f2e4601",
+    "Azure Logs/law-mizan-soc/MizanIIS_CL.jsonl.gz": "f75aa78a2d295fb9e3be7d8d7430eaf6f18111dc861e731623d29803dbc7d165"
+  },
+  "controls": {
+    "bridge": 11,
+    "portal": 25
+  },
+  "capture": {
+    "frames": 632523,
+    "start": "2026-12-06T18:48:23.569397Z",
+    "end": "2026-12-06T23:48:23.612796Z"
+  },
+  "backup": {
+    "w3c": 6147,
+    "utc": "2026-12-06T18:46:30Z",
+    "sc_bytes": 109076,
+    "before_start_us": 113569397
+  },
+  "post_after_capture": {
+    "w3c": 34307,
+    "utc": "2026-12-06T23:55:45Z"
+  },
+  "iis": {
+    "w3c_200": 1415,
+    "custom_200": 1415,
+    "traced_to_zeek_200": 198,
+    "traced_with_unique_w3c": 169,
+    "untraced_in_window": 1216,
+    "unique_untraced_keys": 1057
+  },
+  "zeek": {
+    "posts": 1417,
+    "http_200": 1413,
+    "uids_200": 53,
+    "paths_200": 4,
+    "missing_status": [
+      {
+        "http": 47330,
+        "conn": 6039,
+        "frame": 271943,
+        "state": "S2",
+        "utc": "2026-12-06T19:47:05.048771Z"
+      },
+      {
+        "http": 47396,
+        "conn": 6134,
+        "frame": 273928,
+        "state": "S2",
+        "utc": "2026-12-06T19:48:38.232030Z"
+      },
+      {
+        "http": 47505,
+        "conn": 6230,
+        "frame": 276603,
+        "state": "S2",
+        "utc": "2026-12-06T19:50:51.217625Z"
+      },
+      {
+        "http": 58935,
+        "conn": 19251,
+        "frame": 600663,
+        "state": "RSTO",
+        "utc": "2026-12-06T23:23:59.856707Z",
+        "custom": 33774,
+        "w3c": 33781,
+        "iis_utc": "2026-12-06T23:23:59Z"
+      }
+    ]
+  },
+  "cor004": {
+    "shells": 9,
+    "distinct_posts": 7,
+    "evidence": [
+      {
+        "write": 498672,
+        "write_utc": "2026-12-06T19:39:22.385000Z",
+        "shell": 498651,
+        "shell_utc": "2026-12-06T19:39:29.819000Z",
+        "selected": {
+          "w3c": 28994,
+          "custom": 28987,
+          "iis_utc": "2026-12-06T19:39:25Z",
+          "iis_duration_ms": 996,
+          "frame": 257251,
+          "http": 46301,
+          "conn": 5164,
+          "depth": 34,
+          "start_utc": "2026-12-06T19:39:24.320344Z"
+        },
+        "before_shell_us": 5498656,
+        "later_starts": []
+      },
+      {
+        "write": 498663,
+        "write_utc": "2026-12-06T19:39:28.005000Z",
+        "shell": 498488,
+        "shell_utc": "2026-12-06T19:39:54.595000Z",
+        "selected": {
+          "w3c": 29022,
+          "custom": 29013,
+          "iis_utc": "2026-12-06T19:39:50Z",
+          "iis_duration_ms": 1731,
+          "frame": 258420,
+          "http": 46352,
+          "conn": 5164,
+          "depth": 45,
+          "start_utc": "2026-12-06T19:39:48.841817Z"
+        },
+        "before_shell_us": 5753183,
+        "later_starts": [
+          {
+            "w3c": 29031,
+            "custom": 29022,
+            "iis_utc": "2026-12-06T19:39:59Z",
+            "iis_duration_ms": 4457,
+            "frame": 258611,
+            "http": 46383,
+            "conn": 5330,
+            "depth": 7,
+            "start_utc": "2026-12-06T19:39:54.588529Z",
+            "before_shell_us": 6471
+          }
+        ]
+      },
+      {
+        "write": 497456,
+        "write_utc": "2026-12-06T19:45:38.985000Z",
+        "shell": 496926,
+        "shell_utc": "2026-12-06T19:48:52.045000Z",
+        "selected": {
+          "w3c": 29368,
+          "custom": 29359,
+          "iis_utc": "2026-12-06T19:48:34Z",
+          "iis_duration_ms": 2,
+          "frame": 273808,
+          "http": 47049,
+          "conn": 5919,
+          "depth": 7,
+          "start_utc": "2026-12-06T19:48:34.359572Z"
+        },
+        "before_shell_us": 17685428,
+        "later_starts": []
+      },
+      {
+        "write": 497456,
+        "write_utc": "2026-12-06T19:45:38.985000Z",
+        "shell": 496919,
+        "shell_utc": "2026-12-06T19:48:52.253000Z",
+        "selected": {
+          "w3c": 29368,
+          "custom": 29359,
+          "iis_utc": "2026-12-06T19:48:34Z",
+          "iis_duration_ms": 2,
+          "frame": 273808,
+          "http": 47049,
+          "conn": 5919,
+          "depth": 7,
+          "start_utc": "2026-12-06T19:48:34.359572Z"
+        },
+        "before_shell_us": 17893428,
+        "later_starts": []
+      },
+      {
+        "write": 497456,
+        "write_utc": "2026-12-06T19:45:38.985000Z",
+        "shell": 496911,
+        "shell_utc": "2026-12-06T19:48:52.458000Z",
+        "selected": {
+          "w3c": 29368,
+          "custom": 29359,
+          "iis_utc": "2026-12-06T19:48:34Z",
+          "iis_duration_ms": 2,
+          "frame": 273808,
+          "http": 47049,
+          "conn": 5919,
+          "depth": 7,
+          "start_utc": "2026-12-06T19:48:34.359572Z"
+        },
+        "before_shell_us": 18098428,
+        "later_starts": []
+      },
+      {
+        "write": 497456,
+        "write_utc": "2026-12-06T19:45:38.985000Z",
+        "shell": 496899,
+        "shell_utc": "2026-12-06T19:49:01.345000Z",
+        "selected": {
+          "w3c": 29375,
+          "custom": 29366,
+          "iis_utc": "2026-12-06T19:49:01Z",
+          "iis_duration_ms": 2,
+          "frame": 274409,
+          "http": 47069,
+          "conn": 5919,
+          "depth": 9,
+          "start_utc": "2026-12-06T19:49:01.212177Z"
+        },
+        "before_shell_us": 132823,
+        "later_starts": []
+      },
+      {
+        "write": 497456,
+        "write_utc": "2026-12-06T19:45:38.985000Z",
+        "shell": 496879,
+        "shell_utc": "2026-12-06T19:49:19.363000Z",
+        "selected": {
+          "w3c": 29382,
+          "custom": 29373,
+          "iis_utc": "2026-12-06T19:49:19Z",
+          "iis_duration_ms": 2,
+          "frame": 274783,
+          "http": 47082,
+          "conn": 5919,
+          "depth": 11,
+          "start_utc": "2026-12-06T19:49:19.203146Z"
+        },
+        "before_shell_us": 159854,
+        "later_starts": []
+      },
+      {
+        "write": 497456,
+        "write_utc": "2026-12-06T19:45:38.985000Z",
+        "shell": 496863,
+        "shell_utc": "2026-12-06T19:49:45.500000Z",
+        "selected": {
+          "w3c": 29387,
+          "custom": 29378,
+          "iis_utc": "2026-12-06T19:49:45Z",
+          "iis_duration_ms": 2,
+          "frame": 275369,
+          "http": 47099,
+          "conn": 6424,
+          "depth": 4,
+          "start_utc": "2026-12-06T19:49:45.357205Z"
+        },
+        "before_shell_us": 142795,
+        "later_starts": []
+      },
+      {
+        "write": 497456,
+        "write_utc": "2026-12-06T19:45:38.985000Z",
+        "shell": 496842,
+        "shell_utc": "2026-12-06T19:50:04.145000Z",
+        "selected": {
+          "w3c": 29391,
+          "custom": 29382,
+          "iis_utc": "2026-12-06T19:50:04Z",
+          "iis_duration_ms": 2,
+          "frame": 275764,
+          "http": 47111,
+          "conn": 5919,
+          "depth": 13,
+          "start_utc": "2026-12-06T19:50:04.000262Z"
+        },
+        "before_shell_us": 144738,
+        "later_starts": []
+      }
+    ]
+  }
+}

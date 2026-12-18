@@ -1,0 +1,73 @@
+{
+  "adapter_controls": 45,
+  "checks": [
+    "path /uploads/abc.ASHX?flag=1",
+    "path /Uploads/file.aspx",
+    "path /uploads/dir/abc.AsHx",
+    "path /uploads/.aspx",
+    "path /public/uploads/file.ashx",
+    "path /uploads/x.aspx/b",
+    "path /file?name=abc.tgz",
+    "path /a.TAR.GZ?q",
+    "path /x.tgz",
+    "path /x.tgz.tmp",
+    "path /file.py.txt",
+    "path /file.py?d",
+    "path /file%2Epy",
+    "path //host/file.py",
+    "path http://host/x.py",
+    "path /.py",
+    "path None",
+    "host 192.0.2.2",
+    "host 192.0.2.2:9911",
+    "host 192.0.2.2:80",
+    "host 192.0.2.2.bad",
+    "host 192.0.2.9",
+    "host 192.0.2.2@example",
+    "host None",
+    "host  192.0.2.2",
+    "sensor web01 10.10.1.30 80",
+    "sensor egress01b 10.10.1.30 80",
+    "sensor egress01b 10.10.0.4 80",
+    "sensor egress01c 10.10.1.30 80",
+    "sensor lnx01 10.10.3.11 1023",
+    "sensor lnx01b 10.10.3.11 1024",
+    "sensor lnx01 10.10.1.20 9911",
+    "sensor k8s02 10.10.3.11 9911",
+    "sensor lnx01 10.10.1.30 9911",
+    "sensor lnx01 192.0.2.1 9911",
+    "missing status survives for a request",
+    "two requests on a connection",
+    "invalid depth",
+    "missing uid",
+    "boolean depth",
+    "malformed tuple",
+    "lookalike responses",
+    "new transaction",
+    "exact repeat",
+    "conflicting duplicate rejected"
+  ],
+  "selected_indices": {
+    "AOF-NET-001": [
+      0,
+      1,
+      2,
+      5
+    ],
+    "AOF-NET-002": [
+      19,
+      20,
+      21,
+      22,
+      23
+    ],
+    "AOF-NET-003": [
+      38,
+      39,
+      40,
+      41,
+      42
+    ]
+  },
+  "synthetic_http_rows": 57
+}

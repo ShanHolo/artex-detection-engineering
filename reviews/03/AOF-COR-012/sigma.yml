@@ -1,0 +1,70 @@
+title: ARTEX COR 012 KUBE Tls Evidence
+id: 61aadc0e-877f-515d-aab5-9d2ad9d8a429
+status: experimental
+description: Normalized stage for AOF-COR-012. Use the Review 03 adapter before correlation.
+author: ShanHolo
+date: '2026-12-18'
+name: artex_cor_012_tls
+logsource:
+    product: artex
+    service: evidence
+detection:
+    selection:
+        Stream: kube
+        Stage: tls
+    condition: selection
+fields:
+- Scope
+- Device
+- LinkId
+- RecordId
+- EventMs
+falsepositives:
+- An authorized service account reading a Secret over an internal API connection
+level: informational
+---
+title: ARTEX COR 012 KUBE Read Evidence
+id: eab36659-f4de-5f2a-b7ff-85af4acd6900
+status: experimental
+description: Normalized stage for AOF-COR-012. Use the Review 03 adapter before correlation.
+author: ShanHolo
+date: '2026-12-18'
+name: artex_cor_012_read
+logsource:
+    product: artex
+    service: evidence
+detection:
+    selection:
+        Stream: kube
+        Stage: read
+    condition: selection
+fields:
+- Scope
+- Device
+- LinkId
+- RecordId
+- EventMs
+falsepositives:
+- An authorized service account reading a Secret over an internal API connection
+level: informational
+---
+title: Service Account Secret Read Within a Paired TLS Flow
+id: 845a4cda-0fa8-56ea-b2fa-d49960f16952
+status: experimental
+description: A successful audited Secret read fits a unique pair of TLS flow intervals. The adapter checks both endpoints and both
+    time bounds. Enforce uniqueness, ordering and strict span with validation/review03.
+author: ShanHolo
+date: '2026-12-18'
+correlation:
+    type: temporal
+    rules:
+    - artex_cor_012_tls
+    - artex_cor_012_read
+    group-by:
+    - Scope
+    - Device
+    - LinkId
+    timespan: 300s
+falsepositives:
+- An authorized service account reading a Secret over an internal API connection
+level: medium

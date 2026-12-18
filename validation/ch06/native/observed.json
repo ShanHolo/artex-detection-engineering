@@ -1,0 +1,1801 @@
+{
+  "baseline": "c67dd4395b4e3d5764e519595ad7079622eae10e",
+  "counts": {
+    "ArtexEvidence_CL": 187,
+    "ArtexNetwork_CL": 57
+  },
+  "date": "2026-12-18",
+  "elastic_indices": {
+    "artex-evidence": "artex-fixture-95b9837489ff4a64a4032efb3ea82259",
+    "artex-network": "artex-fixture-bb5b2854f537416194738e4ad9958099"
+  },
+  "engines": {
+    "esql": {
+      "file_hashes": {
+        "AOF-COR-010": {
+          "elastic.esql": "12805ae94f4f4c162727fa774d53001c8c648bd162cd6d11e5f5c0fb0f9a200c",
+          "sentinel.kql": "89daaf1950585b71ecfab3b0124cc4391e5283b74838438e643a44832ce46f85"
+        },
+        "AOF-COR-011": {
+          "elastic.esql": "5cb2b5cc4a1ec6113e71a29295d2a72ed8fa87795689d6c27a256dbb6bd0097d",
+          "sentinel.kql": "e7145287f1c65af2a67caed81086bdff7a4a58ae6c106aeb5ee8c01ff525d3a1"
+        },
+        "AOF-COR-012": {
+          "elastic.esql": "5714a7e23413ae4cb2ad56bc612ba8d497a9ec4934b22151f051f64073cacd3f",
+          "sentinel.kql": "72b494ae5836ab1992004daf1fd0051f296940f71faf86313a9e99ae4c6816b1"
+        },
+        "AOF-NET-001": {
+          "elastic.esql": "76ef0fddbad85311d013d713ecbc91fafd9fbcdd5815b21576c71b8df3c30cdd",
+          "sentinel.kql": "d2206534354fd59c43e1a88d371b0b338d62cd60e0372d877d97d1a22841d3d3"
+        },
+        "AOF-NET-002": {
+          "elastic.esql": "fc1fb53f7adb6ad5d631b3ad75bf6ffb8695d799c4318bb9de050864234cfd37",
+          "sentinel.kql": "0935859224ce77768d0326d9386f9ea7fa7525bae3900672b0d88e801a1b9731"
+        },
+        "AOF-NET-003": {
+          "elastic.esql": "aa5389c2dd0aa6da2286e5c4c5bfe230208b410171515a20a719e086ccbca079",
+          "sentinel.kql": "06ade88b19216574875ea99351ac7373da0ce134ad3753b3693c2244960758e7"
+        }
+      },
+      "rules": {
+        "AOF-COR-010": {
+          "executed_sha256": "aa66f92751b34691569a84db82e36907ccc77829b72c6f21561b1c176d4edc60",
+          "expected": [
+            {
+              "Device": "test-node",
+              "FailureMs": 1768478699902,
+              "LinkId": "AOF-COR-010-approved",
+              "ProcessMs": 1768478699900,
+              "RpcMs": 1768478699901,
+              "Scope": "unit",
+              "SourceRecords": [
+                "AOF-COR-010-approved-failure",
+                "AOF-COR-010-approved-process",
+                "AOF-COR-010-approved-rpc"
+              ],
+              "TimeGenerated": "2026-01-15T12:04:59.902Z"
+            },
+            {
+              "Device": "test-node",
+              "FailureMs": 1768478704899,
+              "LinkId": "AOF-COR-010-within",
+              "ProcessMs": 1768478699900,
+              "RpcMs": 1768478699901,
+              "Scope": "unit",
+              "SourceRecords": [
+                "AOF-COR-010-within-failure",
+                "AOF-COR-010-within-process",
+                "AOF-COR-010-within-rpc"
+              ],
+              "TimeGenerated": "2026-01-15T12:05:04.899Z"
+            },
+            {
+              "Device": "test-node",
+              "FailureMs": 1768478699902,
+              "LinkId": "AOF-COR-010-duplicate",
+              "ProcessMs": 1768478699900,
+              "RpcMs": 1768478699901,
+              "Scope": "unit",
+              "SourceRecords": [
+                "AOF-COR-010-duplicate-failure",
+                "AOF-COR-010-duplicate-process",
+                "AOF-COR-010-duplicate-rpc"
+              ],
+              "TimeGenerated": "2026-01-15T12:04:59.902Z"
+            },
+            {
+              "Device": "test-node",
+              "FailureMs": 1768478700150,
+              "LinkId": "AOF-COR-010-across_bucket",
+              "ProcessMs": 1768478699900,
+              "RpcMs": 1768478699901,
+              "Scope": "unit",
+              "SourceRecords": [
+                "AOF-COR-010-across_bucket-failure",
+                "AOF-COR-010-across_bucket-process",
+                "AOF-COR-010-across_bucket-rpc"
+              ],
+              "TimeGenerated": "2026-01-15T12:05:00.150Z"
+            },
+            {
+              "Device": "test-node",
+              "FailureMs": 1768478699902,
+              "LinkId": "AOF-COR-010-tie",
+              "ProcessMs": 1768478699900,
+              "RpcMs": 1768478699900,
+              "Scope": "unit",
+              "SourceRecords": [
+                "AOF-COR-010-tie-failure",
+                "AOF-COR-010-tie-process",
+                "AOF-COR-010-tie-rpc"
+              ],
+              "TimeGenerated": "2026-01-15T12:04:59.902Z"
+            },
+            {
+              "Device": "test-node",
+              "FailureMs": 1768478699901,
+              "LinkId": "AOF-COR-010-last_tied",
+              "ProcessMs": 1768478699900,
+              "RpcMs": 1768478699901,
+              "Scope": "unit",
+              "SourceRecords": [
+                "AOF-COR-010-last_tied-failure",
+                "AOF-COR-010-last_tied-process",
+                "AOF-COR-010-last_tied-rpc"
+              ],
+              "TimeGenerated": "2026-01-15T12:04:59.901Z"
+            }
+          ],
+          "match_count": 6,
+          "observed": [
+            {
+              "Device": "test-node",
+              "FailureMs": 1768478699902,
+              "LinkId": "AOF-COR-010-approved",
+              "ProcessMs": 1768478699900,
+              "RpcMs": 1768478699901,
+              "Scope": "unit",
+              "SourceRecords": [
+                "AOF-COR-010-approved-failure",
+                "AOF-COR-010-approved-rpc",
+                "AOF-COR-010-approved-process"
+              ],
+              "TimeGenerated": "2026-01-15T12:04:59.902Z"
+            },
+            {
+              "Device": "test-node",
+              "FailureMs": 1768478704899,
+              "LinkId": "AOF-COR-010-within",
+              "ProcessMs": 1768478699900,
+              "RpcMs": 1768478699901,
+              "Scope": "unit",
+              "SourceRecords": [
+                "AOF-COR-010-within-failure",
+                "AOF-COR-010-within-rpc",
+                "AOF-COR-010-within-process"
+              ],
+              "TimeGenerated": "2026-01-15T12:05:04.899Z"
+            },
+            {
+              "Device": "test-node",
+              "FailureMs": 1768478699902,
+              "LinkId": "AOF-COR-010-duplicate",
+              "ProcessMs": 1768478699900,
+              "RpcMs": 1768478699901,
+              "Scope": "unit",
+              "SourceRecords": [
+                "AOF-COR-010-duplicate-process",
+                "AOF-COR-010-duplicate-failure",
+                "AOF-COR-010-duplicate-rpc"
+              ],
+              "TimeGenerated": "2026-01-15T12:04:59.902Z"
+            },
+            {
+              "Device": "test-node",
+              "FailureMs": 1768478700150,
+              "LinkId": "AOF-COR-010-across_bucket",
+              "ProcessMs": 1768478699900,
+              "RpcMs": 1768478699901,
+              "Scope": "unit",
+              "SourceRecords": [
+                "AOF-COR-010-across_bucket-failure",
+                "AOF-COR-010-across_bucket-rpc",
+                "AOF-COR-010-across_bucket-process"
+              ],
+              "TimeGenerated": "2026-01-15T12:05:00.150Z"
+            },
+            {
+              "Device": "test-node",
+              "FailureMs": 1768478699902,
+              "LinkId": "AOF-COR-010-tie",
+              "ProcessMs": 1768478699900,
+              "RpcMs": 1768478699900,
+              "Scope": "unit",
+              "SourceRecords": [
+                "AOF-COR-010-tie-failure",
+                "AOF-COR-010-tie-rpc",
+                "AOF-COR-010-tie-process"
+              ],
+              "TimeGenerated": "2026-01-15T12:04:59.902Z"
+            },
+            {
+              "Device": "test-node",
+              "FailureMs": 1768478699901,
+              "LinkId": "AOF-COR-010-last_tied",
+              "ProcessMs": 1768478699900,
+              "RpcMs": 1768478699901,
+              "Scope": "unit",
+              "SourceRecords": [
+                "AOF-COR-010-last_tied-failure",
+                "AOF-COR-010-last_tied-rpc",
+                "AOF-COR-010-last_tied-process"
+              ],
+              "TimeGenerated": "2026-01-15T12:04:59.901Z"
+            }
+          ]
+        },
+        "AOF-COR-011": {
+          "executed_sha256": "c6f86540518b348fedfa7365ca106a1b25bf7d32b38ab95cbda12f49b25bc095",
+          "expected": [
+            {
+              "Device": "test-node",
+              "IssuedMs": 1768478699902,
+              "LinkId": "AOF-COR-011-approved",
+              "ProcessMs": 1768478699900,
+              "RpcMs": 1768478699901,
+              "Scope": "unit",
+              "SourceRecords": [
+                "AOF-COR-011-approved-issued",
+                "AOF-COR-011-approved-process",
+                "AOF-COR-011-approved-rpc"
+              ],
+              "TimeGenerated": "2026-01-15T12:04:59.902Z"
+            },
+            {
+              "Device": "test-node",
+              "IssuedMs": 1768478704899,
+              "LinkId": "AOF-COR-011-within",
+              "ProcessMs": 1768478699900,
+              "RpcMs": 1768478699901,
+              "Scope": "unit",
+              "SourceRecords": [
+                "AOF-COR-011-within-issued",
+                "AOF-COR-011-within-process",
+                "AOF-COR-011-within-rpc"
+              ],
+              "TimeGenerated": "2026-01-15T12:05:04.899Z"
+            },
+            {
+              "Device": "test-node",
+              "IssuedMs": 1768478699902,
+              "LinkId": "AOF-COR-011-duplicate",
+              "ProcessMs": 1768478699900,
+              "RpcMs": 1768478699901,
+              "Scope": "unit",
+              "SourceRecords": [
+                "AOF-COR-011-duplicate-issued",
+                "AOF-COR-011-duplicate-process",
+                "AOF-COR-011-duplicate-rpc"
+              ],
+              "TimeGenerated": "2026-01-15T12:04:59.902Z"
+            },
+            {
+              "Device": "test-node",
+              "IssuedMs": 1768478700150,
+              "LinkId": "AOF-COR-011-across_bucket",
+              "ProcessMs": 1768478699900,
+              "RpcMs": 1768478699901,
+              "Scope": "unit",
+              "SourceRecords": [
+                "AOF-COR-011-across_bucket-issued",
+                "AOF-COR-011-across_bucket-process",
+                "AOF-COR-011-across_bucket-rpc"
+              ],
+              "TimeGenerated": "2026-01-15T12:05:00.150Z"
+            },
+            {
+              "Device": "test-node",
+              "IssuedMs": 1768478699902,
+              "LinkId": "AOF-COR-011-tie",
+              "ProcessMs": 1768478699900,
+              "RpcMs": 1768478699900,
+              "Scope": "unit",
+              "SourceRecords": [
+                "AOF-COR-011-tie-issued",
+                "AOF-COR-011-tie-process",
+                "AOF-COR-011-tie-rpc"
+              ],
+              "TimeGenerated": "2026-01-15T12:04:59.902Z"
+            },
+            {
+              "Device": "test-node",
+              "IssuedMs": 1768478699901,
+              "LinkId": "AOF-COR-011-last_tied",
+              "ProcessMs": 1768478699900,
+              "RpcMs": 1768478699901,
+              "Scope": "unit",
+              "SourceRecords": [
+                "AOF-COR-011-last_tied-issued",
+                "AOF-COR-011-last_tied-process",
+                "AOF-COR-011-last_tied-rpc"
+              ],
+              "TimeGenerated": "2026-01-15T12:04:59.901Z"
+            }
+          ],
+          "match_count": 6,
+          "observed": [
+            {
+              "Device": "test-node",
+              "IssuedMs": 1768478699902,
+              "LinkId": "AOF-COR-011-approved",
+              "ProcessMs": 1768478699900,
+              "RpcMs": 1768478699901,
+              "Scope": "unit",
+              "SourceRecords": [
+                "AOF-COR-011-approved-issued",
+                "AOF-COR-011-approved-rpc",
+                "AOF-COR-011-approved-process"
+              ],
+              "TimeGenerated": "2026-01-15T12:04:59.902Z"
+            },
+            {
+              "Device": "test-node",
+              "IssuedMs": 1768478704899,
+              "LinkId": "AOF-COR-011-within",
+              "ProcessMs": 1768478699900,
+              "RpcMs": 1768478699901,
+              "Scope": "unit",
+              "SourceRecords": [
+                "AOF-COR-011-within-issued",
+                "AOF-COR-011-within-rpc",
+                "AOF-COR-011-within-process"
+              ],
+              "TimeGenerated": "2026-01-15T12:05:04.899Z"
+            },
+            {
+              "Device": "test-node",
+              "IssuedMs": 1768478699902,
+              "LinkId": "AOF-COR-011-duplicate",
+              "ProcessMs": 1768478699900,
+              "RpcMs": 1768478699901,
+              "Scope": "unit",
+              "SourceRecords": [
+                "AOF-COR-011-duplicate-process",
+                "AOF-COR-011-duplicate-issued",
+                "AOF-COR-011-duplicate-rpc"
+              ],
+              "TimeGenerated": "2026-01-15T12:04:59.902Z"
+            },
+            {
+              "Device": "test-node",
+              "IssuedMs": 1768478700150,
+              "LinkId": "AOF-COR-011-across_bucket",
+              "ProcessMs": 1768478699900,
+              "RpcMs": 1768478699901,
+              "Scope": "unit",
+              "SourceRecords": [
+                "AOF-COR-011-across_bucket-issued",
+                "AOF-COR-011-across_bucket-rpc",
+                "AOF-COR-011-across_bucket-process"
+              ],
+              "TimeGenerated": "2026-01-15T12:05:00.150Z"
+            },
+            {
+              "Device": "test-node",
+              "IssuedMs": 1768478699902,
+              "LinkId": "AOF-COR-011-tie",
+              "ProcessMs": 1768478699900,
+              "RpcMs": 1768478699900,
+              "Scope": "unit",
+              "SourceRecords": [
+                "AOF-COR-011-tie-issued",
+                "AOF-COR-011-tie-rpc",
+                "AOF-COR-011-tie-process"
+              ],
+              "TimeGenerated": "2026-01-15T12:04:59.902Z"
+            },
+            {
+              "Device": "test-node",
+              "IssuedMs": 1768478699901,
+              "LinkId": "AOF-COR-011-last_tied",
+              "ProcessMs": 1768478699900,
+              "RpcMs": 1768478699901,
+              "Scope": "unit",
+              "SourceRecords": [
+                "AOF-COR-011-last_tied-issued",
+                "AOF-COR-011-last_tied-rpc",
+                "AOF-COR-011-last_tied-process"
+              ],
+              "TimeGenerated": "2026-01-15T12:04:59.901Z"
+            }
+          ]
+        },
+        "AOF-COR-012": {
+          "executed_sha256": "4f3bb6b6a5b682d76126c73348f177d810e051c7744215d38f3e47377ac85e8f",
+          "expected": [
+            {
+              "Device": "test-node",
+              "LinkId": "AOF-COR-012-approved",
+              "ReadMs": 1768478699901,
+              "Scope": "unit",
+              "SourceRecords": [
+                "AOF-COR-012-approved-read",
+                "AOF-COR-012-approved-tls"
+              ],
+              "TimeGenerated": "2026-01-15T12:04:59.901Z",
+              "TlsMs": 1768478699900
+            },
+            {
+              "Device": "test-node",
+              "LinkId": "AOF-COR-012-within",
+              "ReadMs": 1768478999899,
+              "Scope": "unit",
+              "SourceRecords": [
+                "AOF-COR-012-within-read",
+                "AOF-COR-012-within-tls"
+              ],
+              "TimeGenerated": "2026-01-15T12:09:59.899Z",
+              "TlsMs": 1768478699900
+            },
+            {
+              "Device": "test-node",
+              "LinkId": "AOF-COR-012-duplicate",
+              "ReadMs": 1768478699901,
+              "Scope": "unit",
+              "SourceRecords": [
+                "AOF-COR-012-duplicate-read",
+                "AOF-COR-012-duplicate-tls"
+              ],
+              "TimeGenerated": "2026-01-15T12:04:59.901Z",
+              "TlsMs": 1768478699900
+            },
+            {
+              "Device": "test-node",
+              "LinkId": "AOF-COR-012-across_bucket",
+              "ReadMs": 1768478700150,
+              "Scope": "unit",
+              "SourceRecords": [
+                "AOF-COR-012-across_bucket-read",
+                "AOF-COR-012-across_bucket-tls"
+              ],
+              "TimeGenerated": "2026-01-15T12:05:00.150Z",
+              "TlsMs": 1768478699900
+            },
+            {
+              "Device": "test-node",
+              "LinkId": "AOF-COR-012-tie",
+              "ReadMs": 1768478699900,
+              "Scope": "unit",
+              "SourceRecords": [
+                "AOF-COR-012-tie-read",
+                "AOF-COR-012-tie-tls"
+              ],
+              "TimeGenerated": "2026-01-15T12:04:59.900Z",
+              "TlsMs": 1768478699900
+            }
+          ],
+          "match_count": 5,
+          "observed": [
+            {
+              "Device": "test-node",
+              "LinkId": "AOF-COR-012-approved",
+              "ReadMs": 1768478699901,
+              "Scope": "unit",
+              "SourceRecords": [
+                "AOF-COR-012-approved-read",
+                "AOF-COR-012-approved-tls"
+              ],
+              "TimeGenerated": "2026-01-15T12:04:59.901Z",
+              "TlsMs": 1768478699900
+            },
+            {
+              "Device": "test-node",
+              "LinkId": "AOF-COR-012-within",
+              "ReadMs": 1768478999899,
+              "Scope": "unit",
+              "SourceRecords": [
+                "AOF-COR-012-within-read",
+                "AOF-COR-012-within-tls"
+              ],
+              "TimeGenerated": "2026-01-15T12:09:59.899Z",
+              "TlsMs": 1768478699900
+            },
+            {
+              "Device": "test-node",
+              "LinkId": "AOF-COR-012-duplicate",
+              "ReadMs": 1768478699901,
+              "Scope": "unit",
+              "SourceRecords": [
+                "AOF-COR-012-duplicate-tls",
+                "AOF-COR-012-duplicate-read"
+              ],
+              "TimeGenerated": "2026-01-15T12:04:59.901Z",
+              "TlsMs": 1768478699900
+            },
+            {
+              "Device": "test-node",
+              "LinkId": "AOF-COR-012-across_bucket",
+              "ReadMs": 1768478700150,
+              "Scope": "unit",
+              "SourceRecords": [
+                "AOF-COR-012-across_bucket-read",
+                "AOF-COR-012-across_bucket-tls"
+              ],
+              "TimeGenerated": "2026-01-15T12:05:00.150Z",
+              "TlsMs": 1768478699900
+            },
+            {
+              "Device": "test-node",
+              "LinkId": "AOF-COR-012-tie",
+              "ReadMs": 1768478699900,
+              "Scope": "unit",
+              "SourceRecords": [
+                "AOF-COR-012-tie-read",
+                "AOF-COR-012-tie-tls"
+              ],
+              "TimeGenerated": "2026-01-15T12:04:59.900Z",
+              "TlsMs": 1768478699900
+            }
+          ]
+        },
+        "AOF-NET-001": {
+          "executed_sha256": "4f0f1e570dbec88dc82d624752d5fb3fa97e6c88f9f3a66cc0d4f6d207cee5c7",
+          "expected": [
+            {
+              "@timestamp": "2026-01-15T12:04:59.900Z",
+              "ClientIp": "192.0.2.1",
+              "RecordId": "http-0",
+              "Scope": "unit",
+              "Sensor": "web",
+              "ServerIp": "192.0.2.3",
+              "ServerPort": 80,
+              "SourceLine": 1,
+              "StatusCode": 200,
+              "_id": "0",
+              "_index": "artex-fixture-bb5b2854f537416194738e4ad9958099"
+            },
+            {
+              "@timestamp": "2026-01-15T12:04:59.901Z",
+              "ClientIp": "192.0.2.1",
+              "RecordId": "http-1",
+              "Scope": "unit",
+              "Sensor": "web",
+              "ServerIp": "192.0.2.3",
+              "ServerPort": 80,
+              "SourceLine": 2,
+              "StatusCode": 200,
+              "_id": "1",
+              "_index": "artex-fixture-bb5b2854f537416194738e4ad9958099"
+            },
+            {
+              "@timestamp": "2026-01-15T12:04:59.902Z",
+              "ClientIp": "192.0.2.1",
+              "RecordId": "http-1",
+              "Scope": "unit-2",
+              "Sensor": "web",
+              "ServerIp": "192.0.2.3",
+              "ServerPort": 80,
+              "SourceLine": 3,
+              "StatusCode": 200,
+              "_id": "2",
+              "_index": "artex-fixture-bb5b2854f537416194738e4ad9958099"
+            },
+            {
+              "@timestamp": "2026-01-15T12:04:59.905Z",
+              "ClientIp": "192.0.2.1",
+              "RecordId": "http-0",
+              "Scope": "unit",
+              "Sensor": "portal2",
+              "ServerIp": "192.0.2.3",
+              "ServerPort": 80,
+              "SourceLine": 6,
+              "StatusCode": 200,
+              "_id": "5",
+              "_index": "artex-fixture-bb5b2854f537416194738e4ad9958099"
+            }
+          ],
+          "match_count": 4,
+          "observed": [
+            {
+              "@timestamp": "2026-01-15T12:04:59.900Z",
+              "ClientIp": "192.0.2.1",
+              "RecordId": "http-0",
+              "Scope": "unit",
+              "Sensor": "web",
+              "ServerIp": "192.0.2.3",
+              "ServerPort": 80,
+              "SourceLine": 1,
+              "StatusCode": 200,
+              "_id": "0",
+              "_index": "artex-fixture-bb5b2854f537416194738e4ad9958099"
+            },
+            {
+              "@timestamp": "2026-01-15T12:04:59.901Z",
+              "ClientIp": "192.0.2.1",
+              "RecordId": "http-1",
+              "Scope": "unit",
+              "Sensor": "web",
+              "ServerIp": "192.0.2.3",
+              "ServerPort": 80,
+              "SourceLine": 2,
+              "StatusCode": 200,
+              "_id": "1",
+              "_index": "artex-fixture-bb5b2854f537416194738e4ad9958099"
+            },
+            {
+              "@timestamp": "2026-01-15T12:04:59.902Z",
+              "ClientIp": "192.0.2.1",
+              "RecordId": "http-1",
+              "Scope": "unit-2",
+              "Sensor": "web",
+              "ServerIp": "192.0.2.3",
+              "ServerPort": 80,
+              "SourceLine": 3,
+              "StatusCode": 200,
+              "_id": "2",
+              "_index": "artex-fixture-bb5b2854f537416194738e4ad9958099"
+            },
+            {
+              "@timestamp": "2026-01-15T12:04:59.905Z",
+              "ClientIp": "192.0.2.1",
+              "RecordId": "http-0",
+              "Scope": "unit",
+              "Sensor": "portal2",
+              "ServerIp": "192.0.2.3",
+              "ServerPort": 80,
+              "SourceLine": 6,
+              "StatusCode": 200,
+              "_id": "5",
+              "_index": "artex-fixture-bb5b2854f537416194738e4ad9958099"
+            }
+          ]
+        },
+        "AOF-NET-002": {
+          "executed_sha256": "955572efcc434b6e929bf0929c6a5cc90e85a5c60c4ffb9925134e402e2f79c6",
+          "expected": [
+            {
+              "@timestamp": "2026-01-15T12:04:59.919Z",
+              "ClientIp": "192.0.2.1",
+              "RecordId": "http-19",
+              "Scope": "unit",
+              "Sensor": "edge",
+              "ServerIp": "192.0.2.3",
+              "ServerPort": 80,
+              "SourceLine": 20,
+              "StatusCode": 308,
+              "_id": "19",
+              "_index": "artex-fixture-bb5b2854f537416194738e4ad9958099"
+            },
+            {
+              "@timestamp": "2026-01-15T12:04:59.920Z",
+              "ClientIp": "192.0.2.1",
+              "RecordId": "http-20",
+              "Scope": "unit",
+              "Sensor": "edge",
+              "ServerIp": "192.0.2.3",
+              "ServerPort": 80,
+              "SourceLine": 21,
+              "StatusCode": 308,
+              "_id": "20",
+              "_index": "artex-fixture-bb5b2854f537416194738e4ad9958099"
+            },
+            {
+              "@timestamp": "2026-01-15T12:04:59.921Z",
+              "ClientIp": "192.0.2.1",
+              "RecordId": "http-20",
+              "Scope": "unit-2",
+              "Sensor": "edge",
+              "ServerIp": "192.0.2.3",
+              "ServerPort": 80,
+              "SourceLine": 22,
+              "StatusCode": 308,
+              "_id": "21",
+              "_index": "artex-fixture-bb5b2854f537416194738e4ad9958099"
+            },
+            {
+              "@timestamp": "2026-01-15T12:04:59.922Z",
+              "ClientIp": "192.0.2.1",
+              "RecordId": "http-22",
+              "Scope": "unit",
+              "Sensor": "edge",
+              "ServerIp": "192.0.2.3",
+              "ServerPort": 80,
+              "SourceLine": 23,
+              "StatusCode": 200,
+              "_id": "22",
+              "_index": "artex-fixture-bb5b2854f537416194738e4ad9958099"
+            },
+            {
+              "@timestamp": "2026-01-15T12:04:59.923Z",
+              "ClientIp": "192.0.2.1",
+              "RecordId": "http-23",
+              "Scope": "unit",
+              "Sensor": "edge",
+              "ServerIp": "192.0.2.3",
+              "ServerPort": 80,
+              "SourceLine": 24,
+              "StatusCode": 0,
+              "_id": "23",
+              "_index": "artex-fixture-bb5b2854f537416194738e4ad9958099"
+            }
+          ],
+          "match_count": 5,
+          "observed": [
+            {
+              "@timestamp": "2026-01-15T12:04:59.919Z",
+              "ClientIp": "192.0.2.1",
+              "RecordId": "http-19",
+              "Scope": "unit",
+              "Sensor": "edge",
+              "ServerIp": "192.0.2.3",
+              "ServerPort": 80,
+              "SourceLine": 20,
+              "StatusCode": 308,
+              "_id": "19",
+              "_index": "artex-fixture-bb5b2854f537416194738e4ad9958099"
+            },
+            {
+              "@timestamp": "2026-01-15T12:04:59.920Z",
+              "ClientIp": "192.0.2.1",
+              "RecordId": "http-20",
+              "Scope": "unit",
+              "Sensor": "edge",
+              "ServerIp": "192.0.2.3",
+              "ServerPort": 80,
+              "SourceLine": 21,
+              "StatusCode": 308,
+              "_id": "20",
+              "_index": "artex-fixture-bb5b2854f537416194738e4ad9958099"
+            },
+            {
+              "@timestamp": "2026-01-15T12:04:59.921Z",
+              "ClientIp": "192.0.2.1",
+              "RecordId": "http-20",
+              "Scope": "unit-2",
+              "Sensor": "edge",
+              "ServerIp": "192.0.2.3",
+              "ServerPort": 80,
+              "SourceLine": 22,
+              "StatusCode": 308,
+              "_id": "21",
+              "_index": "artex-fixture-bb5b2854f537416194738e4ad9958099"
+            },
+            {
+              "@timestamp": "2026-01-15T12:04:59.922Z",
+              "ClientIp": "192.0.2.1",
+              "RecordId": "http-22",
+              "Scope": "unit",
+              "Sensor": "edge",
+              "ServerIp": "192.0.2.3",
+              "ServerPort": 80,
+              "SourceLine": 23,
+              "StatusCode": 200,
+              "_id": "22",
+              "_index": "artex-fixture-bb5b2854f537416194738e4ad9958099"
+            },
+            {
+              "@timestamp": "2026-01-15T12:04:59.923Z",
+              "ClientIp": "192.0.2.1",
+              "RecordId": "http-23",
+              "Scope": "unit",
+              "Sensor": "edge",
+              "ServerIp": "192.0.2.3",
+              "ServerPort": 80,
+              "SourceLine": 24,
+              "StatusCode": 0,
+              "_id": "23",
+              "_index": "artex-fixture-bb5b2854f537416194738e4ad9958099"
+            }
+          ]
+        },
+        "AOF-NET-003": {
+          "executed_sha256": "21ff762d110642a7585d62ca7bf3840e97040c31fe2027835566570701b097d0",
+          "expected": [
+            {
+              "@timestamp": "2026-01-15T12:04:59.938Z",
+              "ClientIp": "192.0.2.1",
+              "RecordId": "http-38",
+              "Scope": "unit",
+              "Sensor": "workload",
+              "ServerIp": "192.0.2.3",
+              "ServerPort": 9911,
+              "SourceLine": 39,
+              "StatusCode": 404,
+              "_id": "38",
+              "_index": "artex-fixture-bb5b2854f537416194738e4ad9958099"
+            },
+            {
+              "@timestamp": "2026-01-15T12:04:59.939Z",
+              "ClientIp": "192.0.2.1",
+              "RecordId": "http-39",
+              "Scope": "unit",
+              "Sensor": "workload",
+              "ServerIp": "192.0.2.3",
+              "ServerPort": 9911,
+              "SourceLine": 40,
+              "StatusCode": 404,
+              "_id": "39",
+              "_index": "artex-fixture-bb5b2854f537416194738e4ad9958099"
+            },
+            {
+              "@timestamp": "2026-01-15T12:04:59.940Z",
+              "ClientIp": "192.0.2.1",
+              "RecordId": "http-39",
+              "Scope": "unit-2",
+              "Sensor": "workload",
+              "ServerIp": "192.0.2.3",
+              "ServerPort": 9911,
+              "SourceLine": 41,
+              "StatusCode": 404,
+              "_id": "40",
+              "_index": "artex-fixture-bb5b2854f537416194738e4ad9958099"
+            },
+            {
+              "@timestamp": "2026-01-15T12:04:59.941Z",
+              "ClientIp": "192.0.2.1",
+              "RecordId": "http-41",
+              "Scope": "unit",
+              "Sensor": "workload",
+              "ServerIp": "192.0.2.3",
+              "ServerPort": 9911,
+              "SourceLine": 42,
+              "StatusCode": 200,
+              "_id": "41",
+              "_index": "artex-fixture-bb5b2854f537416194738e4ad9958099"
+            },
+            {
+              "@timestamp": "2026-01-15T12:04:59.942Z",
+              "ClientIp": "192.0.2.1",
+              "RecordId": "http-42",
+              "Scope": "unit",
+              "Sensor": "workload",
+              "ServerIp": "192.0.2.3",
+              "ServerPort": 9911,
+              "SourceLine": 43,
+              "StatusCode": 0,
+              "_id": "42",
+              "_index": "artex-fixture-bb5b2854f537416194738e4ad9958099"
+            }
+          ],
+          "match_count": 5,
+          "observed": [
+            {
+              "@timestamp": "2026-01-15T12:04:59.938Z",
+              "ClientIp": "192.0.2.1",
+              "RecordId": "http-38",
+              "Scope": "unit",
+              "Sensor": "workload",
+              "ServerIp": "192.0.2.3",
+              "ServerPort": 9911,
+              "SourceLine": 39,
+              "StatusCode": 404,
+              "_id": "38",
+              "_index": "artex-fixture-bb5b2854f537416194738e4ad9958099"
+            },
+            {
+              "@timestamp": "2026-01-15T12:04:59.939Z",
+              "ClientIp": "192.0.2.1",
+              "RecordId": "http-39",
+              "Scope": "unit",
+              "Sensor": "workload",
+              "ServerIp": "192.0.2.3",
+              "ServerPort": 9911,
+              "SourceLine": 40,
+              "StatusCode": 404,
+              "_id": "39",
+              "_index": "artex-fixture-bb5b2854f537416194738e4ad9958099"
+            },
+            {
+              "@timestamp": "2026-01-15T12:04:59.940Z",
+              "ClientIp": "192.0.2.1",
+              "RecordId": "http-39",
+              "Scope": "unit-2",
+              "Sensor": "workload",
+              "ServerIp": "192.0.2.3",
+              "ServerPort": 9911,
+              "SourceLine": 41,
+              "StatusCode": 404,
+              "_id": "40",
+              "_index": "artex-fixture-bb5b2854f537416194738e4ad9958099"
+            },
+            {
+              "@timestamp": "2026-01-15T12:04:59.941Z",
+              "ClientIp": "192.0.2.1",
+              "RecordId": "http-41",
+              "Scope": "unit",
+              "Sensor": "workload",
+              "ServerIp": "192.0.2.3",
+              "ServerPort": 9911,
+              "SourceLine": 42,
+              "StatusCode": 200,
+              "_id": "41",
+              "_index": "artex-fixture-bb5b2854f537416194738e4ad9958099"
+            },
+            {
+              "@timestamp": "2026-01-15T12:04:59.942Z",
+              "ClientIp": "192.0.2.1",
+              "RecordId": "http-42",
+              "Scope": "unit",
+              "Sensor": "workload",
+              "ServerIp": "192.0.2.3",
+              "ServerPort": 9911,
+              "SourceLine": 43,
+              "StatusCode": 0,
+              "_id": "42",
+              "_index": "artex-fixture-bb5b2854f537416194738e4ad9958099"
+            }
+          ]
+        }
+      },
+      "version": {
+        "build": "652adcbb4f0ec11fa3948fb0a1a1192149dcc5cf",
+        "product": "Elasticsearch",
+        "sha512": "7a8f2dc3e808ec3846da9cec21a5ddcba8cbac570d5180e35efe1dc990eef2399be25edebb21362524ad40b0cf8fdc7a956dffe95c99901dd15f4df1a54e255e",
+        "version": "9.6.0"
+      }
+    },
+    "kql": {
+      "file_hashes": {
+        "AOF-COR-010": {
+          "elastic.esql": "12805ae94f4f4c162727fa774d53001c8c648bd162cd6d11e5f5c0fb0f9a200c",
+          "sentinel.kql": "89daaf1950585b71ecfab3b0124cc4391e5283b74838438e643a44832ce46f85"
+        },
+        "AOF-COR-011": {
+          "elastic.esql": "5cb2b5cc4a1ec6113e71a29295d2a72ed8fa87795689d6c27a256dbb6bd0097d",
+          "sentinel.kql": "e7145287f1c65af2a67caed81086bdff7a4a58ae6c106aeb5ee8c01ff525d3a1"
+        },
+        "AOF-COR-012": {
+          "elastic.esql": "5714a7e23413ae4cb2ad56bc612ba8d497a9ec4934b22151f051f64073cacd3f",
+          "sentinel.kql": "72b494ae5836ab1992004daf1fd0051f296940f71faf86313a9e99ae4c6816b1"
+        },
+        "AOF-NET-001": {
+          "elastic.esql": "76ef0fddbad85311d013d713ecbc91fafd9fbcdd5815b21576c71b8df3c30cdd",
+          "sentinel.kql": "d2206534354fd59c43e1a88d371b0b338d62cd60e0372d877d97d1a22841d3d3"
+        },
+        "AOF-NET-002": {
+          "elastic.esql": "fc1fb53f7adb6ad5d631b3ad75bf6ffb8695d799c4318bb9de050864234cfd37",
+          "sentinel.kql": "0935859224ce77768d0326d9386f9ea7fa7525bae3900672b0d88e801a1b9731"
+        },
+        "AOF-NET-003": {
+          "elastic.esql": "aa5389c2dd0aa6da2286e5c4c5bfe230208b410171515a20a719e086ccbca079",
+          "sentinel.kql": "06ade88b19216574875ea99351ac7373da0ce134ad3753b3693c2244960758e7"
+        }
+      },
+      "rules": {
+        "AOF-COR-010": {
+          "executed_sha256": "16e4c75ce49fdab38a8821721b1a5e6afbeb17e426379293cb5d61c5c4617c99",
+          "expected": [
+            {
+              "Device": "test-node",
+              "FailureMs": 1768478699902,
+              "LinkId": "AOF-COR-010-approved",
+              "ProcessMs": 1768478699900,
+              "RpcMs": 1768478699901,
+              "Scope": "unit",
+              "SourceRecords": [
+                "AOF-COR-010-approved-failure",
+                "AOF-COR-010-approved-process",
+                "AOF-COR-010-approved-rpc"
+              ],
+              "TimeGenerated": "2026-01-15T12:04:59.902Z"
+            },
+            {
+              "Device": "test-node",
+              "FailureMs": 1768478704899,
+              "LinkId": "AOF-COR-010-within",
+              "ProcessMs": 1768478699900,
+              "RpcMs": 1768478699901,
+              "Scope": "unit",
+              "SourceRecords": [
+                "AOF-COR-010-within-failure",
+                "AOF-COR-010-within-process",
+                "AOF-COR-010-within-rpc"
+              ],
+              "TimeGenerated": "2026-01-15T12:05:04.899Z"
+            },
+            {
+              "Device": "test-node",
+              "FailureMs": 1768478699902,
+              "LinkId": "AOF-COR-010-duplicate",
+              "ProcessMs": 1768478699900,
+              "RpcMs": 1768478699901,
+              "Scope": "unit",
+              "SourceRecords": [
+                "AOF-COR-010-duplicate-failure",
+                "AOF-COR-010-duplicate-process",
+                "AOF-COR-010-duplicate-rpc"
+              ],
+              "TimeGenerated": "2026-01-15T12:04:59.902Z"
+            },
+            {
+              "Device": "test-node",
+              "FailureMs": 1768478700150,
+              "LinkId": "AOF-COR-010-across_bucket",
+              "ProcessMs": 1768478699900,
+              "RpcMs": 1768478699901,
+              "Scope": "unit",
+              "SourceRecords": [
+                "AOF-COR-010-across_bucket-failure",
+                "AOF-COR-010-across_bucket-process",
+                "AOF-COR-010-across_bucket-rpc"
+              ],
+              "TimeGenerated": "2026-01-15T12:05:00.150Z"
+            },
+            {
+              "Device": "test-node",
+              "FailureMs": 1768478699902,
+              "LinkId": "AOF-COR-010-tie",
+              "ProcessMs": 1768478699900,
+              "RpcMs": 1768478699900,
+              "Scope": "unit",
+              "SourceRecords": [
+                "AOF-COR-010-tie-failure",
+                "AOF-COR-010-tie-process",
+                "AOF-COR-010-tie-rpc"
+              ],
+              "TimeGenerated": "2026-01-15T12:04:59.902Z"
+            },
+            {
+              "Device": "test-node",
+              "FailureMs": 1768478699901,
+              "LinkId": "AOF-COR-010-last_tied",
+              "ProcessMs": 1768478699900,
+              "RpcMs": 1768478699901,
+              "Scope": "unit",
+              "SourceRecords": [
+                "AOF-COR-010-last_tied-failure",
+                "AOF-COR-010-last_tied-process",
+                "AOF-COR-010-last_tied-rpc"
+              ],
+              "TimeGenerated": "2026-01-15T12:04:59.901Z"
+            }
+          ],
+          "match_count": 6,
+          "observed": [
+            {
+              "Device": "test-node",
+              "FailureMs": 1768478699902,
+              "LinkId": "AOF-COR-010-approved",
+              "ProcessMs": 1768478699900,
+              "RpcMs": 1768478699901,
+              "Scope": "unit",
+              "SourceRecords": [
+                "AOF-COR-010-approved-failure",
+                "AOF-COR-010-approved-rpc",
+                "AOF-COR-010-approved-process"
+              ],
+              "TimeGenerated": "2026-01-15T12:04:59.902Z"
+            },
+            {
+              "Device": "test-node",
+              "FailureMs": 1768478704899,
+              "LinkId": "AOF-COR-010-within",
+              "ProcessMs": 1768478699900,
+              "RpcMs": 1768478699901,
+              "Scope": "unit",
+              "SourceRecords": [
+                "AOF-COR-010-within-failure",
+                "AOF-COR-010-within-rpc",
+                "AOF-COR-010-within-process"
+              ],
+              "TimeGenerated": "2026-01-15T12:05:04.899Z"
+            },
+            {
+              "Device": "test-node",
+              "FailureMs": 1768478699902,
+              "LinkId": "AOF-COR-010-duplicate",
+              "ProcessMs": 1768478699900,
+              "RpcMs": 1768478699901,
+              "Scope": "unit",
+              "SourceRecords": [
+                "AOF-COR-010-duplicate-process",
+                "AOF-COR-010-duplicate-failure",
+                "AOF-COR-010-duplicate-rpc"
+              ],
+              "TimeGenerated": "2026-01-15T12:04:59.902Z"
+            },
+            {
+              "Device": "test-node",
+              "FailureMs": 1768478700150,
+              "LinkId": "AOF-COR-010-across_bucket",
+              "ProcessMs": 1768478699900,
+              "RpcMs": 1768478699901,
+              "Scope": "unit",
+              "SourceRecords": [
+                "AOF-COR-010-across_bucket-failure",
+                "AOF-COR-010-across_bucket-rpc",
+                "AOF-COR-010-across_bucket-process"
+              ],
+              "TimeGenerated": "2026-01-15T12:05:00.15Z"
+            },
+            {
+              "Device": "test-node",
+              "FailureMs": 1768478699902,
+              "LinkId": "AOF-COR-010-tie",
+              "ProcessMs": 1768478699900,
+              "RpcMs": 1768478699900,
+              "Scope": "unit",
+              "SourceRecords": [
+                "AOF-COR-010-tie-failure",
+                "AOF-COR-010-tie-rpc",
+                "AOF-COR-010-tie-process"
+              ],
+              "TimeGenerated": "2026-01-15T12:04:59.902Z"
+            },
+            {
+              "Device": "test-node",
+              "FailureMs": 1768478699901,
+              "LinkId": "AOF-COR-010-last_tied",
+              "ProcessMs": 1768478699900,
+              "RpcMs": 1768478699901,
+              "Scope": "unit",
+              "SourceRecords": [
+                "AOF-COR-010-last_tied-failure",
+                "AOF-COR-010-last_tied-rpc",
+                "AOF-COR-010-last_tied-process"
+              ],
+              "TimeGenerated": "2026-01-15T12:04:59.901Z"
+            }
+          ]
+        },
+        "AOF-COR-011": {
+          "executed_sha256": "e57f86c766a01d67072088fae40b2391a6db2297e1bf736fecd3034974ebf623",
+          "expected": [
+            {
+              "Device": "test-node",
+              "IssuedMs": 1768478699902,
+              "LinkId": "AOF-COR-011-approved",
+              "ProcessMs": 1768478699900,
+              "RpcMs": 1768478699901,
+              "Scope": "unit",
+              "SourceRecords": [
+                "AOF-COR-011-approved-issued",
+                "AOF-COR-011-approved-process",
+                "AOF-COR-011-approved-rpc"
+              ],
+              "TimeGenerated": "2026-01-15T12:04:59.902Z"
+            },
+            {
+              "Device": "test-node",
+              "IssuedMs": 1768478704899,
+              "LinkId": "AOF-COR-011-within",
+              "ProcessMs": 1768478699900,
+              "RpcMs": 1768478699901,
+              "Scope": "unit",
+              "SourceRecords": [
+                "AOF-COR-011-within-issued",
+                "AOF-COR-011-within-process",
+                "AOF-COR-011-within-rpc"
+              ],
+              "TimeGenerated": "2026-01-15T12:05:04.899Z"
+            },
+            {
+              "Device": "test-node",
+              "IssuedMs": 1768478699902,
+              "LinkId": "AOF-COR-011-duplicate",
+              "ProcessMs": 1768478699900,
+              "RpcMs": 1768478699901,
+              "Scope": "unit",
+              "SourceRecords": [
+                "AOF-COR-011-duplicate-issued",
+                "AOF-COR-011-duplicate-process",
+                "AOF-COR-011-duplicate-rpc"
+              ],
+              "TimeGenerated": "2026-01-15T12:04:59.902Z"
+            },
+            {
+              "Device": "test-node",
+              "IssuedMs": 1768478700150,
+              "LinkId": "AOF-COR-011-across_bucket",
+              "ProcessMs": 1768478699900,
+              "RpcMs": 1768478699901,
+              "Scope": "unit",
+              "SourceRecords": [
+                "AOF-COR-011-across_bucket-issued",
+                "AOF-COR-011-across_bucket-process",
+                "AOF-COR-011-across_bucket-rpc"
+              ],
+              "TimeGenerated": "2026-01-15T12:05:00.150Z"
+            },
+            {
+              "Device": "test-node",
+              "IssuedMs": 1768478699902,
+              "LinkId": "AOF-COR-011-tie",
+              "ProcessMs": 1768478699900,
+              "RpcMs": 1768478699900,
+              "Scope": "unit",
+              "SourceRecords": [
+                "AOF-COR-011-tie-issued",
+                "AOF-COR-011-tie-process",
+                "AOF-COR-011-tie-rpc"
+              ],
+              "TimeGenerated": "2026-01-15T12:04:59.902Z"
+            },
+            {
+              "Device": "test-node",
+              "IssuedMs": 1768478699901,
+              "LinkId": "AOF-COR-011-last_tied",
+              "ProcessMs": 1768478699900,
+              "RpcMs": 1768478699901,
+              "Scope": "unit",
+              "SourceRecords": [
+                "AOF-COR-011-last_tied-issued",
+                "AOF-COR-011-last_tied-process",
+                "AOF-COR-011-last_tied-rpc"
+              ],
+              "TimeGenerated": "2026-01-15T12:04:59.901Z"
+            }
+          ],
+          "match_count": 6,
+          "observed": [
+            {
+              "Device": "test-node",
+              "IssuedMs": 1768478699902,
+              "LinkId": "AOF-COR-011-approved",
+              "ProcessMs": 1768478699900,
+              "RpcMs": 1768478699901,
+              "Scope": "unit",
+              "SourceRecords": [
+                "AOF-COR-011-approved-issued",
+                "AOF-COR-011-approved-rpc",
+                "AOF-COR-011-approved-process"
+              ],
+              "TimeGenerated": "2026-01-15T12:04:59.902Z"
+            },
+            {
+              "Device": "test-node",
+              "IssuedMs": 1768478704899,
+              "LinkId": "AOF-COR-011-within",
+              "ProcessMs": 1768478699900,
+              "RpcMs": 1768478699901,
+              "Scope": "unit",
+              "SourceRecords": [
+                "AOF-COR-011-within-issued",
+                "AOF-COR-011-within-rpc",
+                "AOF-COR-011-within-process"
+              ],
+              "TimeGenerated": "2026-01-15T12:05:04.899Z"
+            },
+            {
+              "Device": "test-node",
+              "IssuedMs": 1768478699902,
+              "LinkId": "AOF-COR-011-duplicate",
+              "ProcessMs": 1768478699900,
+              "RpcMs": 1768478699901,
+              "Scope": "unit",
+              "SourceRecords": [
+                "AOF-COR-011-duplicate-process",
+                "AOF-COR-011-duplicate-issued",
+                "AOF-COR-011-duplicate-rpc"
+              ],
+              "TimeGenerated": "2026-01-15T12:04:59.902Z"
+            },
+            {
+              "Device": "test-node",
+              "IssuedMs": 1768478700150,
+              "LinkId": "AOF-COR-011-across_bucket",
+              "ProcessMs": 1768478699900,
+              "RpcMs": 1768478699901,
+              "Scope": "unit",
+              "SourceRecords": [
+                "AOF-COR-011-across_bucket-issued",
+                "AOF-COR-011-across_bucket-rpc",
+                "AOF-COR-011-across_bucket-process"
+              ],
+              "TimeGenerated": "2026-01-15T12:05:00.15Z"
+            },
+            {
+              "Device": "test-node",
+              "IssuedMs": 1768478699902,
+              "LinkId": "AOF-COR-011-tie",
+              "ProcessMs": 1768478699900,
+              "RpcMs": 1768478699900,
+              "Scope": "unit",
+              "SourceRecords": [
+                "AOF-COR-011-tie-issued",
+                "AOF-COR-011-tie-rpc",
+                "AOF-COR-011-tie-process"
+              ],
+              "TimeGenerated": "2026-01-15T12:04:59.902Z"
+            },
+            {
+              "Device": "test-node",
+              "IssuedMs": 1768478699901,
+              "LinkId": "AOF-COR-011-last_tied",
+              "ProcessMs": 1768478699900,
+              "RpcMs": 1768478699901,
+              "Scope": "unit",
+              "SourceRecords": [
+                "AOF-COR-011-last_tied-issued",
+                "AOF-COR-011-last_tied-rpc",
+                "AOF-COR-011-last_tied-process"
+              ],
+              "TimeGenerated": "2026-01-15T12:04:59.901Z"
+            }
+          ]
+        },
+        "AOF-COR-012": {
+          "executed_sha256": "5d63b300c3b6689b2d4f703df308b4d01973b9da5e091575290d76be40d9c037",
+          "expected": [
+            {
+              "Device": "test-node",
+              "LinkId": "AOF-COR-012-approved",
+              "ReadMs": 1768478699901,
+              "Scope": "unit",
+              "SourceRecords": [
+                "AOF-COR-012-approved-read",
+                "AOF-COR-012-approved-tls"
+              ],
+              "TimeGenerated": "2026-01-15T12:04:59.901Z",
+              "TlsMs": 1768478699900
+            },
+            {
+              "Device": "test-node",
+              "LinkId": "AOF-COR-012-within",
+              "ReadMs": 1768478999899,
+              "Scope": "unit",
+              "SourceRecords": [
+                "AOF-COR-012-within-read",
+                "AOF-COR-012-within-tls"
+              ],
+              "TimeGenerated": "2026-01-15T12:09:59.899Z",
+              "TlsMs": 1768478699900
+            },
+            {
+              "Device": "test-node",
+              "LinkId": "AOF-COR-012-duplicate",
+              "ReadMs": 1768478699901,
+              "Scope": "unit",
+              "SourceRecords": [
+                "AOF-COR-012-duplicate-read",
+                "AOF-COR-012-duplicate-tls"
+              ],
+              "TimeGenerated": "2026-01-15T12:04:59.901Z",
+              "TlsMs": 1768478699900
+            },
+            {
+              "Device": "test-node",
+              "LinkId": "AOF-COR-012-across_bucket",
+              "ReadMs": 1768478700150,
+              "Scope": "unit",
+              "SourceRecords": [
+                "AOF-COR-012-across_bucket-read",
+                "AOF-COR-012-across_bucket-tls"
+              ],
+              "TimeGenerated": "2026-01-15T12:05:00.150Z",
+              "TlsMs": 1768478699900
+            },
+            {
+              "Device": "test-node",
+              "LinkId": "AOF-COR-012-tie",
+              "ReadMs": 1768478699900,
+              "Scope": "unit",
+              "SourceRecords": [
+                "AOF-COR-012-tie-read",
+                "AOF-COR-012-tie-tls"
+              ],
+              "TimeGenerated": "2026-01-15T12:04:59.900Z",
+              "TlsMs": 1768478699900
+            }
+          ],
+          "match_count": 5,
+          "observed": [
+            {
+              "Device": "test-node",
+              "LinkId": "AOF-COR-012-approved",
+              "ReadMs": 1768478699901,
+              "Scope": "unit",
+              "SourceRecords": [
+                "AOF-COR-012-approved-read",
+                "AOF-COR-012-approved-tls"
+              ],
+              "TimeGenerated": "2026-01-15T12:04:59.901Z",
+              "TlsMs": 1768478699900
+            },
+            {
+              "Device": "test-node",
+              "LinkId": "AOF-COR-012-within",
+              "ReadMs": 1768478999899,
+              "Scope": "unit",
+              "SourceRecords": [
+                "AOF-COR-012-within-read",
+                "AOF-COR-012-within-tls"
+              ],
+              "TimeGenerated": "2026-01-15T12:09:59.899Z",
+              "TlsMs": 1768478699900
+            },
+            {
+              "Device": "test-node",
+              "LinkId": "AOF-COR-012-duplicate",
+              "ReadMs": 1768478699901,
+              "Scope": "unit",
+              "SourceRecords": [
+                "AOF-COR-012-duplicate-tls",
+                "AOF-COR-012-duplicate-read"
+              ],
+              "TimeGenerated": "2026-01-15T12:04:59.901Z",
+              "TlsMs": 1768478699900
+            },
+            {
+              "Device": "test-node",
+              "LinkId": "AOF-COR-012-across_bucket",
+              "ReadMs": 1768478700150,
+              "Scope": "unit",
+              "SourceRecords": [
+                "AOF-COR-012-across_bucket-read",
+                "AOF-COR-012-across_bucket-tls"
+              ],
+              "TimeGenerated": "2026-01-15T12:05:00.15Z",
+              "TlsMs": 1768478699900
+            },
+            {
+              "Device": "test-node",
+              "LinkId": "AOF-COR-012-tie",
+              "ReadMs": 1768478699900,
+              "Scope": "unit",
+              "SourceRecords": [
+                "AOF-COR-012-tie-read",
+                "AOF-COR-012-tie-tls"
+              ],
+              "TimeGenerated": "2026-01-15T12:04:59.9Z",
+              "TlsMs": 1768478699900
+            }
+          ]
+        },
+        "AOF-NET-001": {
+          "executed_sha256": "2e5fee13816813feaa18a74a4c85f518c2a266f014fe2495a4e3c59fb9128b12",
+          "expected": [
+            {
+              "ClientIp": "192.0.2.1",
+              "RecordId": "http-0",
+              "Scope": "unit",
+              "Sensor": "web",
+              "ServerIp": "192.0.2.3",
+              "ServerPort": 80,
+              "SourceLine": 1,
+              "StatusCode": 200,
+              "TimeGenerated": "2026-01-15T12:04:59.900Z"
+            },
+            {
+              "ClientIp": "192.0.2.1",
+              "RecordId": "http-1",
+              "Scope": "unit",
+              "Sensor": "web",
+              "ServerIp": "192.0.2.3",
+              "ServerPort": 80,
+              "SourceLine": 2,
+              "StatusCode": 200,
+              "TimeGenerated": "2026-01-15T12:04:59.901Z"
+            },
+            {
+              "ClientIp": "192.0.2.1",
+              "RecordId": "http-1",
+              "Scope": "unit-2",
+              "Sensor": "web",
+              "ServerIp": "192.0.2.3",
+              "ServerPort": 80,
+              "SourceLine": 3,
+              "StatusCode": 200,
+              "TimeGenerated": "2026-01-15T12:04:59.902Z"
+            },
+            {
+              "ClientIp": "192.0.2.1",
+              "RecordId": "http-0",
+              "Scope": "unit",
+              "Sensor": "portal2",
+              "ServerIp": "192.0.2.3",
+              "ServerPort": 80,
+              "SourceLine": 6,
+              "StatusCode": 200,
+              "TimeGenerated": "2026-01-15T12:04:59.905Z"
+            }
+          ],
+          "match_count": 4,
+          "observed": [
+            {
+              "ClientIp": "192.0.2.1",
+              "RecordId": "http-0",
+              "Scope": "unit",
+              "Sensor": "web",
+              "ServerIp": "192.0.2.3",
+              "ServerPort": 80,
+              "SourceLine": 1,
+              "StatusCode": 200,
+              "TimeGenerated": "2026-01-15T12:04:59.9Z"
+            },
+            {
+              "ClientIp": "192.0.2.1",
+              "RecordId": "http-1",
+              "Scope": "unit",
+              "Sensor": "web",
+              "ServerIp": "192.0.2.3",
+              "ServerPort": 80,
+              "SourceLine": 2,
+              "StatusCode": 200,
+              "TimeGenerated": "2026-01-15T12:04:59.901Z"
+            },
+            {
+              "ClientIp": "192.0.2.1",
+              "RecordId": "http-1",
+              "Scope": "unit-2",
+              "Sensor": "web",
+              "ServerIp": "192.0.2.3",
+              "ServerPort": 80,
+              "SourceLine": 3,
+              "StatusCode": 200,
+              "TimeGenerated": "2026-01-15T12:04:59.902Z"
+            },
+            {
+              "ClientIp": "192.0.2.1",
+              "RecordId": "http-0",
+              "Scope": "unit",
+              "Sensor": "portal2",
+              "ServerIp": "192.0.2.3",
+              "ServerPort": 80,
+              "SourceLine": 6,
+              "StatusCode": 200,
+              "TimeGenerated": "2026-01-15T12:04:59.905Z"
+            }
+          ]
+        },
+        "AOF-NET-002": {
+          "executed_sha256": "3cf7da313318e13ddc9bc0819c6486726a4c6a981014d1ba8d112d93e9b852b3",
+          "expected": [
+            {
+              "ClientIp": "192.0.2.1",
+              "RecordId": "http-19",
+              "Scope": "unit",
+              "Sensor": "edge",
+              "ServerIp": "192.0.2.3",
+              "ServerPort": 80,
+              "SourceLine": 20,
+              "StatusCode": 308,
+              "TimeGenerated": "2026-01-15T12:04:59.919Z"
+            },
+            {
+              "ClientIp": "192.0.2.1",
+              "RecordId": "http-20",
+              "Scope": "unit",
+              "Sensor": "edge",
+              "ServerIp": "192.0.2.3",
+              "ServerPort": 80,
+              "SourceLine": 21,
+              "StatusCode": 308,
+              "TimeGenerated": "2026-01-15T12:04:59.920Z"
+            },
+            {
+              "ClientIp": "192.0.2.1",
+              "RecordId": "http-20",
+              "Scope": "unit-2",
+              "Sensor": "edge",
+              "ServerIp": "192.0.2.3",
+              "ServerPort": 80,
+              "SourceLine": 22,
+              "StatusCode": 308,
+              "TimeGenerated": "2026-01-15T12:04:59.921Z"
+            },
+            {
+              "ClientIp": "192.0.2.1",
+              "RecordId": "http-22",
+              "Scope": "unit",
+              "Sensor": "edge",
+              "ServerIp": "192.0.2.3",
+              "ServerPort": 80,
+              "SourceLine": 23,
+              "StatusCode": 200,
+              "TimeGenerated": "2026-01-15T12:04:59.922Z"
+            },
+            {
+              "ClientIp": "192.0.2.1",
+              "RecordId": "http-23",
+              "Scope": "unit",
+              "Sensor": "edge",
+              "ServerIp": "192.0.2.3",
+              "ServerPort": 80,
+              "SourceLine": 24,
+              "StatusCode": 0,
+              "TimeGenerated": "2026-01-15T12:04:59.923Z"
+            }
+          ],
+          "match_count": 5,
+          "observed": [
+            {
+              "ClientIp": "192.0.2.1",
+              "RecordId": "http-19",
+              "Scope": "unit",
+              "Sensor": "edge",
+              "ServerIp": "192.0.2.3",
+              "ServerPort": 80,
+              "SourceLine": 20,
+              "StatusCode": 308,
+              "TimeGenerated": "2026-01-15T12:04:59.919Z"
+            },
+            {
+              "ClientIp": "192.0.2.1",
+              "RecordId": "http-20",
+              "Scope": "unit",
+              "Sensor": "edge",
+              "ServerIp": "192.0.2.3",
+              "ServerPort": 80,
+              "SourceLine": 21,
+              "StatusCode": 308,
+              "TimeGenerated": "2026-01-15T12:04:59.92Z"
+            },
+            {
+              "ClientIp": "192.0.2.1",
+              "RecordId": "http-20",
+              "Scope": "unit-2",
+              "Sensor": "edge",
+              "ServerIp": "192.0.2.3",
+              "ServerPort": 80,
+              "SourceLine": 22,
+              "StatusCode": 308,
+              "TimeGenerated": "2026-01-15T12:04:59.921Z"
+            },
+            {
+              "ClientIp": "192.0.2.1",
+              "RecordId": "http-22",
+              "Scope": "unit",
+              "Sensor": "edge",
+              "ServerIp": "192.0.2.3",
+              "ServerPort": 80,
+              "SourceLine": 23,
+              "StatusCode": 200,
+              "TimeGenerated": "2026-01-15T12:04:59.922Z"
+            },
+            {
+              "ClientIp": "192.0.2.1",
+              "RecordId": "http-23",
+              "Scope": "unit",
+              "Sensor": "edge",
+              "ServerIp": "192.0.2.3",
+              "ServerPort": 80,
+              "SourceLine": 24,
+              "StatusCode": 0,
+              "TimeGenerated": "2026-01-15T12:04:59.923Z"
+            }
+          ]
+        },
+        "AOF-NET-003": {
+          "executed_sha256": "9df73397358e5db1b1dc03a284dbcfa8926a9247588c67cb44936e0bded0f064",
+          "expected": [
+            {
+              "ClientIp": "192.0.2.1",
+              "RecordId": "http-38",
+              "Scope": "unit",
+              "Sensor": "workload",
+              "ServerIp": "192.0.2.3",
+              "ServerPort": 9911,
+              "SourceLine": 39,
+              "StatusCode": 404,
+              "TimeGenerated": "2026-01-15T12:04:59.938Z"
+            },
+            {
+              "ClientIp": "192.0.2.1",
+              "RecordId": "http-39",
+              "Scope": "unit",
+              "Sensor": "workload",
+              "ServerIp": "192.0.2.3",
+              "ServerPort": 9911,
+              "SourceLine": 40,
+              "StatusCode": 404,
+              "TimeGenerated": "2026-01-15T12:04:59.939Z"
+            },
+            {
+              "ClientIp": "192.0.2.1",
+              "RecordId": "http-39",
+              "Scope": "unit-2",
+              "Sensor": "workload",
+              "ServerIp": "192.0.2.3",
+              "ServerPort": 9911,
+              "SourceLine": 41,
+              "StatusCode": 404,
+              "TimeGenerated": "2026-01-15T12:04:59.940Z"
+            },
+            {
+              "ClientIp": "192.0.2.1",
+              "RecordId": "http-41",
+              "Scope": "unit",
+              "Sensor": "workload",
+              "ServerIp": "192.0.2.3",
+              "ServerPort": 9911,
+              "SourceLine": 42,
+              "StatusCode": 200,
+              "TimeGenerated": "2026-01-15T12:04:59.941Z"
+            },
+            {
+              "ClientIp": "192.0.2.1",
+              "RecordId": "http-42",
+              "Scope": "unit",
+              "Sensor": "workload",
+              "ServerIp": "192.0.2.3",
+              "ServerPort": 9911,
+              "SourceLine": 43,
+              "StatusCode": 0,
+              "TimeGenerated": "2026-01-15T12:04:59.942Z"
+            }
+          ],
+          "match_count": 5,
+          "observed": [
+            {
+              "ClientIp": "192.0.2.1",
+              "RecordId": "http-38",
+              "Scope": "unit",
+              "Sensor": "workload",
+              "ServerIp": "192.0.2.3",
+              "ServerPort": 9911,
+              "SourceLine": 39,
+              "StatusCode": 404,
+              "TimeGenerated": "2026-01-15T12:04:59.938Z"
+            },
+            {
+              "ClientIp": "192.0.2.1",
+              "RecordId": "http-39",
+              "Scope": "unit",
+              "Sensor": "workload",
+              "ServerIp": "192.0.2.3",
+              "ServerPort": 9911,
+              "SourceLine": 40,
+              "StatusCode": 404,
+              "TimeGenerated": "2026-01-15T12:04:59.939Z"
+            },
+            {
+              "ClientIp": "192.0.2.1",
+              "RecordId": "http-39",
+              "Scope": "unit-2",
+              "Sensor": "workload",
+              "ServerIp": "192.0.2.3",
+              "ServerPort": 9911,
+              "SourceLine": 41,
+              "StatusCode": 404,
+              "TimeGenerated": "2026-01-15T12:04:59.94Z"
+            },
+            {
+              "ClientIp": "192.0.2.1",
+              "RecordId": "http-41",
+              "Scope": "unit",
+              "Sensor": "workload",
+              "ServerIp": "192.0.2.3",
+              "ServerPort": 9911,
+              "SourceLine": 42,
+              "StatusCode": 200,
+              "TimeGenerated": "2026-01-15T12:04:59.941Z"
+            },
+            {
+              "ClientIp": "192.0.2.1",
+              "RecordId": "http-42",
+              "Scope": "unit",
+              "Sensor": "workload",
+              "ServerIp": "192.0.2.3",
+              "ServerPort": 9911,
+              "SourceLine": 43,
+              "StatusCode": 0,
+              "TimeGenerated": "2026-01-15T12:04:59.942Z"
+            }
+          ]
+        }
+      },
+      "version": {
+        "build": "2026.12.14.0641-2650-0b58667-master",
+        "distribution": "mcr.microsoft.com/azuredataexplorer/kustainer-linux@sha256:475236d8f20122d17cc78abd6f95425c74cd5594d7c968f5c1f57d1536df9a17",
+        "product": "Microsoft Kusto Emulator",
+        "reported": "[['1.0.9844.12291', '2026-12-14T06:49:42Z', 'Engine', '2026.12.14.0641-2650-0b58667-master', '']]"
+      }
+    }
+  },
+  "input_sha256": {
+    "ArtexEvidence_CL": {
+      "bulk": "0566ecc85994ff7c1d670d619d9bc1620f918546b74f0d452a1751260ebb8320",
+      "datatable": "5fc32a2e2b56fa82b70ac13a4f2c77ff719476c05a828eeb1f64fdec05447fde"
+    },
+    "ArtexNetwork_CL": {
+      "bulk": "f3ce1cb6b52342f0b19a74fbd404a292b7082d52725c46bf40a5987a50a2a568",
+      "datatable": "490b645a56ce4f7c2670a7d921e135b32248b56cccb22033594abcf64acda5ca"
+    }
+  },
+  "plan_sha256": "ce3a95e8612e4b355ed5b45402a1864bf76d4f9021adde9caf2482787a7cccca",
+  "sample": "Synthetic events only. Independent local Linux guests with loopback only. No alert delivery.",
+  "sources": {
+    "06-network-detection/detections/AOF-NET-001/elastic.esql": "76ef0fddbad85311d013d713ecbc91fafd9fbcdd5815b21576c71b8df3c30cdd",
+    "06-network-detection/detections/AOF-NET-001/sentinel.kql": "d2206534354fd59c43e1a88d371b0b338d62cd60e0372d877d97d1a22841d3d3",
+    "06-network-detection/detections/AOF-NET-001/sigma.yml": "2d2ff309f35176615999770a95e26ce45ae46c02fb6b86b6d15c2586a28cda33",
+    "06-network-detection/detections/AOF-NET-002/elastic.esql": "fc1fb53f7adb6ad5d631b3ad75bf6ffb8695d799c4318bb9de050864234cfd37",
+    "06-network-detection/detections/AOF-NET-002/sentinel.kql": "0935859224ce77768d0326d9386f9ea7fa7525bae3900672b0d88e801a1b9731",
+    "06-network-detection/detections/AOF-NET-002/sigma.yml": "2ae4db64dfb67afcd83fe7d0d47611621e5ddf0eb9a6f8907b8cb111fac78a13",
+    "06-network-detection/detections/AOF-NET-003/elastic.esql": "aa5389c2dd0aa6da2286e5c4c5bfe230208b410171515a20a719e086ccbca079",
+    "06-network-detection/detections/AOF-NET-003/sentinel.kql": "06ade88b19216574875ea99351ac7373da0ce134ad3753b3693c2244960758e7",
+    "06-network-detection/detections/AOF-NET-003/sigma.yml": "7119a0b8cef0bd118cec060486519a2aca3ceb6ad376d2aa39689f664ed8505f",
+    "reviews/03/AOF-COR-010/elastic.esql": "12805ae94f4f4c162727fa774d53001c8c648bd162cd6d11e5f5c0fb0f9a200c",
+    "reviews/03/AOF-COR-010/sentinel.kql": "89daaf1950585b71ecfab3b0124cc4391e5283b74838438e643a44832ce46f85",
+    "reviews/03/AOF-COR-010/sigma.yml": "d5e72c7cd46795fc98a297da95ede5ab949a78a830633aed1c3bdb31cf3f7d61",
+    "reviews/03/AOF-COR-011/elastic.esql": "5cb2b5cc4a1ec6113e71a29295d2a72ed8fa87795689d6c27a256dbb6bd0097d",
+    "reviews/03/AOF-COR-011/sentinel.kql": "e7145287f1c65af2a67caed81086bdff7a4a58ae6c106aeb5ee8c01ff525d3a1",
+    "reviews/03/AOF-COR-011/sigma.yml": "5ef601b1aaff438572637583bb462baa7cbc73966c710291d258d7e280b64720",
+    "reviews/03/AOF-COR-012/elastic.esql": "5714a7e23413ae4cb2ad56bc612ba8d497a9ec4934b22151f051f64073cacd3f",
+    "reviews/03/AOF-COR-012/sentinel.kql": "72b494ae5836ab1992004daf1fd0051f296940f71faf86313a9e99ae4c6816b1",
+    "reviews/03/AOF-COR-012/sigma.yml": "266bde23069b8606ca0a6cc39282d38ced294b7760df988200961efec8632dc3",
+    "validation/ch06/native/plan.json": "ce3a95e8612e4b355ed5b45402a1864bf76d4f9021adde9caf2482787a7cccca",
+    "validation/ch06/native/run.py": "ecb67c4214d050808643eccfbd847eccf311adec0d99b15a4a06e23875a76382",
+    "validation/engine/native/local_lab.py": "e21dd4fb137151769982bd67449c6bf4fbb1ed31691bd43611bf80a5a513b046"
+  }
+}

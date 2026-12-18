@@ -1,0 +1,16 @@
+// AOF-COR-010 | Apply validation/review03 binding and completeness checks before grouping.
+ArtexEvidence_CL
+| where Stream == "drs" and Stage in ("process", "rpc", "failure")
+| where isnotempty(Scope) and isnotempty(Device) and isnotempty(LinkId) and isnotempty(RecordId) and EventMs > 0
+| distinct Scope, Device, LinkId, Stage, EventMs, RecordId
+| summarize StageRows = count(),
+        SourceRecords = make_set(RecordId, 4),
+        FirstMs = min(EventMs),
+        LastMs = max(EventMs),
+        ProcessMs = minif(EventMs, Stage == "process"),
+        RpcMs = minif(EventMs, Stage == "rpc"),
+        FailureMs = minif(EventMs, Stage == "failure")
+    by Scope, Device, LinkId
+| where StageRows == 3 and array_length(SourceRecords) == 3
+| where ProcessMs > 0 and RpcMs > 0 and FailureMs > 0 and ProcessMs <= RpcMs and RpcMs <= FailureMs and LastMs - FirstMs < 5000
+| project TimeGenerated = unixtime_milliseconds_todatetime(LastMs), Scope, Device, LinkId, ProcessMs, RpcMs, FailureMs, SourceRecords
