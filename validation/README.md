@@ -2,13 +2,40 @@
 
 [Series index](../README.md) · [Tuning results](tuning/README.md) · [Reproduce the checks](#reproduce-the-checks)
 
-There are **23 detections** across five published chapters and one review. [Chapter 04](#chapter-04--endpoint-detection) adds five endpoint detections with one experimental version each.
+There are **29 detections** across six published chapters and two reviews. The replay counts below measure activity in the Mizan Chain exercise. The native tests use synthetic inputs.
 
 ## Current lab results
 
-[16 December update and per-rule results](2026-12-16/README.md) · [Verify the saved responses](2026-12-16/check.py) · [Sigma mappings](2026-12-16/mappings/README.md)
+All **29 KQL and 29 ES|QL queries** returned the expected records in their synthetic test plans. The two runs tested different sets of rules.
 
-All 23 KQL and 23 ES|QL queries matched their synthetic test plans after the COR-002 correction. This covers the 13 tuned versions, five endpoint detections and five ordered correlations in Review 01. The replay counts below measure activity in the exercise. The lab tests use separate synthetic inputs.
+| Date | Coverage | Kusto | Elasticsearch | Results |
+|---|---|---:|---:|---|
+| 18 December 2026 | Four Kubernetes detections and two Review 02 correlations | 6/6 | 6/6 | [Native results](ch05/native/README.md) · [Verify](ch05/native/verify_results.py) |
+| 16 December 2026 | Thirteen tuned rules, five endpoint detections and five Review 01 correlations | 23/23 | 23/23 | [Results after the COR-002 correction](2026-12-16/README.md) · [Verify](2026-12-16/check.py) |
+
+See the [earlier Sigma mappings](2026-12-16/mappings/README.md) and [chapter 05 and Review 02 checks](ch05/engine/README.md) for conversion support and required adaptations.
+
+## Chapter 05 · Kubernetes Detection
+
+[Chapter 05](../05-kubernetes-detection/README.md) uses [normalized Kubernetes audit responses](ch05/README.md#input-contract). Its [replay](ch05/results.json) returned 90 distinct requests.
+
+| Rule | Signal | Replay | Stock Sigma conversion |
+|---|---|---:|---|
+| [AOF-K8S-001](../05-kubernetes-detection/detections/AOF-K8S-001/) | Successful service account Secret request | 56 | Both |
+| [AOF-K8S-002](../05-kubernetes-detection/detections/AOF-K8S-002/) | Forbidden service account Secret request | 24 | Both |
+| [AOF-K8S-003](../05-kubernetes-detection/detections/AOF-K8S-003/) | Cluster-wide Secret list | 6 | Both |
+| [AOF-K8S-004](../05-kubernetes-detection/detections/AOF-K8S-004/) | Pod create with a direct Secret volume mount | 4 | Both |
+
+## Cross-Chapter Detection Review 02
+
+[Review 02](../reviews/02/README.md) uses [normalized host and cloud evidence](review02/README.md#input-contract). The four Pod groups refer to the same four creates as K8S-004. The vault request is a separate observation.
+
+| Rule | Signal | Replay | Stock Sigma conversion |
+|---|---|---|---|
+| [AOF-COR-008](../reviews/02/AOF-COR-008/) | Pod create, binding and mount process start | 4 Pod UIDs | ES\|QL only, extra checks required |
+| [AOF-COR-009](../reviews/02/AOF-COR-009/) | Node identity sign-in followed by a forbidden SecretList | 1 vault request | Neither |
+
+Both correlations require [identity, uniqueness and timing checks](review02/README.md#checks-and-boundaries) outside the YAML. A stock conversion only indicates that the backend emitted query text.
 
 ## Cross-Chapter Detection Review 01
 
@@ -82,15 +109,19 @@ I grouped records by event time and used Elastic ingestion time to model when th
 
 ## Reproduce the checks
 
-From the repository root, use Python 3.11+ with PyYAML 6. The first command checks the 39 tuned files for chapters 01–03 and 08. The second checks the 15 endpoint files. The third checks the 15 review files and their correlation logic. The fourth compares saved engine responses with the expected rows and fields. All four run offline without the dataset.
+From the repository root, use Python 3.11+ with PyYAML 6. The first command checks the six new rules and runs the previous offline checks for the 23 earlier rules. The second verifies the saved native results for chapter 05 and Review 02, including the comparison between engines.
 
 ```sh
-python3 -B validation/tuning/check.py
-python3 -B validation/ch04/check.py
-python3 -B validation/review/check.py
-python3 -B validation/2026-12-16/check.py
+python3 -B validation/ch05/check.py
+python3 -B validation/ch05/native/verify_results.py
 ```
 
-To repeat the replay, add `--dataset` followed by the path to the extracted [AIR-DS-2026-001 v1.0.0 dataset](../README.md#dataset-and-attribution) by Renzon Cruz. See the [full instructions](tuning/README.md#reproduce) and [native test plan](tuning/native/README.md).
+To repeat the log replay, set `DATASET` to the extracted [AIR-DS-2026-001 v1.0.0 dataset](../README.md#dataset-and-attribution) by Renzon Cruz.
+
+```sh
+python3 -B validation/ch05/check.py --dataset "$DATASET"
+```
+
+[Chapter 05 and Review 02 instructions](ch05/README.md#reproduce-the-chapter-and-review) · [Earlier tuning checks](tuning/README.md#reproduce) · [Earlier native test plan](tuning/native/README.md)
 
 If you find a mismatch, please share the rule ID, version, engine and a minimal synthetic example with the expected and observed results. Keep raw logs and credentials out of public issues.

@@ -43,3 +43,5 @@ COR-001 puts the sign-in and the **success record** in one fixed five-minute UTC
 All five remain experimental. Approved workflows can satisfy every condition. All ten hand-written queries [passed synthetic tests](../../validation/review/native/README.md). Live alert delivery remains untested. Both stock Sigma converters tested here lack support for these ordered correlations. The hand-written queries require the normalized input table or index.
 
 Thanks to Renzon Cruz ([@r3nzsec](https://x.com/r3nzsec)) for [Mizan Chain](https://agenticir.si/research/artex-vs-mizan-chain#how-it-grew) and the [AIR-DS-2026-001 dataset](https://huggingface.co/datasets/r3nzsec/air-ds-2026-001-artex-mizan-chain). I grouped the logs and compared the resulting sequences. Derived summaries use [CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/).
+
+[Next · Review 02 — Kubernetes](../02/README.md)

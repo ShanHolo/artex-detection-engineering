@@ -1,0 +1,13 @@
+// AOF-K8S-004 | Apply validation/ch05 first. One row per cluster and audit ID.
+ArtexKubeAudit_CL
+| where Stage == "ResponseComplete"
+| where Resource == "pods"
+| where Subresource == "root"
+| where RequestMode == "live"
+| where Verb == "create"
+| where ActorKind == "serviceaccount"
+| where NamespaceScope == "namespaced"
+| where SecretMount == "declared"
+| where ResultCode == 201
+| where isnotempty(ClusterKey) and isnotempty(AuditId) and isnotempty(Actor) and SourceLine > 0 and isnotnull(TimeGenerated)
+| project TimeGenerated, ClusterKey, AuditId, Actor, ObjectNamespace, Verb, ResultCode, SourceLine

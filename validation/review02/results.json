@@ -1,0 +1,60 @@
+{
+  "008": {
+    "groups": 4,
+    "incomplete_groups": 0,
+    "repeated_reverse_groups": 4,
+    "source_rows": 14,
+    "spans_ms": [
+      376,
+      385,
+      391,
+      403
+    ]
+  },
+  "009": {
+    "groups": 1,
+    "incomplete_groups": 0,
+    "repeated_reverse_groups": 1,
+    "source_rows": 14,
+    "spans_ms": [
+      175
+    ]
+  },
+  "independent_clock_checks": [
+    {
+      "auditd_line": 610886,
+      "auditd_minus_binding_us": 228951,
+      "binding_line": 4082,
+      "create_line": 4081,
+      "defender_line": 70039,
+      "defender_minus_binding_us": -402083
+    },
+    {
+      "auditd_line": 610117,
+      "auditd_minus_binding_us": 246712,
+      "binding_line": 4042,
+      "create_line": 4041,
+      "defender_line": 70488,
+      "defender_minus_binding_us": -384526
+    },
+    {
+      "auditd_line": 609587,
+      "auditd_minus_binding_us": 241744,
+      "binding_line": 4013,
+      "create_line": 4023,
+      "defender_line": 70766,
+      "defender_minus_binding_us": -390568
+    },
+    {
+      "auditd_line": 609229,
+      "auditd_minus_binding_us": 256746,
+      "binding_line": 4001,
+      "create_line": 4000,
+      "defender_line": 71032,
+      "defender_minus_binding_us": -375637
+    }
+  ],
+  "input": "Local models only. Mixed 14-row batch. Source IDs combine table and pinned export line.",
+  "strict_order_dpe_after_binding": 0,
+  "using_signin_TimeGenerated": 0
+}

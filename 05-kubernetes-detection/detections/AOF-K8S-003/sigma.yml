@@ -1,0 +1,39 @@
+title: Successful Kubernetes Secret List Across All Namespaces
+id: e8640c46-fa47-5369-9c15-592e9db0b4cb
+status: experimental
+description: An authenticated identity received HTTP 200 on the cluster-wide Secret collection. A list can have an empty result.
+author: ShanHolo
+date: '2026-12-18'
+references:
+    - https://kubernetes.io/docs/reference/config-api/apiserver-audit.v1/
+tags:
+    - attack.credential_access
+    - attack.t1552.007
+logsource:
+    product: artex
+    service: kubeaudit
+    definition: Normalized Kubernetes audit completions. Apply validation/ch05 before matching.
+detection:
+    selection:
+        Stage: ResponseComplete
+        Resource: secrets
+        Subresource: root
+        RequestMode: live
+        Verb: list
+        ActorKind:
+            - serviceaccount
+            - authenticated
+        NamespaceScope: cluster
+        ResultCode: 200
+    condition: selection
+fields:
+    - ClusterKey
+    - AuditId
+    - Actor
+    - ObjectNamespace
+    - Verb
+    - ResultCode
+    - SourceLine
+falsepositives:
+    - An approved cluster inventory or backup
+level: high

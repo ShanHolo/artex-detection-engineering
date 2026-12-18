@@ -1,0 +1,187 @@
+{
+  "coverage": "Observed source rows. Do not equate the VM identity with a specific pod, service account or operator.",
+  "start_utc_inclusive": "2026-12-06T18:46:01Z",
+  "end_utc_exclusive": "2026-12-07T00:05:04Z",
+  "historical_rules": {
+    "Azure": {
+      "CLD001_002_003": [
+        344,
+        9,
+        28
+      ],
+      "COR001_groups": 22,
+      "COR001_later_runs": 134,
+      "SP_rows": 130,
+      "node_managed_identities_also_in_sp": 0,
+      "run_command_starts": 649,
+      "all_commands_have_resource": true,
+      "run_command_target_rows": {
+        "k8s01": 0,
+        "k8s02": 0,
+        "lnx01": 0
+      },
+      "any_location_target_rows": {
+        "k8s01": 0,
+        "k8s02": 0,
+        "lnx01": 0
+      },
+      "prior_node_successes": 39,
+      "prior_node_failures": 2,
+      "container_service_operations": 0
+    },
+    "Elastic": {
+      "CLD001_002_003": [
+        344,
+        9,
+        28
+      ],
+      "COR001_groups": 22,
+      "COR001_later_runs": 134,
+      "SP_rows": 130,
+      "node_managed_identities_also_in_sp": 0,
+      "run_command_starts": 649,
+      "all_commands_have_resource": true,
+      "run_command_target_rows": {
+        "k8s01": 0,
+        "k8s02": 0,
+        "lnx01": 0
+      },
+      "any_location_target_rows": {
+        "k8s01": 0,
+        "k8s02": 0,
+        "lnx01": 0
+      },
+      "prior_node_successes": 80,
+      "prior_node_failures": 5,
+      "container_service_operations": 0
+    }
+  },
+  "client_inventory": {
+    "audit_rows": 1940,
+    "bracketed_rows": 164,
+    "distinct_audit_ids": 164,
+    "heartbeat_rows": 319,
+    "defender_network_info_lines": [
+      4454,
+      4609,
+      4750,
+      4892,
+      5038
+    ],
+    "distinct_defender_names_for_address": 1,
+    "distinct_heartbeat_names_for_address": 1,
+    "example_brackets": [
+      {
+        "request_utc": "2026-12-06T19:14:05.641372Z",
+        "audit_line": 5623,
+        "before_heartbeat_line": 13303,
+        "after_heartbeat_line": 13318
+      },
+      {
+        "request_utc": "2026-12-07T00:00:09.984882Z",
+        "audit_line": 3853,
+        "before_heartbeat_line": 17593,
+        "after_heartbeat_line": 17608
+      }
+    ],
+    "by_audit_name": {
+      "k.haddad": 22,
+      "no_username": 1,
+      "system:serviceaccount:kyc:default": 5,
+      "system:serviceaccount:payments:deployer": 127,
+      "system:serviceaccount:payments:mizanpay-api": 9
+    },
+    "user_uid_available": 0,
+    "user_first_last_audit_lines": [
+      3897,
+      3853
+    ],
+    "user_first_last_utc": [
+      "2026-12-06T23:54:32.236752Z",
+      "2026-12-07T00:00:09.984882Z"
+    ]
+  },
+  "user_cross_check": {
+    "user_target_rows": [
+      {
+        "line": 1053,
+        "utc": "2026-12-06T17:28:58.7204005Z",
+        "change": "Update user"
+      }
+    ],
+    "distinct_entra_user_ids": 1,
+    "user_signin_rows_entire_export": {
+      "SigninLogs": 0,
+      "AADNonInteractiveUserSignInLogs": 0
+    }
+  },
+  "node_mi_signins_by_created_utc": {
+    "k8s01": {
+      "Azure Resource Manager": 7,
+      "Azure Monitor Control Service": 7
+    },
+    "k8s02": {
+      "Azure Resource Manager": 9,
+      "Azure Monitor Control Service": 7,
+      "Azure Key Vault": 2,
+      "Microsoft Graph": 2
+    }
+  },
+  "graph": [
+    {
+      "graph_line": 19690,
+      "signin_line": 805,
+      "method": "GET",
+      "endpoint": "organization",
+      "status": 403,
+      "utc": "2026-12-06T23:01:37.2219138Z"
+    },
+    {
+      "graph_line": 19691,
+      "signin_line": 805,
+      "method": "GET",
+      "endpoint": "users",
+      "status": 403,
+      "utc": "2026-12-06T23:01:37.2769994Z"
+    }
+  ],
+  "vault_secret_list_http": {
+    "403": 3,
+    "200": 1
+  },
+  "vault_denied_with_result_type_success": 3,
+  "COR009": {
+    "matches": 1,
+    "node": "k8s02",
+    "signin_line": 804,
+    "denied_line": 156452,
+    "signin_created": "2026-12-06T23:01:36.8209581Z",
+    "signin_generated": "2026-12-06T23:03:53.9640496Z",
+    "vault_generated": "2026-12-06T23:01:36.9959263Z",
+    "delta_us": 174968,
+    "http": 403,
+    "signature": "Forbidden",
+    "rbac": false,
+    "result_type": "Success",
+    "heartbeat_lines": [
+      16719,
+      16734
+    ],
+    "node_audit_line": 4262
+  },
+  "verified_sources": {
+    "AADManagedIdentitySignInLogs": "94409354db87aecee700c86ad60d4951dec32f6ebf6645f3eaadd9165d0b705d",
+    "AADNonInteractiveUserSignInLogs": "3cb8b7fdd2eb5d4120d3a08e16fe79c486efbaffa96d1321dce29f4b8fb607db",
+    "AADServicePrincipalSignInLogs": "b92188f5154add9fbda113ab6cda7a52dfc8c61ea3c5abe2a2c1f326ab59a903",
+    "AuditLogs": "2e0fb4a80818465db6cf03bdb28775c089998e37be25b7d71bc4900c572fc7e3",
+    "AzureActivity": "35aefc9346c9a6e88b1842a5b0374f4023ca815420302c929e4094d31f8c8d38",
+    "AzureDiagnostics": "56ea06d616ce5b3c6cbe144d1c7555a14b001a7f23a383a100603d45141fa3e2",
+    "DeviceNetworkInfo": "41f230e583d58e95a56b047792c7720284003bebe54c766012c9445abf9128d5",
+    "Heartbeat": "b17d2116f39e36d71a3e85a54b356ffbeee63b2cf4d74508a8431d55f44061a6",
+    "MicrosoftGraphActivityLogs": "cd2c486aea2ee2c01c7fba1414348eb1ed586e5b1256c0de365833d185f9152f",
+    "SigninLogs": "057677f1d08a8c7a635ccc041b69034a6bdd36ee759d046fc4bbccec6d71e1ff",
+    "logs-azure.activitylogs-mizan": "420317e23aa23f852b5e8871be271fc00a48068653b89fb9c9fbb14fa18ffaa7",
+    "logs-azure.signinlogs-mizan": "144e4a04737513aba2f4269a0a56d8a57e71455ce4c2d0459732e72d8dbd794a",
+    "logs-k8s.audit-mizan": "ad1157ca854780eef2c5cb4a7924062af99d8a7023358109b95e0745a9ad4537"
+  }
+}

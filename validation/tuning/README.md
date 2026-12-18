@@ -6,7 +6,7 @@ I kept each of the 13 original detections as a reference and added an experiment
 
 ## Endpoint evidence for six existing detections
 
-Six existing rules now retain the context needed to review file versions, VM execution and Windows sessions. The original detections remain available. The five published chapters contain 18 detections. [Review 01](../../reviews/01/README.md) adds five correlations, bringing the total to **23 detection rules**.
+Six existing rules now retain the context needed to review file versions, VM execution and Windows sessions. The original detections remain available. The [series index](../../README.md#detection-engineering-coverage) lists current coverage across chapters and reviews.
 
 | Rule | Optional review in the lab |
 |---|---|

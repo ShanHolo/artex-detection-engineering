@@ -1,0 +1,136 @@
+{
+  "defender": {
+    "rows": 81187,
+    "sha256": "13d026f47ba798829ba380548649d34e9e896f438e3e57ac5d9213cffd0df8c8",
+    "end005_matches": 7796,
+    "distinct_keys": 7796,
+    "distinct_hosts": 1,
+    "end005_at_cluster_nodes": 0
+  },
+  "auditd": {
+    "rows": 4108682,
+    "sha256": "2ff55bf09e248cfba16b51984bd06fbe8aae23b8798f523228088d68f9064951",
+    "end005_matches": 9495,
+    "distinct_keys": 9495,
+    "distinct_hosts": 1,
+    "end005_at_cluster_nodes": 0,
+    "mount_execve_source_lines": [
+      609223,
+      609229,
+      609581,
+      609587,
+      610111,
+      610117,
+      610880,
+      610886,
+      674676,
+      674682,
+      686611,
+      686617,
+      794648,
+      794654,
+      1871343,
+      1871349,
+      2657449,
+      2657455
+    ]
+  },
+  "mount_comparison": {
+    "unit": "Same unique lab host name, executable and PID, absolute time difference at most 1s, one-to-one only",
+    "dpe": 18,
+    "auditd": 18,
+    "linked": 18,
+    "pairs": [
+      {
+        "dpe_line": 54555,
+        "auditd_line": 2657455,
+        "auditd_minus_dpe_us": 631009
+      },
+      {
+        "dpe_line": 54556,
+        "auditd_line": 2657449,
+        "auditd_minus_dpe_us": 630640
+      },
+      {
+        "dpe_line": 62643,
+        "auditd_line": 1871349,
+        "auditd_minus_dpe_us": 632149
+      },
+      {
+        "dpe_line": 62644,
+        "auditd_line": 1871343,
+        "auditd_minus_dpe_us": 632707
+      },
+      {
+        "dpe_line": 64129,
+        "auditd_line": 794654,
+        "auditd_minus_dpe_us": 631152
+      },
+      {
+        "dpe_line": 64130,
+        "auditd_line": 794648,
+        "auditd_minus_dpe_us": 631061
+      },
+      {
+        "dpe_line": 65976,
+        "auditd_line": 686617,
+        "auditd_minus_dpe_us": 630825
+      },
+      {
+        "dpe_line": 65977,
+        "auditd_line": 686611,
+        "auditd_minus_dpe_us": 631402
+      },
+      {
+        "dpe_line": 69504,
+        "auditd_line": 674682,
+        "auditd_minus_dpe_us": 632079
+      },
+      {
+        "dpe_line": 69505,
+        "auditd_line": 674676,
+        "auditd_minus_dpe_us": 631782
+      },
+      {
+        "dpe_line": 70039,
+        "auditd_line": 610886,
+        "auditd_minus_dpe_us": 631034
+      },
+      {
+        "dpe_line": 70040,
+        "auditd_line": 610880,
+        "auditd_minus_dpe_us": 631573
+      },
+      {
+        "dpe_line": 70488,
+        "auditd_line": 610117,
+        "auditd_minus_dpe_us": 631238
+      },
+      {
+        "dpe_line": 70489,
+        "auditd_line": 610111,
+        "auditd_minus_dpe_us": 631112
+      },
+      {
+        "dpe_line": 70766,
+        "auditd_line": 609587,
+        "auditd_minus_dpe_us": 632312
+      },
+      {
+        "dpe_line": 70767,
+        "auditd_line": 609581,
+        "auditd_minus_dpe_us": 632328
+      },
+      {
+        "dpe_line": 71032,
+        "auditd_line": 609229,
+        "auditd_minus_dpe_us": 632383
+      },
+      {
+        "dpe_line": 71033,
+        "auditd_line": 609223,
+        "auditd_minus_dpe_us": 632728
+      }
+    ]
+  }
+}

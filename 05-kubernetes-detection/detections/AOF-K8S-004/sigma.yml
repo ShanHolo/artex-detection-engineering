@@ -1,0 +1,38 @@
+title: Kubernetes Service Account Creates a Pod Requesting a Secret Volume
+id: b8548e60-41b4-5774-8786-d0e86d184176
+status: experimental
+description: A service account submitted an accepted Pod specification that connects a Secret volume to a container mount. Inspect the UID and runtime evidence separately.
+author: ShanHolo
+date: '2026-12-18'
+references:
+    - https://kubernetes.io/docs/reference/config-api/apiserver-audit.v1/
+tags:
+    - attack.execution
+    - attack.t1610
+logsource:
+    product: artex
+    service: kubeaudit
+    definition: Normalized Kubernetes audit completions. Apply validation/ch05 before matching.
+detection:
+    selection:
+        Stage: ResponseComplete
+        Resource: pods
+        Subresource: root
+        RequestMode: live
+        Verb: create
+        ActorKind: serviceaccount
+        NamespaceScope: namespaced
+        SecretMount: declared
+        ResultCode: 201
+    condition: selection
+fields:
+    - ClusterKey
+    - AuditId
+    - Actor
+    - ObjectNamespace
+    - Verb
+    - ResultCode
+    - SourceLine
+falsepositives:
+    - An approved deployment with a mounted application credential
+level: medium

@@ -1,0 +1,12 @@
+// AOF-K8S-001 | Apply validation/ch05 first. One row per cluster and audit ID.
+FROM artex-kube-audit-* METADATA _index, _id
+| WHERE Stage == "ResponseComplete"
+| WHERE Resource == "secrets"
+| WHERE Subresource == "root"
+| WHERE RequestMode == "live"
+| WHERE Verb IN ("get", "list")
+| WHERE ActorKind == "serviceaccount"
+| WHERE ResultCode == 200
+| WHERE ClusterKey != "" AND AuditId != "" AND Actor != "" AND SourceLine > 0 AND @timestamp IS NOT NULL
+| KEEP @timestamp, ClusterKey, AuditId, Actor, ObjectNamespace, Verb, ResultCode, SourceLine, _index, _id
+| LIMIT 10000

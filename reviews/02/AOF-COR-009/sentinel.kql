@@ -1,0 +1,15 @@
+// AOF-COR-009 | Use the complete candidate and identity checks in validation/review02.
+ArtexEvidence_CL
+| where Stream == "nodevault" and Stage in ("signin", "denied")
+| where isnotempty(Scope) and isnotempty(Device) and isnotempty(LinkId) and isnotempty(RecordId) and EventMs > 0
+| distinct Scope, Device, LinkId, Stage, EventMs, RecordId
+| summarize StageRows = count(),
+        SourceRecords = make_set(RecordId, 4),
+        FirstMs = min(EventMs),
+        LastMs = max(EventMs),
+        SigninMs = minif(EventMs, Stage == "signin"),
+        DeniedMs = minif(EventMs, Stage == "denied")
+    by Scope, Device, LinkId
+| where StageRows == 2 and array_length(SourceRecords) == 2
+| where SigninMs > 0 and DeniedMs > 0 and SigninMs < DeniedMs and LastMs - FirstMs < 300000
+| project TimeGenerated = unixtime_milliseconds_todatetime(LastMs), Scope, Device, LinkId, SigninMs, DeniedMs, SourceRecords

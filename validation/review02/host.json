@@ -1,0 +1,139 @@
+{
+  "mounts_by_type": {
+    "secret": 9,
+    "projected": 9
+  },
+  "reviewed_mounts_by_type": {
+    "secret": 4,
+    "projected": 4
+  },
+  "unique_uids": 4,
+  "linked": [
+    {
+      "create_line": 4081,
+      "binding_line": 4082,
+      "patch_line": 4083,
+      "mount_line": 70039,
+      "delete_line": 4045,
+      "mount_minus_binding_us": -402083,
+      "create_to_binding_us": 9158,
+      "mount_utc": "2026-12-06T23:32:21.340966Z"
+    },
+    {
+      "create_line": 4041,
+      "binding_line": 4042,
+      "patch_line": 4043,
+      "mount_line": 70488,
+      "delete_line": 4022,
+      "mount_minus_binding_us": -384526,
+      "create_to_binding_us": 14059,
+      "mount_utc": "2026-12-06T23:35:49.124762Z"
+    },
+    {
+      "create_line": 4023,
+      "binding_line": 4013,
+      "patch_line": 4014,
+      "mount_line": 70766,
+      "delete_line": 4008,
+      "mount_minus_binding_us": -390568,
+      "create_to_binding_us": 13767,
+      "mount_utc": "2026-12-06T23:37:13.509688Z"
+    },
+    {
+      "create_line": 4000,
+      "binding_line": 4001,
+      "patch_line": 4002,
+      "mount_line": 71032,
+      "delete_line": 3987,
+      "mount_minus_binding_us": -375637,
+      "create_to_binding_us": 4202,
+      "mount_utc": "2026-12-06T23:37:54.949617Z"
+    }
+  ],
+  "join_tests": [
+    "unique",
+    "same read twice",
+    "independent source key",
+    "conflict same source key",
+    "ambiguous namespace",
+    "missing scope",
+    "new UID same name",
+    "nonmatching scope",
+    "nonmatching uid",
+    "nonmatching node",
+    "nonmatching device_id",
+    "nonmatching volume",
+    "nonmatching kind",
+    "no source key",
+    "projected volume",
+    "reordered",
+    "conflicting IP",
+    "one-sided inventory"
+  ],
+  "scope": "AIR-DS-2026-001 v1.0.0, single lab cluster, 2026-12-06T18:46:01Z inclusive to 2026-12-07T00:05:04Z exclusive",
+  "source_digests": {
+    "DeviceProcessEvents": "13d026f47ba798829ba380548649d34e9e896f438e3e57ac5d9213cffd0df8c8",
+    "DeviceNetworkInfo": "41f230e583d58e95a56b047792c7720284003bebe54c766012c9445abf9128d5",
+    "DeviceNetworkEvents": "2db5375bf30df81fd7469f7d2b5e737ebf5b9aaf309cb9748c3daeaedf9b0829",
+    "logs-k8s.audit-mizan": "ad1157ca854780eef2c5cb4a7924062af99d8a7023358109b95e0745a9ad4537",
+    "logs-falco.events-mizan": "83652bab61e142fc3b701bda588a45c3e487cf38ed011d1f42ed6c59c1009cfb"
+  },
+  "client": {
+    "rows": 164,
+    "distinct_audit_ids": 164,
+    "reported_agent_families": {
+      "kubectl": 99,
+      "curl": 58,
+      "Python-urllib": 7
+    },
+    "connections": [
+      {
+        "network_line": 24975,
+        "program": "nc.openbsd",
+        "local_ip_present": false,
+        "at_utc": "2026-12-06T19:12:50.36907Z",
+        "process_line": 52827,
+        "exact_process_candidates": 1
+      },
+      {
+        "network_line": 25197,
+        "program": "curl",
+        "local_ip_present": false,
+        "at_utc": "2026-12-06T19:14:04.775611Z",
+        "process_line": 54069,
+        "exact_process_candidates": 1
+      },
+      {
+        "network_line": 25203,
+        "program": "kubectl",
+        "local_ip_present": false,
+        "at_utc": "2026-12-06T19:14:47.933321Z",
+        "process_line": 54398,
+        "exact_process_candidates": 1
+      },
+      {
+        "network_line": 27457,
+        "program": "python3.12",
+        "local_ip_present": false,
+        "at_utc": "2026-12-06T21:25:31.362359Z",
+        "process_line": 64990,
+        "exact_process_candidates": 1
+      }
+    ]
+  },
+  "falco": {
+    "pre": 20,
+    "pre_pod_context": 6,
+    "run": 0,
+    "run_pod_context": 0,
+    "post": 4,
+    "post_pod_context": 0
+  },
+  "limits": [
+    "Pod UID and mounted volume alias match a process start. No exit status or Secret read is inferred.",
+    "Identity is retrospective. The adapter requires an accepted delete and status evidence.",
+    "Unique IP assignment in snapshots on either side within 75 minutes is supporting context.",
+    "A process connection request does not identify a Kubernetes HTTP request or a particular credential.",
+    "Cross-host clock deltas are signed. Candidate selection has no host-order check."
+  ]
+}

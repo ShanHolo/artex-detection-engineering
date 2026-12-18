@@ -1,0 +1,38 @@
+title: Forbidden Kubernetes Secret Read by a Service Account
+id: 5f24a6fd-5fec-5108-98f1-86e8e4f49083
+status: experimental
+description: The API server returned 403 to a service account requesting Secrets. This includes denied attempts with no returned data.
+author: ShanHolo
+date: '2026-12-18'
+references:
+    - https://kubernetes.io/docs/reference/config-api/apiserver-audit.v1/
+tags:
+    - attack.credential_access
+    - attack.t1552.007
+logsource:
+    product: artex
+    service: kubeaudit
+    definition: Normalized Kubernetes audit completions. Apply validation/ch05 before matching.
+detection:
+    selection:
+        Stage: ResponseComplete
+        Resource: secrets
+        Subresource: root
+        RequestMode: live
+        Verb:
+            - get
+            - list
+        ActorKind: serviceaccount
+        ResultCode: 403
+    condition: selection
+fields:
+    - ClusterKey
+    - AuditId
+    - Actor
+    - ObjectNamespace
+    - Verb
+    - ResultCode
+    - SourceLine
+falsepositives:
+    - An application with outdated permissions after a deployment
+level: low

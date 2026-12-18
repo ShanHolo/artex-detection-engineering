@@ -1,0 +1,260 @@
+{
+  "actors": {
+    "kyc/default": {
+      "actor_uids": 1,
+      "allow_2xx": 1,
+      "allow_400": 1,
+      "clusterrolebinding_platform": 0,
+      "forbid_403": 12,
+      "node_names": [
+        "k8s02"
+      ],
+      "node_uids": 1,
+      "pod_uid_rows": 14,
+      "pod_uids": 1,
+      "rolebinding_deployer": 0,
+      "rows": 14,
+      "secret_reads": {
+        "list_403": 7
+      }
+    },
+    "payments/deployer": {
+      "actor_uids": 1,
+      "allow_2xx": 105,
+      "allow_400": 0,
+      "clusterrolebinding_platform": 0,
+      "forbid_403": 22,
+      "node_names": [],
+      "node_uids": 0,
+      "pod_uid_rows": 0,
+      "pod_uids": 0,
+      "rolebinding_deployer": 101,
+      "rows": 127,
+      "secret_reads": {
+        "get_200": 27,
+        "list_200": 29,
+        "list_403": 9
+      }
+    },
+    "payments/mizanpay-api": {
+      "actor_uids": 1,
+      "allow_2xx": 2,
+      "allow_400": 1,
+      "clusterrolebinding_platform": 0,
+      "forbid_403": 15,
+      "node_names": [
+        "k8s02"
+      ],
+      "node_uids": 1,
+      "pod_uid_rows": 18,
+      "pod_uids": 1,
+      "rolebinding_deployer": 0,
+      "rows": 18,
+      "secret_reads": {
+        "get_403": 3,
+        "list_403": 5
+      }
+    },
+    "platform_user": {
+      "actor_uids": 0,
+      "allow_2xx": 22,
+      "allow_400": 0,
+      "clusterrolebinding_platform": 22,
+      "forbid_403": 0,
+      "node_names": [],
+      "node_uids": 0,
+      "pod_uid_rows": 0,
+      "pod_uids": 0,
+      "rolebinding_deployer": 0,
+      "rows": 22,
+      "secret_reads": {
+        "get_200": 4,
+        "list_200": 9
+      }
+    }
+  },
+  "additional_node_deletes": [
+    4040
+  ],
+  "bindings_exercise": {
+    "distinct_pod_uids": 9,
+    "keys_with_multiple_uids": 1,
+    "namespace_name_keys": 6
+  },
+  "bindings_full": {
+    "distinct_pod_uids": 68,
+    "keys_with_multiple_uids": 1,
+    "namespace_name_keys": 65
+  },
+  "clock_names": {
+    "arrival": "@timestamp",
+    "ingested": "event.ingested",
+    "start": "requestReceivedTimestamp",
+    "t": "stageTimestamp (primary)"
+  },
+  "clocks": {
+    "arrival": {
+      "audit_ids": 1778,
+      "different_rows_from_stage": 0,
+      "rows": 1940
+    },
+    "ingested": {
+      "audit_ids": 1776,
+      "different_rows_from_stage": 2,
+      "rows": 1938
+    },
+    "start": {
+      "audit_ids": 1774,
+      "different_rows_from_stage": 8,
+      "rows": 1940
+    },
+    "t": {
+      "audit_ids": 1778,
+      "different_rows_from_stage": 0,
+      "rows": 1940
+    }
+  },
+  "control_count": 38,
+  "controls_passed": [
+    "approved maintenance still observable",
+    "reversed arrival",
+    "repeated delivery",
+    "late binding absent",
+    "late binding recovered once",
+    "same name and IDs in two clusters",
+    "same name in two namespaces",
+    "same name recreated on another node",
+    "UID reused in one scope",
+    "conflicting duplicate",
+    "conflicting bindings",
+    "conflicting nodes",
+    "two creates at same time",
+    "two actor deletes",
+    "node cleanup separate from actor delete",
+    "missing audit ID",
+    "missing binding UID",
+    "empty actor UID",
+    "missing scope",
+    "cross namespace",
+    "cross cluster",
+    "actor name reused with another UID",
+    "different delete actor",
+    "deny despite 201",
+    "allow despite 400",
+    "dry run",
+    "response still open",
+    "no mounted reference",
+    "request namespace mismatch",
+    "request name mismatch",
+    "binding at create completion",
+    "binding starts too early",
+    "untrusted binding agent",
+    "status at binding completion",
+    "delete before status",
+    "other endpoint before delete",
+    "wrong resource",
+    "one microsecond after create"
+  ],
+  "distinct_secret_references": 1,
+  "export_rows": 16723,
+  "links": [
+    {
+      "binding_line": 4082,
+      "binding_utc": "2026-12-06T23:32:21.743049Z",
+      "create_binding_ingestion_tie": true,
+      "create_binding_timestamp_tie": true,
+      "create_line": 4081,
+      "create_to_binding_us": 9158,
+      "create_utc": "2026-12-06T23:32:21.733891Z",
+      "delete_line": 4045,
+      "delete_utc": "2026-12-06T23:35:46.469834Z",
+      "mounted_aliases": 1,
+      "node": "k8s02",
+      "patch_line": 4083,
+      "patch_utc": "2026-12-06T23:32:21.758554Z",
+      "pod_uid_prefix": "a8ff13cb",
+      "read_only": true
+    },
+    {
+      "binding_line": 4042,
+      "binding_utc": "2026-12-06T23:35:49.509288Z",
+      "create_binding_ingestion_tie": true,
+      "create_binding_timestamp_tie": true,
+      "create_line": 4041,
+      "create_to_binding_us": 14059,
+      "create_utc": "2026-12-06T23:35:49.495229Z",
+      "delete_line": 4022,
+      "delete_utc": "2026-12-06T23:37:10.862704Z",
+      "mounted_aliases": 1,
+      "node": "k8s02",
+      "patch_line": 4043,
+      "patch_utc": "2026-12-06T23:35:49.523851Z",
+      "pod_uid_prefix": "ced68574",
+      "read_only": true
+    },
+    {
+      "binding_line": 4013,
+      "binding_utc": "2026-12-06T23:37:13.900256Z",
+      "create_binding_ingestion_tie": true,
+      "create_binding_timestamp_tie": false,
+      "create_line": 4023,
+      "create_to_binding_us": 13767,
+      "create_utc": "2026-12-06T23:37:13.886489Z",
+      "delete_line": 4008,
+      "delete_utc": "2026-12-06T23:37:52.293399Z",
+      "mounted_aliases": 1,
+      "node": "k8s02",
+      "patch_line": 4014,
+      "patch_utc": "2026-12-06T23:37:13.915779Z",
+      "pod_uid_prefix": "9b07faf3",
+      "read_only": true
+    },
+    {
+      "binding_line": 4001,
+      "binding_utc": "2026-12-06T23:37:55.325254Z",
+      "create_binding_ingestion_tie": true,
+      "create_binding_timestamp_tie": true,
+      "create_line": 4000,
+      "create_to_binding_us": 4202,
+      "create_utc": "2026-12-06T23:37:55.321052Z",
+      "delete_line": 3987,
+      "delete_utc": "2026-12-06T23:38:27.798291Z",
+      "mounted_aliases": 1,
+      "node": "k8s02",
+      "patch_line": 4002,
+      "patch_utc": "2026-12-06T23:37:55.340877Z",
+      "pod_uid_prefix": "e34c7ff8",
+      "read_only": true
+    }
+  ],
+  "prior_same_namespace_named_reads": [
+    {
+      "line": 5575,
+      "response": 200
+    },
+    {
+      "line": 5502,
+      "response": 200
+    },
+    {
+      "line": 5134,
+      "response": 403
+    },
+    {
+      "line": 5101,
+      "response": 200
+    },
+    {
+      "line": 5095,
+      "response": 200
+    }
+  ],
+  "scope": "air-ds-2026-001-v1",
+  "sha256": "ad1157ca854780eef2c5cb4a7924062af99d8a7023358109b95e0745a9ad4537",
+  "source": "logs-k8s.audit-mizan",
+  "stages": {
+    "ResponseComplete": 1773,
+    "ResponseStarted": 167
+  },
+  "window_utc": "[2026-12-06T18:46:01Z, 2026-12-07T00:05:04Z)"
+}

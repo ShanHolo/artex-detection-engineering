@@ -1,0 +1,303 @@
+{
+  "audit_ids": {
+    "after": 3454,
+    "exercise": 1778,
+    "gap": 21,
+    "pre": 9924
+  },
+  "clock": "stageTimestamp UTC",
+  "counts_by_period": {
+    "after": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "exercise": [
+      56,
+      24,
+      6,
+      4
+    ],
+    "gap": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "pre": [
+      1,
+      0,
+      2,
+      0
+    ]
+  },
+  "examples_request_stage_collected_ingested": {
+    "3889": [
+      "2026-12-06T23:55:08.907748Z",
+      "2026-12-06T23:55:08.922899Z",
+      "2026-12-06T23:55:09.037Z",
+      "2026-12-06T23:55:17Z"
+    ],
+    "4081": [
+      "2026-12-06T23:32:21.726866Z",
+      "2026-12-06T23:32:21.733891Z",
+      "2026-12-06T23:32:25.806Z",
+      "2026-12-06T23:32:35Z"
+    ],
+    "5492": [
+      "2026-12-06T19:19:59.691737Z",
+      "2026-12-06T19:19:59.692260Z",
+      "2026-12-06T19:20:00.567Z",
+      "2026-12-06T19:20:07Z"
+    ],
+    "5575": [
+      "2026-12-06T19:15:07.081291Z",
+      "2026-12-06T19:15:07.082016Z",
+      "2026-12-06T19:15:08.510Z",
+      "2026-12-06T19:15:18Z"
+    ]
+  },
+  "exercise_distinct_outputs": 90,
+  "pod_create_levels": {
+    "Metadata": 5,
+    "Request": 4
+  },
+  "row_counts": {
+    "after": 3829,
+    "exercise": 1940,
+    "gap": 21,
+    "pre": 10933
+  },
+  "rows": 16723,
+  "rules": {
+    "K8S-001": {
+      "lines": [
+        4789,
+        4793,
+        5094,
+        5095,
+        5096,
+        5097,
+        5098,
+        5099,
+        5100,
+        5101,
+        5102,
+        5500,
+        5501,
+        5502,
+        5503,
+        5504,
+        5505,
+        5506,
+        5507,
+        5508,
+        5509,
+        5510,
+        5511,
+        5512,
+        5513,
+        5514,
+        5515,
+        5516,
+        5517,
+        5518,
+        5519,
+        5520,
+        5521,
+        5522,
+        5523,
+        5524,
+        5525,
+        5526,
+        5536,
+        5537,
+        5538,
+        5574,
+        5575,
+        5576,
+        5577,
+        5578,
+        5579,
+        5587,
+        5588,
+        5589,
+        5590,
+        5591,
+        5594,
+        5607,
+        5617,
+        5619
+      ],
+      "max_ingest_minus_stage_us": 15798812,
+      "median_ingest_minus_stage_us": 10729264.0,
+      "min_ingest_minus_stage_us": 736971,
+      "scheduling": {
+        "lookback_300_extra_0_sec": {
+          "missed": 3,
+          "repeated_reads": 0,
+          "seen": 53
+        },
+        "lookback_300_extra_180_sec": {
+          "missed": 42,
+          "repeated_reads": 0,
+          "seen": 14
+        },
+        "lookback_600_extra_0_sec": {
+          "missed": 0,
+          "repeated_reads": 53,
+          "seen": 56
+        },
+        "lookback_600_extra_180_sec": {
+          "missed": 0,
+          "repeated_reads": 14,
+          "seen": 56
+        }
+      },
+      "verbs": {
+        "get": 27,
+        "list": 29
+      }
+    },
+    "K8S-002": {
+      "lines": [
+        4279,
+        4280,
+        4281,
+        4282,
+        4319,
+        4326,
+        4327,
+        4328,
+        5086,
+        5088,
+        5132,
+        5134,
+        5487,
+        5488,
+        5489,
+        5490,
+        5491,
+        5492,
+        5493,
+        5549,
+        5551,
+        5562,
+        5563,
+        5568
+      ],
+      "max_ingest_minus_stage_us": 17970064,
+      "median_ingest_minus_stage_us": 8040587.0,
+      "min_ingest_minus_stage_us": 5009960,
+      "scheduling": {
+        "lookback_300_extra_0_sec": {
+          "missed": 1,
+          "repeated_reads": 0,
+          "seen": 23
+        },
+        "lookback_300_extra_180_sec": {
+          "missed": 13,
+          "repeated_reads": 0,
+          "seen": 11
+        },
+        "lookback_600_extra_0_sec": {
+          "missed": 0,
+          "repeated_reads": 23,
+          "seen": 24
+        },
+        "lookback_600_extra_180_sec": {
+          "missed": 0,
+          "repeated_reads": 11,
+          "seen": 24
+        }
+      },
+      "verbs": {
+        "get": 3,
+        "list": 21
+      }
+    },
+    "K8S-003": {
+      "lines": [
+        3864,
+        3869,
+        3885,
+        3889,
+        3893,
+        3895
+      ],
+      "max_ingest_minus_stage_us": 16642279,
+      "median_ingest_minus_stage_us": 7243308.0,
+      "min_ingest_minus_stage_us": 4169955,
+      "scheduling": {
+        "lookback_300_extra_0_sec": {
+          "missed": 0,
+          "repeated_reads": 0,
+          "seen": 6
+        },
+        "lookback_300_extra_180_sec": {
+          "missed": 4,
+          "repeated_reads": 0,
+          "seen": 2
+        },
+        "lookback_600_extra_0_sec": {
+          "missed": 0,
+          "repeated_reads": 6,
+          "seen": 6
+        },
+        "lookback_600_extra_180_sec": {
+          "missed": 0,
+          "repeated_reads": 2,
+          "seen": 6
+        }
+      },
+      "verbs": {
+        "list": 6
+      }
+    },
+    "K8S-004": {
+      "lines": [
+        4000,
+        4023,
+        4041,
+        4081
+      ],
+      "max_ingest_minus_stage_us": 13266109,
+      "median_ingest_minus_stage_us": 8896229.5,
+      "min_ingest_minus_stage_us": 2504771,
+      "scheduling": {
+        "lookback_300_extra_0_sec": {
+          "missed": 0,
+          "repeated_reads": 0,
+          "seen": 4
+        },
+        "lookback_300_extra_180_sec": {
+          "missed": 3,
+          "repeated_reads": 0,
+          "seen": 1
+        },
+        "lookback_600_extra_0_sec": {
+          "missed": 0,
+          "repeated_reads": 4,
+          "seen": 4
+        },
+        "lookback_600_extra_180_sec": {
+          "missed": 0,
+          "repeated_reads": 1,
+          "seen": 4
+        }
+      },
+      "verbs": {
+        "create": 4
+      }
+    }
+  },
+  "schedule": "Offline only. 300 s interval aligned to UTC, windows in seconds. No observed alert or SOC receipt.",
+  "secret_get_list_by_http_code": {
+    "200": 69,
+    "403": 24
+  },
+  "sha256": "ad1157ca854780eef2c5cb4a7924062af99d8a7023358109b95e0745a9ad4537",
+  "stream": "logs-k8s.audit-mizan",
+  "unique_get_namespace_name_pairs_200": 12
+}

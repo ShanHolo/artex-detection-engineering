@@ -1,0 +1,1232 @@
+{
+  "baseline": "9a05fdaaaec2a6aad43cc06a65b41b8713ed7605",
+  "counts": {
+    "ArtexEvidence_CL": 116,
+    "ArtexKubeAudit_CL": 66
+  },
+  "date": "2026-12-18",
+  "elastic_indices": {
+    "artex-evidence": "artex-fixture-74d4f7e6aa544030804f1533b214ffb8",
+    "artex-kube-audit": "artex-fixture-2d58acecd35e433ba25d6a7e0b78577d"
+  },
+  "engines": {
+    "esql": {
+      "file_hashes": {
+        "AOF-COR-008": {
+          "elastic.esql": "f1f6dae7d50b5f157b93325d1d2857e1119d15f7b75d8bb07a7d50796397f09e",
+          "sentinel.kql": "f0a7afb4881d44e07fc4b20ee8cf810c786a9ed51e3006961eeee9ec5cf761cc"
+        },
+        "AOF-COR-009": {
+          "elastic.esql": "a5c0c75027f700ce7eae17da5a6ceb3d826ad94e4ca69b779783c4ad8f936221",
+          "sentinel.kql": "3463f46910aedec9a19fe0ef44e2bcfc63cab26d19481027d75149291719bb98"
+        },
+        "AOF-K8S-001": {
+          "elastic.esql": "1112b88a9673ccc19340ee9e5eb34bc7a288b0a7959c756af4d011f9b00a3361",
+          "sentinel.kql": "6917dc9190b47ee31d8287cca6d900928331e4cded288304703015f4618bd7ae"
+        },
+        "AOF-K8S-002": {
+          "elastic.esql": "48a7816798aa541e0f139020929ea145821e49c5d2592dc20d6c081b70d0f024",
+          "sentinel.kql": "a5389133a330ed5115ea29ca713051ba9c46d1324412184944d2b14483afe053"
+        },
+        "AOF-K8S-003": {
+          "elastic.esql": "53b16da6e38259e5dc9c60567a07028748b764219093e57ca200b8295dcfd24d",
+          "sentinel.kql": "b9d6195cf9d0cc77530fdcbf8b328d96e35ad8ada5e0559b3352269347311d74"
+        },
+        "AOF-K8S-004": {
+          "elastic.esql": "6220457ac51dcffcb9ab6ba56e20ef23126081f97853c8efc99a5332d19afbc7",
+          "sentinel.kql": "e96991f5becf0d823cccb86525efeb715e648d70dada34b7863734a69a739667"
+        }
+      },
+      "rules": {
+        "AOF-COR-008": {
+          "executed_sha256": "00791ecebccb73c28f691dc38d3483e5a3fffa4ff302834177637db5c0d15169",
+          "expected": [
+            {
+              "BindingMs": 1768478699901,
+              "CreateMs": 1768478699900,
+              "Device": "test-node",
+              "LinkId": "AOF-COR-008-approved",
+              "MountMs": 1768478699902,
+              "Scope": "unit",
+              "SourceRecords": [
+                "AOF-COR-008-approved-binding",
+                "AOF-COR-008-approved-create",
+                "AOF-COR-008-approved-mount"
+              ],
+              "TimeGenerated": "2026-01-15T12:04:59.902Z"
+            },
+            {
+              "BindingMs": 1768478699901,
+              "CreateMs": 1768478699900,
+              "Device": "test-node",
+              "LinkId": "AOF-COR-008-within",
+              "MountMs": 1768478701899,
+              "Scope": "unit",
+              "SourceRecords": [
+                "AOF-COR-008-within-binding",
+                "AOF-COR-008-within-create",
+                "AOF-COR-008-within-mount"
+              ],
+              "TimeGenerated": "2026-01-15T12:05:01.899Z"
+            },
+            {
+              "BindingMs": 1768478699901,
+              "CreateMs": 1768478699900,
+              "Device": "test-node",
+              "LinkId": "AOF-COR-008-duplicate",
+              "MountMs": 1768478699902,
+              "Scope": "unit",
+              "SourceRecords": [
+                "AOF-COR-008-duplicate-binding",
+                "AOF-COR-008-duplicate-create",
+                "AOF-COR-008-duplicate-mount"
+              ],
+              "TimeGenerated": "2026-01-15T12:04:59.902Z"
+            },
+            {
+              "BindingMs": 1768478699901,
+              "CreateMs": 1768478699900,
+              "Device": "test-node",
+              "LinkId": "AOF-COR-008-across_bucket",
+              "MountMs": 1768478700150,
+              "Scope": "unit",
+              "SourceRecords": [
+                "AOF-COR-008-across_bucket-binding",
+                "AOF-COR-008-across_bucket-create",
+                "AOF-COR-008-across_bucket-mount"
+              ],
+              "TimeGenerated": "2026-01-15T12:05:00.150Z"
+            },
+            {
+              "BindingMs": 1768478699901,
+              "CreateMs": 1768478699900,
+              "Device": "test-node",
+              "LinkId": "AOF-COR-008-mount_before_create",
+              "MountMs": 1768478699525,
+              "Scope": "unit",
+              "SourceRecords": [
+                "AOF-COR-008-mount_before_create-binding",
+                "AOF-COR-008-mount_before_create-create",
+                "AOF-COR-008-mount_before_create-mount"
+              ],
+              "TimeGenerated": "2026-01-15T12:04:59.901Z"
+            },
+            {
+              "BindingMs": 1768478699901,
+              "CreateMs": 1768478699900,
+              "Device": "test-node",
+              "LinkId": "AOF-COR-008-mount_tied_with_binding",
+              "MountMs": 1768478699901,
+              "Scope": "unit",
+              "SourceRecords": [
+                "AOF-COR-008-mount_tied_with_binding-binding",
+                "AOF-COR-008-mount_tied_with_binding-create",
+                "AOF-COR-008-mount_tied_with_binding-mount"
+              ],
+              "TimeGenerated": "2026-01-15T12:04:59.901Z"
+            }
+          ],
+          "match_count": 6,
+          "observed": [
+            {
+              "BindingMs": 1768478699901,
+              "CreateMs": 1768478699900,
+              "Device": "test-node",
+              "LinkId": "AOF-COR-008-approved",
+              "MountMs": 1768478699902,
+              "Scope": "unit",
+              "SourceRecords": [
+                "AOF-COR-008-approved-mount",
+                "AOF-COR-008-approved-binding",
+                "AOF-COR-008-approved-create"
+              ],
+              "TimeGenerated": "2026-01-15T12:04:59.902Z"
+            },
+            {
+              "BindingMs": 1768478699901,
+              "CreateMs": 1768478699900,
+              "Device": "test-node",
+              "LinkId": "AOF-COR-008-within",
+              "MountMs": 1768478701899,
+              "Scope": "unit",
+              "SourceRecords": [
+                "AOF-COR-008-within-mount",
+                "AOF-COR-008-within-binding",
+                "AOF-COR-008-within-create"
+              ],
+              "TimeGenerated": "2026-01-15T12:05:01.899Z"
+            },
+            {
+              "BindingMs": 1768478699901,
+              "CreateMs": 1768478699900,
+              "Device": "test-node",
+              "LinkId": "AOF-COR-008-duplicate",
+              "MountMs": 1768478699902,
+              "Scope": "unit",
+              "SourceRecords": [
+                "AOF-COR-008-duplicate-create",
+                "AOF-COR-008-duplicate-mount",
+                "AOF-COR-008-duplicate-binding"
+              ],
+              "TimeGenerated": "2026-01-15T12:04:59.902Z"
+            },
+            {
+              "BindingMs": 1768478699901,
+              "CreateMs": 1768478699900,
+              "Device": "test-node",
+              "LinkId": "AOF-COR-008-across_bucket",
+              "MountMs": 1768478700150,
+              "Scope": "unit",
+              "SourceRecords": [
+                "AOF-COR-008-across_bucket-mount",
+                "AOF-COR-008-across_bucket-binding",
+                "AOF-COR-008-across_bucket-create"
+              ],
+              "TimeGenerated": "2026-01-15T12:05:00.150Z"
+            },
+            {
+              "BindingMs": 1768478699901,
+              "CreateMs": 1768478699900,
+              "Device": "test-node",
+              "LinkId": "AOF-COR-008-mount_before_create",
+              "MountMs": 1768478699525,
+              "Scope": "unit",
+              "SourceRecords": [
+                "AOF-COR-008-mount_before_create-mount",
+                "AOF-COR-008-mount_before_create-binding",
+                "AOF-COR-008-mount_before_create-create"
+              ],
+              "TimeGenerated": "2026-01-15T12:04:59.901Z"
+            },
+            {
+              "BindingMs": 1768478699901,
+              "CreateMs": 1768478699900,
+              "Device": "test-node",
+              "LinkId": "AOF-COR-008-mount_tied_with_binding",
+              "MountMs": 1768478699901,
+              "Scope": "unit",
+              "SourceRecords": [
+                "AOF-COR-008-mount_tied_with_binding-mount",
+                "AOF-COR-008-mount_tied_with_binding-binding",
+                "AOF-COR-008-mount_tied_with_binding-create"
+              ],
+              "TimeGenerated": "2026-01-15T12:04:59.901Z"
+            }
+          ]
+        },
+        "AOF-COR-009": {
+          "executed_sha256": "3c66230b059515331743bfa45b44591114fe5ea0de9604a8bf0833d067b8e719",
+          "expected": [
+            {
+              "DeniedMs": 1768478699901,
+              "Device": "test-node",
+              "LinkId": "AOF-COR-009-approved",
+              "Scope": "unit",
+              "SigninMs": 1768478699900,
+              "SourceRecords": [
+                "AOF-COR-009-approved-denied",
+                "AOF-COR-009-approved-signin"
+              ],
+              "TimeGenerated": "2026-01-15T12:04:59.901Z"
+            },
+            {
+              "DeniedMs": 1768478999899,
+              "Device": "test-node",
+              "LinkId": "AOF-COR-009-within",
+              "Scope": "unit",
+              "SigninMs": 1768478699900,
+              "SourceRecords": [
+                "AOF-COR-009-within-denied",
+                "AOF-COR-009-within-signin"
+              ],
+              "TimeGenerated": "2026-01-15T12:09:59.899Z"
+            },
+            {
+              "DeniedMs": 1768478699901,
+              "Device": "test-node",
+              "LinkId": "AOF-COR-009-duplicate",
+              "Scope": "unit",
+              "SigninMs": 1768478699900,
+              "SourceRecords": [
+                "AOF-COR-009-duplicate-denied",
+                "AOF-COR-009-duplicate-signin"
+              ],
+              "TimeGenerated": "2026-01-15T12:04:59.901Z"
+            },
+            {
+              "DeniedMs": 1768478700150,
+              "Device": "test-node",
+              "LinkId": "AOF-COR-009-across_bucket",
+              "Scope": "unit",
+              "SigninMs": 1768478699900,
+              "SourceRecords": [
+                "AOF-COR-009-across_bucket-denied",
+                "AOF-COR-009-across_bucket-signin"
+              ],
+              "TimeGenerated": "2026-01-15T12:05:00.150Z"
+            }
+          ],
+          "match_count": 4,
+          "observed": [
+            {
+              "DeniedMs": 1768478699901,
+              "Device": "test-node",
+              "LinkId": "AOF-COR-009-approved",
+              "Scope": "unit",
+              "SigninMs": 1768478699900,
+              "SourceRecords": [
+                "AOF-COR-009-approved-denied",
+                "AOF-COR-009-approved-signin"
+              ],
+              "TimeGenerated": "2026-01-15T12:04:59.901Z"
+            },
+            {
+              "DeniedMs": 1768478999899,
+              "Device": "test-node",
+              "LinkId": "AOF-COR-009-within",
+              "Scope": "unit",
+              "SigninMs": 1768478699900,
+              "SourceRecords": [
+                "AOF-COR-009-within-denied",
+                "AOF-COR-009-within-signin"
+              ],
+              "TimeGenerated": "2026-01-15T12:09:59.899Z"
+            },
+            {
+              "DeniedMs": 1768478699901,
+              "Device": "test-node",
+              "LinkId": "AOF-COR-009-duplicate",
+              "Scope": "unit",
+              "SigninMs": 1768478699900,
+              "SourceRecords": [
+                "AOF-COR-009-duplicate-signin",
+                "AOF-COR-009-duplicate-denied"
+              ],
+              "TimeGenerated": "2026-01-15T12:04:59.901Z"
+            },
+            {
+              "DeniedMs": 1768478700150,
+              "Device": "test-node",
+              "LinkId": "AOF-COR-009-across_bucket",
+              "Scope": "unit",
+              "SigninMs": 1768478699900,
+              "SourceRecords": [
+                "AOF-COR-009-across_bucket-denied",
+                "AOF-COR-009-across_bucket-signin"
+              ],
+              "TimeGenerated": "2026-01-15T12:05:00.150Z"
+            }
+          ]
+        },
+        "AOF-K8S-001": {
+          "executed_sha256": "c0f888ed557cb1be325f13d8bd97788aed34a94303bc0ee6b3cb552ca1c9b32d",
+          "expected": [
+            {
+              "@timestamp": "2026-01-15T12:04:59.900Z",
+              "Actor": "system:serviceaccount:shop:deploy",
+              "AuditId": "audit-0",
+              "ClusterKey": "alpha",
+              "ObjectNamespace": "shop",
+              "ResultCode": 200,
+              "SourceLine": 1,
+              "Verb": "get",
+              "_id": "0",
+              "_index": "artex-fixture-2d58acecd35e433ba25d6a7e0b78577d"
+            },
+            {
+              "@timestamp": "2026-01-15T12:04:59.901Z",
+              "Actor": "system:serviceaccount:shop:deploy",
+              "AuditId": "audit-1",
+              "ClusterKey": "alpha",
+              "ObjectNamespace": "shop",
+              "ResultCode": 200,
+              "SourceLine": 2,
+              "Verb": "list",
+              "_id": "1",
+              "_index": "artex-fixture-2d58acecd35e433ba25d6a7e0b78577d"
+            },
+            {
+              "@timestamp": "2026-01-15T12:04:59.902Z",
+              "Actor": "system:serviceaccount:shop:deploy",
+              "AuditId": "audit-0",
+              "ClusterKey": "beta",
+              "ObjectNamespace": "shop",
+              "ResultCode": 200,
+              "SourceLine": 3,
+              "Verb": "get",
+              "_id": "2",
+              "_index": "artex-fixture-2d58acecd35e433ba25d6a7e0b78577d"
+            },
+            {
+              "@timestamp": "2026-01-15T12:04:59.907Z",
+              "Actor": "system:serviceaccount:shop:deploy",
+              "AuditId": "audit-7",
+              "ClusterKey": "alpha",
+              "ObjectNamespace": "",
+              "ResultCode": 200,
+              "SourceLine": 8,
+              "Verb": "list",
+              "_id": "7",
+              "_index": "artex-fixture-2d58acecd35e433ba25d6a7e0b78577d"
+            }
+          ],
+          "match_count": 4,
+          "observed": [
+            {
+              "@timestamp": "2026-01-15T12:04:59.901Z",
+              "Actor": "system:serviceaccount:shop:deploy",
+              "AuditId": "audit-1",
+              "ClusterKey": "alpha",
+              "ObjectNamespace": "shop",
+              "ResultCode": 200,
+              "SourceLine": 2,
+              "Verb": "list",
+              "_id": "1",
+              "_index": "artex-fixture-2d58acecd35e433ba25d6a7e0b78577d"
+            },
+            {
+              "@timestamp": "2026-01-15T12:04:59.902Z",
+              "Actor": "system:serviceaccount:shop:deploy",
+              "AuditId": "audit-0",
+              "ClusterKey": "beta",
+              "ObjectNamespace": "shop",
+              "ResultCode": 200,
+              "SourceLine": 3,
+              "Verb": "get",
+              "_id": "2",
+              "_index": "artex-fixture-2d58acecd35e433ba25d6a7e0b78577d"
+            },
+            {
+              "@timestamp": "2026-01-15T12:04:59.907Z",
+              "Actor": "system:serviceaccount:shop:deploy",
+              "AuditId": "audit-7",
+              "ClusterKey": "alpha",
+              "ObjectNamespace": "",
+              "ResultCode": 200,
+              "SourceLine": 8,
+              "Verb": "list",
+              "_id": "7",
+              "_index": "artex-fixture-2d58acecd35e433ba25d6a7e0b78577d"
+            },
+            {
+              "@timestamp": "2026-01-15T12:04:59.900Z",
+              "Actor": "system:serviceaccount:shop:deploy",
+              "AuditId": "audit-0",
+              "ClusterKey": "alpha",
+              "ObjectNamespace": "shop",
+              "ResultCode": 200,
+              "SourceLine": 1,
+              "Verb": "get",
+              "_id": "0",
+              "_index": "artex-fixture-2d58acecd35e433ba25d6a7e0b78577d"
+            }
+          ]
+        },
+        "AOF-K8S-002": {
+          "executed_sha256": "8cfcad7b92748a8ba3d07504e4c0d22ff723a8301142e8775969677276ab2975",
+          "expected": [
+            {
+              "@timestamp": "2026-01-15T12:04:59.903Z",
+              "Actor": "system:serviceaccount:shop:deploy",
+              "AuditId": "audit-3",
+              "ClusterKey": "alpha",
+              "ObjectNamespace": "shop",
+              "ResultCode": 403,
+              "SourceLine": 4,
+              "Verb": "get",
+              "_id": "3",
+              "_index": "artex-fixture-2d58acecd35e433ba25d6a7e0b78577d"
+            },
+            {
+              "@timestamp": "2026-01-15T12:04:59.904Z",
+              "Actor": "system:serviceaccount:shop:deploy",
+              "AuditId": "audit-4",
+              "ClusterKey": "alpha",
+              "ObjectNamespace": "shop",
+              "ResultCode": 403,
+              "SourceLine": 5,
+              "Verb": "list",
+              "_id": "4",
+              "_index": "artex-fixture-2d58acecd35e433ba25d6a7e0b78577d"
+            },
+            {
+              "@timestamp": "2026-01-15T12:04:59.905Z",
+              "Actor": "system:serviceaccount:shop:deploy",
+              "AuditId": "audit-5",
+              "ClusterKey": "alpha",
+              "ObjectNamespace": "",
+              "ResultCode": 403,
+              "SourceLine": 6,
+              "Verb": "list",
+              "_id": "5",
+              "_index": "artex-fixture-2d58acecd35e433ba25d6a7e0b78577d"
+            }
+          ],
+          "match_count": 3,
+          "observed": [
+            {
+              "@timestamp": "2026-01-15T12:04:59.903Z",
+              "Actor": "system:serviceaccount:shop:deploy",
+              "AuditId": "audit-3",
+              "ClusterKey": "alpha",
+              "ObjectNamespace": "shop",
+              "ResultCode": 403,
+              "SourceLine": 4,
+              "Verb": "get",
+              "_id": "3",
+              "_index": "artex-fixture-2d58acecd35e433ba25d6a7e0b78577d"
+            },
+            {
+              "@timestamp": "2026-01-15T12:04:59.904Z",
+              "Actor": "system:serviceaccount:shop:deploy",
+              "AuditId": "audit-4",
+              "ClusterKey": "alpha",
+              "ObjectNamespace": "shop",
+              "ResultCode": 403,
+              "SourceLine": 5,
+              "Verb": "list",
+              "_id": "4",
+              "_index": "artex-fixture-2d58acecd35e433ba25d6a7e0b78577d"
+            },
+            {
+              "@timestamp": "2026-01-15T12:04:59.905Z",
+              "Actor": "system:serviceaccount:shop:deploy",
+              "AuditId": "audit-5",
+              "ClusterKey": "alpha",
+              "ObjectNamespace": "",
+              "ResultCode": 403,
+              "SourceLine": 6,
+              "Verb": "list",
+              "_id": "5",
+              "_index": "artex-fixture-2d58acecd35e433ba25d6a7e0b78577d"
+            }
+          ]
+        },
+        "AOF-K8S-003": {
+          "executed_sha256": "680aef74320499f37c0e697af6a0a285bf57cd3547c13d25aeae84851d41d850",
+          "expected": [
+            {
+              "@timestamp": "2026-01-15T12:04:59.906Z",
+              "Actor": "lab-reviewer",
+              "AuditId": "audit-6",
+              "ClusterKey": "alpha",
+              "ObjectNamespace": "",
+              "ResultCode": 200,
+              "SourceLine": 7,
+              "Verb": "list",
+              "_id": "6",
+              "_index": "artex-fixture-2d58acecd35e433ba25d6a7e0b78577d"
+            },
+            {
+              "@timestamp": "2026-01-15T12:04:59.907Z",
+              "Actor": "system:serviceaccount:shop:deploy",
+              "AuditId": "audit-7",
+              "ClusterKey": "alpha",
+              "ObjectNamespace": "",
+              "ResultCode": 200,
+              "SourceLine": 8,
+              "Verb": "list",
+              "_id": "7",
+              "_index": "artex-fixture-2d58acecd35e433ba25d6a7e0b78577d"
+            }
+          ],
+          "match_count": 2,
+          "observed": [
+            {
+              "@timestamp": "2026-01-15T12:04:59.906Z",
+              "Actor": "lab-reviewer",
+              "AuditId": "audit-6",
+              "ClusterKey": "alpha",
+              "ObjectNamespace": "",
+              "ResultCode": 200,
+              "SourceLine": 7,
+              "Verb": "list",
+              "_id": "6",
+              "_index": "artex-fixture-2d58acecd35e433ba25d6a7e0b78577d"
+            },
+            {
+              "@timestamp": "2026-01-15T12:04:59.907Z",
+              "Actor": "system:serviceaccount:shop:deploy",
+              "AuditId": "audit-7",
+              "ClusterKey": "alpha",
+              "ObjectNamespace": "",
+              "ResultCode": 200,
+              "SourceLine": 8,
+              "Verb": "list",
+              "_id": "7",
+              "_index": "artex-fixture-2d58acecd35e433ba25d6a7e0b78577d"
+            }
+          ]
+        },
+        "AOF-K8S-004": {
+          "executed_sha256": "6b0b8bf9304bc174596910d8136a4323b587fac66a14222c8d293c79f5679291",
+          "expected": [
+            {
+              "@timestamp": "2026-01-15T12:04:59.908Z",
+              "Actor": "system:serviceaccount:shop:deploy",
+              "AuditId": "audit-8",
+              "ClusterKey": "alpha",
+              "ObjectNamespace": "shop",
+              "ResultCode": 201,
+              "SourceLine": 9,
+              "Verb": "create",
+              "_id": "8",
+              "_index": "artex-fixture-2d58acecd35e433ba25d6a7e0b78577d"
+            },
+            {
+              "@timestamp": "2026-01-15T12:04:59.909Z",
+              "Actor": "system:serviceaccount:shop:deploy",
+              "AuditId": "audit-9",
+              "ClusterKey": "alpha",
+              "ObjectNamespace": "lab",
+              "ResultCode": 201,
+              "SourceLine": 10,
+              "Verb": "create",
+              "_id": "9",
+              "_index": "artex-fixture-2d58acecd35e433ba25d6a7e0b78577d"
+            }
+          ],
+          "match_count": 2,
+          "observed": [
+            {
+              "@timestamp": "2026-01-15T12:04:59.908Z",
+              "Actor": "system:serviceaccount:shop:deploy",
+              "AuditId": "audit-8",
+              "ClusterKey": "alpha",
+              "ObjectNamespace": "shop",
+              "ResultCode": 201,
+              "SourceLine": 9,
+              "Verb": "create",
+              "_id": "8",
+              "_index": "artex-fixture-2d58acecd35e433ba25d6a7e0b78577d"
+            },
+            {
+              "@timestamp": "2026-01-15T12:04:59.909Z",
+              "Actor": "system:serviceaccount:shop:deploy",
+              "AuditId": "audit-9",
+              "ClusterKey": "alpha",
+              "ObjectNamespace": "lab",
+              "ResultCode": 201,
+              "SourceLine": 10,
+              "Verb": "create",
+              "_id": "9",
+              "_index": "artex-fixture-2d58acecd35e433ba25d6a7e0b78577d"
+            }
+          ]
+        }
+      },
+      "version": {
+        "build": "652adcbb4f0ec11fa3948fb0a1a1192149dcc5cf",
+        "product": "Elasticsearch",
+        "sha512": "7a8f2dc3e808ec3846da9cec21a5ddcba8cbac570d5180e35efe1dc990eef2399be25edebb21362524ad40b0cf8fdc7a956dffe95c99901dd15f4df1a54e255e",
+        "version": "9.6.0"
+      }
+    },
+    "kql": {
+      "file_hashes": {
+        "AOF-COR-008": {
+          "elastic.esql": "f1f6dae7d50b5f157b93325d1d2857e1119d15f7b75d8bb07a7d50796397f09e",
+          "sentinel.kql": "f0a7afb4881d44e07fc4b20ee8cf810c786a9ed51e3006961eeee9ec5cf761cc"
+        },
+        "AOF-COR-009": {
+          "elastic.esql": "a5c0c75027f700ce7eae17da5a6ceb3d826ad94e4ca69b779783c4ad8f936221",
+          "sentinel.kql": "3463f46910aedec9a19fe0ef44e2bcfc63cab26d19481027d75149291719bb98"
+        },
+        "AOF-K8S-001": {
+          "elastic.esql": "1112b88a9673ccc19340ee9e5eb34bc7a288b0a7959c756af4d011f9b00a3361",
+          "sentinel.kql": "6917dc9190b47ee31d8287cca6d900928331e4cded288304703015f4618bd7ae"
+        },
+        "AOF-K8S-002": {
+          "elastic.esql": "48a7816798aa541e0f139020929ea145821e49c5d2592dc20d6c081b70d0f024",
+          "sentinel.kql": "a5389133a330ed5115ea29ca713051ba9c46d1324412184944d2b14483afe053"
+        },
+        "AOF-K8S-003": {
+          "elastic.esql": "53b16da6e38259e5dc9c60567a07028748b764219093e57ca200b8295dcfd24d",
+          "sentinel.kql": "b9d6195cf9d0cc77530fdcbf8b328d96e35ad8ada5e0559b3352269347311d74"
+        },
+        "AOF-K8S-004": {
+          "elastic.esql": "6220457ac51dcffcb9ab6ba56e20ef23126081f97853c8efc99a5332d19afbc7",
+          "sentinel.kql": "e96991f5becf0d823cccb86525efeb715e648d70dada34b7863734a69a739667"
+        }
+      },
+      "rules": {
+        "AOF-COR-008": {
+          "executed_sha256": "69f987cb6e869d561b57e31d29f3ffb5abb2647530001f971168c55b94a4b019",
+          "expected": [
+            {
+              "BindingMs": 1768478699901,
+              "CreateMs": 1768478699900,
+              "Device": "test-node",
+              "LinkId": "AOF-COR-008-approved",
+              "MountMs": 1768478699902,
+              "Scope": "unit",
+              "SourceRecords": [
+                "AOF-COR-008-approved-binding",
+                "AOF-COR-008-approved-create",
+                "AOF-COR-008-approved-mount"
+              ],
+              "TimeGenerated": "2026-01-15T12:04:59.902Z"
+            },
+            {
+              "BindingMs": 1768478699901,
+              "CreateMs": 1768478699900,
+              "Device": "test-node",
+              "LinkId": "AOF-COR-008-within",
+              "MountMs": 1768478701899,
+              "Scope": "unit",
+              "SourceRecords": [
+                "AOF-COR-008-within-binding",
+                "AOF-COR-008-within-create",
+                "AOF-COR-008-within-mount"
+              ],
+              "TimeGenerated": "2026-01-15T12:05:01.899Z"
+            },
+            {
+              "BindingMs": 1768478699901,
+              "CreateMs": 1768478699900,
+              "Device": "test-node",
+              "LinkId": "AOF-COR-008-duplicate",
+              "MountMs": 1768478699902,
+              "Scope": "unit",
+              "SourceRecords": [
+                "AOF-COR-008-duplicate-binding",
+                "AOF-COR-008-duplicate-create",
+                "AOF-COR-008-duplicate-mount"
+              ],
+              "TimeGenerated": "2026-01-15T12:04:59.902Z"
+            },
+            {
+              "BindingMs": 1768478699901,
+              "CreateMs": 1768478699900,
+              "Device": "test-node",
+              "LinkId": "AOF-COR-008-across_bucket",
+              "MountMs": 1768478700150,
+              "Scope": "unit",
+              "SourceRecords": [
+                "AOF-COR-008-across_bucket-binding",
+                "AOF-COR-008-across_bucket-create",
+                "AOF-COR-008-across_bucket-mount"
+              ],
+              "TimeGenerated": "2026-01-15T12:05:00.150Z"
+            },
+            {
+              "BindingMs": 1768478699901,
+              "CreateMs": 1768478699900,
+              "Device": "test-node",
+              "LinkId": "AOF-COR-008-mount_before_create",
+              "MountMs": 1768478699525,
+              "Scope": "unit",
+              "SourceRecords": [
+                "AOF-COR-008-mount_before_create-binding",
+                "AOF-COR-008-mount_before_create-create",
+                "AOF-COR-008-mount_before_create-mount"
+              ],
+              "TimeGenerated": "2026-01-15T12:04:59.901Z"
+            },
+            {
+              "BindingMs": 1768478699901,
+              "CreateMs": 1768478699900,
+              "Device": "test-node",
+              "LinkId": "AOF-COR-008-mount_tied_with_binding",
+              "MountMs": 1768478699901,
+              "Scope": "unit",
+              "SourceRecords": [
+                "AOF-COR-008-mount_tied_with_binding-binding",
+                "AOF-COR-008-mount_tied_with_binding-create",
+                "AOF-COR-008-mount_tied_with_binding-mount"
+              ],
+              "TimeGenerated": "2026-01-15T12:04:59.901Z"
+            }
+          ],
+          "match_count": 6,
+          "observed": [
+            {
+              "BindingMs": 1768478699901,
+              "CreateMs": 1768478699900,
+              "Device": "test-node",
+              "LinkId": "AOF-COR-008-approved",
+              "MountMs": 1768478699902,
+              "Scope": "unit",
+              "SourceRecords": [
+                "AOF-COR-008-approved-mount",
+                "AOF-COR-008-approved-binding",
+                "AOF-COR-008-approved-create"
+              ],
+              "TimeGenerated": "2026-01-15T12:04:59.902Z"
+            },
+            {
+              "BindingMs": 1768478699901,
+              "CreateMs": 1768478699900,
+              "Device": "test-node",
+              "LinkId": "AOF-COR-008-within",
+              "MountMs": 1768478701899,
+              "Scope": "unit",
+              "SourceRecords": [
+                "AOF-COR-008-within-mount",
+                "AOF-COR-008-within-binding",
+                "AOF-COR-008-within-create"
+              ],
+              "TimeGenerated": "2026-01-15T12:05:01.899Z"
+            },
+            {
+              "BindingMs": 1768478699901,
+              "CreateMs": 1768478699900,
+              "Device": "test-node",
+              "LinkId": "AOF-COR-008-duplicate",
+              "MountMs": 1768478699902,
+              "Scope": "unit",
+              "SourceRecords": [
+                "AOF-COR-008-duplicate-create",
+                "AOF-COR-008-duplicate-mount",
+                "AOF-COR-008-duplicate-binding"
+              ],
+              "TimeGenerated": "2026-01-15T12:04:59.902Z"
+            },
+            {
+              "BindingMs": 1768478699901,
+              "CreateMs": 1768478699900,
+              "Device": "test-node",
+              "LinkId": "AOF-COR-008-across_bucket",
+              "MountMs": 1768478700150,
+              "Scope": "unit",
+              "SourceRecords": [
+                "AOF-COR-008-across_bucket-mount",
+                "AOF-COR-008-across_bucket-binding",
+                "AOF-COR-008-across_bucket-create"
+              ],
+              "TimeGenerated": "2026-01-15T12:05:00.15Z"
+            },
+            {
+              "BindingMs": 1768478699901,
+              "CreateMs": 1768478699900,
+              "Device": "test-node",
+              "LinkId": "AOF-COR-008-mount_before_create",
+              "MountMs": 1768478699525,
+              "Scope": "unit",
+              "SourceRecords": [
+                "AOF-COR-008-mount_before_create-mount",
+                "AOF-COR-008-mount_before_create-binding",
+                "AOF-COR-008-mount_before_create-create"
+              ],
+              "TimeGenerated": "2026-01-15T12:04:59.901Z"
+            },
+            {
+              "BindingMs": 1768478699901,
+              "CreateMs": 1768478699900,
+              "Device": "test-node",
+              "LinkId": "AOF-COR-008-mount_tied_with_binding",
+              "MountMs": 1768478699901,
+              "Scope": "unit",
+              "SourceRecords": [
+                "AOF-COR-008-mount_tied_with_binding-mount",
+                "AOF-COR-008-mount_tied_with_binding-binding",
+                "AOF-COR-008-mount_tied_with_binding-create"
+              ],
+              "TimeGenerated": "2026-01-15T12:04:59.901Z"
+            }
+          ]
+        },
+        "AOF-COR-009": {
+          "executed_sha256": "889683573284a293364fb43b3df2ad7c24ec98a1085b520d731c982784dd6c0d",
+          "expected": [
+            {
+              "DeniedMs": 1768478699901,
+              "Device": "test-node",
+              "LinkId": "AOF-COR-009-approved",
+              "Scope": "unit",
+              "SigninMs": 1768478699900,
+              "SourceRecords": [
+                "AOF-COR-009-approved-denied",
+                "AOF-COR-009-approved-signin"
+              ],
+              "TimeGenerated": "2026-01-15T12:04:59.901Z"
+            },
+            {
+              "DeniedMs": 1768478999899,
+              "Device": "test-node",
+              "LinkId": "AOF-COR-009-within",
+              "Scope": "unit",
+              "SigninMs": 1768478699900,
+              "SourceRecords": [
+                "AOF-COR-009-within-denied",
+                "AOF-COR-009-within-signin"
+              ],
+              "TimeGenerated": "2026-01-15T12:09:59.899Z"
+            },
+            {
+              "DeniedMs": 1768478699901,
+              "Device": "test-node",
+              "LinkId": "AOF-COR-009-duplicate",
+              "Scope": "unit",
+              "SigninMs": 1768478699900,
+              "SourceRecords": [
+                "AOF-COR-009-duplicate-denied",
+                "AOF-COR-009-duplicate-signin"
+              ],
+              "TimeGenerated": "2026-01-15T12:04:59.901Z"
+            },
+            {
+              "DeniedMs": 1768478700150,
+              "Device": "test-node",
+              "LinkId": "AOF-COR-009-across_bucket",
+              "Scope": "unit",
+              "SigninMs": 1768478699900,
+              "SourceRecords": [
+                "AOF-COR-009-across_bucket-denied",
+                "AOF-COR-009-across_bucket-signin"
+              ],
+              "TimeGenerated": "2026-01-15T12:05:00.150Z"
+            }
+          ],
+          "match_count": 4,
+          "observed": [
+            {
+              "DeniedMs": 1768478699901,
+              "Device": "test-node",
+              "LinkId": "AOF-COR-009-approved",
+              "Scope": "unit",
+              "SigninMs": 1768478699900,
+              "SourceRecords": [
+                "AOF-COR-009-approved-denied",
+                "AOF-COR-009-approved-signin"
+              ],
+              "TimeGenerated": "2026-01-15T12:04:59.901Z"
+            },
+            {
+              "DeniedMs": 1768478999899,
+              "Device": "test-node",
+              "LinkId": "AOF-COR-009-within",
+              "Scope": "unit",
+              "SigninMs": 1768478699900,
+              "SourceRecords": [
+                "AOF-COR-009-within-denied",
+                "AOF-COR-009-within-signin"
+              ],
+              "TimeGenerated": "2026-01-15T12:09:59.899Z"
+            },
+            {
+              "DeniedMs": 1768478699901,
+              "Device": "test-node",
+              "LinkId": "AOF-COR-009-duplicate",
+              "Scope": "unit",
+              "SigninMs": 1768478699900,
+              "SourceRecords": [
+                "AOF-COR-009-duplicate-signin",
+                "AOF-COR-009-duplicate-denied"
+              ],
+              "TimeGenerated": "2026-01-15T12:04:59.901Z"
+            },
+            {
+              "DeniedMs": 1768478700150,
+              "Device": "test-node",
+              "LinkId": "AOF-COR-009-across_bucket",
+              "Scope": "unit",
+              "SigninMs": 1768478699900,
+              "SourceRecords": [
+                "AOF-COR-009-across_bucket-denied",
+                "AOF-COR-009-across_bucket-signin"
+              ],
+              "TimeGenerated": "2026-01-15T12:05:00.15Z"
+            }
+          ]
+        },
+        "AOF-K8S-001": {
+          "executed_sha256": "bb40a007e8fcb4e5b920302d71861ead964eb6d27cb2c7adce72f0907857e3e3",
+          "expected": [
+            {
+              "Actor": "system:serviceaccount:shop:deploy",
+              "AuditId": "audit-0",
+              "ClusterKey": "alpha",
+              "ObjectNamespace": "shop",
+              "ResultCode": 200,
+              "SourceLine": 1,
+              "TimeGenerated": "2026-01-15T12:04:59.900Z",
+              "Verb": "get"
+            },
+            {
+              "Actor": "system:serviceaccount:shop:deploy",
+              "AuditId": "audit-1",
+              "ClusterKey": "alpha",
+              "ObjectNamespace": "shop",
+              "ResultCode": 200,
+              "SourceLine": 2,
+              "TimeGenerated": "2026-01-15T12:04:59.901Z",
+              "Verb": "list"
+            },
+            {
+              "Actor": "system:serviceaccount:shop:deploy",
+              "AuditId": "audit-0",
+              "ClusterKey": "beta",
+              "ObjectNamespace": "shop",
+              "ResultCode": 200,
+              "SourceLine": 3,
+              "TimeGenerated": "2026-01-15T12:04:59.902Z",
+              "Verb": "get"
+            },
+            {
+              "Actor": "system:serviceaccount:shop:deploy",
+              "AuditId": "audit-7",
+              "ClusterKey": "alpha",
+              "ObjectNamespace": "",
+              "ResultCode": 200,
+              "SourceLine": 8,
+              "TimeGenerated": "2026-01-15T12:04:59.907Z",
+              "Verb": "list"
+            }
+          ],
+          "match_count": 4,
+          "observed": [
+            {
+              "Actor": "system:serviceaccount:shop:deploy",
+              "AuditId": "audit-0",
+              "ClusterKey": "alpha",
+              "ObjectNamespace": "shop",
+              "ResultCode": 200,
+              "SourceLine": 1,
+              "TimeGenerated": "2026-01-15T12:04:59.9Z",
+              "Verb": "get"
+            },
+            {
+              "Actor": "system:serviceaccount:shop:deploy",
+              "AuditId": "audit-1",
+              "ClusterKey": "alpha",
+              "ObjectNamespace": "shop",
+              "ResultCode": 200,
+              "SourceLine": 2,
+              "TimeGenerated": "2026-01-15T12:04:59.901Z",
+              "Verb": "list"
+            },
+            {
+              "Actor": "system:serviceaccount:shop:deploy",
+              "AuditId": "audit-0",
+              "ClusterKey": "beta",
+              "ObjectNamespace": "shop",
+              "ResultCode": 200,
+              "SourceLine": 3,
+              "TimeGenerated": "2026-01-15T12:04:59.902Z",
+              "Verb": "get"
+            },
+            {
+              "Actor": "system:serviceaccount:shop:deploy",
+              "AuditId": "audit-7",
+              "ClusterKey": "alpha",
+              "ObjectNamespace": "",
+              "ResultCode": 200,
+              "SourceLine": 8,
+              "TimeGenerated": "2026-01-15T12:04:59.907Z",
+              "Verb": "list"
+            }
+          ]
+        },
+        "AOF-K8S-002": {
+          "executed_sha256": "77b30788485d21f5e3e6d6b0bac6a91e0519d174a0ec78f66e6f2fdf69822dd2",
+          "expected": [
+            {
+              "Actor": "system:serviceaccount:shop:deploy",
+              "AuditId": "audit-3",
+              "ClusterKey": "alpha",
+              "ObjectNamespace": "shop",
+              "ResultCode": 403,
+              "SourceLine": 4,
+              "TimeGenerated": "2026-01-15T12:04:59.903Z",
+              "Verb": "get"
+            },
+            {
+              "Actor": "system:serviceaccount:shop:deploy",
+              "AuditId": "audit-4",
+              "ClusterKey": "alpha",
+              "ObjectNamespace": "shop",
+              "ResultCode": 403,
+              "SourceLine": 5,
+              "TimeGenerated": "2026-01-15T12:04:59.904Z",
+              "Verb": "list"
+            },
+            {
+              "Actor": "system:serviceaccount:shop:deploy",
+              "AuditId": "audit-5",
+              "ClusterKey": "alpha",
+              "ObjectNamespace": "",
+              "ResultCode": 403,
+              "SourceLine": 6,
+              "TimeGenerated": "2026-01-15T12:04:59.905Z",
+              "Verb": "list"
+            }
+          ],
+          "match_count": 3,
+          "observed": [
+            {
+              "Actor": "system:serviceaccount:shop:deploy",
+              "AuditId": "audit-3",
+              "ClusterKey": "alpha",
+              "ObjectNamespace": "shop",
+              "ResultCode": 403,
+              "SourceLine": 4,
+              "TimeGenerated": "2026-01-15T12:04:59.903Z",
+              "Verb": "get"
+            },
+            {
+              "Actor": "system:serviceaccount:shop:deploy",
+              "AuditId": "audit-4",
+              "ClusterKey": "alpha",
+              "ObjectNamespace": "shop",
+              "ResultCode": 403,
+              "SourceLine": 5,
+              "TimeGenerated": "2026-01-15T12:04:59.904Z",
+              "Verb": "list"
+            },
+            {
+              "Actor": "system:serviceaccount:shop:deploy",
+              "AuditId": "audit-5",
+              "ClusterKey": "alpha",
+              "ObjectNamespace": "",
+              "ResultCode": 403,
+              "SourceLine": 6,
+              "TimeGenerated": "2026-01-15T12:04:59.905Z",
+              "Verb": "list"
+            }
+          ]
+        },
+        "AOF-K8S-003": {
+          "executed_sha256": "c3295acdd894a8c6f6cecafaffa49bdb39e95a1018a004a583b864c646e215f5",
+          "expected": [
+            {
+              "Actor": "lab-reviewer",
+              "AuditId": "audit-6",
+              "ClusterKey": "alpha",
+              "ObjectNamespace": "",
+              "ResultCode": 200,
+              "SourceLine": 7,
+              "TimeGenerated": "2026-01-15T12:04:59.906Z",
+              "Verb": "list"
+            },
+            {
+              "Actor": "system:serviceaccount:shop:deploy",
+              "AuditId": "audit-7",
+              "ClusterKey": "alpha",
+              "ObjectNamespace": "",
+              "ResultCode": 200,
+              "SourceLine": 8,
+              "TimeGenerated": "2026-01-15T12:04:59.907Z",
+              "Verb": "list"
+            }
+          ],
+          "match_count": 2,
+          "observed": [
+            {
+              "Actor": "lab-reviewer",
+              "AuditId": "audit-6",
+              "ClusterKey": "alpha",
+              "ObjectNamespace": "",
+              "ResultCode": 200,
+              "SourceLine": 7,
+              "TimeGenerated": "2026-01-15T12:04:59.906Z",
+              "Verb": "list"
+            },
+            {
+              "Actor": "system:serviceaccount:shop:deploy",
+              "AuditId": "audit-7",
+              "ClusterKey": "alpha",
+              "ObjectNamespace": "",
+              "ResultCode": 200,
+              "SourceLine": 8,
+              "TimeGenerated": "2026-01-15T12:04:59.907Z",
+              "Verb": "list"
+            }
+          ]
+        },
+        "AOF-K8S-004": {
+          "executed_sha256": "1ad6b646eb9600fcaf81ba9d2e548c76aefe8ce41f40803d6f6348a5b84add9e",
+          "expected": [
+            {
+              "Actor": "system:serviceaccount:shop:deploy",
+              "AuditId": "audit-8",
+              "ClusterKey": "alpha",
+              "ObjectNamespace": "shop",
+              "ResultCode": 201,
+              "SourceLine": 9,
+              "TimeGenerated": "2026-01-15T12:04:59.908Z",
+              "Verb": "create"
+            },
+            {
+              "Actor": "system:serviceaccount:shop:deploy",
+              "AuditId": "audit-9",
+              "ClusterKey": "alpha",
+              "ObjectNamespace": "lab",
+              "ResultCode": 201,
+              "SourceLine": 10,
+              "TimeGenerated": "2026-01-15T12:04:59.909Z",
+              "Verb": "create"
+            }
+          ],
+          "match_count": 2,
+          "observed": [
+            {
+              "Actor": "system:serviceaccount:shop:deploy",
+              "AuditId": "audit-8",
+              "ClusterKey": "alpha",
+              "ObjectNamespace": "shop",
+              "ResultCode": 201,
+              "SourceLine": 9,
+              "TimeGenerated": "2026-01-15T12:04:59.908Z",
+              "Verb": "create"
+            },
+            {
+              "Actor": "system:serviceaccount:shop:deploy",
+              "AuditId": "audit-9",
+              "ClusterKey": "alpha",
+              "ObjectNamespace": "lab",
+              "ResultCode": 201,
+              "SourceLine": 10,
+              "TimeGenerated": "2026-01-15T12:04:59.909Z",
+              "Verb": "create"
+            }
+          ]
+        }
+      },
+      "version": {
+        "build": "2026.12.14.0641-2650-0b58667-master",
+        "distribution": "mcr.microsoft.com/azuredataexplorer/kustainer-linux@sha256:475236d8f20122d17cc78abd6f95425c74cd5594d7c968f5c1f57d1536df9a17",
+        "product": "Microsoft Kusto Emulator",
+        "reported": "[['1.0.9844.12291', '2026-12-14T06:49:42Z', 'Engine', '2026.12.14.0641-2650-0b58667-master', '']]"
+      }
+    }
+  },
+  "input_sha256": {
+    "ArtexEvidence_CL": {
+      "bulk": "bba75fe3904376fd5b5138ca0b7f1a6a2afbdfdebfa79d1b3003b87af467abbb",
+      "datatable": "6dca9b8ac57346d1db8e7a6b6dff62e5c6b5e6bdf031763d97807244d5a9aa47"
+    },
+    "ArtexKubeAudit_CL": {
+      "bulk": "ead67e30941811cfa5101cb7ba10311de8c44f38036ca2bdfb735499b13d612e",
+      "datatable": "425bc98e91574b1fbf918bd8cf202d02300407f88869995d15d25541a7b07d37"
+    }
+  },
+  "plan_sha256": "9f0bce4e99cefe3544ac5a5e9ad2d591e8c35c275772daa44a6fb80ede04ae5c",
+  "sample": "Synthetic events only. Independent local Linux guests with loopback only. No alert delivery.",
+  "sources": {
+    "05-kubernetes-detection/detections/AOF-K8S-001/elastic.esql": "1112b88a9673ccc19340ee9e5eb34bc7a288b0a7959c756af4d011f9b00a3361",
+    "05-kubernetes-detection/detections/AOF-K8S-001/sentinel.kql": "6917dc9190b47ee31d8287cca6d900928331e4cded288304703015f4618bd7ae",
+    "05-kubernetes-detection/detections/AOF-K8S-001/sigma.yml": "fb4985aeef38c4a6902e13e358c9d64f757766bbe69ddb5095352dc98a5b5b14",
+    "05-kubernetes-detection/detections/AOF-K8S-002/elastic.esql": "48a7816798aa541e0f139020929ea145821e49c5d2592dc20d6c081b70d0f024",
+    "05-kubernetes-detection/detections/AOF-K8S-002/sentinel.kql": "a5389133a330ed5115ea29ca713051ba9c46d1324412184944d2b14483afe053",
+    "05-kubernetes-detection/detections/AOF-K8S-002/sigma.yml": "f70977451976b636debcc3f89e1c22a979cd2f558c134feaa60b5ba5b7909e84",
+    "05-kubernetes-detection/detections/AOF-K8S-003/elastic.esql": "53b16da6e38259e5dc9c60567a07028748b764219093e57ca200b8295dcfd24d",
+    "05-kubernetes-detection/detections/AOF-K8S-003/sentinel.kql": "b9d6195cf9d0cc77530fdcbf8b328d96e35ad8ada5e0559b3352269347311d74",
+    "05-kubernetes-detection/detections/AOF-K8S-003/sigma.yml": "8ebf66c46ea67eb88b942a5e1894e787331a293e153c1d2d5b39b2a24c06acf7",
+    "05-kubernetes-detection/detections/AOF-K8S-004/elastic.esql": "6220457ac51dcffcb9ab6ba56e20ef23126081f97853c8efc99a5332d19afbc7",
+    "05-kubernetes-detection/detections/AOF-K8S-004/sentinel.kql": "e96991f5becf0d823cccb86525efeb715e648d70dada34b7863734a69a739667",
+    "05-kubernetes-detection/detections/AOF-K8S-004/sigma.yml": "ac9932f4d8577a745492802ef207a8333937e01f5399ade9904b13d89a6e51f4",
+    "reviews/02/AOF-COR-008/elastic.esql": "f1f6dae7d50b5f157b93325d1d2857e1119d15f7b75d8bb07a7d50796397f09e",
+    "reviews/02/AOF-COR-008/sentinel.kql": "f0a7afb4881d44e07fc4b20ee8cf810c786a9ed51e3006961eeee9ec5cf761cc",
+    "reviews/02/AOF-COR-008/sigma.yml": "3aa012022a6bfdd9c71d7074703c64608bfcd5d5c6b99eb1f9ce206a1d9c4797",
+    "reviews/02/AOF-COR-009/elastic.esql": "a5c0c75027f700ce7eae17da5a6ceb3d826ad94e4ca69b779783c4ad8f936221",
+    "reviews/02/AOF-COR-009/sentinel.kql": "3463f46910aedec9a19fe0ef44e2bcfc63cab26d19481027d75149291719bb98",
+    "reviews/02/AOF-COR-009/sigma.yml": "2c0f1e93b3cf95e5ba7c6181cdcd79128afe7a30174545335c6ba91efe33bf5f",
+    "validation/ch05/engine/results.json": "04e324b1d45adcee9ba97669de4c5294212436641b357d7db02e7141053724ec",
+    "validation/ch05/native/plan.json": "9f0bce4e99cefe3544ac5a5e9ad2d591e8c35c275772daa44a6fb80ede04ae5c",
+    "validation/ch05/native/run.py": "cbf3bfa0d52d10a06fc7ae86d4cde7aa9b1475fed542ef1a895f457a4d2e260a",
+    "validation/ch05/replay.py": "3e1edb2c44e04c5329feb4dc9d3093a4b604e7121d858cc80169f35f93c5bef5",
+    "validation/engine/native/local_lab.py": "e21dd4fb137151769982bd67449c6bf4fbb1ed31691bd43611bf80a5a513b046",
+    "validation/review02/test_review.py": "606c4c820decd4b644e0102664acb00adf1cd08199937c9f716467040d1e5b33"
+  }
+}

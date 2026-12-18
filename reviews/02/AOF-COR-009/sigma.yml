@@ -1,0 +1,69 @@
+title: ARTEX COR 009 Nodevault Signin Evidence
+id: 3cf21be6-bf3b-5166-9cb0-358fe42bd523
+status: experimental
+description: Normalized evidence for AOF-COR-009. Use only with the review 02 adapter.
+author: ShanHolo
+date: '2026-12-18'
+name: artex_cor_009_signin
+logsource:
+    product: artex
+    service: evidence
+detection:
+    selection:
+        Stream: nodevault
+        Stage: signin
+    condition: selection
+fields:
+    - Scope
+    - Device
+    - LinkId
+    - RecordId
+    - EventMs
+falsepositives:
+    - A node integration checking permissions after a policy change
+level: informational
+---
+title: ARTEX COR 009 Nodevault Denied Evidence
+id: 1f5c0025-b069-55aa-8781-88b5fc843b8f
+status: experimental
+description: Normalized evidence for AOF-COR-009. Use only with the review 02 adapter.
+author: ShanHolo
+date: '2026-12-18'
+name: artex_cor_009_denied
+logsource:
+    product: artex
+    service: evidence
+detection:
+    selection:
+        Stream: nodevault
+        Stage: denied
+    condition: selection
+fields:
+    - Scope
+    - Device
+    - LinkId
+    - RecordId
+    - EventMs
+falsepositives:
+    - A node integration checking permissions after a policy change
+level: informational
+---
+title: Kubernetes Node Managed Identity Sign-in Before a Forbidden Vault List
+id: 112f0239-e8c4-53d7-8010-9e1f5ebb9dfc
+status: experimental
+description: A node managed identity sign-in links to a denied Key Vault SecretList via trusted claims and a scoped token identifier. Enforce strict bounds and uniqueness with validation/review02.
+author: ShanHolo
+date: '2026-12-18'
+correlation:
+    type: temporal_ordered
+    rules:
+        - artex_cor_009_signin
+        - artex_cor_009_denied
+    group-by:
+        - Scope
+        - Device
+        - LinkId
+    timespan: 5m
+falsepositives:
+    - A node integration checking permissions after a policy change
+level: medium

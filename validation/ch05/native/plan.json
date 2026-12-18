@@ -1,0 +1,806 @@
+{
+  "cases": {
+    "AOF-COR-008": [
+      "approved",
+      "within",
+      "duplicate",
+      "across_bucket",
+      "boundary",
+      "outside",
+      "tie",
+      "reversed",
+      "wrong_stream",
+      "missing",
+      "conflict",
+      "reused_record",
+      "split_scope",
+      "split_device",
+      "split_link",
+      "blank_scope",
+      "blank_device",
+      "blank_link",
+      "blank_record",
+      "zero_time",
+      "wrong_stage",
+      "mount_before_create",
+      "early_mount_at_boundary",
+      "mount_tied_with_binding"
+    ],
+    "AOF-COR-009": [
+      "approved",
+      "within",
+      "duplicate",
+      "across_bucket",
+      "boundary",
+      "outside",
+      "tie",
+      "reversed",
+      "wrong_stream",
+      "missing",
+      "conflict",
+      "reused_record",
+      "split_scope",
+      "split_device",
+      "split_link",
+      "blank_scope",
+      "blank_device",
+      "blank_link",
+      "blank_record",
+      "zero_time",
+      "wrong_stage"
+    ],
+    "audit": [
+      "service account get",
+      "approved namespaced inventory",
+      "same audit ID in another cluster",
+      "approved permission check",
+      "forbidden list",
+      "forbidden cluster list",
+      "approved platform inventory",
+      "service account cluster list",
+      "approved workload",
+      "separate pod creation",
+      "unrelated object",
+      "not found",
+      "unauthenticated",
+      "list limited to namespace",
+      "user get",
+      "anonymous list",
+      "no mounted Secret",
+      "unknown mount",
+      "pod creation rejected",
+      "update with mount",
+      "pod with wrong scope",
+      "case sensitivity",
+      "K8S-001 wrong resource",
+      "K8S-001 open stage",
+      "K8S-001 dry run",
+      "K8S-001 subresource",
+      "K8S-001 blank scope",
+      "K8S-001 blank request",
+      "K8S-001 blank actor",
+      "K8S-001 zero source line",
+      "K8S-001 null timestamp",
+      "K8S-001 unrelated verb",
+      "K8S-001 wrong actor kind",
+      "K8S-002 wrong resource",
+      "K8S-002 open stage",
+      "K8S-002 dry run",
+      "K8S-002 subresource",
+      "K8S-002 blank scope",
+      "K8S-002 blank request",
+      "K8S-002 blank actor",
+      "K8S-002 zero source line",
+      "K8S-002 null timestamp",
+      "K8S-002 unrelated verb",
+      "K8S-002 wrong actor kind",
+      "K8S-003 wrong resource",
+      "K8S-003 open stage",
+      "K8S-003 dry run",
+      "K8S-003 subresource",
+      "K8S-003 blank scope",
+      "K8S-003 blank request",
+      "K8S-003 blank actor",
+      "K8S-003 zero source line",
+      "K8S-003 null timestamp",
+      "K8S-003 unrelated verb",
+      "K8S-003 wrong actor kind",
+      "K8S-004 wrong resource",
+      "K8S-004 open stage",
+      "K8S-004 dry run",
+      "K8S-004 subresource",
+      "K8S-004 blank scope",
+      "K8S-004 blank request",
+      "K8S-004 blank actor",
+      "K8S-004 zero source line",
+      "K8S-004 null timestamp",
+      "K8S-004 unrelated verb",
+      "K8S-004 wrong actor kind"
+    ]
+  },
+  "counts": {
+    "ArtexEvidence_CL": 116,
+    "ArtexKubeAudit_CL": 66
+  },
+  "expected": {
+    "AOF-COR-008": {
+      "esql": [
+        {
+          "BindingMs": 1768478699901,
+          "CreateMs": 1768478699900,
+          "Device": "test-node",
+          "LinkId": "AOF-COR-008-approved",
+          "MountMs": 1768478699902,
+          "Scope": "unit",
+          "SourceRecords": [
+            "AOF-COR-008-approved-binding",
+            "AOF-COR-008-approved-create",
+            "AOF-COR-008-approved-mount"
+          ],
+          "TimeGenerated": "2026-01-15T12:04:59.902Z"
+        },
+        {
+          "BindingMs": 1768478699901,
+          "CreateMs": 1768478699900,
+          "Device": "test-node",
+          "LinkId": "AOF-COR-008-within",
+          "MountMs": 1768478701899,
+          "Scope": "unit",
+          "SourceRecords": [
+            "AOF-COR-008-within-binding",
+            "AOF-COR-008-within-create",
+            "AOF-COR-008-within-mount"
+          ],
+          "TimeGenerated": "2026-01-15T12:05:01.899Z"
+        },
+        {
+          "BindingMs": 1768478699901,
+          "CreateMs": 1768478699900,
+          "Device": "test-node",
+          "LinkId": "AOF-COR-008-duplicate",
+          "MountMs": 1768478699902,
+          "Scope": "unit",
+          "SourceRecords": [
+            "AOF-COR-008-duplicate-binding",
+            "AOF-COR-008-duplicate-create",
+            "AOF-COR-008-duplicate-mount"
+          ],
+          "TimeGenerated": "2026-01-15T12:04:59.902Z"
+        },
+        {
+          "BindingMs": 1768478699901,
+          "CreateMs": 1768478699900,
+          "Device": "test-node",
+          "LinkId": "AOF-COR-008-across_bucket",
+          "MountMs": 1768478700150,
+          "Scope": "unit",
+          "SourceRecords": [
+            "AOF-COR-008-across_bucket-binding",
+            "AOF-COR-008-across_bucket-create",
+            "AOF-COR-008-across_bucket-mount"
+          ],
+          "TimeGenerated": "2026-01-15T12:05:00.150Z"
+        },
+        {
+          "BindingMs": 1768478699901,
+          "CreateMs": 1768478699900,
+          "Device": "test-node",
+          "LinkId": "AOF-COR-008-mount_before_create",
+          "MountMs": 1768478699525,
+          "Scope": "unit",
+          "SourceRecords": [
+            "AOF-COR-008-mount_before_create-binding",
+            "AOF-COR-008-mount_before_create-create",
+            "AOF-COR-008-mount_before_create-mount"
+          ],
+          "TimeGenerated": "2026-01-15T12:04:59.901Z"
+        },
+        {
+          "BindingMs": 1768478699901,
+          "CreateMs": 1768478699900,
+          "Device": "test-node",
+          "LinkId": "AOF-COR-008-mount_tied_with_binding",
+          "MountMs": 1768478699901,
+          "Scope": "unit",
+          "SourceRecords": [
+            "AOF-COR-008-mount_tied_with_binding-binding",
+            "AOF-COR-008-mount_tied_with_binding-create",
+            "AOF-COR-008-mount_tied_with_binding-mount"
+          ],
+          "TimeGenerated": "2026-01-15T12:04:59.901Z"
+        }
+      ],
+      "kql": [
+        {
+          "BindingMs": 1768478699901,
+          "CreateMs": 1768478699900,
+          "Device": "test-node",
+          "LinkId": "AOF-COR-008-approved",
+          "MountMs": 1768478699902,
+          "Scope": "unit",
+          "SourceRecords": [
+            "AOF-COR-008-approved-binding",
+            "AOF-COR-008-approved-create",
+            "AOF-COR-008-approved-mount"
+          ],
+          "TimeGenerated": "2026-01-15T12:04:59.902Z"
+        },
+        {
+          "BindingMs": 1768478699901,
+          "CreateMs": 1768478699900,
+          "Device": "test-node",
+          "LinkId": "AOF-COR-008-within",
+          "MountMs": 1768478701899,
+          "Scope": "unit",
+          "SourceRecords": [
+            "AOF-COR-008-within-binding",
+            "AOF-COR-008-within-create",
+            "AOF-COR-008-within-mount"
+          ],
+          "TimeGenerated": "2026-01-15T12:05:01.899Z"
+        },
+        {
+          "BindingMs": 1768478699901,
+          "CreateMs": 1768478699900,
+          "Device": "test-node",
+          "LinkId": "AOF-COR-008-duplicate",
+          "MountMs": 1768478699902,
+          "Scope": "unit",
+          "SourceRecords": [
+            "AOF-COR-008-duplicate-binding",
+            "AOF-COR-008-duplicate-create",
+            "AOF-COR-008-duplicate-mount"
+          ],
+          "TimeGenerated": "2026-01-15T12:04:59.902Z"
+        },
+        {
+          "BindingMs": 1768478699901,
+          "CreateMs": 1768478699900,
+          "Device": "test-node",
+          "LinkId": "AOF-COR-008-across_bucket",
+          "MountMs": 1768478700150,
+          "Scope": "unit",
+          "SourceRecords": [
+            "AOF-COR-008-across_bucket-binding",
+            "AOF-COR-008-across_bucket-create",
+            "AOF-COR-008-across_bucket-mount"
+          ],
+          "TimeGenerated": "2026-01-15T12:05:00.150Z"
+        },
+        {
+          "BindingMs": 1768478699901,
+          "CreateMs": 1768478699900,
+          "Device": "test-node",
+          "LinkId": "AOF-COR-008-mount_before_create",
+          "MountMs": 1768478699525,
+          "Scope": "unit",
+          "SourceRecords": [
+            "AOF-COR-008-mount_before_create-binding",
+            "AOF-COR-008-mount_before_create-create",
+            "AOF-COR-008-mount_before_create-mount"
+          ],
+          "TimeGenerated": "2026-01-15T12:04:59.901Z"
+        },
+        {
+          "BindingMs": 1768478699901,
+          "CreateMs": 1768478699900,
+          "Device": "test-node",
+          "LinkId": "AOF-COR-008-mount_tied_with_binding",
+          "MountMs": 1768478699901,
+          "Scope": "unit",
+          "SourceRecords": [
+            "AOF-COR-008-mount_tied_with_binding-binding",
+            "AOF-COR-008-mount_tied_with_binding-create",
+            "AOF-COR-008-mount_tied_with_binding-mount"
+          ],
+          "TimeGenerated": "2026-01-15T12:04:59.901Z"
+        }
+      ]
+    },
+    "AOF-COR-009": {
+      "esql": [
+        {
+          "DeniedMs": 1768478699901,
+          "Device": "test-node",
+          "LinkId": "AOF-COR-009-approved",
+          "Scope": "unit",
+          "SigninMs": 1768478699900,
+          "SourceRecords": [
+            "AOF-COR-009-approved-denied",
+            "AOF-COR-009-approved-signin"
+          ],
+          "TimeGenerated": "2026-01-15T12:04:59.901Z"
+        },
+        {
+          "DeniedMs": 1768478999899,
+          "Device": "test-node",
+          "LinkId": "AOF-COR-009-within",
+          "Scope": "unit",
+          "SigninMs": 1768478699900,
+          "SourceRecords": [
+            "AOF-COR-009-within-denied",
+            "AOF-COR-009-within-signin"
+          ],
+          "TimeGenerated": "2026-01-15T12:09:59.899Z"
+        },
+        {
+          "DeniedMs": 1768478699901,
+          "Device": "test-node",
+          "LinkId": "AOF-COR-009-duplicate",
+          "Scope": "unit",
+          "SigninMs": 1768478699900,
+          "SourceRecords": [
+            "AOF-COR-009-duplicate-denied",
+            "AOF-COR-009-duplicate-signin"
+          ],
+          "TimeGenerated": "2026-01-15T12:04:59.901Z"
+        },
+        {
+          "DeniedMs": 1768478700150,
+          "Device": "test-node",
+          "LinkId": "AOF-COR-009-across_bucket",
+          "Scope": "unit",
+          "SigninMs": 1768478699900,
+          "SourceRecords": [
+            "AOF-COR-009-across_bucket-denied",
+            "AOF-COR-009-across_bucket-signin"
+          ],
+          "TimeGenerated": "2026-01-15T12:05:00.150Z"
+        }
+      ],
+      "kql": [
+        {
+          "DeniedMs": 1768478699901,
+          "Device": "test-node",
+          "LinkId": "AOF-COR-009-approved",
+          "Scope": "unit",
+          "SigninMs": 1768478699900,
+          "SourceRecords": [
+            "AOF-COR-009-approved-denied",
+            "AOF-COR-009-approved-signin"
+          ],
+          "TimeGenerated": "2026-01-15T12:04:59.901Z"
+        },
+        {
+          "DeniedMs": 1768478999899,
+          "Device": "test-node",
+          "LinkId": "AOF-COR-009-within",
+          "Scope": "unit",
+          "SigninMs": 1768478699900,
+          "SourceRecords": [
+            "AOF-COR-009-within-denied",
+            "AOF-COR-009-within-signin"
+          ],
+          "TimeGenerated": "2026-01-15T12:09:59.899Z"
+        },
+        {
+          "DeniedMs": 1768478699901,
+          "Device": "test-node",
+          "LinkId": "AOF-COR-009-duplicate",
+          "Scope": "unit",
+          "SigninMs": 1768478699900,
+          "SourceRecords": [
+            "AOF-COR-009-duplicate-denied",
+            "AOF-COR-009-duplicate-signin"
+          ],
+          "TimeGenerated": "2026-01-15T12:04:59.901Z"
+        },
+        {
+          "DeniedMs": 1768478700150,
+          "Device": "test-node",
+          "LinkId": "AOF-COR-009-across_bucket",
+          "Scope": "unit",
+          "SigninMs": 1768478699900,
+          "SourceRecords": [
+            "AOF-COR-009-across_bucket-denied",
+            "AOF-COR-009-across_bucket-signin"
+          ],
+          "TimeGenerated": "2026-01-15T12:05:00.150Z"
+        }
+      ]
+    },
+    "AOF-K8S-001": {
+      "esql": [
+        {
+          "@timestamp": "2026-01-15T12:04:59.900Z",
+          "Actor": "system:serviceaccount:shop:deploy",
+          "AuditId": "audit-0",
+          "ClusterKey": "alpha",
+          "ObjectNamespace": "shop",
+          "ResultCode": 200,
+          "SourceLine": 1,
+          "Verb": "get",
+          "_id": "0",
+          "_index": "artex-kube-audit"
+        },
+        {
+          "@timestamp": "2026-01-15T12:04:59.901Z",
+          "Actor": "system:serviceaccount:shop:deploy",
+          "AuditId": "audit-1",
+          "ClusterKey": "alpha",
+          "ObjectNamespace": "shop",
+          "ResultCode": 200,
+          "SourceLine": 2,
+          "Verb": "list",
+          "_id": "1",
+          "_index": "artex-kube-audit"
+        },
+        {
+          "@timestamp": "2026-01-15T12:04:59.902Z",
+          "Actor": "system:serviceaccount:shop:deploy",
+          "AuditId": "audit-0",
+          "ClusterKey": "beta",
+          "ObjectNamespace": "shop",
+          "ResultCode": 200,
+          "SourceLine": 3,
+          "Verb": "get",
+          "_id": "2",
+          "_index": "artex-kube-audit"
+        },
+        {
+          "@timestamp": "2026-01-15T12:04:59.907Z",
+          "Actor": "system:serviceaccount:shop:deploy",
+          "AuditId": "audit-7",
+          "ClusterKey": "alpha",
+          "ObjectNamespace": "",
+          "ResultCode": 200,
+          "SourceLine": 8,
+          "Verb": "list",
+          "_id": "7",
+          "_index": "artex-kube-audit"
+        }
+      ],
+      "kql": [
+        {
+          "Actor": "system:serviceaccount:shop:deploy",
+          "AuditId": "audit-0",
+          "ClusterKey": "alpha",
+          "ObjectNamespace": "shop",
+          "ResultCode": 200,
+          "SourceLine": 1,
+          "TimeGenerated": "2026-01-15T12:04:59.900Z",
+          "Verb": "get"
+        },
+        {
+          "Actor": "system:serviceaccount:shop:deploy",
+          "AuditId": "audit-1",
+          "ClusterKey": "alpha",
+          "ObjectNamespace": "shop",
+          "ResultCode": 200,
+          "SourceLine": 2,
+          "TimeGenerated": "2026-01-15T12:04:59.901Z",
+          "Verb": "list"
+        },
+        {
+          "Actor": "system:serviceaccount:shop:deploy",
+          "AuditId": "audit-0",
+          "ClusterKey": "beta",
+          "ObjectNamespace": "shop",
+          "ResultCode": 200,
+          "SourceLine": 3,
+          "TimeGenerated": "2026-01-15T12:04:59.902Z",
+          "Verb": "get"
+        },
+        {
+          "Actor": "system:serviceaccount:shop:deploy",
+          "AuditId": "audit-7",
+          "ClusterKey": "alpha",
+          "ObjectNamespace": "",
+          "ResultCode": 200,
+          "SourceLine": 8,
+          "TimeGenerated": "2026-01-15T12:04:59.907Z",
+          "Verb": "list"
+        }
+      ]
+    },
+    "AOF-K8S-002": {
+      "esql": [
+        {
+          "@timestamp": "2026-01-15T12:04:59.903Z",
+          "Actor": "system:serviceaccount:shop:deploy",
+          "AuditId": "audit-3",
+          "ClusterKey": "alpha",
+          "ObjectNamespace": "shop",
+          "ResultCode": 403,
+          "SourceLine": 4,
+          "Verb": "get",
+          "_id": "3",
+          "_index": "artex-kube-audit"
+        },
+        {
+          "@timestamp": "2026-01-15T12:04:59.904Z",
+          "Actor": "system:serviceaccount:shop:deploy",
+          "AuditId": "audit-4",
+          "ClusterKey": "alpha",
+          "ObjectNamespace": "shop",
+          "ResultCode": 403,
+          "SourceLine": 5,
+          "Verb": "list",
+          "_id": "4",
+          "_index": "artex-kube-audit"
+        },
+        {
+          "@timestamp": "2026-01-15T12:04:59.905Z",
+          "Actor": "system:serviceaccount:shop:deploy",
+          "AuditId": "audit-5",
+          "ClusterKey": "alpha",
+          "ObjectNamespace": "",
+          "ResultCode": 403,
+          "SourceLine": 6,
+          "Verb": "list",
+          "_id": "5",
+          "_index": "artex-kube-audit"
+        }
+      ],
+      "kql": [
+        {
+          "Actor": "system:serviceaccount:shop:deploy",
+          "AuditId": "audit-3",
+          "ClusterKey": "alpha",
+          "ObjectNamespace": "shop",
+          "ResultCode": 403,
+          "SourceLine": 4,
+          "TimeGenerated": "2026-01-15T12:04:59.903Z",
+          "Verb": "get"
+        },
+        {
+          "Actor": "system:serviceaccount:shop:deploy",
+          "AuditId": "audit-4",
+          "ClusterKey": "alpha",
+          "ObjectNamespace": "shop",
+          "ResultCode": 403,
+          "SourceLine": 5,
+          "TimeGenerated": "2026-01-15T12:04:59.904Z",
+          "Verb": "list"
+        },
+        {
+          "Actor": "system:serviceaccount:shop:deploy",
+          "AuditId": "audit-5",
+          "ClusterKey": "alpha",
+          "ObjectNamespace": "",
+          "ResultCode": 403,
+          "SourceLine": 6,
+          "TimeGenerated": "2026-01-15T12:04:59.905Z",
+          "Verb": "list"
+        }
+      ]
+    },
+    "AOF-K8S-003": {
+      "esql": [
+        {
+          "@timestamp": "2026-01-15T12:04:59.906Z",
+          "Actor": "lab-reviewer",
+          "AuditId": "audit-6",
+          "ClusterKey": "alpha",
+          "ObjectNamespace": "",
+          "ResultCode": 200,
+          "SourceLine": 7,
+          "Verb": "list",
+          "_id": "6",
+          "_index": "artex-kube-audit"
+        },
+        {
+          "@timestamp": "2026-01-15T12:04:59.907Z",
+          "Actor": "system:serviceaccount:shop:deploy",
+          "AuditId": "audit-7",
+          "ClusterKey": "alpha",
+          "ObjectNamespace": "",
+          "ResultCode": 200,
+          "SourceLine": 8,
+          "Verb": "list",
+          "_id": "7",
+          "_index": "artex-kube-audit"
+        }
+      ],
+      "kql": [
+        {
+          "Actor": "lab-reviewer",
+          "AuditId": "audit-6",
+          "ClusterKey": "alpha",
+          "ObjectNamespace": "",
+          "ResultCode": 200,
+          "SourceLine": 7,
+          "TimeGenerated": "2026-01-15T12:04:59.906Z",
+          "Verb": "list"
+        },
+        {
+          "Actor": "system:serviceaccount:shop:deploy",
+          "AuditId": "audit-7",
+          "ClusterKey": "alpha",
+          "ObjectNamespace": "",
+          "ResultCode": 200,
+          "SourceLine": 8,
+          "TimeGenerated": "2026-01-15T12:04:59.907Z",
+          "Verb": "list"
+        }
+      ]
+    },
+    "AOF-K8S-004": {
+      "esql": [
+        {
+          "@timestamp": "2026-01-15T12:04:59.908Z",
+          "Actor": "system:serviceaccount:shop:deploy",
+          "AuditId": "audit-8",
+          "ClusterKey": "alpha",
+          "ObjectNamespace": "shop",
+          "ResultCode": 201,
+          "SourceLine": 9,
+          "Verb": "create",
+          "_id": "8",
+          "_index": "artex-kube-audit"
+        },
+        {
+          "@timestamp": "2026-01-15T12:04:59.909Z",
+          "Actor": "system:serviceaccount:shop:deploy",
+          "AuditId": "audit-9",
+          "ClusterKey": "alpha",
+          "ObjectNamespace": "lab",
+          "ResultCode": 201,
+          "SourceLine": 10,
+          "Verb": "create",
+          "_id": "9",
+          "_index": "artex-kube-audit"
+        }
+      ],
+      "kql": [
+        {
+          "Actor": "system:serviceaccount:shop:deploy",
+          "AuditId": "audit-8",
+          "ClusterKey": "alpha",
+          "ObjectNamespace": "shop",
+          "ResultCode": 201,
+          "SourceLine": 9,
+          "TimeGenerated": "2026-01-15T12:04:59.908Z",
+          "Verb": "create"
+        },
+        {
+          "Actor": "system:serviceaccount:shop:deploy",
+          "AuditId": "audit-9",
+          "ClusterKey": "alpha",
+          "ObjectNamespace": "lab",
+          "ResultCode": 201,
+          "SourceLine": 10,
+          "TimeGenerated": "2026-01-15T12:04:59.909Z",
+          "Verb": "create"
+        }
+      ]
+    }
+  },
+  "input_sha256": {
+    "ArtexEvidence_CL": {
+      "bulk": "bba75fe3904376fd5b5138ca0b7f1a6a2afbdfdebfa79d1b3003b87af467abbb",
+      "datatable": "6dca9b8ac57346d1db8e7a6b6dff62e5c6b5e6bdf031763d97807244d5a9aa47"
+    },
+    "ArtexKubeAudit_CL": {
+      "bulk": "ead67e30941811cfa5101cb7ba10311de8c44f38036ca2bdfb735499b13d612e",
+      "datatable": "425bc98e91574b1fbf918bd8cf202d02300407f88869995d15d25541a7b07d37"
+    }
+  },
+  "mapping": {
+    "artex-evidence": {
+      "dynamic": "strict",
+      "properties": {
+        "Device": {
+          "type": "keyword"
+        },
+        "EventMs": {
+          "type": "long"
+        },
+        "LinkId": {
+          "type": "keyword"
+        },
+        "RecordId": {
+          "type": "keyword"
+        },
+        "Scope": {
+          "type": "keyword"
+        },
+        "Stage": {
+          "type": "keyword"
+        },
+        "Stream": {
+          "type": "keyword"
+        }
+      }
+    },
+    "artex-kube-audit": {
+      "dynamic": "strict",
+      "properties": {
+        "@timestamp": {
+          "type": "date"
+        },
+        "Actor": {
+          "type": "keyword"
+        },
+        "ActorKind": {
+          "type": "keyword"
+        },
+        "AuditId": {
+          "type": "keyword"
+        },
+        "ClusterKey": {
+          "type": "keyword"
+        },
+        "NamespaceScope": {
+          "type": "keyword"
+        },
+        "ObjectNamespace": {
+          "type": "keyword"
+        },
+        "RequestMode": {
+          "type": "keyword"
+        },
+        "Resource": {
+          "type": "keyword"
+        },
+        "ResultCode": {
+          "type": "long"
+        },
+        "SecretMount": {
+          "type": "keyword"
+        },
+        "SourceLine": {
+          "type": "long"
+        },
+        "Stage": {
+          "type": "keyword"
+        },
+        "Subresource": {
+          "type": "keyword"
+        },
+        "Verb": {
+          "type": "keyword"
+        }
+      }
+    }
+  },
+  "rejected_output_mutations": 138,
+  "row_ids": {
+    "AOF-K8S-001": [
+      0,
+      1,
+      2,
+      7
+    ],
+    "AOF-K8S-002": [
+      3,
+      4,
+      5
+    ],
+    "AOF-K8S-003": [
+      6,
+      7
+    ],
+    "AOF-K8S-004": [
+      8,
+      9
+    ]
+  },
+  "sha256": {
+    "AOF-COR-008": {
+      "elastic.esql": "f1f6dae7d50b5f157b93325d1d2857e1119d15f7b75d8bb07a7d50796397f09e",
+      "sentinel.kql": "f0a7afb4881d44e07fc4b20ee8cf810c786a9ed51e3006961eeee9ec5cf761cc"
+    },
+    "AOF-COR-009": {
+      "elastic.esql": "a5c0c75027f700ce7eae17da5a6ceb3d826ad94e4ca69b779783c4ad8f936221",
+      "sentinel.kql": "3463f46910aedec9a19fe0ef44e2bcfc63cab26d19481027d75149291719bb98"
+    },
+    "AOF-K8S-001": {
+      "elastic.esql": "1112b88a9673ccc19340ee9e5eb34bc7a288b0a7959c756af4d011f9b00a3361",
+      "sentinel.kql": "6917dc9190b47ee31d8287cca6d900928331e4cded288304703015f4618bd7ae"
+    },
+    "AOF-K8S-002": {
+      "elastic.esql": "48a7816798aa541e0f139020929ea145821e49c5d2592dc20d6c081b70d0f024",
+      "sentinel.kql": "a5389133a330ed5115ea29ca713051ba9c46d1324412184944d2b14483afe053"
+    },
+    "AOF-K8S-003": {
+      "elastic.esql": "53b16da6e38259e5dc9c60567a07028748b764219093e57ca200b8295dcfd24d",
+      "sentinel.kql": "b9d6195cf9d0cc77530fdcbf8b328d96e35ad8ada5e0559b3352269347311d74"
+    },
+    "AOF-K8S-004": {
+      "elastic.esql": "6220457ac51dcffcb9ab6ba56e20ef23126081f97853c8efc99a5332d19afbc7",
+      "sentinel.kql": "e96991f5becf0d823cccb86525efeb715e648d70dada34b7863734a69a739667"
+    }
+  },
+  "status": "Synthetic expectations only. No engines contacted."
+}

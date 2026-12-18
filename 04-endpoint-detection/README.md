@@ -100,6 +100,6 @@ The counts come from Python replay of each export. Each rule has one experimenta
 
 I used these host records to revisit the web, cloud and directory evidence. [Review 01](../reviews/01/README.md) adds five experimental correlations and shows where their results overlap with earlier detections.
 
-[Previous · Active Directory Detection](../03-active-directory-detection/README.md) · [Series index](../README.md) · Next planned chapter · Kubernetes Detection
+[Previous · Active Directory Detection](../03-active-directory-detection/README.md) · [Series index](../README.md) · [Next · Kubernetes Detection](../05-kubernetes-detection/README.md)
 
 [Dataset and attribution](../README.md#dataset-and-attribution)

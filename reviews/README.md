@@ -1,13 +1,13 @@
 # Cross-Chapter Detection Reviews
 
-[Series index](../README.md) · [Review 01](01/README.md) · [New review template](TEMPLATE.md) · [Change history](../CHANGELOG.md)
+[Series index](../README.md) · [Review 01](01/README.md) · [Review 02](02/README.md) · [New review template](TEMPLATE.md) · [Change history](../CHANGELOG.md)
 
 After each of chapters 04 through 07, I revisit earlier detections and ask what the new evidence changes. A review can keep a rule as it stands, improve its context, propose a separate correlation or leave a question open. The four reviews sit alongside the eight chapters. [Chapter 08](../08-cross-domain-correlation/README.md) brings the evidence together.
 
 | Review | Trigger | Evidence to revisit | Status |
 |---|---|---|---|
 | 01 | Chapter 04 · Endpoint | IIS, Azure, Entra ID and AD against host activity | [🟢 Published · 5 new rules](01/README.md) |
-| 02 | Chapter 05 · Kubernetes | Compare workload and identity evidence with host and cloud records where available | Planned |
+| 02 | [Chapter 05 · Kubernetes](../05-kubernetes-detection/README.md) | Pod UIDs and host processes, node identity and Key Vault requests | [🟢 Published · 2 new rules](02/README.md) |
 | 03 | Chapter 06 · Network | Check which endpoint and directory associations have independent network support | Planned |
 | 04 | Chapter 07 · Malware and forensics | Revisit file versions, hashes and process identity. Assess YARA if suitable samples exist | Planned |
 

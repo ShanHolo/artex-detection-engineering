@@ -1,0 +1,96 @@
+title: ARTEX COR 008 Podvolume Create Evidence
+id: 65187520-aa26-5ab8-acf9-d7a8bd79c136
+status: experimental
+description: Normalized evidence for AOF-COR-008. Use only with the review 02 adapter.
+author: ShanHolo
+date: '2026-12-18'
+name: artex_cor_008_create
+logsource:
+    product: artex
+    service: evidence
+detection:
+    selection:
+        Stream: podvolume
+        Stage: create
+    condition: selection
+fields:
+    - Scope
+    - Device
+    - LinkId
+    - RecordId
+    - EventMs
+falsepositives:
+    - An approved workload that consumes a Secret volume
+level: informational
+---
+title: ARTEX COR 008 Podvolume Binding Evidence
+id: e352fa10-55fa-5508-9b49-a59d5c31b5a8
+status: experimental
+description: Normalized evidence for AOF-COR-008. Use only with the review 02 adapter.
+author: ShanHolo
+date: '2026-12-18'
+name: artex_cor_008_binding
+logsource:
+    product: artex
+    service: evidence
+detection:
+    selection:
+        Stream: podvolume
+        Stage: binding
+    condition: selection
+fields:
+    - Scope
+    - Device
+    - LinkId
+    - RecordId
+    - EventMs
+falsepositives:
+    - An approved workload that consumes a Secret volume
+level: informational
+---
+title: ARTEX COR 008 Podvolume Mount Evidence
+id: fda9f5d7-1733-51f7-a1d2-6518170f2310
+status: experimental
+description: Normalized evidence for AOF-COR-008. Use only with the review 02 adapter.
+author: ShanHolo
+date: '2026-12-18'
+name: artex_cor_008_mount
+logsource:
+    product: artex
+    service: evidence
+detection:
+    selection:
+        Stream: podvolume
+        Stage: mount
+    condition: selection
+fields:
+    - Scope
+    - Device
+    - LinkId
+    - RecordId
+    - EventMs
+falsepositives:
+    - An approved workload that consumes a Secret volume
+level: informational
+---
+title: Kubernetes Secret Volume Request Linked to a Node Mount Process
+id: 4136b211-4d1d-5f1f-bb01-45d024ce5fab
+status: experimental
+description: A successful Pod create and scheduler binding match a mount process via Pod UID, node and volume. Cross-source clocks can disagree. Enforce strict bounds and uniqueness
+    with validation/review02.
+author: ShanHolo
+date: '2026-12-18'
+correlation:
+    type: temporal
+    rules:
+        - artex_cor_008_create
+        - artex_cor_008_binding
+        - artex_cor_008_mount
+    group-by:
+        - Scope
+        - Device
+        - LinkId
+    timespan: 2s
+falsepositives:
+    - An approved workload that consumes a Secret volume
+level: medium

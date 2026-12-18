@@ -80,7 +80,7 @@ I compared `AGWFirewallLogs.TransactionId` with `MizanIIS_CL.TraceId` after remo
 
 ## 4. Detection rules
 
-**Update after chapter 04.** [Cross-Chapter Detection Review 01](../reviews/01/README.md) adds COR-003 through COR-007 with endpoint evidence. The two original rules below keep their own validation results.
+[Review 01](../reviews/01/README.md) adds COR-003 through COR-007 with endpoint evidence. [Review 02](../reviews/02/README.md) adds COR-008 and COR-009 for Kubernetes node processes and managed identity activity. The two original rules below keep their own validation results.
 
 ### Tuned rules · Experimental
 

@@ -1,0 +1,38 @@
+title: Successful Kubernetes Secret Read by a Service Account
+id: 33f8e89b-c4b1-54f2-b166-0f18a2f35cbb
+status: experimental
+description: A service account received HTTP 200 on a Secret get or list. Review the caller and intended namespace.
+author: ShanHolo
+date: '2026-12-18'
+references:
+    - https://kubernetes.io/docs/reference/config-api/apiserver-audit.v1/
+tags:
+    - attack.credential_access
+    - attack.t1552.007
+logsource:
+    product: artex
+    service: kubeaudit
+    definition: Normalized Kubernetes audit completions. Apply validation/ch05 before matching.
+detection:
+    selection:
+        Stage: ResponseComplete
+        Resource: secrets
+        Subresource: root
+        RequestMode: live
+        Verb:
+            - get
+            - list
+        ActorKind: serviceaccount
+        ResultCode: 200
+    condition: selection
+fields:
+    - ClusterKey
+    - AuditId
+    - Actor
+    - ObjectNamespace
+    - Verb
+    - ResultCode
+    - SourceLine
+falsepositives:
+    - A controller synchronizing application secrets
+level: medium

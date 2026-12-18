@@ -1,0 +1,116 @@
+{
+  "checks": 82,
+  "labels": {
+    "ambiguous alias": [],
+    "anonymous": [],
+    "approved app with stale rights get": [
+      2
+    ],
+    "approved app with stale rights list": [
+      2
+    ],
+    "approved rollout": [
+      4
+    ],
+    "approved sync get": [
+      1
+    ],
+    "approved sync list": [
+      1
+    ],
+    "array principal": [],
+    "auth missing": [],
+    "authorized cluster inventory": [
+      3
+    ],
+    "changed apiGroup": [],
+    "changed apiVersion": [],
+    "changed name": [],
+    "changed namespace": [],
+    "changed subresource": [],
+    "cluster list denied": [
+      2
+    ],
+    "cross-element false association": [],
+    "denied pod": [],
+    "dry or not root /binding": [],
+    "dry or not root ?%64ryRun=All": [],
+    "dry or not root ?dryRun": [],
+    "dry or not root ?dryRun=&fieldManager=test": [],
+    "dry or not root ?dryRun=All": [],
+    "empty name": [],
+    "empty source": [],
+    "get_'200'": [],
+    "get_201": [],
+    "get_400": [],
+    "get_401": [],
+    "get_404": [],
+    "get_429": [],
+    "get_500": [],
+    "get_None": [],
+    "get_True": [],
+    "get_[200]": [],
+    "human get": [],
+    "human namespaced list": [],
+    "human pod": [],
+    "impersonation": [],
+    "init container": [
+      4
+    ],
+    "invalid service name": [],
+    "list_'200'": [],
+    "list_201": [],
+    "list_400": [],
+    "list_401": [],
+    "list_404": [],
+    "list_429": [],
+    "list_500": [],
+    "list_None": [],
+    "list_True": [],
+    "list_[200]": [],
+    "mismatched alias": [],
+    "missing audit key": [],
+    "missing mount path": [],
+    "missing namespace cannot create a cluster hit": [],
+    "missing namespace get": [],
+    "missing reference": [],
+    "missing stage clock": [],
+    "multiple mounts count one request": [
+      4
+    ],
+    "namespace group mismatch": [],
+    "no row id": [],
+    "not a create": [],
+    "projected volume": [],
+    "scalar groups": [],
+    "scalar instead of object": [],
+    "service scope overlap": [
+      1,
+      3
+    ],
+    "unknown request body": [],
+    "unmounted secret": [],
+    "unrelated query option": [
+      4
+    ],
+    "uppercase verb": [],
+    "watch excluded": [],
+    "wrong resource": [],
+    "wrong stage": []
+  },
+  "positive_cases": 11,
+  "raw_cases": 73,
+  "timing": [
+    "right boundary",
+    "one microsecond too late",
+    "late recovered",
+    "overlap",
+    "extra latency"
+  ],
+  "uniqueness": [
+    "repeated reads",
+    "two clusters",
+    "conflicting result",
+    "two independent audit IDs"
+  ]
+}

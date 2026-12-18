@@ -1,5 +1,12 @@
 # Change history
 
+## 18 December 2026 · Kubernetes Detection and Review 02
+
+- Published [chapter 05](05-kubernetes-detection/README.md) with K8S-001 through K8S-004. The API replay identified 90 distinct requests and four Pod UIDs behind a single reused name.
+- Added [Review 02](reviews/02/README.md). COR-008 links the four Pod creates to mount process starts. COR-009 links a node identity to a forbidden Key Vault listing. The logs do not identify the calling Pod.
+- Verified all [12 new queries](validation/ch05/native/README.md) on synthetic inputs in the Microsoft Kusto Emulator and Elasticsearch 9.6.0. Documented [Sigma conversion limits](validation/ch05/engine/README.md) and [identity checks](validation/review02/README.md).
+- The series now contains 29 detections. The 23 earlier rule definitions are unchanged.
+
 ## 16 December 2026 · Detection Engineering Update — Rule Validation & Improvements
 
 - Fixed the [tuned ES|QL query for COR-002](08-cross-domain-correlation/detections/AOF-COR-002/tuned/elastic.esql). For a deployment using that query, replace it and keep the existing trace and two-minute bucket keys. The original chapter query, KQL and Sigma definitions are unchanged.

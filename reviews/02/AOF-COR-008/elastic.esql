@@ -1,0 +1,18 @@
+// AOF-COR-008 | Use the complete candidate and identity checks in validation/review02.
+FROM artex-evidence-*
+| WHERE Stream == "podvolume" AND Stage IN ("create", "binding", "mount")
+| WHERE Scope != "" AND Device != "" AND LinkId != "" AND RecordId != "" AND EventMs > 0
+| STATS Copies = COUNT(*) BY Scope, Device, LinkId, Stage, EventMs, RecordId
+| STATS StageRows = COUNT(*),
+        SourceRecords = VALUES(RecordId),
+        FirstMs = MIN(EventMs),
+        LastMs = MAX(EventMs),
+        CreateMs = MIN(EventMs) WHERE Stage == "create",
+        BindingMs = MIN(EventMs) WHERE Stage == "binding",
+        MountMs = MIN(EventMs) WHERE Stage == "mount"
+    BY Scope, Device, LinkId
+| WHERE StageRows == 3 AND MV_COUNT(SourceRecords) == 3
+| WHERE CreateMs > 0 AND BindingMs > 0 AND MountMs > 0 AND CreateMs < BindingMs AND LastMs - FirstMs < 2000
+| EVAL TimeGenerated = TO_DATETIME(LastMs)
+| KEEP TimeGenerated, Scope, Device, LinkId, CreateMs, BindingMs, MountMs, SourceRecords
+| LIMIT 10000
