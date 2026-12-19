@@ -70,6 +70,51 @@ The [earlier Sigma mappings](validation/2026-12-16/README.md#sigma-portability) 
 
 [Check the results for each rule](validation/README.md) · [Compare original and tuned detections](validation/tuning/README.md)
 
+## AI & LLM Evaluation Benchmark
+
+After eight chapters and four cross-chapter reviews, I had one more question.
+
+**If an AI agent can carry out an intrusion, how well can another AI agent investigate it?**
+
+I built the [ARTEX Detection Engineering Benchmark](https://huggingface.co/datasets/ShanHolo/artex-detection-engineering-benchmark) so analysts and researchers can test how an AI assistant interprets queries, correlates events and draws conclusions from evidence.
+
+[![From Mizan Chain evidence to 42 detection rules and 390 evaluation questions](assets/artex-benchmark.png)](https://huggingface.co/datasets/ShanHolo/artex-detection-engineering-benchmark)
+
+[![Hugging Face · ARTEX Benchmark v2.0](assets/artex-hf-badge.png)](https://huggingface.co/datasets/ShanHolo/artex-detection-engineering-benchmark)
+
+### Benchmark coverage
+
+| Evaluation area | Questions | What does the assistant have to decide? |
+|---|---:|---|
+| Event matching | 290 | Which events meet the rule’s timing and grouping conditions? |
+| Query interpretation | 84 | What does this KQL or ES\|QL query detect? |
+| Incident investigation | 16 | Which conclusion or next action does the evidence support? |
+| **Total** | **390** | |
+
+### What difference can one millisecond make?
+
+In [Review 02](reviews/02/README.md), I correlated pod creation, node binding and a mount process. The rule requires a span of **less than two seconds**. A span of 1,999 ms qualifies. At 2,000 ms, the same sequence falls outside the window. An approved deployment can also match. Can the assistant explain why a match alone doesn’t establish malicious intent?
+
+### Explore the dataset
+
+| Resource | Access |
+|---|---|
+| Hugging Face dataset | [Read the dataset card and scoring guide](https://huggingface.co/datasets/ShanHolo/artex-detection-engineering-benchmark) |
+| Evaluation challenges | [Try the 390 questions](https://huggingface.co/datasets/ShanHolo/artex-detection-engineering-benchmark/viewer/challenges/test) |
+| Reference answers | [Check the answers and explanations](https://huggingface.co/datasets/ShanHolo/artex-detection-engineering-benchmark/viewer/answers/test) |
+| Dataset files | [Download the six Parquet tables](https://huggingface.co/datasets/ShanHolo/artex-detection-engineering-benchmark/tree/main/data) |
+
+For a fair test, show the model only the question and its choices. Keep the answer key separate and use the [offline scoring script](https://huggingface.co/datasets/ShanHolo/artex-detection-engineering-benchmark/blob/main/tools/score.py) to compare results.
+
+### Community participation
+
+If you try the benchmark, I’d love to hear which model you tested, where it struggled and what you learned. [Share your results on GitHub Issues](https://github.com/ShanHolo/artex-detection-engineering/issues) and include a question ID so others can reproduce the example.
+
+> [!NOTE]
+> The benchmark measures multiple-choice decisions on controlled examples. It does not measure autonomous incident response or detection performance in production.
+
+I’ve released this independent, non-commercial benchmark under [CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/). It builds on Renzon Cruz’s original research.
+
 ## Dataset and attribution
 
 [Simulation replay](https://www.agenticir.si/embeds/artex-mizan-replay.html) · [Dataset v1.0.0](https://huggingface.co/datasets/r3nzsec/air-ds-2026-001-artex-mizan-chain)
