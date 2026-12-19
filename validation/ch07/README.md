@@ -40,7 +40,7 @@ python3 -B validation/ch07/check.py
 
 Use an isolated offline lab with the original dataset, Zstandard and Sleuth Kit. The test used Sleuth Kit 4.15.0. Set `DATASET` to the dataset root and `TMP` to a fresh private work directory outside the checkout with at least 129 GiB free. Reserve additional space for reports. Treat the disk, memory and extracted metadata as sensitive. Do not mount the image or run recovered files.
 
-1. [Verify and prepare the image](diskprep.py). The reader checks the ZIP, compressed member and logical VHD hashes. It writes a local sparse, read-only image of 136,367,309,312 bytes.
+1. [Verify and prepare the image](diskprep.py). The reader checks the ZIP, compressed member and logical VHD hashes before publishing the sparse, read-only image of 136,367,309,312 bytes. Use a private work directory on a filesystem that supports hard links. A failed verification leaves the destination available for retry.
 2. [Read the NTFS partition](disk.py) at sector 237568. Resolve the upload directory to entry 150124. Inspect allocated, unnamed data streams, excluding deleted entries and alternate streams. The observation time is the snapshot time, 7 December 2026 at 07:31:47.882091 UTC. The line number is the one-based recursive listing position. The local 24-row inventory for the NTFS join covers just ASHX, ASPX and EXE paths. The observation array contains every scanned file.
 3. [Read Linux triage](../review04/linux.md). Socket time is the end of the collection query. Review 04 checks the earlier events independently.
 
