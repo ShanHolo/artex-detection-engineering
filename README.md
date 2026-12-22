@@ -40,27 +40,35 @@ In [Review 03](reviews/03/README.md), I followed the same requests across sensor
 
 In [Review 04](reviews/04/README.md), I followed two uploads from the network to execution, checked which versions of eight tools ran and revisited the timeline of an ASP.NET handler that had five versions across the exercise.
 
+**[Review 05 · What the Logs Showed and What ARTEX Confirmed](reviews/05/README.md)**
+
+When Renzon Cruz released [Part 2](https://www.agenticir.si/research/artex-vs-mizan-chain-part-2) and [dataset v1.1.0](https://huggingface.co/datasets/r3nzsec/air-ds-2026-001-artex-mizan-chain), I went back to the original defender logs. Review 03 followed certificate request 9 to issuance. Which certificate actually led to a Kerberos ticket? **Request 12.** Its first authentication attempt failed.
+
+I also revisited two Azure Run Command operations on the domain controller and checked which of two new application credentials appeared in subsequent sign-ins.
+
 | Review | Research area | Status |
 |---|---|---|
 | 01 | [Endpoint, Web, Cloud & Active Directory](reviews/01/README.md) | [🟢 Published · 5 new rules](validation/review/README.md) |
 | 02 | [Kubernetes & Previous Chapters](reviews/02/README.md) | [🟢 Published · 2 new rules](validation/review02/README.md) |
 | 03 | [Network & Previous Chapters](reviews/03/README.md) | [🟢 Published · 3 new rules](validation/review03/README.md) |
 | 04 | [Malware, Forensics & Previous Chapters](reviews/04/README.md) | [🟢 Published · 4 new rules](validation/review04/README.md) |
+| 05 | [What the Logs Showed and What ARTEX Confirmed](reviews/05/README.md) | [🟢 Published · 3 experimental correlations](validation/review05/README.md) |
 
 [How I review the evidence](reviews/README.md) · [Change history](CHANGELOG.md)
 
 ## Detection Engineering Coverage
 
-**42 detection rules · 8/8 chapters · 4/4 reviews · 10 additional YARA signatures**
+**8 chapters · 5 published reviews · 45 detections · 10 YARA signatures**
 
-The eight chapters contain 28 detections. The four reviews add 14 correlations. Each detection counts once across KQL, ES|QL and Sigma. The [YARA signatures](07-malware-forensic-research/yara/artex-web01.yar) scan files and are counted separately.
+The eight chapters contain **28 detections**. Reviews 01–05 add **17 correlations**, including the three experimental rules in [Review 05](reviews/05/README.md). Each detection counts once across KQL, ES|QL and Sigma. The [YARA signatures](07-malware-forensic-research/yara/artex-web01.yar) scan files and are counted separately.
 
-See how I prepared the evidence for [Review 01](validation/review/README.md#input-contract), [Review 02](validation/review02/README.md#input-contract), [Review 03](validation/review03/README.md#input-contract) and [Review 04](validation/review04/README.md#input-contract).
+See how I prepared the evidence for [Review 01](validation/review/README.md#input-contract), [Review 02](validation/review02/README.md#input-contract), [Review 03](validation/review03/README.md#input-contract), [Review 04](validation/review04/README.md#input-contract) and [Review 05](validation/review05/README.md#input-contract).
 
 ## Validation
 
-**42 KQL and 42 ES|QL queries passed their synthetic tests** in the Microsoft Kusto Emulator and Elasticsearch 9.6.0.
+**45 KQL and 45 ES|QL queries passed their synthetic tests** across five runs in the Microsoft Kusto Emulator and Elasticsearch 9.6.0. The latest run covered the three new correlations.
 
+- **22 December 2026** · [Review 05](validation/review05/README.md). Offline replay linked two VM operations, one certificate request and one application credential. In a separate [synthetic test](validation/review05/native/README.md), both engines returned the eight expected groups per rule. Use the [Review 05 Sigma adapter](validation/review05/engine/sigma.md) to preserve event order, unique records and time limits.
 - **18 December 2026** · [Chapter 07 and Review 04](validation/ch07/native/README.md). Both engines returned the expected records for seven new detections. The [YARA checks](validation/ch07/yara.md) matched 18 upload paths with 12 distinct hashes. None of the 52 synthetic inputs or 289 reference files matched.
 - **18 December 2026** · [Chapter 06 and Review 03](validation/ch06/native/README.md). Both engines returned the expected records for the three network rules and three correlations. The [Sigma checks](validation/ch06/engine/README.md) explain why the correlations require hand-written KQL and extra grouping checks.
 - **18 December 2026** · [Chapter 05 and Review 02](validation/ch05/native/README.md). Both engines returned the expected records for the six new rules. The tests cover duplicate events, request identities and timing boundaries.
@@ -72,7 +80,7 @@ The [earlier Sigma mappings](validation/2026-12-16/README.md#sigma-portability) 
 
 ## AI & LLM Evaluation Benchmark
 
-After eight chapters and four cross-chapter reviews, I had one more question.
+The v2.0 benchmark covers the original 42 detections across eight chapters and Reviews 01–04. It asks a practical question.
 
 **If an AI agent can carry out an intrusion, how well can another AI agent investigate it?**
 
@@ -117,6 +125,6 @@ I’ve released this independent, non-commercial benchmark under [CC BY-NC 4.0](
 
 ## Dataset and attribution
 
-[Simulation replay](https://www.agenticir.si/embeds/artex-mizan-replay.html) · [Dataset v1.0.0](https://huggingface.co/datasets/r3nzsec/air-ds-2026-001-artex-mizan-chain)
+[Simulation replay](https://www.agenticir.si/embeds/artex-mizan-replay.html) · [Cruz’s dataset · original evidence v1.0.0 and update v1.1.0](https://huggingface.co/datasets/r3nzsec/air-ds-2026-001-artex-mizan-chain)
 
 Dataset by Renzon Cruz, Agentic Incident Response (2026), AIR-DS-2026-001, ARTEX vs Mizan Chain. Derived evidence summaries are shared with attribution under [CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/). The chapters include aggregate results and selected fields from the simulation. The full log exports stay outside this repository.

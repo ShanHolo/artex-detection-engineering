@@ -1,0 +1,71 @@
+title: ARTEX COR 019 Application Credential Added Evidence
+id: ac744436-e12f-51b2-a5eb-c8ad3453e51e
+status: experimental
+description: Normalized added stage for AOF-COR-019. Apply the Review 05 source adapter first.
+author: ShanHolo
+date: '2026-12-22'
+name: artex_cor_019_added
+logsource:
+    product: artex
+    service: evidence
+detection:
+    selection:
+        Stream: appkey
+        Stage: added
+    condition: selection
+fields:
+- Scope
+- Device
+- LinkId
+- RecordId
+- EventMs
+falsepositives:
+- An application owner testing an approved secret rotation
+level: informational
+---
+title: ARTEX COR 019 Application Credential Used Evidence
+id: d636edcc-c2ad-5df6-a38b-0dafd1c00d27
+status: experimental
+description: Normalized used stage for AOF-COR-019. Apply the Review 05 source adapter first.
+author: ShanHolo
+date: '2026-12-22'
+name: artex_cor_019_used
+logsource:
+    product: artex
+    service: evidence
+detection:
+    selection:
+        Stream: appkey
+        Stage: used
+    condition: selection
+fields:
+- Scope
+- Device
+- LinkId
+- RecordId
+- EventMs
+falsepositives:
+- An application owner testing an approved secret rotation
+level: informational
+---
+title: First Service Principal Sign-in with a Newly Added Application Secret
+id: c4bc5e7c-74e4-51f7-b75a-9beb6fb5018c
+status: experimental
+description: A new application password credential appears in a successful service principal sign-in under
+    the same tenant, application and key. Require the Review 05 checks for ordering, unique source records
+    and the strict upper time bound.
+author: ShanHolo
+date: '2026-12-22'
+correlation:
+    type: temporal
+    rules:
+    - artex_cor_019_added
+    - artex_cor_019_used
+    group-by:
+    - Scope
+    - Device
+    - LinkId
+    timespan: 3600s
+falsepositives:
+- An application owner testing an approved secret rotation
+level: medium

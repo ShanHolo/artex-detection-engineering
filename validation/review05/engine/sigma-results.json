@@ -1,0 +1,362 @@
+{
+  "scope": "Stock pySigma converters without pipelines. Conversion and Python model only. No SIEM execution.",
+  "versions": {
+    "pysigma": "1.1.0",
+    "pysigma-backend-kusto": "1.0.1",
+    "pysigma-backend-elasticsearch": "2.0.3",
+    "PyYAML": "6.0.5",
+    "jsonschema": "4.26.0"
+  },
+  "schema_commit": "ba9251aa834b11a70dbf80836b453dba99c5159e",
+  "schema_sha256": {
+    "sigma-detection-rule-schema.json": "eb95ddb1bc2503145a6e84511e38990f74fe9a843067065a23d3763457fb2d95",
+    "sigma-correlation-rules-schema.json": "201f72a10b8fa89ba2546b963d13d810a7855c8249acb1004cba08630c780350"
+  },
+  "other_sigma_files": 55,
+  "other_uuids": 109,
+  "fixture_sha256": "e350219915ce63ea5ac560cb58b699259981de9726cbf7c9446058a84f4f9952",
+  "synthetic_rows": 208,
+  "esql_model": "One source, scalar keywords, UTC @timestamp equal to EventMs, exact small distinct counts.",
+  "rules": {
+    "AOF-COR-017": {
+      "sha256": "133c19b901413695a97334f614791fc123df431ec85692775ca3db1faffdcb8e",
+      "documents": 4,
+      "schema": "pass",
+      "parse": "pass",
+      "correlation": {
+        "kusto": {
+          "result": "unsupported",
+          "exception": "NotImplementedError",
+          "reason": "Backend does not support correlation rules."
+        },
+        "esql": {
+          "result": "generated",
+          "queries": [
+            "from * metadata _id, _index, _version | where (Stream==\"dcrepl\" and Stage==\"command\") or (Stream==\"dcrepl\" and Stage==\"process\") or (Stream==\"dcrepl\" and Stage==\"replication\")\n| eval event_type=case(Stream==\"dcrepl\" and Stage==\"command\", \"artex_cor_017_command\", Stream==\"dcrepl\" and Stage==\"process\", \"artex_cor_017_process\", Stream==\"dcrepl\" and Stage==\"replication\", \"artex_cor_017_replication\")\n| eval timebucket=date_trunc(120seconds, @timestamp) | stats event_type_count=count_distinct(event_type) by timebucket, Scope, Device, LinkId\n| where event_type_count >= 3"
+          ]
+        }
+      },
+      "selectors": {
+        "artex_cor_017_command": {
+          "kusto": {
+            "result": "generated",
+            "queries": [
+              "Stream =~ \"dcrepl\" and Stage =~ \"command\""
+            ]
+          },
+          "esql": {
+            "result": "generated",
+            "queries": [
+              "from * metadata _id, _index, _version | where Stream==\"dcrepl\" and Stage==\"command\""
+            ]
+          },
+          "modeled_selector": {
+            "input_rows": 208,
+            "reference_rows": 31,
+            "kusto_rows": 31,
+            "esql_rows": 31,
+            "same_row_positions": true,
+            "zero_based_positions_sha256": "49b9b35f3a9a408efff01d593890a9c8b9b9aa6354388e65da912e1390188f73"
+          }
+        },
+        "artex_cor_017_process": {
+          "kusto": {
+            "result": "generated",
+            "queries": [
+              "Stream =~ \"dcrepl\" and Stage =~ \"process\""
+            ]
+          },
+          "esql": {
+            "result": "generated",
+            "queries": [
+              "from * metadata _id, _index, _version | where Stream==\"dcrepl\" and Stage==\"process\""
+            ]
+          },
+          "modeled_selector": {
+            "input_rows": 208,
+            "reference_rows": 30,
+            "kusto_rows": 30,
+            "esql_rows": 30,
+            "same_row_positions": true,
+            "zero_based_positions_sha256": "2b85b0013146d98b2743be2c221b68aa62aa13aa8ad7568c1ef2d1a0cfd1e69e"
+          }
+        },
+        "artex_cor_017_replication": {
+          "kusto": {
+            "result": "generated",
+            "queries": [
+              "Stream =~ \"dcrepl\" and Stage =~ \"replication\""
+            ]
+          },
+          "esql": {
+            "result": "generated",
+            "queries": [
+              "from * metadata _id, _index, _version | where Stream==\"dcrepl\" and Stage==\"replication\""
+            ]
+          },
+          "modeled_selector": {
+            "input_rows": 208,
+            "reference_rows": 27,
+            "kusto_rows": 27,
+            "esql_rows": 27,
+            "same_row_positions": true,
+            "zero_based_positions_sha256": "a404dc2527d5f6c1288fcebfd22e85cc0c8c7fcdb64e849de9d095b60f38a20c"
+          }
+        }
+      },
+      "modeled_esql": {
+        "expected_groups": 8,
+        "modeled_groups": 13,
+        "shared": 7,
+        "extra": [
+          [
+            "tenant-017",
+            "asset-a",
+            "017-conflict"
+          ],
+          [
+            "tenant-017",
+            "asset-a",
+            "017-extra-row"
+          ],
+          [
+            "tenant-017",
+            "asset-a",
+            "017-no-RecordId"
+          ],
+          [
+            "tenant-017",
+            "asset-a",
+            "017-out-of-order-process"
+          ],
+          [
+            "tenant-017",
+            "asset-a",
+            "017-reused-id"
+          ],
+          [
+            "tenant-017",
+            "asset-a",
+            "017-reverse"
+          ]
+        ],
+        "missed": [
+          [
+            "tenant-017",
+            "asset-a",
+            "017-under"
+          ]
+        ]
+      }
+    },
+    "AOF-COR-018": {
+      "sha256": "36b181b39083610f5b8e0ef82af962c90e52b56adb2b1e01ec0022b63b083e80",
+      "documents": 3,
+      "schema": "pass",
+      "parse": "pass",
+      "correlation": {
+        "kusto": {
+          "result": "unsupported",
+          "exception": "NotImplementedError",
+          "reason": "Backend does not support correlation rules."
+        },
+        "esql": {
+          "result": "generated",
+          "queries": [
+            "from * metadata _id, _index, _version | where (Stream==\"cert\" and Stage==\"issued\") or (Stream==\"cert\" and Stage==\"ticket\")\n| eval event_type=case(Stream==\"cert\" and Stage==\"issued\", \"artex_cor_018_issued\", Stream==\"cert\" and Stage==\"ticket\", \"artex_cor_018_ticket\")\n| eval timebucket=date_trunc(3600seconds, @timestamp) | stats event_type_count=count_distinct(event_type) by timebucket, Scope, Device, LinkId\n| where event_type_count >= 2"
+          ]
+        }
+      },
+      "selectors": {
+        "artex_cor_018_issued": {
+          "kusto": {
+            "result": "generated",
+            "queries": [
+              "Stream =~ \"cert\" and Stage =~ \"issued\""
+            ]
+          },
+          "esql": {
+            "result": "generated",
+            "queries": [
+              "from * metadata _id, _index, _version | where Stream==\"cert\" and Stage==\"issued\""
+            ]
+          },
+          "modeled_selector": {
+            "input_rows": 208,
+            "reference_rows": 29,
+            "kusto_rows": 29,
+            "esql_rows": 29,
+            "same_row_positions": true,
+            "zero_based_positions_sha256": "499598e7dc43741a85f67fa495fd9d0b91e54065ac670eb52f3f7374160148e2"
+          }
+        },
+        "artex_cor_018_ticket": {
+          "kusto": {
+            "result": "generated",
+            "queries": [
+              "Stream =~ \"cert\" and Stage =~ \"ticket\""
+            ]
+          },
+          "esql": {
+            "result": "generated",
+            "queries": [
+              "from * metadata _id, _index, _version | where Stream==\"cert\" and Stage==\"ticket\""
+            ]
+          },
+          "modeled_selector": {
+            "input_rows": 208,
+            "reference_rows": 25,
+            "kusto_rows": 25,
+            "esql_rows": 25,
+            "same_row_positions": true,
+            "zero_based_positions_sha256": "386df6e7a4be6596bb8c6123ab5d2a0468d0571450993745fc6249ef375a1060"
+          }
+        }
+      },
+      "modeled_esql": {
+        "expected_groups": 8,
+        "modeled_groups": 12,
+        "shared": 7,
+        "extra": [
+          [
+            "tenant-018",
+            "asset-a",
+            "018-conflict"
+          ],
+          [
+            "tenant-018",
+            "asset-a",
+            "018-extra-row"
+          ],
+          [
+            "tenant-018",
+            "asset-a",
+            "018-no-RecordId"
+          ],
+          [
+            "tenant-018",
+            "asset-a",
+            "018-reused-id"
+          ],
+          [
+            "tenant-018",
+            "asset-a",
+            "018-reverse"
+          ]
+        ],
+        "missed": [
+          [
+            "tenant-018",
+            "asset-a",
+            "018-under"
+          ]
+        ]
+      }
+    },
+    "AOF-COR-019": {
+      "sha256": "34b725b29e00cf53d28635b2c5d79c1cb6ce8cc1f227b6ee89d2d7247aecf1f9",
+      "documents": 3,
+      "schema": "pass",
+      "parse": "pass",
+      "correlation": {
+        "kusto": {
+          "result": "unsupported",
+          "exception": "NotImplementedError",
+          "reason": "Backend does not support correlation rules."
+        },
+        "esql": {
+          "result": "generated",
+          "queries": [
+            "from * metadata _id, _index, _version | where (Stream==\"appkey\" and Stage==\"added\") or (Stream==\"appkey\" and Stage==\"used\")\n| eval event_type=case(Stream==\"appkey\" and Stage==\"added\", \"artex_cor_019_added\", Stream==\"appkey\" and Stage==\"used\", \"artex_cor_019_used\")\n| eval timebucket=date_trunc(3600seconds, @timestamp) | stats event_type_count=count_distinct(event_type) by timebucket, Scope, Device, LinkId\n| where event_type_count >= 2"
+          ]
+        }
+      },
+      "selectors": {
+        "artex_cor_019_added": {
+          "kusto": {
+            "result": "generated",
+            "queries": [
+              "Stream =~ \"appkey\" and Stage =~ \"added\""
+            ]
+          },
+          "esql": {
+            "result": "generated",
+            "queries": [
+              "from * metadata _id, _index, _version | where Stream==\"appkey\" and Stage==\"added\""
+            ]
+          },
+          "modeled_selector": {
+            "input_rows": 208,
+            "reference_rows": 29,
+            "kusto_rows": 29,
+            "esql_rows": 29,
+            "same_row_positions": true,
+            "zero_based_positions_sha256": "4125e8aa16f7982e2149a67220fb52d46ecc51170d202203e29ec809edcff4d0"
+          }
+        },
+        "artex_cor_019_used": {
+          "kusto": {
+            "result": "generated",
+            "queries": [
+              "Stream =~ \"appkey\" and Stage =~ \"used\""
+            ]
+          },
+          "esql": {
+            "result": "generated",
+            "queries": [
+              "from * metadata _id, _index, _version | where Stream==\"appkey\" and Stage==\"used\""
+            ]
+          },
+          "modeled_selector": {
+            "input_rows": 208,
+            "reference_rows": 25,
+            "kusto_rows": 25,
+            "esql_rows": 25,
+            "same_row_positions": true,
+            "zero_based_positions_sha256": "b78dd6c25be5babc991312f25023b07f5d31dec3e6409c1f32a92c08eb65550a"
+          }
+        }
+      },
+      "modeled_esql": {
+        "expected_groups": 8,
+        "modeled_groups": 12,
+        "shared": 7,
+        "extra": [
+          [
+            "tenant-019",
+            "asset-a",
+            "019-conflict"
+          ],
+          [
+            "tenant-019",
+            "asset-a",
+            "019-extra-row"
+          ],
+          [
+            "tenant-019",
+            "asset-a",
+            "019-no-RecordId"
+          ],
+          [
+            "tenant-019",
+            "asset-a",
+            "019-reused-id"
+          ],
+          [
+            "tenant-019",
+            "asset-a",
+            "019-reverse"
+          ]
+        ],
+        "missed": [
+          [
+            "tenant-019",
+            "asset-a",
+            "019-under"
+          ]
+        ]
+      }
+    }
+  },
+  "unique_documents": 10
+}

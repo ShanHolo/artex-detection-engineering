@@ -1,0 +1,59 @@
+{
+  "check_pods": [
+    {
+      "backoff_first_line": 445127,
+      "binding_line": 4082,
+      "create_line": 4081,
+      "create_utc": "2026-12-06T23:32:21.733891Z",
+      "delete_line": 4045,
+      "pull_error_first_line": 445124
+    },
+    {
+      "backoff_first_line": null,
+      "binding_line": 4042,
+      "create_line": 4041,
+      "create_utc": "2026-12-06T23:35:49.495229Z",
+      "delete_line": 4022,
+      "pull_error_first_line": null
+    },
+    {
+      "backoff_first_line": null,
+      "binding_line": 4013,
+      "create_line": 4023,
+      "create_utc": "2026-12-06T23:37:13.886489Z",
+      "delete_line": 4008,
+      "pull_error_first_line": null
+    },
+    {
+      "backoff_first_line": null,
+      "binding_line": 4001,
+      "create_line": 4000,
+      "create_utc": "2026-12-06T23:37:55.321052Z",
+      "delete_line": 3987,
+      "pull_error_first_line": null
+    }
+  ],
+  "check_uids": 4,
+  "later_distinct_uids_with_first_line_marker": [
+    {
+      "binding_line": 2490,
+      "binding_utc": "2026-12-07T04:15:00.154233Z",
+      "first_line_utc": "2026-12-07T04:15:00.932646602Z"
+    },
+    {
+      "binding_line": 2172,
+      "binding_utc": "2026-12-07T05:15:00.146963Z",
+      "first_line_utc": "2026-12-07T05:15:00.903519639Z"
+    },
+    {
+      "binding_line": 1842,
+      "binding_utc": "2026-12-07T06:15:00.174848Z",
+      "first_line_utc": "2026-12-07T06:15:00.914434755Z"
+    }
+  ],
+  "retained_check_log_files": 0,
+  "sha256": {
+    "ELK Logs/ELASTIC-LIVE-20261207/events/logs-k8s.audit-mizan.ndjson.gz": "ad1157ca854780eef2c5cb4a7924062af99d8a7023358109b95e0745a9ad4537",
+    "Forensics Triage/Mizan-k8s02-triage-20261207.zip": "de908dcd3d37323f566711aee6b9b3186cf136b4ac723ddafc309a0cc4ee581a"
+  }
+}

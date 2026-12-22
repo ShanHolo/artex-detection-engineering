@@ -1,0 +1,48 @@
+{
+  "ambiguous_delta_groups": 0,
+  "audit_changes": 3,
+  "correlated_credentials": 1,
+  "credential_additions": [
+    {
+      "added_utc": "2026-12-06T23:22:02.108Z",
+      "full_hour_observed": false,
+      "graph_200_same_actor_object_second": [
+        "2026-12-06T23:22:02.146Z"
+      ],
+      "successful_sign_ins": []
+    },
+    {
+      "added_utc": "2026-12-06T23:24:43.333Z",
+      "full_hour_observed": false,
+      "graph_200_same_actor_object_second": [
+        "2026-12-06T23:24:43.362Z"
+      ],
+      "successful_sign_ins": [
+        {
+          "created_utc": "2026-12-06T23:25:13.934Z",
+          "generated_utc": "2026-12-06T23:27:36.427Z"
+        },
+        {
+          "created_utc": "2026-12-06T23:35:32.884Z",
+          "generated_utc": "2026-12-06T23:36:37.687Z"
+        }
+      ]
+    }
+  ],
+  "distinct_application_objects": 2,
+  "graph_posts_for_changed_objects_with_key_delta": {
+    "200": 2,
+    "403": 5
+  },
+  "graph_posts_same_adding_actor": {
+    "200": 2,
+    "403": 2
+  },
+  "normalized_fact_count": 3,
+  "sign_ins_missing_key_on_selected_principals": 0,
+  "unresolved_delta_count": 0,
+  "window_utc": {
+    "from_inclusive": "2026-12-06T18:46:01.000Z",
+    "to_exclusive": "2026-12-07T00:05:04.000Z"
+  }
+}

@@ -65,6 +65,12 @@ The backup response from chapter 01 at 18:46:30 also predates the first `web01` 
 
 </details>
 
+### Review 05 · How much went back out?
+
+The workstation upload interval contains 1,215 successful POSTs from seven clients. IIS recorded **96,586,795 bytes received**. I matched 333 later file requests to gateway transactions carrying **27,232,160 bytes sent**. An earlier 301-byte response matched the workstation name filter before the first upload. I excluded it.
+
+The upload and download counters describe different directions and observation points. A repeated read can move the same file twice. [Inspect the counting rules](../validation/review05/web.md) · [Review 05](../reviews/05/README.md).
+
 ## 4. Detection rules
 
 These experimental rules use [normalized Zeek HTTP transactions](../validation/ch06/README.md#input-contract). Each has one designated observation point. The last two rules retain failed or unanswered requests so the analyst can check what happened next.

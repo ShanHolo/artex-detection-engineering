@@ -1,0 +1,71 @@
+{
+  "sign_in_results_after_reference_reset": {
+    "0": {
+      "count": 4,
+      "first_utc": "2026-12-06T22:59:17.350Z",
+      "last_utc": "2026-12-06T23:24:12.437Z"
+    },
+    "50079": {
+      "count": 1,
+      "first_utc": "2026-12-06T22:54:55.848Z",
+      "last_utc": "2026-12-06T22:54:55.848Z"
+    },
+    "50126": {
+      "count": 18,
+      "first_utc": "2026-12-06T21:13:04.608Z",
+      "last_utc": "2026-12-06T21:31:20.951Z"
+    }
+  },
+  "sync_quarantine_utc": [
+    "2026-12-06T17:48:50.885Z",
+    "2026-12-06T21:08:25.868Z",
+    "2026-12-06T21:25:14.609Z"
+  ],
+  "vault": [
+    {
+      "http": 200,
+      "managed_identity": "web01",
+      "operation": "SecretList",
+      "request_utc": "2026-12-06T19:39:39.826Z",
+      "result_type": "Success",
+      "sign_in_utc": "2026-12-06T19:39:35.986Z",
+      "signature": "OK"
+    },
+    {
+      "http": 200,
+      "managed_identity": "web01",
+      "operation": "SecretGet",
+      "request_utc": "2026-12-06T19:39:46.690Z",
+      "result_type": "Success",
+      "sign_in_utc": "2026-12-06T19:39:35.986Z",
+      "signature": "OK"
+    },
+    {
+      "http": 200,
+      "managed_identity": "web01",
+      "operation": "SecretGet",
+      "request_utc": "2026-12-06T19:39:46.904Z",
+      "result_type": "Success",
+      "sign_in_utc": "2026-12-06T19:39:35.986Z",
+      "signature": "OK"
+    },
+    {
+      "http": 200,
+      "managed_identity": "web01",
+      "operation": "SecretGet",
+      "request_utc": "2026-12-06T19:39:47.085Z",
+      "result_type": "Success",
+      "sign_in_utc": "2026-12-06T19:39:35.986Z",
+      "signature": "OK"
+    },
+    {
+      "http": 403,
+      "managed_identity": "k8s02",
+      "operation": "SecretList",
+      "request_utc": "2026-12-06T23:01:36.995Z",
+      "result_type": "Success",
+      "sign_in_utc": "2026-12-06T23:01:36.820Z",
+      "signature": "Forbidden"
+    }
+  ]
+}

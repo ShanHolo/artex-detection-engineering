@@ -1,0 +1,1159 @@
+{
+  "date": "2026-12-22",
+  "engines": {
+    "esql": {
+      "alias": "logs-artex-evidence-artex414645b7c48547a3ae7a7bbb8f77bbc9",
+      "archive": "https://artifacts.elastic.co/downloads/elasticsearch/elasticsearch-9.6.0-linux-x86_64.tar.gz",
+      "archive_sha512": "7a8f2dc3e808ec3846da9cec21a5ddcba8cbac570d5180e35efe1dc990eef2399be25edebb21362524ad40b0cf8fdc7a956dffe95c99901dd15f4df1a54e255e",
+      "conversion": {
+        "AOF-COR-017": {
+          "selectors": {
+            "artex_cor_017_command": {
+              "rows": 31,
+              "statement_sha256": "4b096d0adef2cc73b79596deab53595abb5a8faea2fcf9aaa1edee671ccb029a"
+            },
+            "artex_cor_017_process": {
+              "rows": 30,
+              "statement_sha256": "8451d16ca21c501d4fedfec0aa3f0c88f8b7fd95882e25e901920a9444cbd993"
+            },
+            "artex_cor_017_replication": {
+              "rows": 27,
+              "statement_sha256": "950484a2e503b81afe94acc2530df51af85f83b1f009889eee827abca84fee68"
+            }
+          },
+          "stock": {
+            "extra": [
+              [
+                "tenant-017",
+                "asset-a",
+                "017-conflict"
+              ],
+              [
+                "tenant-017",
+                "asset-a",
+                "017-extra-row"
+              ],
+              [
+                "tenant-017",
+                "asset-a",
+                "017-no-RecordId"
+              ],
+              [
+                "tenant-017",
+                "asset-a",
+                "017-out-of-order-process"
+              ],
+              [
+                "tenant-017",
+                "asset-a",
+                "017-reused-id"
+              ],
+              [
+                "tenant-017",
+                "asset-a",
+                "017-reverse"
+              ]
+            ],
+            "missed": [
+              [
+                "tenant-017",
+                "asset-a",
+                "017-under"
+              ]
+            ],
+            "observed": [
+              {
+                "Device": "asset-a",
+                "LinkId": "017-normal",
+                "Scope": "tenant-017",
+                "event_type_count": 3,
+                "timebucket": "2026-12-23T04:26:00.000Z"
+              },
+              {
+                "Device": "asset-a",
+                "LinkId": "017-authorized",
+                "Scope": "tenant-017",
+                "event_type_count": 3,
+                "timebucket": "2026-12-23T04:26:00.000Z"
+              },
+              {
+                "Device": "asset-a",
+                "LinkId": "017-delayed",
+                "Scope": "tenant-017",
+                "event_type_count": 3,
+                "timebucket": "2026-12-23T04:26:00.000Z"
+              },
+              {
+                "Device": "asset-a",
+                "LinkId": "017-redelivery",
+                "Scope": "tenant-017",
+                "event_type_count": 3,
+                "timebucket": "2026-12-23T04:26:00.000Z"
+              },
+              {
+                "Device": "asset-a",
+                "LinkId": "017-tie",
+                "Scope": "tenant-017",
+                "event_type_count": 3,
+                "timebucket": "2026-12-23T04:26:00.000Z"
+              },
+              {
+                "Device": "asset-a",
+                "LinkId": "017-no-RecordId",
+                "Scope": "tenant-017",
+                "event_type_count": 3,
+                "timebucket": "2026-12-23T04:26:00.000Z"
+              },
+              {
+                "Device": "asset-a",
+                "LinkId": "017-reverse",
+                "Scope": "tenant-017",
+                "event_type_count": 3,
+                "timebucket": "2026-12-23T04:26:00.000Z"
+              },
+              {
+                "Device": "asset-a",
+                "LinkId": "017-reused-id",
+                "Scope": "tenant-017",
+                "event_type_count": 3,
+                "timebucket": "2026-12-23T04:26:00.000Z"
+              },
+              {
+                "Device": "asset-a",
+                "LinkId": "017-conflict",
+                "Scope": "tenant-017",
+                "event_type_count": 3,
+                "timebucket": "2026-12-23T04:26:00.000Z"
+              },
+              {
+                "Device": "asset-a",
+                "LinkId": "017-extra-row",
+                "Scope": "tenant-017",
+                "event_type_count": 3,
+                "timebucket": "2026-12-23T04:26:00.000Z"
+              },
+              {
+                "Device": "asset-a",
+                "LinkId": "017-out-of-order-process",
+                "Scope": "tenant-017",
+                "event_type_count": 3,
+                "timebucket": "2026-12-23T04:26:00.000Z"
+              },
+              {
+                "Device": "asset-a",
+                "LinkId": "017-normal",
+                "Scope": "other",
+                "event_type_count": 3,
+                "timebucket": "2026-12-23T04:26:00.000Z"
+              },
+              {
+                "Device": "other",
+                "LinkId": "017-normal",
+                "Scope": "tenant-017",
+                "event_type_count": 3,
+                "timebucket": "2026-12-23T04:26:00.000Z"
+              }
+            ],
+            "statement_sha256": "f8221ad0bd5c2a48067a57e38a4ab679c32f9f9ae106050c685b7fd0e7be0766"
+          }
+        },
+        "AOF-COR-018": {
+          "selectors": {
+            "artex_cor_018_issued": {
+              "rows": 29,
+              "statement_sha256": "f4083b11bd3d9a074ee1984f045c626ca4be7cfc52d3d714ce58b579a829cff8"
+            },
+            "artex_cor_018_ticket": {
+              "rows": 25,
+              "statement_sha256": "2bea6b7bab78e2125bc2c81cbfe70e48138c3f01a887b54d2c0acae122f06108"
+            }
+          },
+          "stock": {
+            "extra": [
+              [
+                "tenant-018",
+                "asset-a",
+                "018-conflict"
+              ],
+              [
+                "tenant-018",
+                "asset-a",
+                "018-extra-row"
+              ],
+              [
+                "tenant-018",
+                "asset-a",
+                "018-no-RecordId"
+              ],
+              [
+                "tenant-018",
+                "asset-a",
+                "018-reused-id"
+              ],
+              [
+                "tenant-018",
+                "asset-a",
+                "018-reverse"
+              ]
+            ],
+            "missed": [
+              [
+                "tenant-018",
+                "asset-a",
+                "018-under"
+              ]
+            ],
+            "observed": [
+              {
+                "Device": "asset-a",
+                "LinkId": "018-normal",
+                "Scope": "tenant-018",
+                "event_type_count": 2,
+                "timebucket": "2026-12-23T04:00:00.000Z"
+              },
+              {
+                "Device": "asset-a",
+                "LinkId": "018-authorized",
+                "Scope": "tenant-018",
+                "event_type_count": 2,
+                "timebucket": "2026-12-23T04:00:00.000Z"
+              },
+              {
+                "Device": "asset-a",
+                "LinkId": "018-delayed",
+                "Scope": "tenant-018",
+                "event_type_count": 2,
+                "timebucket": "2026-12-23T04:00:00.000Z"
+              },
+              {
+                "Device": "asset-a",
+                "LinkId": "018-redelivery",
+                "Scope": "tenant-018",
+                "event_type_count": 2,
+                "timebucket": "2026-12-23T04:00:00.000Z"
+              },
+              {
+                "Device": "asset-a",
+                "LinkId": "018-tie",
+                "Scope": "tenant-018",
+                "event_type_count": 2,
+                "timebucket": "2026-12-23T04:00:00.000Z"
+              },
+              {
+                "Device": "asset-a",
+                "LinkId": "018-no-RecordId",
+                "Scope": "tenant-018",
+                "event_type_count": 2,
+                "timebucket": "2026-12-23T04:00:00.000Z"
+              },
+              {
+                "Device": "asset-a",
+                "LinkId": "018-reverse",
+                "Scope": "tenant-018",
+                "event_type_count": 2,
+                "timebucket": "2026-12-23T04:00:00.000Z"
+              },
+              {
+                "Device": "asset-a",
+                "LinkId": "018-reused-id",
+                "Scope": "tenant-018",
+                "event_type_count": 2,
+                "timebucket": "2026-12-23T04:00:00.000Z"
+              },
+              {
+                "Device": "asset-a",
+                "LinkId": "018-conflict",
+                "Scope": "tenant-018",
+                "event_type_count": 2,
+                "timebucket": "2026-12-23T04:00:00.000Z"
+              },
+              {
+                "Device": "asset-a",
+                "LinkId": "018-extra-row",
+                "Scope": "tenant-018",
+                "event_type_count": 2,
+                "timebucket": "2026-12-23T04:00:00.000Z"
+              },
+              {
+                "Device": "asset-a",
+                "LinkId": "018-normal",
+                "Scope": "other",
+                "event_type_count": 2,
+                "timebucket": "2026-12-23T04:00:00.000Z"
+              },
+              {
+                "Device": "other",
+                "LinkId": "018-normal",
+                "Scope": "tenant-018",
+                "event_type_count": 2,
+                "timebucket": "2026-12-23T04:00:00.000Z"
+              }
+            ],
+            "statement_sha256": "83f46ebe9cad3b5e04a5d88cd45b74436dced3c4520cf5423a5b62355a9a6c8c"
+          }
+        },
+        "AOF-COR-019": {
+          "selectors": {
+            "artex_cor_019_added": {
+              "rows": 29,
+              "statement_sha256": "4d0362d6267dc00b19c3e70d21f5e1f781178581b56936b623476cda6868bdc0"
+            },
+            "artex_cor_019_used": {
+              "rows": 25,
+              "statement_sha256": "48704fa5c7b1b5158429ffac43aac4560f93d393cccc1e55fe257cc1df94cab1"
+            }
+          },
+          "stock": {
+            "extra": [
+              [
+                "tenant-019",
+                "asset-a",
+                "019-conflict"
+              ],
+              [
+                "tenant-019",
+                "asset-a",
+                "019-extra-row"
+              ],
+              [
+                "tenant-019",
+                "asset-a",
+                "019-no-RecordId"
+              ],
+              [
+                "tenant-019",
+                "asset-a",
+                "019-reused-id"
+              ],
+              [
+                "tenant-019",
+                "asset-a",
+                "019-reverse"
+              ]
+            ],
+            "missed": [
+              [
+                "tenant-019",
+                "asset-a",
+                "019-under"
+              ]
+            ],
+            "observed": [
+              {
+                "Device": "asset-a",
+                "LinkId": "019-normal",
+                "Scope": "tenant-019",
+                "event_type_count": 2,
+                "timebucket": "2026-12-23T04:00:00.000Z"
+              },
+              {
+                "Device": "asset-a",
+                "LinkId": "019-authorized",
+                "Scope": "tenant-019",
+                "event_type_count": 2,
+                "timebucket": "2026-12-23T04:00:00.000Z"
+              },
+              {
+                "Device": "asset-a",
+                "LinkId": "019-delayed",
+                "Scope": "tenant-019",
+                "event_type_count": 2,
+                "timebucket": "2026-12-23T04:00:00.000Z"
+              },
+              {
+                "Device": "asset-a",
+                "LinkId": "019-redelivery",
+                "Scope": "tenant-019",
+                "event_type_count": 2,
+                "timebucket": "2026-12-23T04:00:00.000Z"
+              },
+              {
+                "Device": "asset-a",
+                "LinkId": "019-tie",
+                "Scope": "tenant-019",
+                "event_type_count": 2,
+                "timebucket": "2026-12-23T04:00:00.000Z"
+              },
+              {
+                "Device": "asset-a",
+                "LinkId": "019-no-RecordId",
+                "Scope": "tenant-019",
+                "event_type_count": 2,
+                "timebucket": "2026-12-23T04:00:00.000Z"
+              },
+              {
+                "Device": "asset-a",
+                "LinkId": "019-reverse",
+                "Scope": "tenant-019",
+                "event_type_count": 2,
+                "timebucket": "2026-12-23T04:00:00.000Z"
+              },
+              {
+                "Device": "asset-a",
+                "LinkId": "019-reused-id",
+                "Scope": "tenant-019",
+                "event_type_count": 2,
+                "timebucket": "2026-12-23T04:00:00.000Z"
+              },
+              {
+                "Device": "asset-a",
+                "LinkId": "019-conflict",
+                "Scope": "tenant-019",
+                "event_type_count": 2,
+                "timebucket": "2026-12-23T04:00:00.000Z"
+              },
+              {
+                "Device": "asset-a",
+                "LinkId": "019-extra-row",
+                "Scope": "tenant-019",
+                "event_type_count": 2,
+                "timebucket": "2026-12-23T04:00:00.000Z"
+              },
+              {
+                "Device": "asset-a",
+                "LinkId": "019-normal",
+                "Scope": "other",
+                "event_type_count": 2,
+                "timebucket": "2026-12-23T04:00:00.000Z"
+              },
+              {
+                "Device": "other",
+                "LinkId": "019-normal",
+                "Scope": "tenant-019",
+                "event_type_count": 2,
+                "timebucket": "2026-12-23T04:00:00.000Z"
+              }
+            ],
+            "statement_sha256": "858ff0d8579cfc4337e1bfe65c0565ec570b01be0f4d86b720d07d60cff49c4e"
+          }
+        }
+      },
+      "engine": "esql",
+      "plan_sha256": "8b7436befb1c22fbcba8b9645ab5b2d47afd14852186641719c5ec8a02a82e6f",
+      "results": {
+        "AOF-COR-017": {
+          "observed": [
+            {
+              "CommandMs": 1798000000000,
+              "Device": "asset-a",
+              "LinkId": "017-normal",
+              "ProcessMs": 1798000000300,
+              "ReplicationMs": 1798000000600,
+              "Scope": "tenant-017",
+              "SourceRecords": [
+                "017-normal/command",
+                "017-normal/process",
+                "017-normal/replication"
+              ],
+              "TimeGenerated": "2026-12-23T04:26:40.600Z"
+            },
+            {
+              "CommandMs": 1798000000000,
+              "Device": "asset-a",
+              "LinkId": "017-authorized",
+              "ProcessMs": 1798000000300,
+              "ReplicationMs": 1798000000600,
+              "Scope": "tenant-017",
+              "SourceRecords": [
+                "017-authorized/command",
+                "017-authorized/process",
+                "017-authorized/replication"
+              ],
+              "TimeGenerated": "2026-12-23T04:26:40.600Z"
+            },
+            {
+              "CommandMs": 1798000000000,
+              "Device": "asset-a",
+              "LinkId": "017-delayed",
+              "ProcessMs": 1798000000300,
+              "ReplicationMs": 1798000000600,
+              "Scope": "tenant-017",
+              "SourceRecords": [
+                "017-delayed/replication",
+                "017-delayed/process",
+                "017-delayed/command"
+              ],
+              "TimeGenerated": "2026-12-23T04:26:40.600Z"
+            },
+            {
+              "CommandMs": 1798000000000,
+              "Device": "asset-a",
+              "LinkId": "017-redelivery",
+              "ProcessMs": 1798000000300,
+              "ReplicationMs": 1798000000600,
+              "Scope": "tenant-017",
+              "SourceRecords": [
+                "017-redelivery/command",
+                "017-redelivery/process",
+                "017-redelivery/replication"
+              ],
+              "TimeGenerated": "2026-12-23T04:26:40.600Z"
+            },
+            {
+              "CommandMs": 1798000000000,
+              "Device": "asset-a",
+              "LinkId": "017-tie",
+              "ProcessMs": 1798000000000,
+              "ReplicationMs": 1798000000000,
+              "Scope": "tenant-017",
+              "SourceRecords": [
+                "017-tie/command",
+                "017-tie/process",
+                "017-tie/replication"
+              ],
+              "TimeGenerated": "2026-12-23T04:26:40.000Z"
+            },
+            {
+              "CommandMs": 1798000000000,
+              "Device": "asset-a",
+              "LinkId": "017-under",
+              "ProcessMs": 1798000000300,
+              "ReplicationMs": 1798000119999,
+              "Scope": "tenant-017",
+              "SourceRecords": [
+                "017-under/command",
+                "017-under/process",
+                "017-under/replication"
+              ],
+              "TimeGenerated": "2026-12-23T04:28:39.999Z"
+            },
+            {
+              "CommandMs": 1798000000000,
+              "Device": "asset-a",
+              "LinkId": "017-normal",
+              "ProcessMs": 1798000000300,
+              "ReplicationMs": 1798000000600,
+              "Scope": "other",
+              "SourceRecords": [
+                "017-normal/command",
+                "017-normal/process",
+                "017-normal/replication"
+              ],
+              "TimeGenerated": "2026-12-23T04:26:40.600Z"
+            },
+            {
+              "CommandMs": 1798000000000,
+              "Device": "other",
+              "LinkId": "017-normal",
+              "ProcessMs": 1798000000300,
+              "ReplicationMs": 1798000000600,
+              "Scope": "tenant-017",
+              "SourceRecords": [
+                "017-normal/command",
+                "017-normal/process",
+                "017-normal/replication"
+              ],
+              "TimeGenerated": "2026-12-23T04:26:40.600Z"
+            }
+          ],
+          "statement_sha256": "399562a5bf2e5c9185153fc7295857ea1ae746ad6c49a71fbe1f313efb280175"
+        },
+        "AOF-COR-018": {
+          "observed": [
+            {
+              "Device": "asset-a",
+              "IssuedMs": 1798000000000,
+              "LinkId": "018-normal",
+              "Scope": "tenant-018",
+              "SourceRecords": [
+                "018-normal/issued",
+                "018-normal/ticket"
+              ],
+              "TicketMs": 1798000000300,
+              "TimeGenerated": "2026-12-23T04:26:40.300Z"
+            },
+            {
+              "Device": "asset-a",
+              "IssuedMs": 1798000000000,
+              "LinkId": "018-authorized",
+              "Scope": "tenant-018",
+              "SourceRecords": [
+                "018-authorized/issued",
+                "018-authorized/ticket"
+              ],
+              "TicketMs": 1798000000300,
+              "TimeGenerated": "2026-12-23T04:26:40.300Z"
+            },
+            {
+              "Device": "asset-a",
+              "IssuedMs": 1798000000000,
+              "LinkId": "018-delayed",
+              "Scope": "tenant-018",
+              "SourceRecords": [
+                "018-delayed/ticket",
+                "018-delayed/issued"
+              ],
+              "TicketMs": 1798000000300,
+              "TimeGenerated": "2026-12-23T04:26:40.300Z"
+            },
+            {
+              "Device": "asset-a",
+              "IssuedMs": 1798000000000,
+              "LinkId": "018-redelivery",
+              "Scope": "tenant-018",
+              "SourceRecords": [
+                "018-redelivery/issued",
+                "018-redelivery/ticket"
+              ],
+              "TicketMs": 1798000000300,
+              "TimeGenerated": "2026-12-23T04:26:40.300Z"
+            },
+            {
+              "Device": "asset-a",
+              "IssuedMs": 1798000000000,
+              "LinkId": "018-tie",
+              "Scope": "tenant-018",
+              "SourceRecords": [
+                "018-tie/issued",
+                "018-tie/ticket"
+              ],
+              "TicketMs": 1798000000000,
+              "TimeGenerated": "2026-12-23T04:26:40.000Z"
+            },
+            {
+              "Device": "asset-a",
+              "IssuedMs": 1798000000000,
+              "LinkId": "018-under",
+              "Scope": "tenant-018",
+              "SourceRecords": [
+                "018-under/issued",
+                "018-under/ticket"
+              ],
+              "TicketMs": 1798003599999,
+              "TimeGenerated": "2026-12-23T05:26:39.999Z"
+            },
+            {
+              "Device": "asset-a",
+              "IssuedMs": 1798000000000,
+              "LinkId": "018-normal",
+              "Scope": "other",
+              "SourceRecords": [
+                "018-normal/issued",
+                "018-normal/ticket"
+              ],
+              "TicketMs": 1798000000300,
+              "TimeGenerated": "2026-12-23T04:26:40.300Z"
+            },
+            {
+              "Device": "other",
+              "IssuedMs": 1798000000000,
+              "LinkId": "018-normal",
+              "Scope": "tenant-018",
+              "SourceRecords": [
+                "018-normal/issued",
+                "018-normal/ticket"
+              ],
+              "TicketMs": 1798000000300,
+              "TimeGenerated": "2026-12-23T04:26:40.300Z"
+            }
+          ],
+          "statement_sha256": "9a536a09e87d42454aa2549d0d27f054b2ee8387a52e5dd5a44ba71d89f9f9e2"
+        },
+        "AOF-COR-019": {
+          "observed": [
+            {
+              "AddedMs": 1798000000000,
+              "Device": "asset-a",
+              "LinkId": "019-normal",
+              "Scope": "tenant-019",
+              "SourceRecords": [
+                "019-normal/added",
+                "019-normal/used"
+              ],
+              "TimeGenerated": "2026-12-23T04:26:40.300Z",
+              "UsedMs": 1798000000300
+            },
+            {
+              "AddedMs": 1798000000000,
+              "Device": "asset-a",
+              "LinkId": "019-authorized",
+              "Scope": "tenant-019",
+              "SourceRecords": [
+                "019-authorized/added",
+                "019-authorized/used"
+              ],
+              "TimeGenerated": "2026-12-23T04:26:40.300Z",
+              "UsedMs": 1798000000300
+            },
+            {
+              "AddedMs": 1798000000000,
+              "Device": "asset-a",
+              "LinkId": "019-delayed",
+              "Scope": "tenant-019",
+              "SourceRecords": [
+                "019-delayed/used",
+                "019-delayed/added"
+              ],
+              "TimeGenerated": "2026-12-23T04:26:40.300Z",
+              "UsedMs": 1798000000300
+            },
+            {
+              "AddedMs": 1798000000000,
+              "Device": "asset-a",
+              "LinkId": "019-redelivery",
+              "Scope": "tenant-019",
+              "SourceRecords": [
+                "019-redelivery/added",
+                "019-redelivery/used"
+              ],
+              "TimeGenerated": "2026-12-23T04:26:40.300Z",
+              "UsedMs": 1798000000300
+            },
+            {
+              "AddedMs": 1798000000000,
+              "Device": "asset-a",
+              "LinkId": "019-tie",
+              "Scope": "tenant-019",
+              "SourceRecords": [
+                "019-tie/added",
+                "019-tie/used"
+              ],
+              "TimeGenerated": "2026-12-23T04:26:40.000Z",
+              "UsedMs": 1798000000000
+            },
+            {
+              "AddedMs": 1798000000000,
+              "Device": "asset-a",
+              "LinkId": "019-under",
+              "Scope": "tenant-019",
+              "SourceRecords": [
+                "019-under/added",
+                "019-under/used"
+              ],
+              "TimeGenerated": "2026-12-23T05:26:39.999Z",
+              "UsedMs": 1798003599999
+            },
+            {
+              "AddedMs": 1798000000000,
+              "Device": "asset-a",
+              "LinkId": "019-normal",
+              "Scope": "other",
+              "SourceRecords": [
+                "019-normal/added",
+                "019-normal/used"
+              ],
+              "TimeGenerated": "2026-12-23T04:26:40.300Z",
+              "UsedMs": 1798000000300
+            },
+            {
+              "AddedMs": 1798000000000,
+              "Device": "other",
+              "LinkId": "019-normal",
+              "Scope": "tenant-019",
+              "SourceRecords": [
+                "019-normal/added",
+                "019-normal/used"
+              ],
+              "TimeGenerated": "2026-12-23T04:26:40.300Z",
+              "UsedMs": 1798000000300
+            }
+          ],
+          "statement_sha256": "eb6c3918d4e3aa7fefbefcdb8584e733851466a0284438b1e149c3d5b0aa240b"
+        }
+      },
+      "version": {
+        "build_date": "2026-12-01T21:35:14.664057884Z",
+        "build_flavor": "default",
+        "build_hash": "652adcbb4f0ec11fa3948fb0a1a1192149dcc5cf",
+        "build_snapshot": false,
+        "build_type": "tar",
+        "lucene_version": "10.5.2",
+        "minimum_index_compatibility_version": "8.0.0",
+        "minimum_wire_compatibility_version": "8.19.0",
+        "number": "9.6.0"
+      }
+    },
+    "kql": {
+      "conversion": {
+        "AOF-COR-017": {
+          "selectors": {
+            "artex_cor_017_command": {
+              "rows": 31,
+              "statement_sha256": "a25112f526598b117e28279da3fbf547884940093063ed8422a9d7122f44d17c"
+            },
+            "artex_cor_017_process": {
+              "rows": 30,
+              "statement_sha256": "73d3d2044d2f4a04358ec0b3381305d1e4204fc69627f2ac80d4b74dd91920fa"
+            },
+            "artex_cor_017_replication": {
+              "rows": 27,
+              "statement_sha256": "4ddf96f3abc07ee53ecb1cb8089bbbb9464104e2f20b7139d6d158327a25fc23"
+            }
+          }
+        },
+        "AOF-COR-018": {
+          "selectors": {
+            "artex_cor_018_issued": {
+              "rows": 29,
+              "statement_sha256": "e750d36245f54fe78465c4f81cc77229a2cdff3a2deca553d316f86b44eb8b1f"
+            },
+            "artex_cor_018_ticket": {
+              "rows": 25,
+              "statement_sha256": "674295091af2dfc68da097d349d4cd14dcd671b89336ff1dab846bc1089f01f0"
+            }
+          }
+        },
+        "AOF-COR-019": {
+          "selectors": {
+            "artex_cor_019_added": {
+              "rows": 29,
+              "statement_sha256": "d1ae267f230d31681e3b4ee198592a130094181b312ad164b32a1a95198c7ce3"
+            },
+            "artex_cor_019_used": {
+              "rows": 25,
+              "statement_sha256": "6f31494be11cbc6ada73f2f9d17a5d9ecf407ede0fa546e3d80bdbcb08660310"
+            }
+          }
+        }
+      },
+      "engine": "kql",
+      "plan_sha256": "8b7436befb1c22fbcba8b9645ab5b2d47afd14852186641719c5ec8a02a82e6f",
+      "results": {
+        "AOF-COR-017": {
+          "observed": [
+            {
+              "CommandMs": 1798000000000,
+              "Device": "asset-a",
+              "LinkId": "017-normal",
+              "ProcessMs": 1798000000300,
+              "ReplicationMs": 1798000000600,
+              "Scope": "tenant-017",
+              "SourceRecords": [
+                "017-normal/command",
+                "017-normal/process",
+                "017-normal/replication"
+              ],
+              "TimeGenerated": "2026-12-23T04:26:40.6Z"
+            },
+            {
+              "CommandMs": 1798000000000,
+              "Device": "asset-a",
+              "LinkId": "017-authorized",
+              "ProcessMs": 1798000000300,
+              "ReplicationMs": 1798000000600,
+              "Scope": "tenant-017",
+              "SourceRecords": [
+                "017-authorized/command",
+                "017-authorized/process",
+                "017-authorized/replication"
+              ],
+              "TimeGenerated": "2026-12-23T04:26:40.6Z"
+            },
+            {
+              "CommandMs": 1798000000000,
+              "Device": "asset-a",
+              "LinkId": "017-delayed",
+              "ProcessMs": 1798000000300,
+              "ReplicationMs": 1798000000600,
+              "Scope": "tenant-017",
+              "SourceRecords": [
+                "017-delayed/replication",
+                "017-delayed/process",
+                "017-delayed/command"
+              ],
+              "TimeGenerated": "2026-12-23T04:26:40.6Z"
+            },
+            {
+              "CommandMs": 1798000000000,
+              "Device": "asset-a",
+              "LinkId": "017-redelivery",
+              "ProcessMs": 1798000000300,
+              "ReplicationMs": 1798000000600,
+              "Scope": "tenant-017",
+              "SourceRecords": [
+                "017-redelivery/command",
+                "017-redelivery/process",
+                "017-redelivery/replication"
+              ],
+              "TimeGenerated": "2026-12-23T04:26:40.6Z"
+            },
+            {
+              "CommandMs": 1798000000000,
+              "Device": "asset-a",
+              "LinkId": "017-tie",
+              "ProcessMs": 1798000000000,
+              "ReplicationMs": 1798000000000,
+              "Scope": "tenant-017",
+              "SourceRecords": [
+                "017-tie/command",
+                "017-tie/process",
+                "017-tie/replication"
+              ],
+              "TimeGenerated": "2026-12-23T04:26:40Z"
+            },
+            {
+              "CommandMs": 1798000000000,
+              "Device": "asset-a",
+              "LinkId": "017-under",
+              "ProcessMs": 1798000000300,
+              "ReplicationMs": 1798000119999,
+              "Scope": "tenant-017",
+              "SourceRecords": [
+                "017-under/command",
+                "017-under/process",
+                "017-under/replication"
+              ],
+              "TimeGenerated": "2026-12-23T04:28:39.999Z"
+            },
+            {
+              "CommandMs": 1798000000000,
+              "Device": "asset-a",
+              "LinkId": "017-normal",
+              "ProcessMs": 1798000000300,
+              "ReplicationMs": 1798000000600,
+              "Scope": "other",
+              "SourceRecords": [
+                "017-normal/command",
+                "017-normal/process",
+                "017-normal/replication"
+              ],
+              "TimeGenerated": "2026-12-23T04:26:40.6Z"
+            },
+            {
+              "CommandMs": 1798000000000,
+              "Device": "other",
+              "LinkId": "017-normal",
+              "ProcessMs": 1798000000300,
+              "ReplicationMs": 1798000000600,
+              "Scope": "tenant-017",
+              "SourceRecords": [
+                "017-normal/command",
+                "017-normal/process",
+                "017-normal/replication"
+              ],
+              "TimeGenerated": "2026-12-23T04:26:40.6Z"
+            }
+          ],
+          "statement_sha256": "183e5a80a1a896761c4185225380c4f5a82d7a3aa960796d140d29b0f165bffb"
+        },
+        "AOF-COR-018": {
+          "observed": [
+            {
+              "Device": "asset-a",
+              "IssuedMs": 1798000000000,
+              "LinkId": "018-normal",
+              "Scope": "tenant-018",
+              "SourceRecords": [
+                "018-normal/issued",
+                "018-normal/ticket"
+              ],
+              "TicketMs": 1798000000300,
+              "TimeGenerated": "2026-12-23T04:26:40.3Z"
+            },
+            {
+              "Device": "asset-a",
+              "IssuedMs": 1798000000000,
+              "LinkId": "018-authorized",
+              "Scope": "tenant-018",
+              "SourceRecords": [
+                "018-authorized/issued",
+                "018-authorized/ticket"
+              ],
+              "TicketMs": 1798000000300,
+              "TimeGenerated": "2026-12-23T04:26:40.3Z"
+            },
+            {
+              "Device": "asset-a",
+              "IssuedMs": 1798000000000,
+              "LinkId": "018-delayed",
+              "Scope": "tenant-018",
+              "SourceRecords": [
+                "018-delayed/ticket",
+                "018-delayed/issued"
+              ],
+              "TicketMs": 1798000000300,
+              "TimeGenerated": "2026-12-23T04:26:40.3Z"
+            },
+            {
+              "Device": "asset-a",
+              "IssuedMs": 1798000000000,
+              "LinkId": "018-redelivery",
+              "Scope": "tenant-018",
+              "SourceRecords": [
+                "018-redelivery/issued",
+                "018-redelivery/ticket"
+              ],
+              "TicketMs": 1798000000300,
+              "TimeGenerated": "2026-12-23T04:26:40.3Z"
+            },
+            {
+              "Device": "asset-a",
+              "IssuedMs": 1798000000000,
+              "LinkId": "018-tie",
+              "Scope": "tenant-018",
+              "SourceRecords": [
+                "018-tie/issued",
+                "018-tie/ticket"
+              ],
+              "TicketMs": 1798000000000,
+              "TimeGenerated": "2026-12-23T04:26:40Z"
+            },
+            {
+              "Device": "asset-a",
+              "IssuedMs": 1798000000000,
+              "LinkId": "018-under",
+              "Scope": "tenant-018",
+              "SourceRecords": [
+                "018-under/issued",
+                "018-under/ticket"
+              ],
+              "TicketMs": 1798003599999,
+              "TimeGenerated": "2026-12-23T05:26:39.999Z"
+            },
+            {
+              "Device": "asset-a",
+              "IssuedMs": 1798000000000,
+              "LinkId": "018-normal",
+              "Scope": "other",
+              "SourceRecords": [
+                "018-normal/issued",
+                "018-normal/ticket"
+              ],
+              "TicketMs": 1798000000300,
+              "TimeGenerated": "2026-12-23T04:26:40.3Z"
+            },
+            {
+              "Device": "other",
+              "IssuedMs": 1798000000000,
+              "LinkId": "018-normal",
+              "Scope": "tenant-018",
+              "SourceRecords": [
+                "018-normal/issued",
+                "018-normal/ticket"
+              ],
+              "TicketMs": 1798000000300,
+              "TimeGenerated": "2026-12-23T04:26:40.3Z"
+            }
+          ],
+          "statement_sha256": "9d719e7d920a5666c6685c2ea4f82047fe85d415dc7beca32fecbcff3511f936"
+        },
+        "AOF-COR-019": {
+          "observed": [
+            {
+              "AddedMs": 1798000000000,
+              "Device": "asset-a",
+              "LinkId": "019-normal",
+              "Scope": "tenant-019",
+              "SourceRecords": [
+                "019-normal/added",
+                "019-normal/used"
+              ],
+              "TimeGenerated": "2026-12-23T04:26:40.3Z",
+              "UsedMs": 1798000000300
+            },
+            {
+              "AddedMs": 1798000000000,
+              "Device": "asset-a",
+              "LinkId": "019-authorized",
+              "Scope": "tenant-019",
+              "SourceRecords": [
+                "019-authorized/added",
+                "019-authorized/used"
+              ],
+              "TimeGenerated": "2026-12-23T04:26:40.3Z",
+              "UsedMs": 1798000000300
+            },
+            {
+              "AddedMs": 1798000000000,
+              "Device": "asset-a",
+              "LinkId": "019-delayed",
+              "Scope": "tenant-019",
+              "SourceRecords": [
+                "019-delayed/used",
+                "019-delayed/added"
+              ],
+              "TimeGenerated": "2026-12-23T04:26:40.3Z",
+              "UsedMs": 1798000000300
+            },
+            {
+              "AddedMs": 1798000000000,
+              "Device": "asset-a",
+              "LinkId": "019-redelivery",
+              "Scope": "tenant-019",
+              "SourceRecords": [
+                "019-redelivery/added",
+                "019-redelivery/used"
+              ],
+              "TimeGenerated": "2026-12-23T04:26:40.3Z",
+              "UsedMs": 1798000000300
+            },
+            {
+              "AddedMs": 1798000000000,
+              "Device": "asset-a",
+              "LinkId": "019-tie",
+              "Scope": "tenant-019",
+              "SourceRecords": [
+                "019-tie/added",
+                "019-tie/used"
+              ],
+              "TimeGenerated": "2026-12-23T04:26:40Z",
+              "UsedMs": 1798000000000
+            },
+            {
+              "AddedMs": 1798000000000,
+              "Device": "asset-a",
+              "LinkId": "019-under",
+              "Scope": "tenant-019",
+              "SourceRecords": [
+                "019-under/added",
+                "019-under/used"
+              ],
+              "TimeGenerated": "2026-12-23T05:26:39.999Z",
+              "UsedMs": 1798003599999
+            },
+            {
+              "AddedMs": 1798000000000,
+              "Device": "asset-a",
+              "LinkId": "019-normal",
+              "Scope": "other",
+              "SourceRecords": [
+                "019-normal/added",
+                "019-normal/used"
+              ],
+              "TimeGenerated": "2026-12-23T04:26:40.3Z",
+              "UsedMs": 1798000000300
+            },
+            {
+              "AddedMs": 1798000000000,
+              "Device": "other",
+              "LinkId": "019-normal",
+              "Scope": "tenant-019",
+              "SourceRecords": [
+                "019-normal/added",
+                "019-normal/used"
+              ],
+              "TimeGenerated": "2026-12-23T04:26:40.3Z",
+              "UsedMs": 1798000000300
+            }
+          ],
+          "statement_sha256": "c2f672e76c44082af944beba751ff33930fde60a44faae2f40cf1a715ca00736"
+        }
+      },
+      "version": {
+        "build": "2026.12.14.0641-2650-0b58667-master",
+        "build_time_utc": "2026-12-14T06:49:42Z",
+        "distribution": "mcr.microsoft.com/azuredataexplorer/kustainer-linux@sha256:475236d8f20122d17cc78abd6f95425c74cd5594d7c968f5c1f57d1536df9a17",
+        "number": "1.0.9844.12291"
+      }
+    }
+  },
+  "isolation": "Two disposable x86-64 VMs. Loopback only, no host shares. Each received the same 15 checked files. The only event data was the 208-row synthetic fixture.",
+  "rows": 208,
+  "source_sha256": {
+    "reviews/05/AOF-COR-017/elastic.esql": "32f26d325111b5be8c30ed20948c59e726898bc1fca48f9efb68fd3fd2d54dbf",
+    "reviews/05/AOF-COR-017/sentinel.kql": "6395b064b679536b77dd317c73d506d2864c8fd593412efd0b1a5edf2f6b8980",
+    "reviews/05/AOF-COR-017/sigma.yml": "133c19b901413695a97334f614791fc123df431ec85692775ca3db1faffdcb8e",
+    "reviews/05/AOF-COR-018/elastic.esql": "f3c9017d682f91943a07bc48ea681cd0291417874cbf791a1caf57f068f4e84f",
+    "reviews/05/AOF-COR-018/sentinel.kql": "ed4a7b035fc8370b63103977dbdd461ddc320a3d51e3d5120b4fa4426dde04f0",
+    "reviews/05/AOF-COR-018/sigma.yml": "36b181b39083610f5b8e0ef82af962c90e52b56adb2b1e01ec0022b63b083e80",
+    "reviews/05/AOF-COR-019/elastic.esql": "0456b85b535545ee1abd0a0ffccd2fe1a88c16c0f7b669ed2802fdf7fb200f0b",
+    "reviews/05/AOF-COR-019/sentinel.kql": "a1c2a4db99d6a25e88244df9c8f10ec8fcafd86e9ad2ad114c93c7e25e179f34",
+    "reviews/05/AOF-COR-019/sigma.yml": "34b725b29e00cf53d28635b2c5d79c1cb6ce8cc1f227b6ee89d2d7247aecf1f9",
+    "validation/engine/native/local_lab.py": "e21dd4fb137151769982bd67449c6bf4fbb1ed31691bd43611bf80a5a513b046",
+    "validation/review05/engine/sigma-results.json": "0cae25e3b54f7c55a55af0e0cb99e7361c666ed77c5bf8e36e8a5cacab7c7498",
+    "validation/review05/fixtures.json": "e350219915ce63ea5ac560cb58b699259981de9726cbf7c9446058a84f4f9952",
+    "validation/review05/native/plan.json": "8b7436befb1c22fbcba8b9645ab5b2d47afd14852186641719c5ec8a02a82e6f",
+    "validation/review05/native/probe.py": "deb38f461ecda20c6acda7223458373bca383dfd8506c1bf54da833b3a9a035d",
+    "validation/review05/native/run.py": "246e3c2f35feb6784583a87f3ed5de0c55f76522f2a3e24167262d360a51026f"
+  }
+}

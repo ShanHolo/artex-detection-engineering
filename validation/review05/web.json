@@ -1,0 +1,22 @@
+{
+  "excluded_bytes": 301,
+  "excluded_earlier_gets": 1,
+  "first_post": "2026-12-06T22:30:39Z",
+  "gateway_sent_bytes": 27232160,
+  "iis_received_bytes": 96586795,
+  "last_post": "2026-12-06T23:25:05Z",
+  "retrieval_first": "2026-12-06T22:31:37Z",
+  "retrieval_last": "2026-12-06T23:09:06Z",
+  "retrievals": 333,
+  "sql_gateway_bytes": [
+    109100,
+    109100
+  ],
+  "sql_gets": 2,
+  "sql_iis_bytes": [
+    109076,
+    109076
+  ],
+  "upload_clients": 7,
+  "uploads": 1215
+}

@@ -1,0 +1,32 @@
+{
+  "rules": {
+    "017": {
+      "sha256": {
+        "elastic.esql": "32f26d325111b5be8c30ed20948c59e726898bc1fca48f9efb68fd3fd2d54dbf",
+        "sentinel.kql": "6395b064b679536b77dd317c73d506d2864c8fd593412efd0b1a5edf2f6b8980",
+        "sigma.yml": "133c19b901413695a97334f614791fc123df431ec85692775ca3db1faffdcb8e"
+      },
+      "sigma_documents": 4,
+      "synthetic_matches": 8
+    },
+    "018": {
+      "sha256": {
+        "elastic.esql": "f3c9017d682f91943a07bc48ea681cd0291417874cbf791a1caf57f068f4e84f",
+        "sentinel.kql": "ed4a7b035fc8370b63103977dbdd461ddc320a3d51e3d5120b4fa4426dde04f0",
+        "sigma.yml": "36b181b39083610f5b8e0ef82af962c90e52b56adb2b1e01ec0022b63b083e80"
+      },
+      "sigma_documents": 3,
+      "synthetic_matches": 8
+    },
+    "019": {
+      "sha256": {
+        "elastic.esql": "0456b85b535545ee1abd0a0ffccd2fe1a88c16c0f7b669ed2802fdf7fb200f0b",
+        "sentinel.kql": "a1c2a4db99d6a25e88244df9c8f10ec8fcafd86e9ad2ad114c93c7e25e179f34",
+        "sigma.yml": "34b725b29e00cf53d28635b2c5d79c1cb6ce8cc1f227b6ee89d2d7247aecf1f9"
+      },
+      "sigma_documents": 3,
+      "synthetic_matches": 8
+    }
+  },
+  "synthetic_rows": 208
+}

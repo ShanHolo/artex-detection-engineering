@@ -1,5 +1,13 @@
 # Change history
 
+## 22 December 2026 · Cross-Chapter Detection Review 05
+
+- Revisited the [original findings](reviews/05/README.md) after Renzon Cruz released Part 2 and AIR-DS-2026-001 v1.1.0.
+- Added experimental correlations COR-017 to COR-019 in KQL, ES|QL and Sigma. Included [defender-side replay and control cases](validation/review05/README.md). The [native tests](validation/review05/native/README.md) returned all 24 expected groups in each engine.
+- Validated seven Sigma selectors and three temporal correlations. Added a [conversion adapter and comparison](validation/review05/engine/sigma.md) for the Review 05 evidence model.
+- Updated the web, cloud, directory, Kubernetes, network and forensic chapters. Documented a separate post-exercise Pod observation and retained the original validation counts.
+- The series now covers 45 detections across eight chapters and five reviews. The original 42 detections, ten YARA signatures and 390-question benchmark remain unchanged.
+
 ## 18 December 2026 · Malware & Forensic Research and Review 04
 
 - Published [chapter 07](07-malware-forensic-research/README.md) with FOR-001 through FOR-003. The replay selected 15 ASP.NET paths, 14 PE paths and one Linux socket.

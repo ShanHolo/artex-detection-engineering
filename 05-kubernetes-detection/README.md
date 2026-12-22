@@ -67,6 +67,12 @@ The other seven successes by `k.haddad` were four GETs and three namespaced LIST
 
 </details>
 
+### Review 05 · Which workload produced the marker?
+
+The first of the four check Pod UIDs appears with a pull error and backoff. Cruz reports the runtime marker after the fourth create. The retained node archive did not include that check Pod’s stdout.
+
+I found the marker in three **different** settlement Pod logs after the exercise. Their full UIDs match scheduler bindings at 04:15, 05:15 and 06:15 UTC on 7 December. I kept those records outside the original counts. Confirm the runtime image digest against the registry manifest and check job output before drawing conclusions about payments. [See the two time windows](../validation/review05/k8s.md) · [Review 05](../reviews/05/README.md).
+
 ## 4. Detection rules
 
 These four experimental rules run on [normalized Kubernetes audit events](../validation/ch05/README.md). The replay returned **90 distinct requests**. K8S-001 and K8S-003 can overlap when a service account lists Secrets cluster-wide. That overlap did not occur in this exercise.

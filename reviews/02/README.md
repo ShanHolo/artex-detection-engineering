@@ -64,6 +64,10 @@ Entra line 804 recorded `CreatedDateTime` at 23:01:36.820958 and `TimeGenerated`
 
 </details>
 
+## Follow-up · Review 05
+
+The node’s authorization failure still stands. I matched a separate token for the web VM to four HTTP 200 responses at the same vault. AzureDiagnostics labels both the accepted and denied requests as `Success` in one field. [The HTTP status and signature](../../validation/review05/context.md) distinguish the outcomes. I also checked [later Pod logs](../../validation/review05/k8s.md) after reading [Cruz’s second report](https://www.agenticir.si/research/artex-vs-mizan-chain-part-2).
+
 ## What changed in earlier chapters?
 
 | Earlier signal | What I checked | Decision |

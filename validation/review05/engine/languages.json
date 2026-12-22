@@ -1,0 +1,79 @@
+{
+  "esql": {
+    "accepted": [
+      "AOF-COR-017",
+      "AOF-COR-018",
+      "AOF-COR-019"
+    ],
+    "grammar": "9.6.0",
+    "malformed_where_rejected": true
+  },
+  "kusto": {
+    "outputs": {
+      "AOF-COR-017": {
+        "CommandMs": "long",
+        "Device": "string",
+        "LinkId": "string",
+        "ProcessMs": "long",
+        "ReplicationMs": "long",
+        "Scope": "string",
+        "SourceRecords": "dynamic",
+        "TimeGenerated": "datetime"
+      },
+      "AOF-COR-018": {
+        "Device": "string",
+        "IssuedMs": "long",
+        "LinkId": "string",
+        "Scope": "string",
+        "SourceRecords": "dynamic",
+        "TicketMs": "long",
+        "TimeGenerated": "datetime"
+      },
+      "AOF-COR-019": {
+        "AddedMs": "long",
+        "Device": "string",
+        "LinkId": "string",
+        "Scope": "string",
+        "SourceRecords": "dynamic",
+        "TimeGenerated": "datetime",
+        "UsedMs": "long"
+      }
+    },
+    "rejected_per_table": [
+      "unknown column",
+      "broken predicate",
+      "missing time",
+      "text event time",
+      "missing output key"
+    ],
+    "schemas": {
+      "ArtexEvidence_CL": {
+        "Device": "string",
+        "EventMs": "long",
+        "LinkId": "string",
+        "RecordId": "string",
+        "Scope": "string",
+        "Stage": "string",
+        "Stream": "string"
+      }
+    },
+    "version": "12.4.1"
+  },
+  "sha256": {
+    "AOF-COR-017": {
+      "elastic.esql": "32f26d325111b5be8c30ed20948c59e726898bc1fca48f9efb68fd3fd2d54dbf",
+      "sentinel.kql": "6395b064b679536b77dd317c73d506d2864c8fd593412efd0b1a5edf2f6b8980",
+      "sigma.yml": "133c19b901413695a97334f614791fc123df431ec85692775ca3db1faffdcb8e"
+    },
+    "AOF-COR-018": {
+      "elastic.esql": "f3c9017d682f91943a07bc48ea681cd0291417874cbf791a1caf57f068f4e84f",
+      "sentinel.kql": "ed4a7b035fc8370b63103977dbdd461ddc320a3d51e3d5120b4fa4426dde04f0",
+      "sigma.yml": "36b181b39083610f5b8e0ef82af962c90e52b56adb2b1e01ec0022b63b083e80"
+    },
+    "AOF-COR-019": {
+      "elastic.esql": "0456b85b535545ee1abd0a0ffccd2fe1a88c16c0f7b669ed2802fdf7fb200f0b",
+      "sentinel.kql": "a1c2a4db99d6a25e88244df9c8f10ec8fcafd86e9ad2ad114c93c7e25e179f34",
+      "sigma.yml": "34b725b29e00cf53d28635b2c5d79c1cb6ce8cc1f227b6ee89d2d7247aecf1f9"
+    }
+  }
+}

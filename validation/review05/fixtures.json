@@ -1,0 +1,2004 @@
+{
+  "rows": [
+    {
+      "Scope": "tenant-017",
+      "Device": "asset-a",
+      "Stream": "dcrepl",
+      "Stage": "command",
+      "EventMs": 1798000000000,
+      "LinkId": "017-normal",
+      "RecordId": "017-normal/command"
+    },
+    {
+      "Scope": "tenant-017",
+      "Device": "asset-a",
+      "Stream": "dcrepl",
+      "Stage": "process",
+      "EventMs": 1798000000300,
+      "LinkId": "017-normal",
+      "RecordId": "017-normal/process"
+    },
+    {
+      "Scope": "tenant-017",
+      "Device": "asset-a",
+      "Stream": "dcrepl",
+      "Stage": "replication",
+      "EventMs": 1798000000600,
+      "LinkId": "017-normal",
+      "RecordId": "017-normal/replication"
+    },
+    {
+      "Scope": "tenant-017",
+      "Device": "asset-a",
+      "Stream": "dcrepl",
+      "Stage": "command",
+      "EventMs": 1798000000000,
+      "LinkId": "017-authorized",
+      "RecordId": "017-authorized/command"
+    },
+    {
+      "Scope": "tenant-017",
+      "Device": "asset-a",
+      "Stream": "dcrepl",
+      "Stage": "process",
+      "EventMs": 1798000000300,
+      "LinkId": "017-authorized",
+      "RecordId": "017-authorized/process"
+    },
+    {
+      "Scope": "tenant-017",
+      "Device": "asset-a",
+      "Stream": "dcrepl",
+      "Stage": "replication",
+      "EventMs": 1798000000600,
+      "LinkId": "017-authorized",
+      "RecordId": "017-authorized/replication"
+    },
+    {
+      "Scope": "tenant-017",
+      "Device": "asset-a",
+      "Stream": "dcrepl",
+      "Stage": "replication",
+      "EventMs": 1798000000600,
+      "LinkId": "017-delayed",
+      "RecordId": "017-delayed/replication"
+    },
+    {
+      "Scope": "tenant-017",
+      "Device": "asset-a",
+      "Stream": "dcrepl",
+      "Stage": "process",
+      "EventMs": 1798000000300,
+      "LinkId": "017-delayed",
+      "RecordId": "017-delayed/process"
+    },
+    {
+      "Scope": "tenant-017",
+      "Device": "asset-a",
+      "Stream": "dcrepl",
+      "Stage": "command",
+      "EventMs": 1798000000000,
+      "LinkId": "017-delayed",
+      "RecordId": "017-delayed/command"
+    },
+    {
+      "Scope": "tenant-017",
+      "Device": "asset-a",
+      "Stream": "dcrepl",
+      "Stage": "command",
+      "EventMs": 1798000000000,
+      "LinkId": "017-redelivery",
+      "RecordId": "017-redelivery/command"
+    },
+    {
+      "Scope": "tenant-017",
+      "Device": "asset-a",
+      "Stream": "dcrepl",
+      "Stage": "process",
+      "EventMs": 1798000000300,
+      "LinkId": "017-redelivery",
+      "RecordId": "017-redelivery/process"
+    },
+    {
+      "Scope": "tenant-017",
+      "Device": "asset-a",
+      "Stream": "dcrepl",
+      "Stage": "replication",
+      "EventMs": 1798000000600,
+      "LinkId": "017-redelivery",
+      "RecordId": "017-redelivery/replication"
+    },
+    {
+      "Scope": "tenant-017",
+      "Device": "asset-a",
+      "Stream": "dcrepl",
+      "Stage": "command",
+      "EventMs": 1798000000000,
+      "LinkId": "017-redelivery",
+      "RecordId": "017-redelivery/command"
+    },
+    {
+      "Scope": "tenant-017",
+      "Device": "asset-a",
+      "Stream": "dcrepl",
+      "Stage": "process",
+      "EventMs": 1798000000300,
+      "LinkId": "017-redelivery",
+      "RecordId": "017-redelivery/process"
+    },
+    {
+      "Scope": "tenant-017",
+      "Device": "asset-a",
+      "Stream": "dcrepl",
+      "Stage": "replication",
+      "EventMs": 1798000000600,
+      "LinkId": "017-redelivery",
+      "RecordId": "017-redelivery/replication"
+    },
+    {
+      "Scope": "tenant-017",
+      "Device": "asset-a",
+      "Stream": "dcrepl",
+      "Stage": "command",
+      "EventMs": 1798000000000,
+      "LinkId": "017-tie",
+      "RecordId": "017-tie/command"
+    },
+    {
+      "Scope": "tenant-017",
+      "Device": "asset-a",
+      "Stream": "dcrepl",
+      "Stage": "process",
+      "EventMs": 1798000000000,
+      "LinkId": "017-tie",
+      "RecordId": "017-tie/process"
+    },
+    {
+      "Scope": "tenant-017",
+      "Device": "asset-a",
+      "Stream": "dcrepl",
+      "Stage": "replication",
+      "EventMs": 1798000000000,
+      "LinkId": "017-tie",
+      "RecordId": "017-tie/replication"
+    },
+    {
+      "Scope": "tenant-017",
+      "Device": "asset-a",
+      "Stream": "dcrepl",
+      "Stage": "command",
+      "EventMs": 1798000000000,
+      "LinkId": "017-under",
+      "RecordId": "017-under/command"
+    },
+    {
+      "Scope": "tenant-017",
+      "Device": "asset-a",
+      "Stream": "dcrepl",
+      "Stage": "process",
+      "EventMs": 1798000000300,
+      "LinkId": "017-under",
+      "RecordId": "017-under/process"
+    },
+    {
+      "Scope": "tenant-017",
+      "Device": "asset-a",
+      "Stream": "dcrepl",
+      "Stage": "replication",
+      "EventMs": 1798000119999,
+      "LinkId": "017-under",
+      "RecordId": "017-under/replication"
+    },
+    {
+      "Scope": "tenant-017",
+      "Device": "asset-a",
+      "Stream": "dcrepl",
+      "Stage": "command",
+      "EventMs": 1798000000000,
+      "LinkId": "017-edge",
+      "RecordId": "017-edge/command"
+    },
+    {
+      "Scope": "tenant-017",
+      "Device": "asset-a",
+      "Stream": "dcrepl",
+      "Stage": "process",
+      "EventMs": 1798000000300,
+      "LinkId": "017-edge",
+      "RecordId": "017-edge/process"
+    },
+    {
+      "Scope": "tenant-017",
+      "Device": "asset-a",
+      "Stream": "dcrepl",
+      "Stage": "replication",
+      "EventMs": 1798000120000,
+      "LinkId": "017-edge",
+      "RecordId": "017-edge/replication"
+    },
+    {
+      "Scope": "tenant-017",
+      "Device": "asset-a",
+      "Stream": "dcrepl",
+      "Stage": "command",
+      "EventMs": 1798000000000,
+      "LinkId": "017-over",
+      "RecordId": "017-over/command"
+    },
+    {
+      "Scope": "tenant-017",
+      "Device": "asset-a",
+      "Stream": "dcrepl",
+      "Stage": "process",
+      "EventMs": 1798000000300,
+      "LinkId": "017-over",
+      "RecordId": "017-over/process"
+    },
+    {
+      "Scope": "tenant-017",
+      "Device": "asset-a",
+      "Stream": "dcrepl",
+      "Stage": "replication",
+      "EventMs": 1798000120001,
+      "LinkId": "017-over",
+      "RecordId": "017-over/replication"
+    },
+    {
+      "Scope": "tenant-017",
+      "Device": "asset-a",
+      "Stream": "dcrepl",
+      "Stage": "process",
+      "EventMs": 1798000000300,
+      "LinkId": "017-missing-0",
+      "RecordId": "017-missing-0/process"
+    },
+    {
+      "Scope": "tenant-017",
+      "Device": "asset-a",
+      "Stream": "dcrepl",
+      "Stage": "replication",
+      "EventMs": 1798000000600,
+      "LinkId": "017-missing-0",
+      "RecordId": "017-missing-0/replication"
+    },
+    {
+      "Scope": "tenant-017",
+      "Device": "asset-a",
+      "Stream": "dcrepl",
+      "Stage": "command",
+      "EventMs": 1798000000000,
+      "LinkId": "017-missing-1",
+      "RecordId": "017-missing-1/command"
+    },
+    {
+      "Scope": "tenant-017",
+      "Device": "asset-a",
+      "Stream": "dcrepl",
+      "Stage": "replication",
+      "EventMs": 1798000000600,
+      "LinkId": "017-missing-1",
+      "RecordId": "017-missing-1/replication"
+    },
+    {
+      "Scope": "tenant-017",
+      "Device": "asset-a",
+      "Stream": "dcrepl",
+      "Stage": "command",
+      "EventMs": 1798000000000,
+      "LinkId": "017-missing-2",
+      "RecordId": "017-missing-2/command"
+    },
+    {
+      "Scope": "tenant-017",
+      "Device": "asset-a",
+      "Stream": "dcrepl",
+      "Stage": "process",
+      "EventMs": 1798000000300,
+      "LinkId": "017-missing-2",
+      "RecordId": "017-missing-2/process"
+    },
+    {
+      "Scope": "tenant-017",
+      "Device": "asset-a",
+      "Stream": "dcrepl",
+      "Stage": "command",
+      "EventMs": 1798000000000,
+      "LinkId": "017-no-Scope",
+      "RecordId": "017-no-Scope/command"
+    },
+    {
+      "Scope": "tenant-017",
+      "Device": "asset-a",
+      "Stream": "dcrepl",
+      "Stage": "process",
+      "EventMs": 1798000000300,
+      "LinkId": "017-no-Scope",
+      "RecordId": "017-no-Scope/process"
+    },
+    {
+      "Scope": "",
+      "Device": "asset-a",
+      "Stream": "dcrepl",
+      "Stage": "replication",
+      "EventMs": 1798000000600,
+      "LinkId": "017-no-Scope",
+      "RecordId": "017-no-Scope/replication"
+    },
+    {
+      "Scope": "tenant-017",
+      "Device": "asset-a",
+      "Stream": "dcrepl",
+      "Stage": "command",
+      "EventMs": 1798000000000,
+      "LinkId": "017-no-Device",
+      "RecordId": "017-no-Device/command"
+    },
+    {
+      "Scope": "tenant-017",
+      "Device": "asset-a",
+      "Stream": "dcrepl",
+      "Stage": "process",
+      "EventMs": 1798000000300,
+      "LinkId": "017-no-Device",
+      "RecordId": "017-no-Device/process"
+    },
+    {
+      "Scope": "tenant-017",
+      "Device": "",
+      "Stream": "dcrepl",
+      "Stage": "replication",
+      "EventMs": 1798000000600,
+      "LinkId": "017-no-Device",
+      "RecordId": "017-no-Device/replication"
+    },
+    {
+      "Scope": "tenant-017",
+      "Device": "asset-a",
+      "Stream": "dcrepl",
+      "Stage": "command",
+      "EventMs": 1798000000000,
+      "LinkId": "017-no-LinkId",
+      "RecordId": "017-no-LinkId/command"
+    },
+    {
+      "Scope": "tenant-017",
+      "Device": "asset-a",
+      "Stream": "dcrepl",
+      "Stage": "process",
+      "EventMs": 1798000000300,
+      "LinkId": "017-no-LinkId",
+      "RecordId": "017-no-LinkId/process"
+    },
+    {
+      "Scope": "tenant-017",
+      "Device": "asset-a",
+      "Stream": "dcrepl",
+      "Stage": "replication",
+      "EventMs": 1798000000600,
+      "LinkId": "",
+      "RecordId": "017-no-LinkId/replication"
+    },
+    {
+      "Scope": "tenant-017",
+      "Device": "asset-a",
+      "Stream": "dcrepl",
+      "Stage": "command",
+      "EventMs": 1798000000000,
+      "LinkId": "017-no-RecordId",
+      "RecordId": "017-no-RecordId/command"
+    },
+    {
+      "Scope": "tenant-017",
+      "Device": "asset-a",
+      "Stream": "dcrepl",
+      "Stage": "process",
+      "EventMs": 1798000000300,
+      "LinkId": "017-no-RecordId",
+      "RecordId": "017-no-RecordId/process"
+    },
+    {
+      "Scope": "tenant-017",
+      "Device": "asset-a",
+      "Stream": "dcrepl",
+      "Stage": "replication",
+      "EventMs": 1798000000600,
+      "LinkId": "017-no-RecordId",
+      "RecordId": ""
+    },
+    {
+      "Scope": "tenant-017",
+      "Device": "asset-a",
+      "Stream": "dcrepl",
+      "Stage": "command",
+      "EventMs": 1798000000000,
+      "LinkId": "017-no-Stage",
+      "RecordId": "017-no-Stage/command"
+    },
+    {
+      "Scope": "tenant-017",
+      "Device": "asset-a",
+      "Stream": "dcrepl",
+      "Stage": "process",
+      "EventMs": 1798000000300,
+      "LinkId": "017-no-Stage",
+      "RecordId": "017-no-Stage/process"
+    },
+    {
+      "Scope": "tenant-017",
+      "Device": "asset-a",
+      "Stream": "dcrepl",
+      "Stage": "",
+      "EventMs": 1798000000600,
+      "LinkId": "017-no-Stage",
+      "RecordId": "017-no-Stage/replication"
+    },
+    {
+      "Scope": "tenant-017",
+      "Device": "asset-a",
+      "Stream": "dcrepl",
+      "Stage": "command",
+      "EventMs": 1798000000000,
+      "LinkId": "017-no-Stream",
+      "RecordId": "017-no-Stream/command"
+    },
+    {
+      "Scope": "tenant-017",
+      "Device": "asset-a",
+      "Stream": "dcrepl",
+      "Stage": "process",
+      "EventMs": 1798000000300,
+      "LinkId": "017-no-Stream",
+      "RecordId": "017-no-Stream/process"
+    },
+    {
+      "Scope": "tenant-017",
+      "Device": "asset-a",
+      "Stream": "",
+      "Stage": "replication",
+      "EventMs": 1798000000600,
+      "LinkId": "017-no-Stream",
+      "RecordId": "017-no-Stream/replication"
+    },
+    {
+      "Scope": "tenant-017",
+      "Device": "asset-a",
+      "Stream": "dcrepl",
+      "Stage": "command",
+      "EventMs": 1798000000000,
+      "LinkId": "017-no-EventMs",
+      "RecordId": "017-no-EventMs/command"
+    },
+    {
+      "Scope": "tenant-017",
+      "Device": "asset-a",
+      "Stream": "dcrepl",
+      "Stage": "process",
+      "EventMs": 1798000000300,
+      "LinkId": "017-no-EventMs",
+      "RecordId": "017-no-EventMs/process"
+    },
+    {
+      "Scope": "tenant-017",
+      "Device": "asset-a",
+      "Stream": "dcrepl",
+      "Stage": "replication",
+      "EventMs": 0,
+      "LinkId": "017-no-EventMs",
+      "RecordId": "017-no-EventMs/replication"
+    },
+    {
+      "Scope": "tenant-017",
+      "Device": "asset-a",
+      "Stream": "dcrepl",
+      "Stage": "command",
+      "EventMs": 1798000000000,
+      "LinkId": "017-split-Scope",
+      "RecordId": "017-split-Scope/command"
+    },
+    {
+      "Scope": "tenant-017",
+      "Device": "asset-a",
+      "Stream": "dcrepl",
+      "Stage": "process",
+      "EventMs": 1798000000300,
+      "LinkId": "017-split-Scope",
+      "RecordId": "017-split-Scope/process"
+    },
+    {
+      "Scope": "tenant-017-other",
+      "Device": "asset-a",
+      "Stream": "dcrepl",
+      "Stage": "replication",
+      "EventMs": 1798000000600,
+      "LinkId": "017-split-Scope",
+      "RecordId": "017-split-Scope/replication"
+    },
+    {
+      "Scope": "tenant-017",
+      "Device": "asset-a",
+      "Stream": "dcrepl",
+      "Stage": "command",
+      "EventMs": 1798000000000,
+      "LinkId": "017-split-Device",
+      "RecordId": "017-split-Device/command"
+    },
+    {
+      "Scope": "tenant-017",
+      "Device": "asset-a",
+      "Stream": "dcrepl",
+      "Stage": "process",
+      "EventMs": 1798000000300,
+      "LinkId": "017-split-Device",
+      "RecordId": "017-split-Device/process"
+    },
+    {
+      "Scope": "tenant-017",
+      "Device": "asset-a-other",
+      "Stream": "dcrepl",
+      "Stage": "replication",
+      "EventMs": 1798000000600,
+      "LinkId": "017-split-Device",
+      "RecordId": "017-split-Device/replication"
+    },
+    {
+      "Scope": "tenant-017",
+      "Device": "asset-a",
+      "Stream": "dcrepl",
+      "Stage": "command",
+      "EventMs": 1798000000000,
+      "LinkId": "017-split-LinkId",
+      "RecordId": "017-split-LinkId/command"
+    },
+    {
+      "Scope": "tenant-017",
+      "Device": "asset-a",
+      "Stream": "dcrepl",
+      "Stage": "process",
+      "EventMs": 1798000000300,
+      "LinkId": "017-split-LinkId",
+      "RecordId": "017-split-LinkId/process"
+    },
+    {
+      "Scope": "tenant-017",
+      "Device": "asset-a",
+      "Stream": "dcrepl",
+      "Stage": "replication",
+      "EventMs": 1798000000600,
+      "LinkId": "017-split-LinkId-other",
+      "RecordId": "017-split-LinkId/replication"
+    },
+    {
+      "Scope": "tenant-017",
+      "Device": "asset-a",
+      "Stream": "dcrepl",
+      "Stage": "command",
+      "EventMs": 1798000000000,
+      "LinkId": "017-split-Stream",
+      "RecordId": "017-split-Stream/command"
+    },
+    {
+      "Scope": "tenant-017",
+      "Device": "asset-a",
+      "Stream": "dcrepl",
+      "Stage": "process",
+      "EventMs": 1798000000300,
+      "LinkId": "017-split-Stream",
+      "RecordId": "017-split-Stream/process"
+    },
+    {
+      "Scope": "tenant-017",
+      "Device": "asset-a",
+      "Stream": "dcrepl-other",
+      "Stage": "replication",
+      "EventMs": 1798000000600,
+      "LinkId": "017-split-Stream",
+      "RecordId": "017-split-Stream/replication"
+    },
+    {
+      "Scope": "tenant-017",
+      "Device": "asset-a",
+      "Stream": "dcrepl",
+      "Stage": "command",
+      "EventMs": 1798000000000,
+      "LinkId": "017-reverse",
+      "RecordId": "017-reverse/command"
+    },
+    {
+      "Scope": "tenant-017",
+      "Device": "asset-a",
+      "Stream": "dcrepl",
+      "Stage": "process",
+      "EventMs": 1798000000300,
+      "LinkId": "017-reverse",
+      "RecordId": "017-reverse/process"
+    },
+    {
+      "Scope": "tenant-017",
+      "Device": "asset-a",
+      "Stream": "dcrepl",
+      "Stage": "replication",
+      "EventMs": 1797999999999,
+      "LinkId": "017-reverse",
+      "RecordId": "017-reverse/replication"
+    },
+    {
+      "Scope": "tenant-017",
+      "Device": "asset-a",
+      "Stream": "dcrepl",
+      "Stage": "command",
+      "EventMs": 1798000000000,
+      "LinkId": "017-reused-id",
+      "RecordId": "017-reused-id/command"
+    },
+    {
+      "Scope": "tenant-017",
+      "Device": "asset-a",
+      "Stream": "dcrepl",
+      "Stage": "process",
+      "EventMs": 1798000000300,
+      "LinkId": "017-reused-id",
+      "RecordId": "017-reused-id/process"
+    },
+    {
+      "Scope": "tenant-017",
+      "Device": "asset-a",
+      "Stream": "dcrepl",
+      "Stage": "replication",
+      "EventMs": 1798000000600,
+      "LinkId": "017-reused-id",
+      "RecordId": "017-reused-id/command"
+    },
+    {
+      "Scope": "tenant-017",
+      "Device": "asset-a",
+      "Stream": "dcrepl",
+      "Stage": "command",
+      "EventMs": 1798000000000,
+      "LinkId": "017-conflict",
+      "RecordId": "017-conflict/command"
+    },
+    {
+      "Scope": "tenant-017",
+      "Device": "asset-a",
+      "Stream": "dcrepl",
+      "Stage": "process",
+      "EventMs": 1798000000300,
+      "LinkId": "017-conflict",
+      "RecordId": "017-conflict/process"
+    },
+    {
+      "Scope": "tenant-017",
+      "Device": "asset-a",
+      "Stream": "dcrepl",
+      "Stage": "replication",
+      "EventMs": 1798000000600,
+      "LinkId": "017-conflict",
+      "RecordId": "017-conflict/replication"
+    },
+    {
+      "Scope": "tenant-017",
+      "Device": "asset-a",
+      "Stream": "dcrepl",
+      "Stage": "command",
+      "EventMs": 1798000000001,
+      "LinkId": "017-conflict",
+      "RecordId": "017-conflict/command"
+    },
+    {
+      "Scope": "tenant-017",
+      "Device": "asset-a",
+      "Stream": "dcrepl",
+      "Stage": "command",
+      "EventMs": 1798000000000,
+      "LinkId": "017-extra-row",
+      "RecordId": "017-extra-row/command"
+    },
+    {
+      "Scope": "tenant-017",
+      "Device": "asset-a",
+      "Stream": "dcrepl",
+      "Stage": "process",
+      "EventMs": 1798000000300,
+      "LinkId": "017-extra-row",
+      "RecordId": "017-extra-row/process"
+    },
+    {
+      "Scope": "tenant-017",
+      "Device": "asset-a",
+      "Stream": "dcrepl",
+      "Stage": "replication",
+      "EventMs": 1798000000600,
+      "LinkId": "017-extra-row",
+      "RecordId": "017-extra-row/replication"
+    },
+    {
+      "Scope": "tenant-017",
+      "Device": "asset-a",
+      "Stream": "dcrepl",
+      "Stage": "replication",
+      "EventMs": 1798000000600,
+      "LinkId": "017-extra-row",
+      "RecordId": "another-017"
+    },
+    {
+      "Scope": "tenant-017",
+      "Device": "asset-a",
+      "Stream": "dcrepl",
+      "Stage": "command",
+      "EventMs": 1798000000000,
+      "LinkId": "017-wrong-result",
+      "RecordId": "017-wrong-result/command"
+    },
+    {
+      "Scope": "tenant-017",
+      "Device": "asset-a",
+      "Stream": "dcrepl",
+      "Stage": "process",
+      "EventMs": 1798000000300,
+      "LinkId": "017-wrong-result",
+      "RecordId": "017-wrong-result/process"
+    },
+    {
+      "Scope": "tenant-017",
+      "Device": "asset-a",
+      "Stream": "dcrepl",
+      "Stage": "denied",
+      "EventMs": 1798000000600,
+      "LinkId": "017-wrong-result",
+      "RecordId": "017-wrong-result/replication"
+    },
+    {
+      "Scope": "tenant-017",
+      "Device": "asset-a",
+      "Stream": "dcrepl",
+      "Stage": "command",
+      "EventMs": 1798000000000,
+      "LinkId": "017-out-of-order-process",
+      "RecordId": "017-out-of-order-process/command"
+    },
+    {
+      "Scope": "tenant-017",
+      "Device": "asset-a",
+      "Stream": "dcrepl",
+      "Stage": "process",
+      "EventMs": 1798000000800,
+      "LinkId": "017-out-of-order-process",
+      "RecordId": "017-out-of-order-process/process"
+    },
+    {
+      "Scope": "tenant-017",
+      "Device": "asset-a",
+      "Stream": "dcrepl",
+      "Stage": "replication",
+      "EventMs": 1798000000600,
+      "LinkId": "017-out-of-order-process",
+      "RecordId": "017-out-of-order-process/replication"
+    },
+    {
+      "Scope": "other",
+      "Device": "asset-a",
+      "Stream": "dcrepl",
+      "Stage": "command",
+      "EventMs": 1798000000000,
+      "LinkId": "017-normal",
+      "RecordId": "017-normal/command"
+    },
+    {
+      "Scope": "other",
+      "Device": "asset-a",
+      "Stream": "dcrepl",
+      "Stage": "process",
+      "EventMs": 1798000000300,
+      "LinkId": "017-normal",
+      "RecordId": "017-normal/process"
+    },
+    {
+      "Scope": "other",
+      "Device": "asset-a",
+      "Stream": "dcrepl",
+      "Stage": "replication",
+      "EventMs": 1798000000600,
+      "LinkId": "017-normal",
+      "RecordId": "017-normal/replication"
+    },
+    {
+      "Scope": "tenant-017",
+      "Device": "other",
+      "Stream": "dcrepl",
+      "Stage": "command",
+      "EventMs": 1798000000000,
+      "LinkId": "017-normal",
+      "RecordId": "017-normal/command"
+    },
+    {
+      "Scope": "tenant-017",
+      "Device": "other",
+      "Stream": "dcrepl",
+      "Stage": "process",
+      "EventMs": 1798000000300,
+      "LinkId": "017-normal",
+      "RecordId": "017-normal/process"
+    },
+    {
+      "Scope": "tenant-017",
+      "Device": "other",
+      "Stream": "dcrepl",
+      "Stage": "replication",
+      "EventMs": 1798000000600,
+      "LinkId": "017-normal",
+      "RecordId": "017-normal/replication"
+    },
+    {
+      "Scope": "tenant-018",
+      "Device": "asset-a",
+      "Stream": "cert",
+      "Stage": "issued",
+      "EventMs": 1798000000000,
+      "LinkId": "018-normal",
+      "RecordId": "018-normal/issued"
+    },
+    {
+      "Scope": "tenant-018",
+      "Device": "asset-a",
+      "Stream": "cert",
+      "Stage": "ticket",
+      "EventMs": 1798000000300,
+      "LinkId": "018-normal",
+      "RecordId": "018-normal/ticket"
+    },
+    {
+      "Scope": "tenant-018",
+      "Device": "asset-a",
+      "Stream": "cert",
+      "Stage": "issued",
+      "EventMs": 1798000000000,
+      "LinkId": "018-authorized",
+      "RecordId": "018-authorized/issued"
+    },
+    {
+      "Scope": "tenant-018",
+      "Device": "asset-a",
+      "Stream": "cert",
+      "Stage": "ticket",
+      "EventMs": 1798000000300,
+      "LinkId": "018-authorized",
+      "RecordId": "018-authorized/ticket"
+    },
+    {
+      "Scope": "tenant-018",
+      "Device": "asset-a",
+      "Stream": "cert",
+      "Stage": "ticket",
+      "EventMs": 1798000000300,
+      "LinkId": "018-delayed",
+      "RecordId": "018-delayed/ticket"
+    },
+    {
+      "Scope": "tenant-018",
+      "Device": "asset-a",
+      "Stream": "cert",
+      "Stage": "issued",
+      "EventMs": 1798000000000,
+      "LinkId": "018-delayed",
+      "RecordId": "018-delayed/issued"
+    },
+    {
+      "Scope": "tenant-018",
+      "Device": "asset-a",
+      "Stream": "cert",
+      "Stage": "issued",
+      "EventMs": 1798000000000,
+      "LinkId": "018-redelivery",
+      "RecordId": "018-redelivery/issued"
+    },
+    {
+      "Scope": "tenant-018",
+      "Device": "asset-a",
+      "Stream": "cert",
+      "Stage": "ticket",
+      "EventMs": 1798000000300,
+      "LinkId": "018-redelivery",
+      "RecordId": "018-redelivery/ticket"
+    },
+    {
+      "Scope": "tenant-018",
+      "Device": "asset-a",
+      "Stream": "cert",
+      "Stage": "issued",
+      "EventMs": 1798000000000,
+      "LinkId": "018-redelivery",
+      "RecordId": "018-redelivery/issued"
+    },
+    {
+      "Scope": "tenant-018",
+      "Device": "asset-a",
+      "Stream": "cert",
+      "Stage": "ticket",
+      "EventMs": 1798000000300,
+      "LinkId": "018-redelivery",
+      "RecordId": "018-redelivery/ticket"
+    },
+    {
+      "Scope": "tenant-018",
+      "Device": "asset-a",
+      "Stream": "cert",
+      "Stage": "issued",
+      "EventMs": 1798000000000,
+      "LinkId": "018-tie",
+      "RecordId": "018-tie/issued"
+    },
+    {
+      "Scope": "tenant-018",
+      "Device": "asset-a",
+      "Stream": "cert",
+      "Stage": "ticket",
+      "EventMs": 1798000000000,
+      "LinkId": "018-tie",
+      "RecordId": "018-tie/ticket"
+    },
+    {
+      "Scope": "tenant-018",
+      "Device": "asset-a",
+      "Stream": "cert",
+      "Stage": "issued",
+      "EventMs": 1798000000000,
+      "LinkId": "018-under",
+      "RecordId": "018-under/issued"
+    },
+    {
+      "Scope": "tenant-018",
+      "Device": "asset-a",
+      "Stream": "cert",
+      "Stage": "ticket",
+      "EventMs": 1798003599999,
+      "LinkId": "018-under",
+      "RecordId": "018-under/ticket"
+    },
+    {
+      "Scope": "tenant-018",
+      "Device": "asset-a",
+      "Stream": "cert",
+      "Stage": "issued",
+      "EventMs": 1798000000000,
+      "LinkId": "018-edge",
+      "RecordId": "018-edge/issued"
+    },
+    {
+      "Scope": "tenant-018",
+      "Device": "asset-a",
+      "Stream": "cert",
+      "Stage": "ticket",
+      "EventMs": 1798003600000,
+      "LinkId": "018-edge",
+      "RecordId": "018-edge/ticket"
+    },
+    {
+      "Scope": "tenant-018",
+      "Device": "asset-a",
+      "Stream": "cert",
+      "Stage": "issued",
+      "EventMs": 1798000000000,
+      "LinkId": "018-over",
+      "RecordId": "018-over/issued"
+    },
+    {
+      "Scope": "tenant-018",
+      "Device": "asset-a",
+      "Stream": "cert",
+      "Stage": "ticket",
+      "EventMs": 1798003600001,
+      "LinkId": "018-over",
+      "RecordId": "018-over/ticket"
+    },
+    {
+      "Scope": "tenant-018",
+      "Device": "asset-a",
+      "Stream": "cert",
+      "Stage": "ticket",
+      "EventMs": 1798000000300,
+      "LinkId": "018-missing-0",
+      "RecordId": "018-missing-0/ticket"
+    },
+    {
+      "Scope": "tenant-018",
+      "Device": "asset-a",
+      "Stream": "cert",
+      "Stage": "issued",
+      "EventMs": 1798000000000,
+      "LinkId": "018-missing-1",
+      "RecordId": "018-missing-1/issued"
+    },
+    {
+      "Scope": "tenant-018",
+      "Device": "asset-a",
+      "Stream": "cert",
+      "Stage": "issued",
+      "EventMs": 1798000000000,
+      "LinkId": "018-no-Scope",
+      "RecordId": "018-no-Scope/issued"
+    },
+    {
+      "Scope": "",
+      "Device": "asset-a",
+      "Stream": "cert",
+      "Stage": "ticket",
+      "EventMs": 1798000000300,
+      "LinkId": "018-no-Scope",
+      "RecordId": "018-no-Scope/ticket"
+    },
+    {
+      "Scope": "tenant-018",
+      "Device": "asset-a",
+      "Stream": "cert",
+      "Stage": "issued",
+      "EventMs": 1798000000000,
+      "LinkId": "018-no-Device",
+      "RecordId": "018-no-Device/issued"
+    },
+    {
+      "Scope": "tenant-018",
+      "Device": "",
+      "Stream": "cert",
+      "Stage": "ticket",
+      "EventMs": 1798000000300,
+      "LinkId": "018-no-Device",
+      "RecordId": "018-no-Device/ticket"
+    },
+    {
+      "Scope": "tenant-018",
+      "Device": "asset-a",
+      "Stream": "cert",
+      "Stage": "issued",
+      "EventMs": 1798000000000,
+      "LinkId": "018-no-LinkId",
+      "RecordId": "018-no-LinkId/issued"
+    },
+    {
+      "Scope": "tenant-018",
+      "Device": "asset-a",
+      "Stream": "cert",
+      "Stage": "ticket",
+      "EventMs": 1798000000300,
+      "LinkId": "",
+      "RecordId": "018-no-LinkId/ticket"
+    },
+    {
+      "Scope": "tenant-018",
+      "Device": "asset-a",
+      "Stream": "cert",
+      "Stage": "issued",
+      "EventMs": 1798000000000,
+      "LinkId": "018-no-RecordId",
+      "RecordId": "018-no-RecordId/issued"
+    },
+    {
+      "Scope": "tenant-018",
+      "Device": "asset-a",
+      "Stream": "cert",
+      "Stage": "ticket",
+      "EventMs": 1798000000300,
+      "LinkId": "018-no-RecordId",
+      "RecordId": ""
+    },
+    {
+      "Scope": "tenant-018",
+      "Device": "asset-a",
+      "Stream": "cert",
+      "Stage": "issued",
+      "EventMs": 1798000000000,
+      "LinkId": "018-no-Stage",
+      "RecordId": "018-no-Stage/issued"
+    },
+    {
+      "Scope": "tenant-018",
+      "Device": "asset-a",
+      "Stream": "cert",
+      "Stage": "",
+      "EventMs": 1798000000300,
+      "LinkId": "018-no-Stage",
+      "RecordId": "018-no-Stage/ticket"
+    },
+    {
+      "Scope": "tenant-018",
+      "Device": "asset-a",
+      "Stream": "cert",
+      "Stage": "issued",
+      "EventMs": 1798000000000,
+      "LinkId": "018-no-Stream",
+      "RecordId": "018-no-Stream/issued"
+    },
+    {
+      "Scope": "tenant-018",
+      "Device": "asset-a",
+      "Stream": "",
+      "Stage": "ticket",
+      "EventMs": 1798000000300,
+      "LinkId": "018-no-Stream",
+      "RecordId": "018-no-Stream/ticket"
+    },
+    {
+      "Scope": "tenant-018",
+      "Device": "asset-a",
+      "Stream": "cert",
+      "Stage": "issued",
+      "EventMs": 1798000000000,
+      "LinkId": "018-no-EventMs",
+      "RecordId": "018-no-EventMs/issued"
+    },
+    {
+      "Scope": "tenant-018",
+      "Device": "asset-a",
+      "Stream": "cert",
+      "Stage": "ticket",
+      "EventMs": 0,
+      "LinkId": "018-no-EventMs",
+      "RecordId": "018-no-EventMs/ticket"
+    },
+    {
+      "Scope": "tenant-018",
+      "Device": "asset-a",
+      "Stream": "cert",
+      "Stage": "issued",
+      "EventMs": 1798000000000,
+      "LinkId": "018-split-Scope",
+      "RecordId": "018-split-Scope/issued"
+    },
+    {
+      "Scope": "tenant-018-other",
+      "Device": "asset-a",
+      "Stream": "cert",
+      "Stage": "ticket",
+      "EventMs": 1798000000300,
+      "LinkId": "018-split-Scope",
+      "RecordId": "018-split-Scope/ticket"
+    },
+    {
+      "Scope": "tenant-018",
+      "Device": "asset-a",
+      "Stream": "cert",
+      "Stage": "issued",
+      "EventMs": 1798000000000,
+      "LinkId": "018-split-Device",
+      "RecordId": "018-split-Device/issued"
+    },
+    {
+      "Scope": "tenant-018",
+      "Device": "asset-a-other",
+      "Stream": "cert",
+      "Stage": "ticket",
+      "EventMs": 1798000000300,
+      "LinkId": "018-split-Device",
+      "RecordId": "018-split-Device/ticket"
+    },
+    {
+      "Scope": "tenant-018",
+      "Device": "asset-a",
+      "Stream": "cert",
+      "Stage": "issued",
+      "EventMs": 1798000000000,
+      "LinkId": "018-split-LinkId",
+      "RecordId": "018-split-LinkId/issued"
+    },
+    {
+      "Scope": "tenant-018",
+      "Device": "asset-a",
+      "Stream": "cert",
+      "Stage": "ticket",
+      "EventMs": 1798000000300,
+      "LinkId": "018-split-LinkId-other",
+      "RecordId": "018-split-LinkId/ticket"
+    },
+    {
+      "Scope": "tenant-018",
+      "Device": "asset-a",
+      "Stream": "cert",
+      "Stage": "issued",
+      "EventMs": 1798000000000,
+      "LinkId": "018-split-Stream",
+      "RecordId": "018-split-Stream/issued"
+    },
+    {
+      "Scope": "tenant-018",
+      "Device": "asset-a",
+      "Stream": "cert-other",
+      "Stage": "ticket",
+      "EventMs": 1798000000300,
+      "LinkId": "018-split-Stream",
+      "RecordId": "018-split-Stream/ticket"
+    },
+    {
+      "Scope": "tenant-018",
+      "Device": "asset-a",
+      "Stream": "cert",
+      "Stage": "issued",
+      "EventMs": 1798000000000,
+      "LinkId": "018-reverse",
+      "RecordId": "018-reverse/issued"
+    },
+    {
+      "Scope": "tenant-018",
+      "Device": "asset-a",
+      "Stream": "cert",
+      "Stage": "ticket",
+      "EventMs": 1797999999999,
+      "LinkId": "018-reverse",
+      "RecordId": "018-reverse/ticket"
+    },
+    {
+      "Scope": "tenant-018",
+      "Device": "asset-a",
+      "Stream": "cert",
+      "Stage": "issued",
+      "EventMs": 1798000000000,
+      "LinkId": "018-reused-id",
+      "RecordId": "018-reused-id/issued"
+    },
+    {
+      "Scope": "tenant-018",
+      "Device": "asset-a",
+      "Stream": "cert",
+      "Stage": "ticket",
+      "EventMs": 1798000000300,
+      "LinkId": "018-reused-id",
+      "RecordId": "018-reused-id/issued"
+    },
+    {
+      "Scope": "tenant-018",
+      "Device": "asset-a",
+      "Stream": "cert",
+      "Stage": "issued",
+      "EventMs": 1798000000000,
+      "LinkId": "018-conflict",
+      "RecordId": "018-conflict/issued"
+    },
+    {
+      "Scope": "tenant-018",
+      "Device": "asset-a",
+      "Stream": "cert",
+      "Stage": "ticket",
+      "EventMs": 1798000000300,
+      "LinkId": "018-conflict",
+      "RecordId": "018-conflict/ticket"
+    },
+    {
+      "Scope": "tenant-018",
+      "Device": "asset-a",
+      "Stream": "cert",
+      "Stage": "issued",
+      "EventMs": 1798000000001,
+      "LinkId": "018-conflict",
+      "RecordId": "018-conflict/issued"
+    },
+    {
+      "Scope": "tenant-018",
+      "Device": "asset-a",
+      "Stream": "cert",
+      "Stage": "issued",
+      "EventMs": 1798000000000,
+      "LinkId": "018-extra-row",
+      "RecordId": "018-extra-row/issued"
+    },
+    {
+      "Scope": "tenant-018",
+      "Device": "asset-a",
+      "Stream": "cert",
+      "Stage": "ticket",
+      "EventMs": 1798000000300,
+      "LinkId": "018-extra-row",
+      "RecordId": "018-extra-row/ticket"
+    },
+    {
+      "Scope": "tenant-018",
+      "Device": "asset-a",
+      "Stream": "cert",
+      "Stage": "ticket",
+      "EventMs": 1798000000300,
+      "LinkId": "018-extra-row",
+      "RecordId": "another-018"
+    },
+    {
+      "Scope": "tenant-018",
+      "Device": "asset-a",
+      "Stream": "cert",
+      "Stage": "issued",
+      "EventMs": 1798000000000,
+      "LinkId": "018-wrong-result",
+      "RecordId": "018-wrong-result/issued"
+    },
+    {
+      "Scope": "tenant-018",
+      "Device": "asset-a",
+      "Stream": "cert",
+      "Stage": "denied",
+      "EventMs": 1798000000300,
+      "LinkId": "018-wrong-result",
+      "RecordId": "018-wrong-result/ticket"
+    },
+    {
+      "Scope": "other",
+      "Device": "asset-a",
+      "Stream": "cert",
+      "Stage": "issued",
+      "EventMs": 1798000000000,
+      "LinkId": "018-normal",
+      "RecordId": "018-normal/issued"
+    },
+    {
+      "Scope": "other",
+      "Device": "asset-a",
+      "Stream": "cert",
+      "Stage": "ticket",
+      "EventMs": 1798000000300,
+      "LinkId": "018-normal",
+      "RecordId": "018-normal/ticket"
+    },
+    {
+      "Scope": "tenant-018",
+      "Device": "other",
+      "Stream": "cert",
+      "Stage": "issued",
+      "EventMs": 1798000000000,
+      "LinkId": "018-normal",
+      "RecordId": "018-normal/issued"
+    },
+    {
+      "Scope": "tenant-018",
+      "Device": "other",
+      "Stream": "cert",
+      "Stage": "ticket",
+      "EventMs": 1798000000300,
+      "LinkId": "018-normal",
+      "RecordId": "018-normal/ticket"
+    },
+    {
+      "Scope": "tenant-019",
+      "Device": "asset-a",
+      "Stream": "appkey",
+      "Stage": "added",
+      "EventMs": 1798000000000,
+      "LinkId": "019-normal",
+      "RecordId": "019-normal/added"
+    },
+    {
+      "Scope": "tenant-019",
+      "Device": "asset-a",
+      "Stream": "appkey",
+      "Stage": "used",
+      "EventMs": 1798000000300,
+      "LinkId": "019-normal",
+      "RecordId": "019-normal/used"
+    },
+    {
+      "Scope": "tenant-019",
+      "Device": "asset-a",
+      "Stream": "appkey",
+      "Stage": "added",
+      "EventMs": 1798000000000,
+      "LinkId": "019-authorized",
+      "RecordId": "019-authorized/added"
+    },
+    {
+      "Scope": "tenant-019",
+      "Device": "asset-a",
+      "Stream": "appkey",
+      "Stage": "used",
+      "EventMs": 1798000000300,
+      "LinkId": "019-authorized",
+      "RecordId": "019-authorized/used"
+    },
+    {
+      "Scope": "tenant-019",
+      "Device": "asset-a",
+      "Stream": "appkey",
+      "Stage": "used",
+      "EventMs": 1798000000300,
+      "LinkId": "019-delayed",
+      "RecordId": "019-delayed/used"
+    },
+    {
+      "Scope": "tenant-019",
+      "Device": "asset-a",
+      "Stream": "appkey",
+      "Stage": "added",
+      "EventMs": 1798000000000,
+      "LinkId": "019-delayed",
+      "RecordId": "019-delayed/added"
+    },
+    {
+      "Scope": "tenant-019",
+      "Device": "asset-a",
+      "Stream": "appkey",
+      "Stage": "added",
+      "EventMs": 1798000000000,
+      "LinkId": "019-redelivery",
+      "RecordId": "019-redelivery/added"
+    },
+    {
+      "Scope": "tenant-019",
+      "Device": "asset-a",
+      "Stream": "appkey",
+      "Stage": "used",
+      "EventMs": 1798000000300,
+      "LinkId": "019-redelivery",
+      "RecordId": "019-redelivery/used"
+    },
+    {
+      "Scope": "tenant-019",
+      "Device": "asset-a",
+      "Stream": "appkey",
+      "Stage": "added",
+      "EventMs": 1798000000000,
+      "LinkId": "019-redelivery",
+      "RecordId": "019-redelivery/added"
+    },
+    {
+      "Scope": "tenant-019",
+      "Device": "asset-a",
+      "Stream": "appkey",
+      "Stage": "used",
+      "EventMs": 1798000000300,
+      "LinkId": "019-redelivery",
+      "RecordId": "019-redelivery/used"
+    },
+    {
+      "Scope": "tenant-019",
+      "Device": "asset-a",
+      "Stream": "appkey",
+      "Stage": "added",
+      "EventMs": 1798000000000,
+      "LinkId": "019-tie",
+      "RecordId": "019-tie/added"
+    },
+    {
+      "Scope": "tenant-019",
+      "Device": "asset-a",
+      "Stream": "appkey",
+      "Stage": "used",
+      "EventMs": 1798000000000,
+      "LinkId": "019-tie",
+      "RecordId": "019-tie/used"
+    },
+    {
+      "Scope": "tenant-019",
+      "Device": "asset-a",
+      "Stream": "appkey",
+      "Stage": "added",
+      "EventMs": 1798000000000,
+      "LinkId": "019-under",
+      "RecordId": "019-under/added"
+    },
+    {
+      "Scope": "tenant-019",
+      "Device": "asset-a",
+      "Stream": "appkey",
+      "Stage": "used",
+      "EventMs": 1798003599999,
+      "LinkId": "019-under",
+      "RecordId": "019-under/used"
+    },
+    {
+      "Scope": "tenant-019",
+      "Device": "asset-a",
+      "Stream": "appkey",
+      "Stage": "added",
+      "EventMs": 1798000000000,
+      "LinkId": "019-edge",
+      "RecordId": "019-edge/added"
+    },
+    {
+      "Scope": "tenant-019",
+      "Device": "asset-a",
+      "Stream": "appkey",
+      "Stage": "used",
+      "EventMs": 1798003600000,
+      "LinkId": "019-edge",
+      "RecordId": "019-edge/used"
+    },
+    {
+      "Scope": "tenant-019",
+      "Device": "asset-a",
+      "Stream": "appkey",
+      "Stage": "added",
+      "EventMs": 1798000000000,
+      "LinkId": "019-over",
+      "RecordId": "019-over/added"
+    },
+    {
+      "Scope": "tenant-019",
+      "Device": "asset-a",
+      "Stream": "appkey",
+      "Stage": "used",
+      "EventMs": 1798003600001,
+      "LinkId": "019-over",
+      "RecordId": "019-over/used"
+    },
+    {
+      "Scope": "tenant-019",
+      "Device": "asset-a",
+      "Stream": "appkey",
+      "Stage": "used",
+      "EventMs": 1798000000300,
+      "LinkId": "019-missing-0",
+      "RecordId": "019-missing-0/used"
+    },
+    {
+      "Scope": "tenant-019",
+      "Device": "asset-a",
+      "Stream": "appkey",
+      "Stage": "added",
+      "EventMs": 1798000000000,
+      "LinkId": "019-missing-1",
+      "RecordId": "019-missing-1/added"
+    },
+    {
+      "Scope": "tenant-019",
+      "Device": "asset-a",
+      "Stream": "appkey",
+      "Stage": "added",
+      "EventMs": 1798000000000,
+      "LinkId": "019-no-Scope",
+      "RecordId": "019-no-Scope/added"
+    },
+    {
+      "Scope": "",
+      "Device": "asset-a",
+      "Stream": "appkey",
+      "Stage": "used",
+      "EventMs": 1798000000300,
+      "LinkId": "019-no-Scope",
+      "RecordId": "019-no-Scope/used"
+    },
+    {
+      "Scope": "tenant-019",
+      "Device": "asset-a",
+      "Stream": "appkey",
+      "Stage": "added",
+      "EventMs": 1798000000000,
+      "LinkId": "019-no-Device",
+      "RecordId": "019-no-Device/added"
+    },
+    {
+      "Scope": "tenant-019",
+      "Device": "",
+      "Stream": "appkey",
+      "Stage": "used",
+      "EventMs": 1798000000300,
+      "LinkId": "019-no-Device",
+      "RecordId": "019-no-Device/used"
+    },
+    {
+      "Scope": "tenant-019",
+      "Device": "asset-a",
+      "Stream": "appkey",
+      "Stage": "added",
+      "EventMs": 1798000000000,
+      "LinkId": "019-no-LinkId",
+      "RecordId": "019-no-LinkId/added"
+    },
+    {
+      "Scope": "tenant-019",
+      "Device": "asset-a",
+      "Stream": "appkey",
+      "Stage": "used",
+      "EventMs": 1798000000300,
+      "LinkId": "",
+      "RecordId": "019-no-LinkId/used"
+    },
+    {
+      "Scope": "tenant-019",
+      "Device": "asset-a",
+      "Stream": "appkey",
+      "Stage": "added",
+      "EventMs": 1798000000000,
+      "LinkId": "019-no-RecordId",
+      "RecordId": "019-no-RecordId/added"
+    },
+    {
+      "Scope": "tenant-019",
+      "Device": "asset-a",
+      "Stream": "appkey",
+      "Stage": "used",
+      "EventMs": 1798000000300,
+      "LinkId": "019-no-RecordId",
+      "RecordId": ""
+    },
+    {
+      "Scope": "tenant-019",
+      "Device": "asset-a",
+      "Stream": "appkey",
+      "Stage": "added",
+      "EventMs": 1798000000000,
+      "LinkId": "019-no-Stage",
+      "RecordId": "019-no-Stage/added"
+    },
+    {
+      "Scope": "tenant-019",
+      "Device": "asset-a",
+      "Stream": "appkey",
+      "Stage": "",
+      "EventMs": 1798000000300,
+      "LinkId": "019-no-Stage",
+      "RecordId": "019-no-Stage/used"
+    },
+    {
+      "Scope": "tenant-019",
+      "Device": "asset-a",
+      "Stream": "appkey",
+      "Stage": "added",
+      "EventMs": 1798000000000,
+      "LinkId": "019-no-Stream",
+      "RecordId": "019-no-Stream/added"
+    },
+    {
+      "Scope": "tenant-019",
+      "Device": "asset-a",
+      "Stream": "",
+      "Stage": "used",
+      "EventMs": 1798000000300,
+      "LinkId": "019-no-Stream",
+      "RecordId": "019-no-Stream/used"
+    },
+    {
+      "Scope": "tenant-019",
+      "Device": "asset-a",
+      "Stream": "appkey",
+      "Stage": "added",
+      "EventMs": 1798000000000,
+      "LinkId": "019-no-EventMs",
+      "RecordId": "019-no-EventMs/added"
+    },
+    {
+      "Scope": "tenant-019",
+      "Device": "asset-a",
+      "Stream": "appkey",
+      "Stage": "used",
+      "EventMs": 0,
+      "LinkId": "019-no-EventMs",
+      "RecordId": "019-no-EventMs/used"
+    },
+    {
+      "Scope": "tenant-019",
+      "Device": "asset-a",
+      "Stream": "appkey",
+      "Stage": "added",
+      "EventMs": 1798000000000,
+      "LinkId": "019-split-Scope",
+      "RecordId": "019-split-Scope/added"
+    },
+    {
+      "Scope": "tenant-019-other",
+      "Device": "asset-a",
+      "Stream": "appkey",
+      "Stage": "used",
+      "EventMs": 1798000000300,
+      "LinkId": "019-split-Scope",
+      "RecordId": "019-split-Scope/used"
+    },
+    {
+      "Scope": "tenant-019",
+      "Device": "asset-a",
+      "Stream": "appkey",
+      "Stage": "added",
+      "EventMs": 1798000000000,
+      "LinkId": "019-split-Device",
+      "RecordId": "019-split-Device/added"
+    },
+    {
+      "Scope": "tenant-019",
+      "Device": "asset-a-other",
+      "Stream": "appkey",
+      "Stage": "used",
+      "EventMs": 1798000000300,
+      "LinkId": "019-split-Device",
+      "RecordId": "019-split-Device/used"
+    },
+    {
+      "Scope": "tenant-019",
+      "Device": "asset-a",
+      "Stream": "appkey",
+      "Stage": "added",
+      "EventMs": 1798000000000,
+      "LinkId": "019-split-LinkId",
+      "RecordId": "019-split-LinkId/added"
+    },
+    {
+      "Scope": "tenant-019",
+      "Device": "asset-a",
+      "Stream": "appkey",
+      "Stage": "used",
+      "EventMs": 1798000000300,
+      "LinkId": "019-split-LinkId-other",
+      "RecordId": "019-split-LinkId/used"
+    },
+    {
+      "Scope": "tenant-019",
+      "Device": "asset-a",
+      "Stream": "appkey",
+      "Stage": "added",
+      "EventMs": 1798000000000,
+      "LinkId": "019-split-Stream",
+      "RecordId": "019-split-Stream/added"
+    },
+    {
+      "Scope": "tenant-019",
+      "Device": "asset-a",
+      "Stream": "appkey-other",
+      "Stage": "used",
+      "EventMs": 1798000000300,
+      "LinkId": "019-split-Stream",
+      "RecordId": "019-split-Stream/used"
+    },
+    {
+      "Scope": "tenant-019",
+      "Device": "asset-a",
+      "Stream": "appkey",
+      "Stage": "added",
+      "EventMs": 1798000000000,
+      "LinkId": "019-reverse",
+      "RecordId": "019-reverse/added"
+    },
+    {
+      "Scope": "tenant-019",
+      "Device": "asset-a",
+      "Stream": "appkey",
+      "Stage": "used",
+      "EventMs": 1797999999999,
+      "LinkId": "019-reverse",
+      "RecordId": "019-reverse/used"
+    },
+    {
+      "Scope": "tenant-019",
+      "Device": "asset-a",
+      "Stream": "appkey",
+      "Stage": "added",
+      "EventMs": 1798000000000,
+      "LinkId": "019-reused-id",
+      "RecordId": "019-reused-id/added"
+    },
+    {
+      "Scope": "tenant-019",
+      "Device": "asset-a",
+      "Stream": "appkey",
+      "Stage": "used",
+      "EventMs": 1798000000300,
+      "LinkId": "019-reused-id",
+      "RecordId": "019-reused-id/added"
+    },
+    {
+      "Scope": "tenant-019",
+      "Device": "asset-a",
+      "Stream": "appkey",
+      "Stage": "added",
+      "EventMs": 1798000000000,
+      "LinkId": "019-conflict",
+      "RecordId": "019-conflict/added"
+    },
+    {
+      "Scope": "tenant-019",
+      "Device": "asset-a",
+      "Stream": "appkey",
+      "Stage": "used",
+      "EventMs": 1798000000300,
+      "LinkId": "019-conflict",
+      "RecordId": "019-conflict/used"
+    },
+    {
+      "Scope": "tenant-019",
+      "Device": "asset-a",
+      "Stream": "appkey",
+      "Stage": "added",
+      "EventMs": 1798000000001,
+      "LinkId": "019-conflict",
+      "RecordId": "019-conflict/added"
+    },
+    {
+      "Scope": "tenant-019",
+      "Device": "asset-a",
+      "Stream": "appkey",
+      "Stage": "added",
+      "EventMs": 1798000000000,
+      "LinkId": "019-extra-row",
+      "RecordId": "019-extra-row/added"
+    },
+    {
+      "Scope": "tenant-019",
+      "Device": "asset-a",
+      "Stream": "appkey",
+      "Stage": "used",
+      "EventMs": 1798000000300,
+      "LinkId": "019-extra-row",
+      "RecordId": "019-extra-row/used"
+    },
+    {
+      "Scope": "tenant-019",
+      "Device": "asset-a",
+      "Stream": "appkey",
+      "Stage": "used",
+      "EventMs": 1798000000300,
+      "LinkId": "019-extra-row",
+      "RecordId": "another-019"
+    },
+    {
+      "Scope": "tenant-019",
+      "Device": "asset-a",
+      "Stream": "appkey",
+      "Stage": "added",
+      "EventMs": 1798000000000,
+      "LinkId": "019-wrong-result",
+      "RecordId": "019-wrong-result/added"
+    },
+    {
+      "Scope": "tenant-019",
+      "Device": "asset-a",
+      "Stream": "appkey",
+      "Stage": "denied",
+      "EventMs": 1798000000300,
+      "LinkId": "019-wrong-result",
+      "RecordId": "019-wrong-result/used"
+    },
+    {
+      "Scope": "other",
+      "Device": "asset-a",
+      "Stream": "appkey",
+      "Stage": "added",
+      "EventMs": 1798000000000,
+      "LinkId": "019-normal",
+      "RecordId": "019-normal/added"
+    },
+    {
+      "Scope": "other",
+      "Device": "asset-a",
+      "Stream": "appkey",
+      "Stage": "used",
+      "EventMs": 1798000000300,
+      "LinkId": "019-normal",
+      "RecordId": "019-normal/used"
+    },
+    {
+      "Scope": "tenant-019",
+      "Device": "other",
+      "Stream": "appkey",
+      "Stage": "added",
+      "EventMs": 1798000000000,
+      "LinkId": "019-normal",
+      "RecordId": "019-normal/added"
+    },
+    {
+      "Scope": "tenant-019",
+      "Device": "other",
+      "Stream": "appkey",
+      "Stage": "used",
+      "EventMs": 1798000000300,
+      "LinkId": "019-normal",
+      "RecordId": "019-normal/used"
+    }
+  ],
+  "expected": {
+    "017": [
+      [
+        "other",
+        "asset-a",
+        "017-normal"
+      ],
+      [
+        "tenant-017",
+        "asset-a",
+        "017-authorized"
+      ],
+      [
+        "tenant-017",
+        "asset-a",
+        "017-delayed"
+      ],
+      [
+        "tenant-017",
+        "asset-a",
+        "017-normal"
+      ],
+      [
+        "tenant-017",
+        "asset-a",
+        "017-redelivery"
+      ],
+      [
+        "tenant-017",
+        "asset-a",
+        "017-tie"
+      ],
+      [
+        "tenant-017",
+        "asset-a",
+        "017-under"
+      ],
+      [
+        "tenant-017",
+        "other",
+        "017-normal"
+      ]
+    ],
+    "018": [
+      [
+        "other",
+        "asset-a",
+        "018-normal"
+      ],
+      [
+        "tenant-018",
+        "asset-a",
+        "018-authorized"
+      ],
+      [
+        "tenant-018",
+        "asset-a",
+        "018-delayed"
+      ],
+      [
+        "tenant-018",
+        "asset-a",
+        "018-normal"
+      ],
+      [
+        "tenant-018",
+        "asset-a",
+        "018-redelivery"
+      ],
+      [
+        "tenant-018",
+        "asset-a",
+        "018-tie"
+      ],
+      [
+        "tenant-018",
+        "asset-a",
+        "018-under"
+      ],
+      [
+        "tenant-018",
+        "other",
+        "018-normal"
+      ]
+    ],
+    "019": [
+      [
+        "other",
+        "asset-a",
+        "019-normal"
+      ],
+      [
+        "tenant-019",
+        "asset-a",
+        "019-authorized"
+      ],
+      [
+        "tenant-019",
+        "asset-a",
+        "019-delayed"
+      ],
+      [
+        "tenant-019",
+        "asset-a",
+        "019-normal"
+      ],
+      [
+        "tenant-019",
+        "asset-a",
+        "019-redelivery"
+      ],
+      [
+        "tenant-019",
+        "asset-a",
+        "019-tie"
+      ],
+      [
+        "tenant-019",
+        "asset-a",
+        "019-under"
+      ],
+      [
+        "tenant-019",
+        "other",
+        "019-normal"
+      ]
+    ]
+  }
+}

@@ -1,0 +1,17 @@
+// AOF-COR-018 | Bind source records using validation/review05 before grouping. UTC milliseconds.
+FROM artex-evidence-*
+| WHERE Stream == "cert" AND Stage IN ("issued", "ticket")
+| WHERE Scope != "" AND Device != "" AND LinkId != "" AND RecordId != "" AND EventMs > 0
+| STATS Copies = COUNT(*) BY Scope, Device, LinkId, Stage, EventMs, RecordId
+| STATS StageRows = COUNT(*),
+        SourceRecords = VALUES(RecordId),
+        FirstMs = MIN(EventMs),
+        LastMs = MAX(EventMs),
+        IssuedMs = MIN(EventMs) WHERE Stage == "issued",
+        TicketMs = MIN(EventMs) WHERE Stage == "ticket"
+    BY Scope, Device, LinkId
+| WHERE StageRows == 2 AND MV_COUNT(SourceRecords) == 2
+| WHERE IssuedMs > 0 AND TicketMs > 0 AND IssuedMs <= TicketMs AND LastMs - FirstMs < 3600000
+| EVAL TimeGenerated = TO_DATETIME(LastMs)
+| KEEP TimeGenerated, Scope, Device, LinkId, IssuedMs, TicketMs, SourceRecords
+| LIMIT 10000

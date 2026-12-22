@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="672" viewBox="0 0 1080 672" role="img" aria-labelledby="title description">
+<title id="title">Which certificate did the domain controller accept?</title>
+<desc id="description">CA01 issued four certificates. Only request 12 matched a ticket in this replay. A failed 4768 occurred before the first successful one.</desc>
+<rect width="1080" height="672" rx="18" fill="#0d1928"/>
+<g font-family="Helvetica Neue,Arial,sans-serif" fill="#f3f8fc">
+<path d="M38 67H1042M38 329H1042" stroke="#30495e" stroke-width="2"/>
+<rect x="38" y="27" width="5" height="21" rx="2" fill="#61e3cc"/>
+<g font-size="17" font-weight="700" letter-spacing="1.3">
+<text x="55" y="45" fill="#61e3cc">ARTEX   /   REVIEW 05   /   COR-018</text>
+<text x="1041" y="45" text-anchor="end" fill="#b1c6da">6 DEC 2026   •   UTC</text></g>
+<text x="38" y="123" font-weight="700" font-size="39" letter-spacing="-0.6">Four certificates. Which one led to a ticket?</text>
+<text x="38" y="162" font-size="22" fill="#b1c6da">CA01 recorded eight issuance events. Each pair shared a request ID and serial number.</text>
+<g transform="translate(38 193)">
+<rect width="238" height="112" rx="10" stroke="#2e465d" fill="#14263a" stroke-width="2"/>
+<text x="17" y="31" font-size="20" font-weight="700" fill="#f3f8fc">Request 9</text>
+<text x="17" y="63" font-size="21" font-family="Menlo,monospace" fill="#b1c6da">20:33:29.443</text>
+<text x="17" y="92" font-size="18" fill="#b1c6da">No ticket observed</text>
+</g>
+<g transform="translate(293 193)">
+<rect width="238" height="112" rx="10" stroke="#2e465d" fill="#14263a" stroke-width="2"/>
+<text x="17" y="31" font-size="20" font-weight="700" fill="#f3f8fc">Request 10</text>
+<text x="17" y="63" font-size="21" font-family="Menlo,monospace" fill="#b1c6da">20:53:58.772</text>
+<text x="17" y="92" font-size="18" fill="#b1c6da">No ticket observed</text>
+</g>
+<g transform="translate(548 193)">
+<rect width="238" height="112" rx="10" stroke="#2e465d" fill="#14263a" stroke-width="2"/>
+<text x="17" y="31" font-size="20" font-weight="700" fill="#f3f8fc">Request 11</text>
+<text x="17" y="63" font-size="21" font-family="Menlo,monospace" fill="#b1c6da">21:00:53.765</text>
+<text x="17" y="92" font-size="18" fill="#b1c6da">No ticket observed</text>
+</g>
+<g transform="translate(803 193)">
+<rect width="238" height="112" rx="10" stroke="#61e3cc" fill="#12373f" stroke-width="2"/>
+<text x="17" y="31" font-size="20" font-weight="700" fill="#61e3cc">Request 12</text>
+<text x="17" y="63" font-size="21" font-family="Menlo,monospace" fill="#b1c6da">21:02:28.702</text>
+<text x="17" y="92" font-size="18" fill="#61e3cc">Matched a ticket</text>
+</g>
+<text x="38" y="371" fill="#61e3cc" font-weight="700" font-size="18" letter-spacing="1">REQUEST 12   /   SAME ISSUER AND SERIAL</text>
+<text x="1040" y="371" text-anchor="end" fill="#b1c6da" font-size="19">33.165 s from issuance to success</text>
+<line x1="62" y1="410" x2="1017" y2="410" stroke="#50738c" stroke-width="3"/>
+<g transform="translate(38 410)">
+<circle cx="23" cy="0" r="13" stroke="#0d1928" stroke-width="5" fill="#93c7ff"/>
+<text x="0" y="49" font-family="Menlo,monospace" font-size="23" fill="#93c7ff">21:02:28.702</text>
+<text x="0" y="84" font-size="24" font-weight="bold">4887   /   Issued</text>
+<text x="0" y="116" font-size="20" fill="#b1c6da">First issuance record</text></g>
+<g transform="translate(376 410)">
+<circle cx="23" cy="0" r="13" stroke="#0d1928" stroke-width="5" fill="#ffbf76"/>
+<text x="0" y="49" font-family="Menlo,monospace" font-size="23" fill="#ffbf76">21:02:34.847</text>
+<text x="0" y="84" font-size="24" font-weight="bold">4768   /   Failed</text>
+<text x="0" y="116" font-size="20" fill="#b1c6da">Status 0xe</text></g>
+<g transform="translate(714 410)">
+<circle cx="23" cy="0" r="13" stroke="#0d1928" stroke-width="5" fill="#61e3cc"/>
+<text x="0" y="49" font-family="Menlo,monospace" font-size="23" fill="#61e3cc">21:03:01.867</text>
+<text x="0" y="84" font-size="24" font-weight="bold">4768   /   Ticket issued</text>
+<text x="0" y="116" font-size="20" fill="#b1c6da">Status 0x0  ·  Pre-auth 16</text></g>
+<text x="38" y="587" font-size="22">A serial match alone would have counted the failed request as well.</text>
+<rect x="0" y="617" width="1080" height="55" fill="#14263a"/>
+<text x="38" y="651" font-size="17" fill="#b1c6da">AIR-DS-2026-001   /   Renzon Cruz   /   CC BY-NC 4.0</text>
+<text x="1042" y="651" font-size="17" text-anchor="end" fill="#61e3cc">ShanHolo   /   SecurityEvent replay</text>
+</g></svg>

@@ -120,7 +120,7 @@ Selected Azure fields
 
 </details>
 
-**What can we prove?** [AOF-AD-002](detections/AOF-AD-002/) matches the reset attempt. The account change supports the timeline. Neither the `adm.` prefix nor the two records establish the user's privileges or whether the change was approved.
+**What can we prove?** [AOF-AD-002](detections/AOF-AD-002/) captures the reset and its audit outcome. Record 922890 carries Audit Success. The 4738 change follows about 53 ms later. This establishes a completed local reset. [Cloud Sync was in quarantine](../validation/review05/context.md). Cruz’s [Part 2](https://www.agenticir.si/research/artex-vs-mizan-chain-part-2) attributes the later cloud access to the previous password. The sign-in logs alone cannot identify it. Neither the `adm.` prefix nor the two records establish the user's privileges or whether the change was approved.
 
 ### Log evidence #03 · What would a blanket exclusion hide?
 
@@ -176,6 +176,10 @@ Selected Azure fields
 </details>
 
 **Detection rationale.** [AOF-AD-003](detections/AOF-AD-003/) keeps failed checks. Excluding every account ending in `$` would hide the row for `WEB01$`. A failed check cannot establish successful replication.
+
+### Review 05 · Successful operations behind the earlier signals
+
+The first replication refusal occurred after Azure had already reported success on the controller. [COR-017 and COR-018](../reviews/05/README.md) examine the later controller-side replication checks and the certificate that actually appears in a successful ticket request. [Compare the source records](../validation/review05/ad.md).
 
 ## 4. Detection rules
 

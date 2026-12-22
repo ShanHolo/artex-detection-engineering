@@ -1,0 +1,71 @@
+title: ARTEX COR 018 Certificate Issued Evidence
+id: a9b54586-114d-544d-a873-3af905ece004
+status: experimental
+description: Normalized issued stage for AOF-COR-018. Apply the Review 05 source adapter first.
+author: ShanHolo
+date: '2026-12-22'
+name: artex_cor_018_issued
+logsource:
+    product: artex
+    service: evidence
+detection:
+    selection:
+        Stream: cert
+        Stage: issued
+    condition: selection
+fields:
+- Scope
+- Device
+- LinkId
+- RecordId
+- EventMs
+falsepositives:
+- Approved enrollment for a managed workload
+level: informational
+---
+title: ARTEX COR 018 Certificate Ticket Evidence
+id: 5a5a07a4-5192-5d21-b1b7-3235ed3ea8f1
+status: experimental
+description: Normalized ticket stage for AOF-COR-018. Apply the Review 05 source adapter first.
+author: ShanHolo
+date: '2026-12-22'
+name: artex_cor_018_ticket
+logsource:
+    product: artex
+    service: evidence
+detection:
+    selection:
+        Stream: cert
+        Stage: ticket
+    condition: selection
+fields:
+- Scope
+- Device
+- LinkId
+- RecordId
+- EventMs
+falsepositives:
+- Approved enrollment for a managed workload
+level: informational
+---
+title: Service Account Certificate Issuance Followed by Successful Kerberos Authentication
+id: 522d8e94-606d-591d-b331-366a5ae7bd7f
+status: experimental
+description: A service account requested a certificate whose issuer and serial match a successful type
+    16 ticket request. Require the Review 05 checks for ordering, unique source records and the strict
+    upper time bound.
+author: ShanHolo
+date: '2026-12-22'
+correlation:
+    type: temporal
+    rules:
+    - artex_cor_018_issued
+    - artex_cor_018_ticket
+    group-by:
+    - Scope
+    - Device
+    - LinkId
+    timespan: 3600s
+falsepositives:
+- Approved enrollment for a managed workload
+level: medium

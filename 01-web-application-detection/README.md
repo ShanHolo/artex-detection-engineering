@@ -103,6 +103,10 @@ IIS first reached 1,000 POSTs within a UTC minute at **19:06:51**. A volume rule
 
 </details>
 
+### Review 05 · Did the client receive the backup?
+
+The [second look at both downloads](../validation/review05/web.md) matched two GETs across IIS and the gateway. The client copy in [Cruz’s Part 2](https://www.agenticir.si/research/artex-vs-mizan-chain-part-2) measured 108,825 bytes and contained 400 customer rows. The same SQL backup also arrived through Azure Blob Storage. I count the 400 rows once. WEB-001 still reports an HTTP response. Confirming the contents required the saved file.
+
 ## 4. Detection rules
 
 ### Tuned rules · Experimental

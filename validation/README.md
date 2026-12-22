@@ -2,14 +2,27 @@
 
 [Series index](../README.md) · [Tuning results](tuning/README.md) · [Reproduce the checks](#reproduce-the-checks)
 
-There are **42 detections** across eight published chapters and four reviews, plus [ten YARA signatures](ch07/yara.md). The replay counts below measure activity in the Mizan Chain exercise. The native tests use synthetic inputs.
+The eight chapters and five reviews contain **45 detections** and [ten YARA signatures](ch07/yara.md). The total includes **three experimental correlations** from Review 05. The replay counts below measure activity in the Mizan Chain exercise. The native tests use synthetic inputs.
+
+## Cross-Chapter Detection Review 05 · Published
+
+[Why I reopened the investigation](../reviews/05/README.md) · [Replay and controls](review05/README.md) · [Native results](review05/native/README.md) · [Sigma conversion](review05/engine/sigma.md)
+
+| Rule | Unit | Offline replay |
+|---|---|---:|
+| [AOF-COR-017](../reviews/05/AOF-COR-017/) | VM operation overlapping local replication rights access | 2 operations |
+| [AOF-COR-018](../reviews/05/AOF-COR-018/) | Certificate request linked to a successful Kerberos ticket | 1 of 4 requests |
+| [AOF-COR-019](../reviews/05/AOF-COR-019/) | Added secret linked to successful sign-ins with that credential | 1 of 2 additions |
+
+These three correlations use the [normalized evidence contract](review05/README.md#input-contract). Both engines returned exactly eight groups per rule on 208 synthetic rows. The table above counts matches in the original exercise.
 
 ## Current lab results
 
-All **42 KQL and 42 ES|QL queries** returned the expected records in their synthetic test plans. Each of the four runs covered a different set of rules.
+Across five runs, **45 KQL and 45 ES|QL queries** returned the expected records in their synthetic test plans. The latest run tested the three Review 05 additions.
 
 | Date | Coverage | Kusto | Elasticsearch | Results |
 |---|---|---:|---:|---|
+| 22 December 2026 | Three Review 05 correlations | 3/3 | 3/3 | [Native results](review05/native/README.md) · [Verify](review05/native/verify_results.py) |
 | 18 December 2026 | Three forensic detections and four Review 04 correlations | 7/7 | 7/7 | [Native results](ch07/native/README.md) · [Verify](ch07/native/verify_results.py) |
 | 18 December 2026 | Three network detections and three Review 03 correlations | 6/6 | 6/6 | [Native results](ch06/native/README.md) · [Verify](ch06/native/verify_results.py) |
 | 18 December 2026 | Four Kubernetes detections and two Review 02 correlations | 6/6 | 6/6 | [Native results](ch05/native/README.md) · [Verify](ch05/native/verify_results.py) |
@@ -158,9 +171,11 @@ I grouped records by event time and used Elastic ingestion time to model when th
 
 ## Reproduce the checks
 
-From the repository root, use Python 3.11+ with PyYAML 6 and SQLite JSON functions. The first command checks the seven new rules, the saved YARA results and the offline checks for the 35 earlier rules. The second verifies the saved native results for chapter 07 and Review 04 separately.
+From the repository root, use Python 3.11+ with PyYAML 6 and SQLite JSON functions. Follow the [Review 05 procedure](review05/README.md#reproduce-the-checks) to repeat the normalization and conversion tests. The first two commands below verify its synthetic examples and saved engine results. The last two cover Chapter 07, Review 04, YARA and the earlier offline checks.
 
 ```sh
+python3 -B validation/review05/check.py | diff -u validation/review05/synthetic.json -
+python3 -B validation/review05/native/verify_results.py
 python3 -B validation/ch07/check.py
 python3 -B validation/ch07/native/verify_results.py
 ```

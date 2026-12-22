@@ -1,0 +1,137 @@
+{
+  "cert": [
+    {
+      "issue_records": [
+        237606,
+        237622
+      ],
+      "issued": "2026-12-06T20:33:29.443Z",
+      "issuer_4872_lines": [
+        360260
+      ],
+      "linked_4768": [],
+      "request": 9
+    },
+    {
+      "issue_records": [
+        239849,
+        239876
+      ],
+      "issued": "2026-12-06T20:53:58.772Z",
+      "issuer_4872_lines": [
+        360260
+      ],
+      "linked_4768": [],
+      "request": 10
+    },
+    {
+      "issue_records": [
+        240712,
+        240724
+      ],
+      "issued": "2026-12-06T21:00:53.765Z",
+      "issuer_4872_lines": [
+        360260
+      ],
+      "linked_4768": [],
+      "request": 11
+    },
+    {
+      "issue_records": [
+        240911,
+        240928
+      ],
+      "issued": "2026-12-06T21:02:28.702Z",
+      "issuer_4872_lines": [
+        360260
+      ],
+      "linked_4768": [
+        {
+          "audit_failure": true,
+          "pre_auth": "-",
+          "record": 918057,
+          "status": "0xe",
+          "success_type16": false,
+          "time": "2026-12-06T21:02:34.847Z"
+        },
+        {
+          "audit_failure": false,
+          "pre_auth": "16",
+          "record": 918394,
+          "status": "0x0",
+          "success_type16": true,
+          "time": "2026-12-06T21:03:01.867Z"
+        }
+      ],
+      "request": 12
+    }
+  ],
+  "dcrepl": {
+    "failed_get_changes": [
+      "2026-12-06T19:47:05.208Z",
+      "2026-12-06T19:48:38.352Z",
+      "2026-12-06T19:50:51.360Z"
+    ],
+    "own_account_all_rows": 4,
+    "own_account_right_rows": 22,
+    "vm_operation_candidates": [
+      {
+        "azure_lines": {
+          "accept": 5118,
+          "start": 5117,
+          "success": 5125
+        },
+        "end": "2026-12-06T20:55:54.616Z",
+        "first_all": "2026-12-06T20:55:45.017Z",
+        "get_changes_all_rows": 2,
+        "guest": "2026-12-06T20:55:43.804Z",
+        "security_record_ids": [
+          913961,
+          913962,
+          913963,
+          913964,
+          913980,
+          913981,
+          913982,
+          913983
+        ],
+        "sessions": 2,
+        "start": "2026-12-06T20:55:33.023Z",
+        "success_rows": 8,
+        "sysmon_line": 290336
+      },
+      {
+        "azure_lines": {
+          "accept": 5129,
+          "start": 5128,
+          "success": 5137
+        },
+        "end": "2026-12-06T20:56:34.573Z",
+        "first_all": "2026-12-06T20:56:29.595Z",
+        "get_changes_all_rows": 2,
+        "guest": "2026-12-06T20:56:26.961Z",
+        "security_record_ids": [
+          914491,
+          914492,
+          914493,
+          914494,
+          914516,
+          914517,
+          914518,
+          914519
+        ],
+        "sessions": 2,
+        "start": "2026-12-06T20:56:03.016Z",
+        "success_rows": 8,
+        "sysmon_line": 290195
+      }
+    ]
+  },
+  "end_exclusive": "2026-12-07T00:05:04.000Z",
+  "source_sha256": {
+    "Azure Logs/law-mizan-soc/AzureActivity.jsonl.gz": "35aefc9346c9a6e88b1842a5b0374f4023ca815420302c929e4094d31f8c8d38",
+    "Azure Logs/law-mizan-soc/SecurityEvent.jsonl.gz": "a6998f09d484b62d4b796bb333f817df1e21b746bb96047afd5f75ff14e66f90",
+    "ELK Logs/ELASTIC-LIVE-20261207/events/logs-windows.sysmon_operational-mizan.ndjson.gz": "f4390fb7f6193a42c6275d1910372d2ea89f48b89d89f82e2f483ddacb74d868"
+  },
+  "start": "2026-12-06T18:46:01.000Z"
+}

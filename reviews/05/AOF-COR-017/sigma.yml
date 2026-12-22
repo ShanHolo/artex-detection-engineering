@@ -1,0 +1,97 @@
+title: ARTEX COR 017 DC Replication Command Evidence
+id: 0fda57cb-f78c-559d-9500-e2d88d268616
+status: experimental
+description: Normalized command stage for AOF-COR-017. Apply the Review 05 source adapter first.
+author: ShanHolo
+date: '2026-12-22'
+name: artex_cor_017_command
+logsource:
+    product: artex
+    service: evidence
+detection:
+    selection:
+        Stream: dcrepl
+        Stage: command
+    condition: selection
+fields:
+- Scope
+- Device
+- LinkId
+- RecordId
+- EventMs
+falsepositives:
+- Authorized directory maintenance overlapping with normal replication
+level: informational
+---
+title: ARTEX COR 017 DC Replication Process Evidence
+id: de4e1bab-5263-5876-946d-c90447401062
+status: experimental
+description: Normalized process stage for AOF-COR-017. Apply the Review 05 source adapter first.
+author: ShanHolo
+date: '2026-12-22'
+name: artex_cor_017_process
+logsource:
+    product: artex
+    service: evidence
+detection:
+    selection:
+        Stream: dcrepl
+        Stage: process
+    condition: selection
+fields:
+- Scope
+- Device
+- LinkId
+- RecordId
+- EventMs
+falsepositives:
+- Authorized directory maintenance overlapping with normal replication
+level: informational
+---
+title: ARTEX COR 017 DC Replication Rights Access
+id: f00475e4-0adf-5331-8c3e-6575b41cde1e
+status: experimental
+description: Normalized replication stage for AOF-COR-017. Apply the Review 05 source adapter first.
+author: ShanHolo
+date: '2026-12-22'
+name: artex_cor_017_replication
+logsource:
+    product: artex
+    service: evidence
+detection:
+    selection:
+        Stream: dcrepl
+        Stage: replication
+    condition: selection
+fields:
+- Scope
+- Device
+- LinkId
+- RecordId
+- EventMs
+falsepositives:
+- Authorized directory maintenance overlapping with normal replication
+level: informational
+---
+title: Run Command on a Domain Controller Followed by Successful Replication Rights Access
+id: a48ed785-7814-5372-99a8-17accf259f3c
+status: experimental
+description: Investigate local SYSTEM activity under the VM extension followed by Get-Changes-All on the
+    same controller. Require the Review 05 checks for ordering, unique source records and the strict upper
+    time bound.
+author: ShanHolo
+date: '2026-12-22'
+correlation:
+    type: temporal
+    rules:
+    - artex_cor_017_command
+    - artex_cor_017_process
+    - artex_cor_017_replication
+    group-by:
+    - Scope
+    - Device
+    - LinkId
+    timespan: 120s
+falsepositives:
+- Authorized directory maintenance overlapping with normal replication
+level: medium

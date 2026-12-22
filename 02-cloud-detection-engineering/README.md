@@ -221,6 +221,12 @@ The figure uses `TimeGenerated`. I parsed `TargetResources`, matched `AADTenantI
 
 </details>
 
+### Review 05 · Three outcomes worth separating
+
+- **Vault access.** I matched the token identifier, workspace, application and principal across sign-ins and vault requests. The web VM completed one list and three reads. The Kubernetes node received HTTP 403. Both paths showed `ResultType=Success`. [Inspect the HTTP outcomes](../validation/review05/context.md).
+- **Hybrid identity.** Cloud Sync entered quarantine before and after the on-premises reset. The first successful Entra sign-in afterwards was at 22:59:17. [Chapter 03](../03-active-directory-detection/README.md) explains why that leaves the synchronization time open.
+- **Credential use.** Two of the three CLD-005 changes added credentials to the same application. Only the second key appeared in successful sign-ins before the replay cutoff. [COR-019](../reviews/05/README.md) uses the credential identifier to distinguish them.
+
 ## 4. Detection rules
 
 ### Tuned rules · Experimental
